@@ -1,0 +1,40 @@
+# Reference data / Datos de referencia — LETO
+
+Official data used to validate the scenery. / Datos oficiales usados para validar el escenario.
+
+## Sources / Fuentes
+- **ENAIRE INSIGNIA (AIRAC)** — `servais.enaire.es/insigniads/rest/services/INSIGNIA_SRV/Aero_SRV_AIRAC_data_V3/FeatureServer`.
+  Downloaded with `tools/fetch_enaire.py` into `enaire/` (GeoJSON, WGS84). Source: ENAIRE.
+- **AIP España, AD 2-LETO** (AMDT 404/26, 19-MAR-26) and **AD 2-LETO ADC** (AIRAC AMDT 04/23) — <https://aip.enaire.es/AIP/#LETO>.
+  The PDFs are not stored here; key values are summarised below.
+- **Satellite imagery** for visual checks: Esri World Imagery tiles, only cached locally in `.cache/` (not committed).
+  The PNOA orthophoto is blurred over the air base, so it is not useful here.
+
+## Tools / Herramientas
+Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
+
+| Script | Purpose |
+|---|---|
+| `tools/fetch_enaire.py` | Re-download the ENAIRE layers for LETO. |
+| `tools/validate.py` | Check `LETO.xml` against ENAIRE/AIP + taxi network sanity checks. |
+| `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
+
+## AIP summary / Resumen del AIP (AMDT 404/26)
+| Item | Value |
+|---|---|
+| ARP | 40°29'48.2891"N 003°26'45.1569"W — ELEV 617.67 m (2026 ft) |
+| Magnetic variation | 0° (2020), annual change 8.1' E |
+| RWY 04 | THR 40°29'05.18"N 003°27'38.52"W, 599.5 m — 043.40° GEO / 044° MAG — 3658 × 60 m |
+| RWY 04D (military only) | THR 40°29'26.99"N 003°27'11.51"W, 602 m — 2752 m — simple ALS 420 m, PAPI MEHT 13.91 m |
+| RWY 22 | THR 40°30'31.39"N 003°25'51.77"W, 617.7 m — 223.40° GEO / 224° MAG — TDZ 610.3 m |
+| SWY | RWY 04: 85 × 60 m (NE end) · RWY 22: 595 × 60 m (SW end) |
+| VFR circuit | East of the runway → RWY 04 right-hand, RWY 22 left-hand |
+| ALS 04 / 22 | Precision CAT I 900 m, threshold identification lights; THR 22 green with wing bar |
+| PAPI | 3° — 04: MEHT 17.97 m (369 m from THR) · 22: MEHT 16.25 m (465 m from THR) |
+| RWY lights | CL 30 m spacing (last 900 m colour-coded) · edge 50 m (last 600 m yellow) |
+| TWY lights | Edge only |
+| TWY widths | C1 37 m · C2, C3, C5, C6 22 m · C4 24 m · C7, C8, C61, C62, C63 23 m · C9 15 m · C81 18 m |
+| Aprons | PE 1 … PE 9 (concrete) |
+| Helicopter area | 40°30'02.550"N 003°27'02.600"W, 610 m, 24.5 × 24.5 m (Guardia Civil, APN PE 9) |
+| ABN | 40°29'21"N 003°26'08"W, alternating flashing white/green (IMC only) |
+| Navaids | ILS ITJA 109.50 RWY 22, TACAN TJZ CH72X, DVOR/DME VTZ 115.10 |

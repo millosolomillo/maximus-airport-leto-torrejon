@@ -1,0 +1,65 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 85,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4590662906919127,
+     40.48766676389127
+    ]
+   },
+   "properties": {
+    "OBJECTID": 85,
+    "GFID": "1DA32CCD-BC78-445B-A7E0-239CF8743B2F",
+    "READINGPOSITION": "TDZ",
+    "LASTMOD_DATE": 1528909015000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "402915,6004N",
+    "LONG_TXT": "0032732,6386W"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 86,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.446650643709052,
+     40.49766108072435
+    ]
+   },
+   "properties": {
+    "OBJECTID": 86,
+    "GFID": "6B5FA6FC-3AE9-405C-8A90-1C2E1AD1151B",
+    "READINGPOSITION": "MID",
+    "LASTMOD_DATE": 1528906594000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "402951,5799N",
+    "LONG_TXT": "0032647,9423W"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 87,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4343571586216735,
+     40.50750729122359
+    ]
+   },
+   "properties": {
+    "OBJECTID": 87,
+    "GFID": "B51060CC-85F8-4643-8404-B6818A36016D",
+    "READINGPOSITION": "TDZ",
+    "LASTMOD_DATE": 1528909201000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "403027,0262N",
+    "LONG_TXT": "0032603,6858W"
+   }
+  }
+ ]
+}

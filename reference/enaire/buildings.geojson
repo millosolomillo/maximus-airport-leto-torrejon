@@ -1,0 +1,8319 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 5456,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.430266650331051,
+       40.50599151984582
+      ],
+      [
+       -3.430584929724425,
+       40.50598471010328
+      ],
+      [
+       -3.4305682498062193,
+       40.505530860036714
+      ],
+      [
+       -3.430249970412846,
+       40.50553768007074
+      ],
+      [
+       -3.430252009588557,
+       40.50559305995091
+      ],
+      [
+       -3.4302284099477096,
+       40.505593559926936
+      ],
+      [
+       -3.430231089622218,
+       40.50566649969406
+      ],
+      [
+       -3.4302546901613624,
+       40.50566599971857
+      ],
+      [
+       -3.4302619395657055,
+       40.50586320013773
+      ],
+      [
+       -3.430238339924858,
+       40.5058637096741
+      ],
+      [
+       -3.4302410195993667,
+       40.505936649830474
+      ],
+      [
+       -3.430264620138511,
+       40.50593614029466
+      ],
+      [
+       -3.430266650331051,
+       40.50599151984582
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2412.21505117,
+    "Shape__Length": 214.34662022659313,
+    "OBJECTID": 5456,
+    "GFID": "9BF93B9D-9FFF-4D81-A24C-5C48D0CC250D",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384257386000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5479,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4484785302592997,
+       40.48555867990689
+      ],
+      [
+       -3.448553369803919,
+       40.48561267975631
+      ],
+      [
+       -3.4486978602241227,
+       40.48549594011127
+      ],
+      [
+       -3.4486230197811727,
+       40.48544194973319
+      ],
+      [
+       -3.4484785302592997,
+       40.48555867990689
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 269.45811975,
+    "Shape__Length": 69.89757971060341,
+    "OBJECTID": 5479,
+    "GFID": "B8A617CA-9FF4-40B9-9948-26FCACDAAB11",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5496,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4348974602308044,
+       40.49676179975014
+      ],
+      [
+       -3.4353599704312208,
+       40.49638830024301
+      ],
+      [
+       -3.4349113302187892,
+       40.49606451988249
+      ],
+      [
+       -3.434951940357841,
+       40.49603172990464
+      ],
+      [
+       -3.434823319575461,
+       40.49593890002411
+      ],
+      [
+       -3.4347692400970304,
+       40.49598257974717
+      ],
+      [
+       -3.434706620335194,
+       40.4959373903164
+      ],
+      [
+       -3.434264410263553,
+       40.49629450013945
+      ],
+      [
+       -3.4343283298875886,
+       40.49634062998808
+      ],
+      [
+       -3.434275940140232,
+       40.49638293979174
+      ],
+      [
+       -3.4344117195970814,
+       40.496480930030664
+      ],
+      [
+       -3.43445728035167,
+       40.496444139902714
+      ],
+      [
+       -3.4348974602308044,
+       40.49676179975014
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 7627.54937456,
+    "Shape__Length": 374.5920826909302,
+    "OBJECTID": 5496,
+    "GFID": "0FC62C09-027E-4FB2-9FB8-511E288CAA3E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5425,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.469230470315225,
+       40.48798161973683
+      ],
+      [
+       -3.4694015903936855,
+       40.48789749986384
+      ],
+      [
+       -3.4694488696254213,
+       40.48796286024571
+      ],
+      [
+       -3.469573420141253,
+       40.48791467979791
+      ],
+      [
+       -3.469522209881852,
+       40.487846359712
+      ],
+      [
+       -3.469654449976504,
+       40.48778324970613
+      ],
+      [
+       -3.4695678496881515,
+       40.48767633976011
+      ],
+      [
+       -3.469147769613539,
+       40.48787469029379
+      ],
+      [
+       -3.469230470315225,
+       40.48798161973683
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1175.07229368,
+    "Shape__Length": 169.62535735767494,
+    "OBJECTID": 5425,
+    "GFID": "880F5671-7432-4A9D-8054-77D89C5CCB6A",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250769000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5439,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.464202790112866,
+       40.49416631993153
+      ],
+      [
+       -3.4643716302671264,
+       40.49437860991568
+      ],
+      [
+       -3.4642118199780896,
+       40.49446443976352
+      ],
+      [
+       -3.4642751404258285,
+       40.49454405019661
+      ],
+      [
+       -3.4645880496904202,
+       40.49440969011589
+      ],
+      [
+       -3.464426249633046,
+       40.49420801969304
+      ],
+      [
+       -3.4646347701700617,
+       40.49410602017644
+      ],
+      [
+       -3.4648385197545926,
+       40.49432348993499
+      ],
+      [
+       -3.4649636802264867,
+       40.494269749857175
+      ],
+      [
+       -3.4647668000589262,
+       40.49403626973963
+      ],
+      [
+       -3.4650379295779796,
+       40.493912720115986
+      ],
+      [
+       -3.465073059993803,
+       40.493949849789175
+      ],
+      [
+       -3.465170399641355,
+       40.49390686008694
+      ],
+      [
+       -3.465071849963113,
+       40.49377414989822
+      ],
+      [
+       -3.464202790112866,
+       40.49416631993153
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3562.0209241,
+    "Shape__Length": 458.80364715033016,
+    "OBJECTID": 5439,
+    "GFID": "0D6CFFDE-8F54-411B-8656-1452DB9D6767",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384253407000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5433,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.464158840037573,
+       40.492920920333184
+      ],
+      [
+       -3.464427739938097,
+       40.49326208981048
+      ],
+      [
+       -3.4648505796372593,
+       40.49308463992573
+      ],
+      [
+       -3.464801669963325,
+       40.493020089972354
+      ],
+      [
+       -3.464910390367205,
+       40.49297339970247
+      ],
+      [
+       -3.4646902698849367,
+       40.49267829007533
+      ],
+      [
+       -3.464158840037573,
+       40.492920920333184
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3907.955588505,
+    "Shape__Length": 255.4548886351177,
+    "OBJECTID": 5433,
+    "GFID": "37EC2739-C0A2-4298-A684-43AB4BA6E9E2",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252870000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5485,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4450039698094876,
+       40.48817588995325
+      ],
+      [
+       -3.445278370094506,
+       40.48837390014199
+      ],
+      [
+       -3.4452904299772062,
+       40.488419799731176
+      ],
+      [
+       -3.445262070163673,
+       40.48844271022988
+      ],
+      [
+       -3.4452835102545643,
+       40.488458179970294
+      ],
+      [
+       -3.44587315991548,
+       40.48798183016448
+      ],
+      [
+       -3.4458517198245886,
+       40.48796636031432
+      ],
+      [
+       -3.445823360011089,
+       40.48798927984951
+      ],
+      [
+       -3.445752589834688,
+       40.48799079998411
+      ],
+      [
+       -3.445478190448,
+       40.48779279003146
+      ],
+      [
+       -3.4453929798533904,
+       40.48786163009315
+      ],
+      [
+       -3.445380109690309,
+       40.48785235007982
+      ],
+      [
+       -3.445266649775009,
+       40.487944009882746
+      ],
+      [
+       -3.4452795199380573,
+       40.4879532898834
+      ],
+      [
+       -3.4450039698094876,
+       40.48817588995325
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 4050.765489625,
+    "Shape__Length": 291.4605236267009,
+    "OBJECTID": 5485,
+    "GFID": "3C185354-89FF-4497-B991-B604634EA7E1",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5419,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.451296329709906,
+       40.5023886097858
+      ],
+      [
+       -3.451339989629336,
+       40.502354760056946
+      ],
+      [
+       -3.4513132198338656,
+       40.502334650074964
+      ],
+      [
+       -3.451269559914435,
+       40.502368499813954
+      ],
+      [
+       -3.451296329709906,
+       40.5023886097858
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 29.07660282,
+    "Shape__Length": 22.260389493036683,
+    "OBJECTID": 5419,
+    "GFID": "34EE6C23-F7CB-4FE2-B11B-DE2B390D87A7",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384184498000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5442,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4589819999721647,
+       40.49196037987844
+      ],
+      [
+       -3.4593319297079397,
+       40.49221279973434
+      ],
+      [
+       -3.4593513800304607,
+       40.492197080138354
+      ],
+      [
+       -3.4593942700937115,
+       40.49222801993421
+      ],
+      [
+       -3.4593740103891064,
+       40.49224438989433
+      ],
+      [
+       -3.4593482799444106,
+       40.49222582971218
+      ],
+      [
+       -3.4593239697361926,
+       40.49224546997545
+      ],
+      [
+       -3.459444040353699,
+       40.492332079990646
+      ],
+      [
+       -3.4596871496224217,
+       40.49213563977861
+      ],
+      [
+       -3.459592799568143,
+       40.49206758974098
+      ],
+      [
+       -3.4595279699507144,
+       40.492119970035596
+      ],
+      [
+       -3.459504129561378,
+       40.492113009954956
+      ],
+      [
+       -3.459454099688263,
+       40.492153440307185
+      ],
+      [
+       -3.459471250323681,
+       40.4921658096769
+      ],
+      [
+       -3.4594307300161393,
+       40.492198550306725
+      ],
+      [
+       -3.4593878498343895,
+       40.49216762006164
+      ],
+      [
+       -3.4594405198561073,
+       40.49212506029433
+      ],
+      [
+       -3.4590905901203324,
+       40.49187264010834
+      ],
+      [
+       -3.4589819999721647,
+       40.49196037987844
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1595.865497015,
+    "Shape__Length": 264.1740068456976,
+    "OBJECTID": 5442,
+    "GFID": "0B283543-6CFB-4F4D-AA98-0E73B50B4E82",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254165000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5276,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4623593097076033,
+       40.49359862033461
+      ],
+      [
+       -3.4623216397544856,
+       40.49354810004538
+      ],
+      [
+       -3.4621701200171944,
+       40.493612130297336
+      ],
+      [
+       -3.4622163095924514,
+       40.49366783017254
+      ],
+      [
+       -3.4623593097076033,
+       40.49359862033461
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 172.96129091,
+    "Shape__Length": 56.306096030795466,
+    "OBJECTID": 5276,
+    "GFID": "FAFF750F-B6D5-4CAB-9A41-AA9136ED7EDB",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 608.76,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5413,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4527723003492627,
+       40.50060722991637
+      ],
+      [
+       -3.452903159733343,
+       40.50051437016349
+      ],
+      [
+       -3.4528139103132167,
+       40.500441139949444
+      ],
+      [
+       -3.4526830500308394,
+       40.50053399980368
+      ],
+      [
+       -3.4527723003492627,
+       40.50060722991637
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 291.232429425,
+    "Shape__Length": 69.08309726723267,
+    "OBJECTID": 5413,
+    "GFID": "1A5B1241-C5DF-4A01-8A86-A0DF03736A47",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384183734000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5270,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.466039829597506,
+       40.4897756698067
+      ],
+      [
+       -3.4658237497373823,
+       40.489541009894886
+      ],
+      [
+       -3.465479730017878,
+       40.489716729751294
+      ],
+      [
+       -3.465669609614425,
+       40.4899601700456
+      ],
+      [
+       -3.466039829597506,
+       40.4897756698067
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1986.71156218,
+    "Shape__Length": 178.76778451723774,
+    "OBJECTID": 5270,
+    "GFID": "50998A87-2938-49FA-8699-277D0061D63C",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 606.61,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5462,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4436969803599355,
+       40.48911338028929
+      ],
+      [
+       -3.4438655600027714,
+       40.48924080972593
+      ],
+      [
+       -3.444140030356363,
+       40.4890207300827
+      ],
+      [
+       -3.4441714103058714,
+       40.4890444397154
+      ],
+      [
+       -3.4442909697819624,
+       40.48894744974755
+      ],
+      [
+       -3.4443066498752652,
+       40.48895810966684
+      ],
+      [
+       -3.4443024403698335,
+       40.48902964032544
+      ],
+      [
+       -3.4443542201611277,
+       40.48907114993477
+      ],
+      [
+       -3.444452580294849,
+       40.48907315989608
+      ],
+      [
+       -3.4445287197017023,
+       40.48902041991167
+      ],
+      [
+       -3.444528220238416,
+       40.488944149906764
+      ],
+      [
+       -3.4444685900698535,
+       40.48889671006617
+      ],
+      [
+       -3.44438432989284,
+       40.488901799886236
+      ],
+      [
+       -3.44436650013105,
+       40.48888988014198
+      ],
+      [
+       -3.444458249562598,
+       40.48881268015596
+      ],
+      [
+       -3.444424530400115,
+       40.48878720027417
+      ],
+      [
+       -3.444712390143011,
+       40.48855876018231
+      ],
+      [
+       -3.4445311801872522,
+       40.48842497020526
+      ],
+      [
+       -3.444264250292163,
+       40.48864692991873
+      ],
+      [
+       -3.44422210044072,
+       40.48861507025073
+      ],
+      [
+       -3.4439176101869586,
+       40.48886599009045
+      ],
+      [
+       -3.4439597600384015,
+       40.488897850322545
+      ],
+      [
+       -3.4436969803599355,
+       40.48911338028929
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 4838.607875465,
+    "Shape__Length": 416.88616898092937,
+    "OBJECTID": 5462,
+    "GFID": "A590DC12-0D82-4944-A787-2FF11DB2683C",
+    "PARENT_VS": "669F994D-2A62-4A11-838A-63A029FF2E72",
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": "WGE",
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": "MSL",
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5453,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.460150530290359,
+       40.49341035022261
+      ],
+      [
+       -3.460189769600306,
+       40.49339034003212
+      ],
+      [
+       -3.460150370390242,
+       40.49334543031415
+      ],
+      [
+       -3.46011112030053,
+       40.493365450082166
+      ],
+      [
+       -3.460150530290359,
+       40.49341035022261
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 41.56790654,
+    "Shape__Length": 26.325169646913437,
+    "OBJECTID": 5453,
+    "GFID": "E3F5944A-1A58-461C-85AD-B21EB9E78C2C",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254387000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5476,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.44976049983156,
+       40.48432915971154
+      ],
+      [
+       -3.449863400050746,
+       40.48440340982854
+      ],
+      [
+       -3.4497418499079533,
+       40.48450161980119
+      ],
+      [
+       -3.4499047701645082,
+       40.484619179698214
+      ],
+      [
+       -3.449872359847396,
+       40.48464536968292
+      ],
+      [
+       -3.4498937999382875,
+       40.48466084029856
+      ],
+      [
+       -3.4503394900833513,
+       40.48430072992925
+      ],
+      [
+       -3.4503180499924597,
+       40.48428525991382
+      ],
+      [
+       -3.4502856396753137,
+       40.484311450028805
+      ],
+      [
+       -3.4501227104355876,
+       40.48419389027606
+      ],
+      [
+       -3.4500011602928287,
+       40.48429209987202
+      ],
+      [
+       -3.4498982600736428,
+       40.48421785988055
+      ],
+      [
+       -3.44976049983156,
+       40.48432915971154
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2137.75249318,
+    "Shape__Length": 232.92410004858206,
+    "OBJECTID": 5476,
+    "GFID": "7B44A619-5B8F-4E91-A969-362A4FAE47D0",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5482,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.447402169784162,
+       40.48668350017756
+      ],
+      [
+       -3.4474508000820663,
+       40.486644219805676
+      ],
+      [
+       -3.4474679498191536,
+       40.4866565901909
+      ],
+      [
+       -3.447512519731977,
+       40.486620579696755
+      ],
+      [
+       -3.44749536999489,
+       40.486608209988134
+      ],
+      [
+       -3.4475075295905673,
+       40.48659839005714
+      ],
+      [
+       -3.4471430902663407,
+       40.486335409679285
+      ],
+      [
+       -3.447159300365631,
+       40.4863223198005
+      ],
+      [
+       -3.4469020498177336,
+       40.486136689754005
+      ],
+      [
+       -3.4468372202003046,
+       40.4861890698954
+      ],
+      [
+       -3.4468243500372227,
+       40.48617979033405
+      ],
+      [
+       -3.4468000398290046,
+       40.48619943031715
+      ],
+      [
+       -3.4468129001106185,
+       40.48620870987579
+      ],
+      [
+       -3.4466953995731413,
+       40.48630363978275
+      ],
+      [
+       -3.4467597099643146,
+       40.4863500497891
+      ],
+      [
+       -3.44680833038075,
+       40.48631076990535
+      ],
+      [
+       -3.4470012696391774,
+       40.48644999024835
+      ],
+      [
+       -3.4470377403414036,
+       40.486420529698314
+      ],
+      [
+       -3.447402169784162,
+       40.48668350017756
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2074.67689425,
+    "Shape__Length": 267.1245033283587,
+    "OBJECTID": 5482,
+    "GFID": "8D1A0FDB-177C-4F96-B144-CE85A7023261",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5488,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4416393101499088,
+       40.49092893998465
+      ],
+      [
+       -3.4418858797290843,
+       40.49110687994103
+      ],
+      [
+       -3.441963880445189,
+       40.49104387001216
+      ],
+      [
+       -3.4417173000862484,
+       40.49086594013643
+      ],
+      [
+       -3.4416393101499088,
+       40.49092893998465
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 479.27587481,
+    "Shape__Length": 101.01040765786395,
+    "OBJECTID": 5488,
+    "GFID": "7F06DDB3-11F0-4806-BE27-C8FAE8157B3E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5436,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.460473850130813,
+       40.49241683989275
+      ],
+      [
+       -3.4620458704369907,
+       40.49114649997133
+      ],
+      [
+       -3.4616427604363795,
+       40.49085574029858
+      ],
+      [
+       -3.460070730248734,
+       40.492126070011416
+      ],
+      [
+       -3.460473850130813,
+       40.49241683989275
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 15792.374862095,
+    "Shape__Length": 634.3831997389492,
+    "OBJECTID": 5436,
+    "GFID": "77C236F9-6049-420A-9449-4EB77A2A2F60",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384253108000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5465,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4566439296293385,
+       40.47907790972759
+      ],
+      [
+       -3.456684440055412,
+       40.47904517021312
+      ],
+      [
+       -3.4567101597203096,
+       40.479063729940684
+      ],
+      [
+       -3.456745730310611,
+       40.47903498019484
+      ],
+      [
+       -3.45709249977323,
+       40.478754740078635
+      ],
+      [
+       -3.457131469588548,
+       40.478723239914416
+      ],
+      [
+       -3.4571061999796298,
+       40.478705010127186
+      ],
+      [
+       -3.45714671040567,
+       40.47867226974755
+      ],
+      [
+       -3.4568032602180256,
+       40.47842447002976
+      ],
+      [
+       -3.456300930396004,
+       40.47883042992475
+      ],
+      [
+       -3.4566439296293385,
+       40.47907790972759
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 4564.28290292,
+    "Shape__Length": 276.3255463246846,
+    "OBJECTID": 5465,
+    "GFID": "B3B7D85A-90B3-4069-A007-6236A3AC94BF",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1406719161000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5422,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4710355504370294,
+       40.4871727801598
+      ],
+      [
+       -3.4709719398334284,
+       40.48700619029852
+      ],
+      [
+       -3.470839490431319,
+       40.48703949983201
+      ],
+      [
+       -3.4708593997929564,
+       40.48709602980416
+      ],
+      [
+       -3.4707853597489207,
+       40.48711122998481
+      ],
+      [
+       -3.4708130898434217,
+       40.48717071001862
+      ],
+      [
+       -3.4708793495787966,
+       40.487158520096976
+      ],
+      [
+       -3.470899189770158,
+       40.487206110106996
+      ],
+      [
+       -3.4710355504370294,
+       40.4871727801598
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 476.17424619,
+    "Shape__Length": 98.10013872461998,
+    "OBJECTID": 5422,
+    "GFID": "A941C339-EC64-445C-810C-5565E2026548",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250512000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5273,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4625152895802835,
+       40.49327592980374
+      ],
+      [
+       -3.462699850252016,
+       40.49318492013087
+      ],
+      [
+       -3.4622253897633457,
+       40.49261467019432
+      ],
+      [
+       -3.4620492696620073,
+       40.49269889004412
+      ],
+      [
+       -3.4625152895802835,
+       40.49327592980374
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2357.07631542,
+    "Shape__Length": 245.55042377825836,
+    "OBJECTID": 5273,
+    "GFID": "D11F363D-53CC-40F7-8D70-FAF7080031C1",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 613.78,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5445,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4595942000416513,
+       40.492576719990424
+      ],
+      [
+       -3.459667129768008,
+       40.492517789909925
+      ],
+      [
+       -3.4595899402305816,
+       40.492462110258074
+      ],
+      [
+       -3.459517009605928,
+       40.4925210397043
+      ],
+      [
+       -3.4595942000416513,
+       40.492576719990424
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 140.29051513,
+    "Shape__Length": 47.37789759770451,
+    "OBJECTID": 5445,
+    "GFID": "80B2FACD-6EE3-46E6-A57E-F22719FBF6E4",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254234000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5416,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.453158619938892,
+       40.50198936004017
+      ],
+      [
+       -3.453127840063978,
+       40.50196446030194
+      ],
+      [
+       -3.4529404398176204,
+       40.5020993797094
+      ],
+      [
+       -3.4529712295740027,
+       40.50212426983466
+      ],
+      [
+       -3.453158619938892,
+       40.50198936004017
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 143.71614968,
+    "Shape__Length": 67.46109435019383,
+    "OBJECTID": 5416,
+    "GFID": "D3DA749B-8247-43A3-A72A-2EE13378B1DC",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384184263000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5459,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.453416560392927,
+       40.48194627991902
+      ],
+      [
+       -3.4534489698117423,
+       40.48192009024776
+      ],
+      [
+       -3.4534618399748243,
+       40.481929369714756
+      ],
+      [
+       -3.453510449611495,
+       40.481890089976964
+      ],
+      [
+       -3.4534547199278967,
+       40.48184987003796
+      ],
+      [
+       -3.4535519499809695,
+       40.48177130019734
+      ],
+      [
+       -3.453607690444367,
+       40.48181152018342
+      ],
+      [
+       -3.4538183597515397,
+       40.48164127996296
+      ],
+      [
+       -3.4536983097952665,
+       40.48155466025027
+      ],
+      [
+       -3.453722620003484,
+       40.4815350202746
+      ],
+      [
+       -3.453936990369632,
+       40.48168968971017
+      ],
+      [
+       -3.4539572500742377,
+       40.48167331990851
+      ],
+      [
+       -3.4536734102922195,
+       40.481468530332535
+      ],
+      [
+       -3.453771509914516,
+       40.481390579774825
+      ],
+      [
+       -3.4537543601774288,
+       40.48137820021984
+      ],
+      [
+       -3.4537948697051717,
+       40.481345470026454
+      ],
+      [
+       -3.4537499799921147,
+       40.481313069838755
+      ],
+      [
+       -3.4538301303767076,
+       40.481248300163784
+      ],
+      [
+       -3.45380440981348,
+       40.4812297396736
+      ],
+      [
+       -3.4537242504457497,
+       40.48129451004977
+      ],
+      [
+       -3.453692970209219,
+       40.48127194011504
+      ],
+      [
+       -3.453652449901711,
+       40.48130467991013
+      ],
+      [
+       -3.4536353001646236,
+       40.481292300339256
+      ],
+      [
+       -3.453513759903299,
+       40.48139052033002
+      ],
+      [
+       -3.4535309096403863,
+       40.48140289031694
+      ],
+      [
+       -3.4533445496431345,
+       40.48155348980517
+      ],
+      [
+       -3.4533273999060468,
+       40.48154111028018
+      ],
+      [
+       -3.4532062001062225,
+       40.48163904976575
+      ],
+      [
+       -3.4532229402115333,
+       40.481651129999904
+      ],
+      [
+       -3.4531500697740185,
+       40.481710010177984
+      ],
+      [
+       -3.4531623497439408,
+       40.481718870146004
+      ],
+      [
+       -3.453133590180132,
+       40.481742110218505
+      ],
+      [
+       -3.453416560392927,
+       40.48194627991902
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3691.27421249,
+    "Shape__Length": 399.56898998155145,
+    "OBJECTID": 5459,
+    "GFID": "460400B6-EAC9-4F57-933A-B96779233724",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5431,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.46465099015082,
+       40.49225294992955
+      ],
+      [
+       -3.464928810322122,
+       40.49213158998009
+      ],
+      [
+       -3.464720870096764,
+       40.49184567003409
+      ],
+      [
+       -3.46488997974562,
+       40.49177099980394
+      ],
+      [
+       -3.4651100301593156,
+       40.49205685994957
+      ],
+      [
+       -3.465399970400423,
+       40.49193544021007
+      ],
+      [
+       -3.4645807095562366,
+       40.49084724976924
+      ],
+      [
+       -3.4638439796321854,
+       40.491183200092365
+      ],
+      [
+       -3.46465099015082,
+       40.49225294992955
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 16293.82511143,
+    "Shape__Length": 650.290862822207,
+    "OBJECTID": 5431,
+    "GFID": "8E587C0B-5257-403A-82F9-2CE83C83F311",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252766000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5477,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.449408459953203,
+       40.484744759939595
+      ],
+      [
+       -3.4493760397545894,
+       40.48477094987529
+      ],
+      [
+       -3.4493931903900075,
+       40.48478331992252
+      ],
+      [
+       -3.4492716402472148,
+       40.484881530022555
+      ],
+      [
+       -3.4494345596054727,
+       40.48499908993739
+      ],
+      [
+       -3.4494021501866574,
+       40.48502527977384
+      ],
+      [
+       -3.4494235902775157,
+       40.48504075030191
+      ],
+      [
+       -3.449869280422579,
+       40.4846806399211
+      ],
+      [
+       -3.449847840331721,
+       40.48466518024186
+      ],
+      [
+       -3.4498154300145756,
+       40.484691370208616
+      ],
+      [
+       -3.4496525097580206,
+       40.484573809754814
+      ],
+      [
+       -3.44953094973376,
+       40.4846720201614
+      ],
+      [
+       -3.449513799996672,
+       40.48465963984508
+      ],
+      [
+       -3.4494813896795264,
+       40.484685829814
+      ],
+      [
+       -3.449395640095792,
+       40.484623960334545
+      ],
+      [
+       -3.4493227103694353,
+       40.48468288026589
+      ],
+      [
+       -3.449408459953203,
+       40.484744759939595
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1999.170163815,
+    "Shape__Length": 232.9246314510983,
+    "OBJECTID": 5477,
+    "GFID": "F95D06D1-E498-4275-9F8D-AE0473EE6EC1",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5454,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.459012549878355,
+       40.4942927799581
+      ],
+      [
+       -3.459099890378482,
+       40.49422568031066
+      ],
+      [
+       -3.458970150295252,
+       40.494127259812885
+      ],
+      [
+       -3.4588828196765933,
+       40.49419434999478
+      ],
+      [
+       -3.459012549878355,
+       40.4942927799581
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 281.91641463,
+    "Shape__Length": 68.43898868669582,
+    "OBJECTID": 5454,
+    "GFID": "1D942434-5014-4AB2-B1E0-A6455ED59D0F",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254398000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5437,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4613120402746365,
+       40.49263917990303
+      ],
+      [
+       -3.4615760201023575,
+       40.49248905002544
+      ],
+      [
+       -3.4614214703476236,
+       40.49232461029284
+      ],
+      [
+       -3.4611644300054802,
+       40.49246939002182
+      ],
+      [
+       -3.4613120402746365,
+       40.49263917990303
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1072.40064393,
+    "Shape__Length": 131.68266691451646,
+    "OBJECTID": 5437,
+    "GFID": "5266A801-4C11-425D-BE01-6BA0DBBE601C",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384253293000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5483,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.446766420379499,
+       40.486971659839874
+      ],
+      [
+       -3.4466124401566582,
+       40.48709605986565
+      ],
+      [
+       -3.446775360413213,
+       40.48721362000101
+      ],
+      [
+       -3.446738899592455,
+       40.48724308976792
+      ],
+      [
+       -3.4467646201556827,
+       40.48726164996178
+      ],
+      [
+       -3.4472103399451504,
+       40.48690155969526
+      ],
+      [
+       -3.447184940080487,
+       40.48688323032945
+      ],
+      [
+       -3.447160629872269,
+       40.486902870106704
+      ],
+      [
+       -3.446998100382851,
+       40.48678559023
+      ],
+      [
+       -3.4468441201600104,
+       40.48690997966914
+      ],
+      [
+       -3.4467664599053713,
+       40.486853940090874
+      ],
+      [
+       -3.4467826700046613,
+       40.48684085031323
+      ],
+      [
+       -3.4467569395599993,
+       40.486822290003005
+      ],
+      [
+       -3.4467407303590063,
+       40.48683537978432
+      ],
+      [
+       -3.4467321604311967,
+       40.48682918982594
+      ],
+      [
+       -3.4467199999371885,
+       40.48683900972317
+      ],
+      [
+       -3.446689759949797,
+       40.48681718977698
+      ],
+      [
+       -3.4466370800465778,
+       40.48685975017771
+      ],
+      [
+       -3.446667099946747,
+       40.48688139998884
+      ],
+      [
+       -3.446654940351069,
+       40.48689123012672
+      ],
+      [
+       -3.446766420379499,
+       40.486971659839874
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2109.31099307,
+    "Shape__Length": 251.35421013196046,
+    "OBJECTID": 5483,
+    "GFID": "A6A8B54E-FDE6-4AF4-8855-BEF3E0278FAB",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5468,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4555939203347914,
+       40.47965990977375
+      ],
+      [
+       -3.4557509602194796,
+       40.47980231027718
+      ],
+      [
+       -3.4558938399603876,
+       40.47969686011096
+      ],
+      [
+       -3.455724379968563,
+       40.47956405007583
+      ],
+      [
+       -3.4555939203347914,
+       40.47965990977375
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 574.09183301,
+    "Shape__Length": 96.64157217053753,
+    "OBJECTID": 5468,
+    "GFID": "8640FCE9-CBD4-4FEB-9BEA-E31707A1A796",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5491,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.438227620091923,
+       40.493551030075615
+      ],
+      [
+       -3.4383937500289736,
+       40.49367090980715
+      ],
+      [
+       -3.4385598799660575,
+       40.49379080025486
+      ],
+      [
+       -3.4387535199103874,
+       40.49363440027897
+      ],
+      [
+       -3.4385873899733035,
+       40.4935145197991
+      ],
+      [
+       -3.438421269917721,
+       40.49339463022402
+      ],
+      [
+       -3.438227620091923,
+       40.493551030075615
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1603.31236288,
+    "Shape__Length": 164.86824909485463,
+    "OBJECTID": 5491,
+    "GFID": "8A7C8CDB-EBE5-4ACB-B96A-D0D3D8A3D86E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5417,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4513008500324003,
+       40.50220280970064
+      ],
+      [
+       -3.45182561977025,
+       40.502627730215536
+      ],
+      [
+       -3.4519224096488452,
+       40.502558410084866
+      ],
+      [
+       -3.451397639910996,
+       40.502133480251096
+      ],
+      [
+       -3.4513008500324003,
+       40.50220280970064
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1263.161540595,
+    "Shape__Length": 200.27927314180522,
+    "OBJECTID": 5417,
+    "GFID": "86EC47D2-B7AF-4892-8112-580817DD350E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384184276000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5274,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4621488595893557,
+       40.49344856023556
+      ],
+      [
+       -3.462332510267729,
+       40.49336341019069
+      ],
+      [
+       -3.4618586300907164,
+       40.49278360985968
+      ],
+      [
+       -3.461680910089881,
+       40.49287470000621
+      ],
+      [
+       -3.4621488595893557,
+       40.49344856023556
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2374.52622894,
+    "Shape__Length": 246.57327686627963,
+    "OBJECTID": 5274,
+    "GFID": "037494A8-4F51-4C3C-96AD-48AA9B42D379",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 614.33,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5448,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.459991910269076,
+       40.494056710118734
+      ],
+      [
+       -3.4600576498798983,
+       40.494023169749404
+      ],
+      [
+       -3.460013650397265,
+       40.49397303029194
+      ],
+      [
+       -3.459947909888146,
+       40.49400655975602
+      ],
+      [
+       -3.459991910269076,
+       40.494056710118734
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 77.76145409,
+    "Shape__Length": 35.273042463263046,
+    "OBJECTID": 5448,
+    "GFID": "7765A5D3-4D6A-49A6-B52E-D786736A5C88",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254334000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5460,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4546651198231726,
+       40.48064856019225
+      ],
+      [
+       -3.454558310135885,
+       40.480571499682306
+      ],
+      [
+       -3.4542342096594867,
+       40.480833399830196
+      ],
+      [
+       -3.454341100195146,
+       40.48091052973398
+      ],
+      [
+       -3.4543978198221788,
+       40.48086468992091
+      ],
+      [
+       -3.454408509774072,
+       40.4808724102911
+      ],
+      [
+       -3.454489539609323,
+       40.48080693026336
+      ],
+      [
+       -3.454478759825921,
+       40.48079914975702
+      ],
+      [
+       -3.4546651198231726,
+       40.48064856019225
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 884.52695767,
+    "Shape__Length": 141.36408444947648,
+    "OBJECTID": 5460,
+    "GFID": "9E34F261-0AF2-4157-9460-EBB8C3B79B3F",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5480,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4478731501994107,
+       40.48625053004724
+      ],
+      [
+       -3.4480068698193485,
+       40.48614249990293
+      ],
+      [
+       -3.447972570345174,
+       40.486117750058874
+      ],
+      [
+       -3.4480941303694346,
+       40.486019539717965
+      ],
+      [
+       -3.4481155596805277,
+       40.48603501001692
+      ],
+      [
+       -3.4482938501115865,
+       40.48589097000659
+      ],
+      [
+       -3.4482724100207283,
+       40.48587550992288
+      ],
+      [
+       -3.4483939700449553,
+       40.48577729991081
+      ],
+      [
+       -3.4482439001885465,
+       40.48566902030902
+      ],
+      [
+       -3.4482763203871603,
+       40.4856428300405
+      ],
+      [
+       -3.4481905699050617,
+       40.48558094982827
+      ],
+      [
+       -3.4481582197750553,
+       40.4856070902451
+      ],
+      [
+       -3.4480253104354985,
+       40.48551118028176
+      ],
+      [
+       -3.447668419654582,
+       40.48579951988396
+      ],
+      [
+       -3.447591239998657,
+       40.48574382987524
+      ],
+      [
+       -3.4475264103812284,
+       40.48579621032318
+      ],
+      [
+       -3.447534990190506,
+       40.48580239969359
+      ],
+      [
+       -3.4474015301836958,
+       40.485910219951165
+      ],
+      [
+       -3.4478731501994107,
+       40.48625053004724
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 5732.606281305,
+    "Shape__Length": 344.78736910586497,
+    "OBJECTID": 5480,
+    "GFID": "18B89A6F-D182-46F8-878D-4A450C5648BA",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5428,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4694701102903243,
+       40.489543800046
+      ],
+      [
+       -3.4694631402620115,
+       40.48938312021903
+      ],
+      [
+       -3.4687147403241005,
+       40.48938615017726
+      ],
+      [
+       -3.4687159198120563,
+       40.48955579004277
+      ],
+      [
+       -3.468856250134168,
+       40.48955522026174
+      ],
+      [
+       -3.4688571197033586,
+       40.48968020987344
+      ],
+      [
+       -3.4687928299734185,
+       40.48968494027649
+      ],
+      [
+       -3.468794199904225,
+       40.489881360335104
+      ],
+      [
+       -3.468870209953696,
+       40.48988105016805
+      ],
+      [
+       -3.46886912029725,
+       40.489724809827095
+      ],
+      [
+       -3.468956859649355,
+       40.489728910326825
+      ],
+      [
+       -3.4689673402937915,
+       40.48955477003913
+      ],
+      [
+       -3.4694701102903243,
+       40.489543800046
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2573.10069825,
+    "Shape__Length": 324.1571056977366,
+    "OBJECTID": 5428,
+    "GFID": "2F48B987-4E20-4B1C-8B4D-E2CD7700F318",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252001000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5451,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4598958300595544,
+       40.49400061980713
+      ],
+      [
+       -3.459993950343084,
+       40.49395058007219
+      ],
+      [
+       -3.4597546696941244,
+       40.49367787997341
+      ],
+      [
+       -3.4596565601903593,
+       40.493727930158975
+      ],
+      [
+       -3.4598958300595544,
+       40.49400061980713
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 631.108394045,
+    "Shape__Length": 122.27930463248754,
+    "OBJECTID": 5451,
+    "GFID": "C394EE0F-1657-4B3B-B649-95ABAF5C1DCC",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254367000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5474,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.450485810371742,
+       40.483612970129684
+      ],
+      [
+       -3.4508581701418772,
+       40.48388164033537
+      ],
+      [
+       -3.4509840995716528,
+       40.483779890223566
+      ],
+      [
+       -3.4506117496830195,
+       40.48351121004512
+      ],
+      [
+       -3.450485810371742,
+       40.483612970129684
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1168.580345225,
+    "Shape__Length": 155.17657677089855,
+    "OBJECTID": 5474,
+    "GFID": "6A884E65-95F4-4D17-B09D-E8F5AD0D0334",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5497,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4472923399609,
+       40.482831799781586
+      ],
+      [
+       -3.44739200983829,
+       40.48290452993867
+      ],
+      [
+       -3.447482899582116,
+       40.48283942973535
+      ],
+      [
+       -3.4473855302901595,
+       40.48276291014912
+      ],
+      [
+       -3.4472923399609,
+       40.482831799781586
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 219.439248295,
+    "Shape__Length": 59.32536861207229,
+    "OBJECTID": 5497,
+    "GFID": "79C5C724-1ABD-4468-9FD4-FD811CA7C529",
+    "PARENT_VS": "505C7F41-6C5A-40FF-A431-652B516866BD",
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384263070000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5440,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.457398159633479,
+       40.49595299973609
+      ],
+      [
+       -3.457702080355347,
+       40.49575304996834
+      ],
+      [
+       -3.4575326095837244,
+       40.49560292022642
+      ],
+      [
+       -3.4572286897601865,
+       40.495802869758435
+      ],
+      [
+       -3.457398159633479,
+       40.49595299973609
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1295.710361575,
+    "Shape__Length": 147.39963075438473,
+    "OBJECTID": 5440,
+    "GFID": "97A344EA-7D11-428D-AB81-92AA05C37151",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5434,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.461504569901287,
+       40.49059897031315
+      ],
+      [
+       -3.4617070501663196,
+       40.490532610272574
+      ],
+      [
+       -3.4616045299345064,
+       40.490378090335156
+      ],
+      [
+       -3.461931349611286,
+       40.49023375972816
+      ],
+      [
+       -3.4620418495777825,
+       40.49041209025836
+      ],
+      [
+       -3.4622597296617235,
+       40.49031587972922
+      ],
+      [
+       -3.462046909787766,
+       40.49001281979413
+      ],
+      [
+       -3.461315499686792,
+       40.490343489877226
+      ],
+      [
+       -3.461504569901287,
+       40.49059897031315
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3367.42752264,
+    "Shape__Length": 336.7724222136606,
+    "OBJECTID": 5434,
+    "GFID": "AA95A11E-0CCE-48C2-9F6E-60D2CED03631",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252966000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5420,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.46978086000496,
+       40.48744306967657
+      ],
+      [
+       -3.470438489675026,
+       40.4872916799428
+      ],
+      [
+       -3.470304600273503,
+       40.48698175027018
+      ],
+      [
+       -3.4704018797339162,
+       40.48696083016726
+      ],
+      [
+       -3.4703384595731666,
+       40.48682104996151
+      ],
+      [
+       -3.469952870313878,
+       40.48692690979843
+      ],
+      [
+       -3.4699609201171344,
+       40.48696262976093
+      ],
+      [
+       -3.469505159857742,
+       40.487080679995756
+      ],
+      [
+       -3.4696117503561044,
+       40.48725604009144
+      ],
+      [
+       -3.469687930187126,
+       40.48723667985215
+      ],
+      [
+       -3.46978086000496,
+       40.48744306967657
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 5441.879056225,
+    "Shape__Length": 330.8173023689858,
+    "OBJECTID": 5420,
+    "GFID": "B0C28AC5-F2DD-46BD-9BFF-7F3B527803C2",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250395000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5494,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.437169069615606,
+       40.494670519758316
+      ],
+      [
+       -3.43732765011105,
+       40.49478495971633
+      ],
+      [
+       -3.4376439397360525,
+       40.49452951981034
+      ],
+      [
+       -3.4374853502574716,
+       40.49441508009987
+      ],
+      [
+       -3.437169069615606,
+       40.494670519758316
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1249.922196715,
+    "Shape__Length": 151.3930224802941,
+    "OBJECTID": 5494,
+    "GFID": "B647F6D5-6393-4E69-8FF3-3B7997D59CE3",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5471,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4546575200758616,
+       40.48020901003841
+      ],
+      [
+       -3.4550176699446475,
+       40.480468859701304
+      ],
+      [
+       -3.455028320370635,
+       40.48046025989918
+      ],
+      [
+       -3.455118949603036,
+       40.480387020097126
+      ],
+      [
+       -3.4547587997342832,
+       40.480127159868175
+      ],
+      [
+       -3.4546575200758616,
+       40.48020901003841
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 908.997869755,
+    "Shape__Length": 143.4187079742381,
+    "OBJECTID": 5471,
+    "GFID": "EAD82FF2-EB98-4270-AF44-9EC105239867",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5271,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4667590100341954,
+       40.48964036010882
+      ],
+      [
+       -3.466625799759045,
+       40.48946544006976
+      ],
+      [
+       -3.4664680699681854,
+       40.48953964966199
+      ],
+      [
+       -3.466598840419053,
+       40.48970236023557
+      ],
+      [
+       -3.4667590100341954,
+       40.48964036010882
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 583.691399185,
+    "Shape__Length": 98.15391598211191,
+    "OBJECTID": 5271,
+    "GFID": "0E24126C-ED14-4EEF-9AB3-67C73A532DC7",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 605.76,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5414,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4533319597544136,
+       40.50159200001686
+      ],
+      [
+       -3.453426249621587,
+       40.501524090036014
+      ],
+      [
+       -3.4528704700401334,
+       40.50107439975915
+      ],
+      [
+       -3.4527761801729935,
+       40.50114231019525
+      ],
+      [
+       -3.452834680260907,
+       40.501189649846815
+      ],
+      [
+       -3.4527741203360156,
+       40.50123327013944
+      ],
+      [
+       -3.4527436503799005,
+       40.50120854976847
+      ],
+      [
+       -3.452680160150577,
+       40.501254129781096
+      ],
+      [
+       -3.4530902698238712,
+       40.50158696990325
+      ],
+      [
+       -3.453153760053195,
+       40.50154137987079
+      ],
+      [
+       -3.4531235497102073,
+       40.501516869998575
+      ],
+      [
+       -3.4531848202024693,
+       40.50147295002296
+      ],
+      [
+       -3.4533319597544136,
+       40.50159200001686
+      ]
+     ],
+     [
+      [
+       -3.452832909681495,
+       40.50128099019754
+      ],
+      [
+       -3.452894989555808,
+       40.501238449872254
+      ],
+      [
+       -3.4531274304322355,
+       40.50142651017417
+      ],
+      [
+       -3.453066960338853,
+       40.501470949996
+      ],
+      [
+       -3.452832909681495,
+       40.50128099019754
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2132.02897192,
+    "Shape__Length": 361.99053161366965,
+    "OBJECTID": 5414,
+    "GFID": "DEE43CD5-D7FC-4762-B74F-3A5D6D56D439",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384183874000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5457,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.433523140254038,
+       40.497862970291926
+      ],
+      [
+       -3.4341629698067173,
+       40.49734629010367
+      ],
+      [
+       -3.4340592098998424,
+       40.49727141013129
+      ],
+      [
+       -3.4339607204087055,
+       40.49735094004226
+      ],
+      [
+       -3.433715979799454,
+       40.49717432002363
+      ],
+      [
+       -3.433721969765766,
+       40.49716948973094
+      ],
+      [
+       -3.4337132201748704,
+       40.49716317981477
+      ],
+      [
+       -3.433697099907123,
+       40.49717618970413
+      ],
+      [
+       -3.43368390006234,
+       40.497166660276335
+      ],
+      [
+       -3.4335943200621815,
+       40.49723899987061
+      ],
+      [
+       -3.4338627196010894,
+       40.49743270021462
+      ],
+      [
+       -3.4336193004136013,
+       40.497629269738034
+      ],
+      [
+       -3.4333774802273465,
+       40.497454750332984
+      ],
+      [
+       -3.4332615499449624,
+       40.49754836027625
+      ],
+      [
+       -3.43350337013125,
+       40.49772288012092
+      ],
+      [
+       -3.433421089841106,
+       40.49778931980536
+      ],
+      [
+       -3.433523140254038,
+       40.497862970291926
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2994.79495322,
+    "Shape__Length": 397.6614293178856,
+    "OBJECTID": 5457,
+    "GFID": "EC8CE8C3-830A-47C7-9239-2EA0F5809BC8",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5429,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4661681197998546,
+       40.48922358982291
+      ],
+      [
+       -3.466093500342491,
+       40.489100670125694
+      ],
+      [
+       -3.4657106096222825,
+       40.489263109852466
+      ],
+      [
+       -3.4657957402668167,
+       40.48938433015277
+      ],
+      [
+       -3.4661681197998546,
+       40.48922358982291
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 961.42538658,
+    "Shape__Length": 136.40322739133975,
+    "OBJECTID": 5429,
+    "GFID": "368DAA75-C293-4580-8699-DE16CC19A444",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252133000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5452,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4597298797855562,
+       40.49359297000504
+      ],
+      [
+       -3.459974959957978,
+       40.493467629710025
+      ],
+      [
+       -3.4599027300192597,
+       40.49338529973942
+      ],
+      [
+       -3.459657639965337,
+       40.49351064018822
+      ],
+      [
+       -3.4597298797855562,
+       40.49359297000504
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 476.332257135,
+    "Shape__Length": 94.73215021237428,
+    "OBJECTID": 5452,
+    "GFID": "23C5A9DB-0499-408B-8DD7-D1BF8F321AD5",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254377000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5475,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4501802798689085,
+       40.48385983992519
+      ],
+      [
+       -3.450552629757542,
+       40.484128509825936
+      ],
+      [
+       -3.4506785699671165,
+       40.484026760088405
+      ],
+      [
+       -3.450306210197015,
+       40.48375808021488
+      ],
+      [
+       -3.4501802798689085,
+       40.48385983992519
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1168.58567944,
+    "Shape__Length": 155.17685152885718,
+    "OBJECTID": 5475,
+    "GFID": "E7D08E9D-A90A-4F8D-A536-7CC22981D83B",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5435,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.463068969798887,
+       40.491087319959114
+      ],
+      [
+       -3.463341320128429,
+       40.490967050300505
+      ],
+      [
+       -3.46341213971217,
+       40.49105019006834
+      ],
+      [
+       -3.4634510403572114,
+       40.49103215970014
+      ],
+      [
+       -3.4632398895530616,
+       40.490761810171676
+      ],
+      [
+       -3.463394109626094,
+       40.49069867967935
+      ],
+      [
+       -3.4633626102006723,
+       40.49065708977835
+      ],
+      [
+       -3.4632096899898395,
+       40.490723140215906
+      ],
+      [
+       -3.4625927297476666,
+       40.48993316026107
+      ],
+      [
+       -3.462826139906228,
+       40.48982497002981
+      ],
+      [
+       -3.46276295959567,
+       40.48971796017468
+      ],
+      [
+       -3.4621793897326096,
+       40.48998248974548
+      ],
+      [
+       -3.463068969798887,
+       40.491087319959114
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 8717.79356597,
+    "Shape__Length": 594.1008081137942,
+    "OBJECTID": 5435,
+    "GFID": "DF93B36D-7DB8-4456-A631-26B74EB00C98",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384253070000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5489,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4413881402981303,
+       40.49159166999154
+      ],
+      [
+       -3.4414286695888094,
+       40.4915589399963
+      ],
+      [
+       -3.4414458202242275,
+       40.49157131015877
+      ],
+      [
+       -3.441715969681314,
+       40.49135309980291
+      ],
+      [
+       -3.4416988199442264,
+       40.4913407302834
+      ],
+      [
+       -3.441739350133203,
+       40.491307989918155
+      ],
+      [
+       -3.4414992403392217,
+       40.49113473024099
+      ],
+      [
+       -3.441148040385651,
+       40.491418409680435
+      ],
+      [
+       -3.4413881402981303,
+       40.49159166999154
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2216.837001835,
+    "Shape__Length": 193.01879601016353,
+    "OBJECTID": 5489,
+    "GFID": "0BA6A758-18E4-4F67-A4BE-4E85DBBBA873",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5466,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.456265480179947,
+       40.479165539814986
+      ],
+      [
+       -3.4564095304256393,
+       40.47926948004987
+      ],
+      [
+       -3.456603989633522,
+       40.47911233970276
+      ],
+      [
+       -3.456459930404659,
+       40.47900839990788
+      ],
+      [
+       -3.456265480179947,
+       40.479165539814986
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 698.066142565,
+    "Shape__Length": 107.37120416182756,
+    "OBJECTID": 5466,
+    "GFID": "A4BF8619-842B-4AA3-A7A2-BFBFD2A297BC",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5446,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4592477395995,
+       40.49284112967025
+      ],
+      [
+       -3.459340929928759,
+       40.49276582999304
+      ],
+      [
+       -3.459233719592867,
+       40.49268849988356
+      ],
+      [
+       -3.4591405301619376,
+       40.49276380033072
+      ],
+      [
+       -3.4592477395995,
+       40.49284112967025
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 248.973063575,
+    "Shape__Length": 63.17031650552146,
+    "OBJECTID": 5446,
+    "GFID": "A1252C52-6082-48DE-86B1-43925E6DE40D",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254245000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5495,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.436224819877772,
+       40.495637959956746
+      ],
+      [
+       -3.4366130600654623,
+       40.49532442022212
+      ],
+      [
+       -3.4365622702176024,
+       40.495287770185314
+      ],
+      [
+       -3.4365902401622956,
+       40.49526518992712
+      ],
+      [
+       -3.4360946099756267,
+       40.49490750967199
+      ],
+      [
+       -3.4360666400309667,
+       40.49493009005056
+      ],
+      [
+       -3.4359674803966285,
+       40.494858530158226
+      ],
+      [
+       -3.4355792402089382,
+       40.49517205977356
+      ],
+      [
+       -3.435685950183214,
+       40.49524908029428
+      ],
+      [
+       -3.435658200325777,
+       40.495271489774794
+      ],
+      [
+       -3.4361413600996387,
+       40.4956201699164
+      ],
+      [
+       -3.4361691099571097,
+       40.4955977598692
+      ],
+      [
+       -3.436224819877772,
+       40.495637959956746
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 6925.453677855,
+    "Shape__Length": 342.32909693787144,
+    "OBJECTID": 5495,
+    "GFID": "378A637F-301C-47AD-A5B9-E52704B7150E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5472,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.451794280244944,
+       40.48220845005933
+      ],
+      [
+       -3.4516435600082365,
+       40.482330239961755
+      ],
+      [
+       -3.451406139770232,
+       40.48252207977405
+      ],
+      [
+       -3.4515240499394855,
+       40.48260714996821
+      ],
+      [
+       -3.4513733297027778,
+       40.48272893026488
+      ],
+      [
+       -3.451817940072897,
+       40.48304973994435
+      ],
+      [
+       -3.4523567900044854,
+       40.48261432967828
+      ],
+      [
+       -3.45232248963198,
+       40.482589590148685
+      ],
+      [
+       -3.4524035203655616,
+       40.48252410974613
+      ],
+      [
+       -3.4518753100801955,
+       40.48214298021727
+      ],
+      [
+       -3.451794280244944,
+       40.48220845005933
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 8177.40095066,
+    "Shape__Length": 373.9777635328028,
+    "OBJECTID": 5472,
+    "GFID": "03D34915-C793-41C8-83F8-14E2899AB9D3",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5423,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.469414790238469,
+       40.48811196997571
+      ],
+      [
+       -3.469414170400938,
+       40.48802259026147
+      ],
+      [
+       -3.469152710347609,
+       40.48802364991432
+      ],
+      [
+       -3.469157239653274,
+       40.488113020062315
+      ],
+      [
+       -3.469414790238469,
+       40.48811196997571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 377.94840064,
+    "Shape__Length": 83.95012064667672,
+    "OBJECTID": 5423,
+    "GFID": "CB2F23BE-DEB9-42A1-AE66-F85B1DDE4297",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250604000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5415,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.45203581027537,
+       40.502433210172285
+      ],
+      [
+       -3.452406759690495,
+       40.502166910008306
+      ],
+      [
+       -3.4524347898222936,
+       40.502189099964426
+      ],
+      [
+       -3.452962750376033,
+       40.50181269007392
+      ],
+      [
+       -3.452846360156235,
+       40.50171818989718
+      ],
+      [
+       -3.4529056902875,
+       40.501673789857065
+      ],
+      [
+       -3.452934800194276,
+       40.50169749023752
+      ],
+      [
+       -3.4529981996937593,
+       40.501652120227895
+      ],
+      [
+       -3.4525912404121857,
+       40.50132080982465
+      ],
+      [
+       -3.452527840014372,
+       40.50136618005834
+      ],
+      [
+       -3.4525583099704873,
+       40.50139098985339
+      ],
+      [
+       -3.452497469771235,
+       40.501434890073675
+      ],
+      [
+       -3.452407790058099,
+       40.50136208026976
+      ],
+      [
+       -3.4523135397168314,
+       40.501429840139274
+      ],
+      [
+       -3.4522481603304453,
+       40.50137671027068
+      ],
+      [
+       -3.4515060198534093,
+       40.501908309660934
+      ],
+      [
+       -3.451572649694655,
+       40.50196246028964
+      ],
+      [
+       -3.4514783499460133,
+       40.50203025985348
+      ],
+      [
+       -3.451945860169341,
+       40.50240772999804
+      ],
+      [
+       -3.451975519845074,
+       40.50238635022338
+      ],
+      [
+       -3.45203581027537,
+       40.502433210172285
+      ]
+     ],
+     [
+      [
+       -3.452553919903705,
+       40.50148073018186
+      ],
+      [
+       -3.4526146397286803,
+       40.50143684023759
+      ],
+      [
+       -3.452848119955882,
+       40.50162691981469
+      ],
+      [
+       -3.452789029674809,
+       40.50167164024437
+      ],
+      [
+       -3.452553919903705,
+       40.50148073018186
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 14536.37155855,
+    "Shape__Length": 638.4163322188512,
+    "OBJECTID": 5415,
+    "GFID": "43780150-055E-4047-92EB-863C5D674876",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384184085000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5455,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.458375809631927,
+       40.49421373008743
+      ],
+      [
+       -3.4587737004207013,
+       40.49389222025928
+      ],
+      [
+       -3.458750349613217,
+       40.49387538001303
+      ],
+      [
+       -3.4587884902835473,
+       40.4938409200372
+      ],
+      [
+       -3.4588142198299128,
+       40.493859479772674
+      ],
+      [
+       -3.4590654301058605,
+       40.493656500149164
+      ],
+      [
+       -3.4589024703234332,
+       40.49353894993376
+      ],
+      [
+       -3.4588781601152148,
+       40.49355858981268
+      ],
+      [
+       -3.4588425302361054,
+       40.493532889709044
+      ],
+      [
+       -3.4588595901416497,
+       40.49350802030647
+      ],
+      [
+       -3.4585928399096133,
+       40.4933156100371
+      ],
+      [
+       -3.4585442203914742,
+       40.493354900167255
+      ],
+      [
+       -3.4583383804272976,
+       40.493206420340336
+      ],
+      [
+       -3.4582330296040302,
+       40.49329153984254
+      ],
+      [
+       -3.458258760048726,
+       40.49331009972997
+      ],
+      [
+       -3.4582182397411843,
+       40.49334283980148
+      ],
+      [
+       -3.4581925101948188,
+       40.49332427992316
+      ],
+      [
+       -3.4577686796538916,
+       40.49366673030302
+      ],
+      [
+       -3.457931640334616,
+       40.49378428029458
+      ],
+      [
+       -3.4579575800867683,
+       40.493763330204246
+      ],
+      [
+       -3.458051920259579,
+       40.49383137988852
+      ],
+      [
+       -3.4580032998431434,
+       40.493870669716664
+      ],
+      [
+       -3.4582177196166315,
+       40.49402534010153
+      ],
+      [
+       -3.458266349914535,
+       40.49398604968079
+      ],
+      [
+       -3.4583092300963187,
+       40.49401699001803
+      ],
+      [
+       -3.458211990161744,
+       40.49409555986992
+      ],
+      [
+       -3.458375809631927,
+       40.49421373008743
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 10453.575569795,
+    "Shape__Length": 478.8071261304965,
+    "OBJECTID": 5455,
+    "GFID": "D5518311-AB48-43CB-835F-B8C5FA435654",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5432,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4638090504389787,
+       40.48962936006932
+      ],
+      [
+       -3.464050649639714,
+       40.48952664034153
+      ],
+      [
+       -3.463879320253763,
+       40.48927757989171
+      ],
+      [
+       -3.463661950412907,
+       40.48938020025467
+      ],
+      [
+       -3.4638090504389787,
+       40.48962936006932
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1197.83154407,
+    "Shape__Length": 140.4132037232465,
+    "OBJECTID": 5432,
+    "GFID": "82E20E95-6593-4487-87FF-59400A466909",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252785000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5478,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4489224498249174,
+       40.48513743026077
+      ],
+      [
+       -3.4488900296263036,
+       40.48516362004325
+      ],
+      [
+       -3.4489071802617217,
+       40.485175990018064
+      ],
+      [
+       -3.4487856301189295,
+       40.4852742002268
+      ],
+      [
+       -3.4489485503755177,
+       40.48539176013711
+      ],
+      [
+       -3.4489161400583717,
+       40.48541794982036
+      ],
+      [
+       -3.448937580149263,
+       40.48543342025797
+      ],
+      [
+       -3.449383280175795,
+       40.485073320182714
+      ],
+      [
+       -3.4493618400849035,
+       40.485057849662105
+      ],
+      [
+       -3.44932941988629,
+       40.48508404015888
+      ],
+      [
+       -3.449166499629735,
+       40.48496647970959
+      ],
+      [
+       -3.449044939605474,
+       40.48506469022488
+      ],
+      [
+       -3.4490277898683868,
+       40.48505230998093
+      ],
+      [
+       -3.448995379551274,
+       40.485078499796636
+      ],
+      [
+       -3.4489096299675066,
+       40.48501662999593
+      ],
+      [
+       -3.4488367002411495,
+       40.48507555026583
+      ],
+      [
+       -3.4489224498249174,
+       40.48513743026077
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1999.24655639,
+    "Shape__Length": 232.92707428803044,
+    "OBJECTID": 5478,
+    "GFID": "14314B75-E0B1-4FCA-9651-24215DCC46BF",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5426,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.469608720338661,
+       40.48850149973353
+      ],
+      [
+       -3.469596559844653,
+       40.48843599981984
+      ],
+      [
+       -3.4693586203803926,
+       40.48845186991805
+      ],
+      [
+       -3.469362979904473,
+       40.488517399877104
+      ],
+      [
+       -3.469608720338661,
+       40.48850149973353
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 260.29896155,
+    "Shape__Length": 73.3296501307045,
+    "OBJECTID": 5426,
+    "GFID": "231F409B-EE00-4355-BAB1-16E8ACF789F2",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250829000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5486,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.442481370235994,
+       40.49056664974191
+      ],
+      [
+       -3.442582039938287,
+       40.49063929021927
+      ],
+      [
+       -3.4428149596167335,
+       40.490451149806866
+      ],
+      [
+       -3.4427142800329396,
+       40.49037850980909
+      ],
+      [
+       -3.442481370235994,
+       40.49056664974191
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 584.31208646,
+    "Shape__Length": 106.54446564226066,
+    "OBJECTID": 5486,
+    "GFID": "5941D4D3-C12F-4ADE-AD68-47A545AA48F8",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5443,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4602952497809554,
+       40.49257427974326
+      ],
+      [
+       -3.4602437897898946,
+       40.49253716023944
+      ],
+      [
+       -3.460130339756063,
+       40.4926288300397
+      ],
+      [
+       -3.460147500272916,
+       40.49264120000493
+      ],
+      [
+       -3.4601353397789074,
+       40.49265101973492
+      ],
+      [
+       -3.4601525002957936,
+       40.49266339994346
+      ],
+      [
+       -3.4601663100966396,
+       40.49265477027843
+      ],
+      [
+       -3.460181809628559,
+       40.492665950175926
+      ],
+      [
+       -3.4602952497809554,
+       40.49257427974326
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 150.94054279,
+    "Shape__Length": 56.356186533425436,
+    "OBJECTID": 5443,
+    "GFID": "B7E0BB1E-91B1-4ECA-AEC8-A82623742233",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254187000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5492,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4370606501473535,
+       40.493758210011286
+      ],
+      [
+       -3.4373929001400203,
+       40.49399798013332
+      ],
+      [
+       -3.4377317599365305,
+       40.49372431015678
+      ],
+      [
+       -3.4373995099438632,
+       40.49348453973994
+      ],
+      [
+       -3.4370606501473535,
+       40.493758210011286
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2805.61127023,
+    "Shape__Length": 212.02662732894873,
+    "OBJECTID": 5492,
+    "GFID": "5E7B7182-4829-493F-B27E-854FB5EAA691",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5469,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4554980799754276,
+       40.47976509009835
+      ],
+      [
+       -3.4556482297819118,
+       40.479873420221494
+      ],
+      [
+       -3.4556859302777645,
+       40.4798429598655
+      ],
+      [
+       -3.45553577957295,
+       40.479734629693255
+      ],
+      [
+       -3.4554980799754276,
+       40.47976509009835
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 141.048352085,
+    "Shape__Length": 58.32047514020957,
+    "OBJECTID": 5469,
+    "GFID": "AE36E9DC-3C43-4BAB-9676-A92C3ADD55E1",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5449,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.460371600291893,
+       40.493863019839374
+      ],
+      [
+       -3.4604373300212465,
+       40.49382948005639
+      ],
+      [
+       -3.4603933296403167,
+       40.49377933977103
+      ],
+      [
+       -3.4603275999109626,
+       40.49381287001506
+      ],
+      [
+       -3.460371600291893,
+       40.493863019839374
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 77.75325819,
+    "Shape__Length": 35.27118792026601,
+    "OBJECTID": 5449,
+    "GFID": "8D946867-4EB3-4EE8-BBE2-176A6A189796",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254346000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5269,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.466286949843969,
+       40.48936942016054
+      ],
+      [
+       -3.4661964903931866,
+       40.489249969988364
+      ],
+      [
+       -3.465830590408279,
+       40.48941917978712
+      ],
+      [
+       -3.465920720177361,
+       40.48953521028806
+      ],
+      [
+       -3.466286949843969,
+       40.48936942016054
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 948.718336815,
+    "Shape__Length": 135.01754740642636,
+    "OBJECTID": 5269,
+    "GFID": "7683CA2C-FE21-4B06-8199-F141C8B438B8",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 607.12,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5463,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4570011500919904,
+       40.47827507980566
+      ],
+      [
+       -3.457284120304785,
+       40.478479249801275
+      ],
+      [
+       -3.4574299599945286,
+       40.47836139011327
+      ],
+      [
+       -3.457146989781734,
+       40.478157219759275
+      ],
+      [
+       -3.4570011500919904,
+       40.47827507980566
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1028.42205189,
+    "Shape__Length": 134.2087592959797,
+    "OBJECTID": 5463,
+    "GFID": "5839600B-ED96-4BB8-AC43-77C8700313E0",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5473,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4510631396385665,
+       40.483322550191296
+      ],
+      [
+       -3.450860559660523,
+       40.483486239906725
+      ],
+      [
+       -3.4510320597263555,
+       40.48360998022266
+      ],
+      [
+       -3.4510639598004165,
+       40.48368257971899
+      ],
+      [
+       -3.451035599986883,
+       40.48370548978506
+      ],
+      [
+       -3.451057030196307,
+       40.483720959934054
+      ],
+      [
+       -3.4516647701304044,
+       40.48322990018965
+      ],
+      [
+       -3.4516433399210142,
+       40.483214440176276
+      ],
+      [
+       -3.451614980107481,
+       40.483237349718856
+      ],
+      [
+       -3.451518250415991,
+       40.48321713971745
+      ],
+      [
+       -3.4513467503501585,
+       40.48309338979501
+      ],
+      [
+       -3.4511441703721144,
+       40.483257080069315
+      ],
+      [
+       -3.45104984996224,
+       40.48318901966215
+      ],
+      [
+       -3.4509688102455214,
+       40.483254489850474
+      ],
+      [
+       -3.4510631396385665,
+       40.483322550191296
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3424.13938677,
+    "Shape__Length": 297.402301702564,
+    "OBJECTID": 5473,
+    "GFID": "96D2DA5E-3C9A-4CEE-9008-86D43486A40F",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5427,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.471368430148695,
+       40.48869336016712
+      ],
+      [
+       -3.4712936804356187,
+       40.48871868978073
+      ],
+      [
+       -3.471341009972992,
+       40.4887900102694
+      ],
+      [
+       -3.4716537799987006,
+       40.48864928969109
+      ],
+      [
+       -3.4716064998686673,
+       40.48858512011309
+      ],
+      [
+       -3.4714758102662056,
+       40.48864644006441
+      ],
+      [
+       -3.471452090251114,
+       40.48860363006216
+      ],
+      [
+       -3.4715921304173967,
+       40.48853870003779
+      ],
+      [
+       -3.4713206900812477,
+       40.48820101001837
+      ],
+      [
+       -3.4714255297631,
+       40.488153230099634
+      ],
+      [
+       -3.4713782604128656,
+       40.48809025975628
+      ],
+      [
+       -3.4712740998573524,
+       40.48814304966244
+      ],
+      [
+       -3.4711582701863097,
+       40.487998949954786
+      ],
+      [
+       -3.471267969753859,
+       40.487944710170005
+      ],
+      [
+       -3.4712207498109313,
+       40.487888290225875
+      ],
+      [
+       -3.471111040361914,
+       40.48794019007208
+      ],
+      [
+       -3.4710055997071363,
+       40.48780901008451
+      ],
+      [
+       -3.4711028001158386,
+       40.48776362999959
+      ],
+      [
+       -3.471047669608538,
+       40.48769235009595
+      ],
+      [
+       -3.4709469001932,
+       40.48773597984726
+      ],
+      [
+       -3.4707843203981454,
+       40.48753372025235
+      ],
+      [
+       -3.4705416396258384,
+       40.48765268976656
+      ],
+      [
+       -3.470734910362561,
+       40.48789595991408
+      ],
+      [
+       -3.470722710342714,
+       40.4880988900083
+      ],
+      [
+       -3.470637059573627,
+       40.48812903029399
+      ],
+      [
+       -3.4706803601669516,
+       40.48818248971017
+      ],
+      [
+       -3.470614229788992,
+       40.48821255002337
+      ],
+      [
+       -3.4706809000544405,
+       40.488259950038575
+      ],
+      [
+       -3.4707787104192054,
+       40.48829530992662
+      ],
+      [
+       -3.470868509608255,
+       40.48830089989717
+      ],
+      [
+       -3.4710147795910418,
+       40.48824822967584
+      ],
+      [
+       -3.4711438603108355,
+       40.48841070016044
+      ],
+      [
+       -3.4710724900598406,
+       40.4884520297873
+      ],
+      [
+       -3.4711196803583304,
+       40.488502489692316
+      ],
+      [
+       -3.4711853903247483,
+       40.488462969898016
+      ],
+      [
+       -3.471368430148695,
+       40.48869336016712
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 7855.93796442,
+    "Shape__Length": 646.1980295010533,
+    "OBJECTID": 5427,
+    "GFID": "E228E356-6C55-49EE-A6B4-7503376794BB",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384251316000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5481,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4477544198683066,
+       40.48642515033226
+      ],
+      [
+       -3.44779898978113,
+       40.48638913971394
+      ],
+      [
+       -3.4477818400440428,
+       40.48637675971435
+      ],
+      [
+       -3.4478426200561896,
+       40.48632765987558
+      ],
+      [
+       -3.4474610399780135,
+       40.48605230999234
+      ],
+      [
+       -3.4474280197047715,
+       40.486078989974125
+      ],
+      [
+       -3.4474151603214884,
+       40.486069709714315
+      ],
+      [
+       -3.4473746400139804,
+       40.48610244033708
+      ],
+      [
+       -3.4473875002955943,
+       40.48611173015749
+      ],
+      [
+       -3.4473550800969806,
+       40.486137909994675
+      ],
+      [
+       -3.447372229834068,
+       40.48615029003833
+      ],
+      [
+       -3.4473606801944525,
+       40.48615962016242
+      ],
+      [
+       -3.4477251204170094,
+       40.48642259029752
+      ],
+      [
+       -3.4477372701312192,
+       40.486412770339314
+      ],
+      [
+       -3.4477544198683066,
+       40.48642515033226
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1144.47703878,
+    "Shape__Length": 164.48501051009828,
+    "OBJECTID": 5481,
+    "GFID": "70BD8518-1E02-4955-BD03-61E495B80E37",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5487,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4419329801960643,
+       40.49082373001371
+      ],
+      [
+       -3.442138779736072,
+       40.49097223970724
+      ],
+      [
+       -3.442110410041104,
+       40.490995150017774
+      ],
+      [
+       -3.4421275597781915,
+       40.49100752984864
+      ],
+      [
+       -3.4424355498682777,
+       40.49075875021575
+      ],
+      [
+       -3.4424184001311904,
+       40.490746370339
+      ],
+      [
+       -3.4423900304362225,
+       40.49076929029115
+      ],
+      [
+       -3.442239969562951,
+       40.490661000297294
+      ],
+      [
+       -3.4422723897615315,
+       40.49063480992726
+      ],
+      [
+       -3.442216650196465,
+       40.49059458976274
+      ],
+      [
+       -3.4419329801960643,
+       40.49082373001371
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1465.231723565,
+    "Shape__Length": 178.98837154430976,
+    "OBJECTID": 5487,
+    "GFID": "881E4023-1F8E-41DA-8D27-DEC600E8F84C",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5444,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.459887349963254,
+       40.49269401024174
+      ],
+      [
+       -3.459793009790444,
+       40.492625960087175
+      ],
+      [
+       -3.459481020400713,
+       40.492878050207324
+      ],
+      [
+       -3.4596268304460525,
+       40.49298323031431
+      ],
+      [
+       -3.4597151599912843,
+       40.49291185006536
+      ],
+      [
+       -3.4596637000002564,
+       40.49287473006512
+      ],
+      [
+       -3.4597042104262967,
+       40.492841989765154
+      ],
+      [
+       -3.459741389899266,
+       40.49286880982762
+      ],
+      [
+       -3.4597738002164116,
+       40.49284262031927
+      ],
+      [
+       -3.4597366297265797,
+       40.49281580024633
+      ],
+      [
+       -3.459887349963254,
+       40.49269401024174
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 876.829312415,
+    "Shape__Length": 157.4984939377431,
+    "OBJECTID": 5444,
+    "GFID": "F11A106A-E55B-4CB3-9A0E-E943A4E3A488",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254223000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5470,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.455147739709579,
+       40.480286480252175
+      ],
+      [
+       -3.4551801500267247,
+       40.48026028993335
+      ],
+      [
+       -3.455197299763812,
+       40.48027266012849
+      ],
+      [
+       -3.4555943102036317,
+       40.47995182009476
+      ],
+      [
+       -3.4555771595682137,
+       40.47993944984045
+      ],
+      [
+       -3.4556095698853593,
+       40.479913260069544
+      ],
+      [
+       -3.4553499603614837,
+       40.47972594028601
+      ],
+      [
+       -3.4553833103164266,
+       40.47969898992891
+      ],
+      [
+       -3.4553342299625434,
+       40.4796635797316
+      ],
+      [
+       -3.4548390399503854,
+       40.48006375015721
+      ],
+      [
+       -3.455147739709579,
+       40.480286480252175
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3763.279617905,
+    "Shape__Length": 260.84603442625354,
+    "OBJECTID": 5470,
+    "GFID": "A11A1A4A-53D3-41A5-879B-DAF4F8FFE720",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5493,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4361133901549796,
+       40.49454298996358
+      ],
+      [
+       -3.4364327196788933,
+       40.49477343996934
+      ],
+      [
+       -3.4367972003256533,
+       40.49447908014948
+      ],
+      [
+       -3.4364778699034084,
+       40.49424862981582
+      ],
+      [
+       -3.4361133901549796,
+       40.49454298996358
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2900.434431575,
+    "Shape__Length": 216.38336447205032,
+    "OBJECTID": 5493,
+    "GFID": "D67F5BC8-C543-42AF-8E31-C157BFD05CD9",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5421,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.469542880116531,
+       40.48745297010304
+      ],
+      [
+       -3.4693301797184875,
+       40.48717077970654
+      ],
+      [
+       -3.4688206202550584,
+       40.48740822994745
+      ],
+      [
+       -3.469040959926252,
+       40.48766656029474
+      ],
+      [
+       -3.469542880116531,
+       40.48745297010304
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 3022.63237103,
+    "Shape__Length": 223.2284656045413,
+    "OBJECTID": 5421,
+    "GFID": "EE122672-BE8B-4FAC-92E3-1455C2B7E181",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250450000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5450,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.460405770408686,
+       40.49374009019517
+      ],
+      [
+       -3.4601664897597257,
+       40.49346740017133
+      ],
+      [
+       -3.4600683802559606,
+       40.49351744026667
+      ],
+      [
+       -3.460307660006624,
+       40.493790140334326
+      ],
+      [
+       -3.460405770408686,
+       40.49374009019517
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 631.0893764,
+    "Shape__Length": 122.27883525675708,
+    "OBJECTID": 5450,
+    "GFID": "A3C74FA4-7E08-45BC-8BBE-F58ECD445784",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254356000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5272,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4692461701714303,
+       40.4908747203305
+      ],
+      [
+       -3.4692812404001483,
+       40.490915989686684
+      ],
+      [
+       -3.4693621597426234,
+       40.49087659975098
+      ],
+      [
+       -3.469410139660262,
+       40.490853250116885
+      ],
+      [
+       -3.4695203503691934,
+       40.490799529804654
+      ],
+      [
+       -3.469537570174888,
+       40.490817200200674
+      ],
+      [
+       -3.469542839692328,
+       40.49081376996484
+      ],
+      [
+       -3.469584690404804,
+       40.490882589848276
+      ],
+      [
+       -3.470278530265638,
+       40.49059852009753
+      ],
+      [
+       -3.4701426097732435,
+       40.4903937201772
+      ],
+      [
+       -3.4697481298875816,
+       40.49055031011559
+      ],
+      [
+       -3.4697238798665024,
+       40.490520330098505
+      ],
+      [
+       -3.4696303400926056,
+       40.49040470027915
+      ],
+      [
+       -3.469552969993796,
+       40.49030903013713
+      ],
+      [
+       -3.4695310996098945,
+       40.49028199999753
+      ],
+      [
+       -3.46948764001475,
+       40.490228269663454
+      ],
+      [
+       -3.469436439636817,
+       40.490164969922645
+      ],
+      [
+       -3.4693844397583007,
+       40.49010068975153
+      ],
+      [
+       -3.469332620441134,
+       40.49003661994004
+      ],
+      [
+       -3.4693179302912998,
+       40.49001846017737
+      ],
+      [
+       -3.469276279903143,
+       40.48996611991672
+      ],
+      [
+       -3.4689970996825026,
+       40.49009373970923
+      ],
+      [
+       -3.4690356095604398,
+       40.49014358966232
+      ],
+      [
+       -3.4690771099299145,
+       40.49019702971097
+      ],
+      [
+       -3.469192810243575,
+       40.49014039030852
+      ],
+      [
+       -3.469244689747847,
+       40.49020441971305
+      ],
+      [
+       -3.46929661955779,
+       40.490268170317684
+      ],
+      [
+       -3.469293850051772,
+       40.49027021030326
+      ],
+      [
+       -3.4689252102052848,
+       40.490439660059046
+      ],
+      [
+       -3.4689789896463843,
+       40.490502609752106
+      ],
+      [
+       -3.4690319803666663,
+       40.49056462001307
+      ],
+      [
+       -3.469370179901476,
+       40.490401229714514
+      ],
+      [
+       -3.4693820798840593,
+       40.49039240983392
+      ],
+      [
+       -3.469447249962955,
+       40.490466899871805
+      ],
+      [
+       -3.4695799697579903,
+       40.490627450032484
+      ],
+      [
+       -3.4696143500805374,
+       40.49066905976403
+      ],
+      [
+       -3.469629570236393,
+       40.49068894027879
+      ],
+      [
+       -3.4695037000954256,
+       40.49074942004783
+      ],
+      [
+       -3.469478649675399,
+       40.49076161000043
+      ],
+      [
+       -3.4692461701714303,
+       40.4908747203305
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 6453.603563415,
+    "Shape__Length": 634.8571198512433,
+    "OBJECTID": 5272,
+    "GFID": "0F2FB75C-2BCD-41AB-B7ED-447028E8EC75",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 613.12203715,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384251865000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5464,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4568318500002824,
+       40.478411910218796
+      ],
+      [
+       -3.457168119953827,
+       40.47865452987367
+      ],
+      [
+       -3.4572807102999694,
+       40.478563540004124
+      ],
+      [
+       -3.4569444403463914,
+       40.478320920020366
+      ],
+      [
+       -3.4568318500002824,
+       40.478411910218796
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 943.49637223,
+    "Shape__Length": 139.7628851667824,
+    "OBJECTID": 5464,
+    "GFID": "329E8358-4C5F-4031-9B8A-5F2834601A86",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5458,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.452758559718694,
+       40.48231633006798
+      ],
+      [
+       -3.4528571201767013,
+       40.482236690096855
+      ],
+      [
+       -3.4528228198042292,
+       40.482211940179084
+      ],
+      [
+       -3.4532347395828085,
+       40.481879090033765
+      ],
+      [
+       -3.453081530114477,
+       40.481768539786984
+      ],
+      [
+       -3.4526895098160337,
+       40.48208530980101
+      ],
+      [
+       -3.45259519030449,
+       40.48201725025553
+      ],
+      [
+       -3.452430440179681,
+       40.48215036973969
+      ],
+      [
+       -3.4525097003338496,
+       40.482207559764475
+      ],
+      [
+       -3.4525559797406498,
+       40.48217017010277
+      ],
+      [
+       -3.452758559718694,
+       40.48231633006798
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2403.2052916,
+    "Shape__Length": 267.3393078041161,
+    "OBJECTID": 5458,
+    "GFID": "F10A4665-7812-4DFF-A16F-A17109AA74B7",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5430,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.467407950300504,
+       40.49171485975994
+      ],
+      [
+       -3.4683031699901594,
+       40.49128234975494
+      ],
+      [
+       -3.467918429638794,
+       40.49081831992904
+      ],
+      [
+       -3.467550130253773,
+       40.490991829782395
+      ],
+      [
+       -3.46774707959161,
+       40.49123414982877
+      ],
+      [
+       -3.468012050261063,
+       40.491118010224675
+      ],
+      [
+       -3.468063910002432,
+       40.491179760310835
+      ],
+      [
+       -3.4677986204310427,
+       40.49130273973499
+      ],
+      [
+       -3.4677773896476083,
+       40.49127301009539
+      ],
+      [
+       -3.46761268982847,
+       40.49134936968185
+      ],
+      [
+       -3.467594499842277,
+       40.4913242098048
+      ],
+      [
+       -3.4673549703599877,
+       40.49143985990128
+      ],
+      [
+       -3.4671944198591422,
+       40.491247850189765
+      ],
+      [
+       -3.4667782995583023,
+       40.49145594995348
+      ],
+      [
+       -3.466984240133821,
+       40.49169594008449
+      ],
+      [
+       -3.4672746097696074,
+       40.49154797989519
+      ],
+      [
+       -3.467407950300504,
+       40.49171485975994
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 8169.233983105,
+    "Shape__Length": 628.043522281624,
+    "OBJECTID": 5430,
+    "GFID": "54429A7B-184C-4F8C-83A4-0A43FF6CBD9E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384252422000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5438,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.465588090197322,
+       40.493798700172356
+      ],
+      [
+       -3.4654331999810877,
+       40.49358635028567
+      ],
+      [
+       -3.4652037603760637,
+       40.4936884298375
+      ],
+      [
+       -3.4653022804099023,
+       40.493815819845025
+      ],
+      [
+       -3.4654830798355545,
+       40.493740549953785
+      ],
+      [
+       -3.465539420373546,
+       40.49382018993797
+      ],
+      [
+       -3.465588090197322,
+       40.493798700172356
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 727.555972255,
+    "Shape__Length": 129.21815958513153,
+    "OBJECTID": 5438,
+    "GFID": "CCDCF81D-271E-4CE8-A39D-86C4282EF7F6",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384253331000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5484,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.445733359599389,
+       40.48758666021935
+      ],
+      [
+       -3.4460077598844077,
+       40.487784659848835
+      ],
+      [
+       -3.4460097604325437,
+       40.48783869001809
+      ],
+      [
+       -3.4459813898392118,
+       40.4878616102801
+      ],
+      [
+       -3.4460028299301033,
+       40.48787708015445
+      ],
+      [
+       -3.446602539823914,
+       40.48739258984509
+      ],
+      [
+       -3.4465810997330224,
+       40.48737711985906
+      ],
+      [
+       -3.446552739919489,
+       40.48740004027869
+      ],
+      [
+       -3.446481969743088,
+       40.48740155974348
+      ],
+      [
+       -3.4462075703563997,
+       40.48720355966701
+      ],
+      [
+       -3.446122359761824,
+       40.487272400333076
+      ],
+      [
+       -3.4461095003785407,
+       40.487263120238275
+      ],
+      [
+       -3.445996039564877,
+       40.48735478016269
+      ],
+      [
+       -3.446008899846491,
+       40.48736406024482
+      ],
+      [
+       -3.445733359599389,
+       40.48758666021935
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 4060.57425594,
+    "Shape__Length": 294.15244809783985,
+    "OBJECTID": 5484,
+    "GFID": "8D00746F-42BA-4F47-9BED-34017A8DB6B2",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5467,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.455746480321155,
+       40.479240230219716
+      ],
+      [
+       -3.455689759795824,
+       40.47928606977542
+      ],
+      [
+       -3.4558259704440473,
+       40.47938435009825
+      ],
+      [
+       -3.4558826900710806,
+       40.4793385099264
+      ],
+      [
+       -3.4558569704061832,
+       40.47931995027481
+      ],
+      [
+       -3.4560528696134467,
+       40.479161629992866
+      ],
+      [
+       -3.455992849576044,
+       40.4791183199173
+      ],
+      [
+       -3.4558536601143457,
+       40.479230810305346
+      ],
+      [
+       -3.455803190066753,
+       40.47919440019888
+      ],
+      [
+       -3.455746480321155,
+       40.479240230219716
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 556.89814987,
+    "Shape__Length": 123.86134763280945,
+    "OBJECTID": 5467,
+    "GFID": "6EEC1F5E-F47C-433E-A049-235907C6256B",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1406719173000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5418,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4512498400973186,
+       40.502256089871516
+      ],
+      [
+       -3.4512489301039255,
+       40.502256109680324
+      ],
+      [
+       -3.4512480201105658,
+       40.502256149980916
+      ],
+      [
+       -3.451247110117173,
+       40.50225619028155
+      ],
+      [
+       -3.4512462100052477,
+       40.50225624970787
+      ],
+      [
+       -3.4512453000118546,
+       40.5022563200632
+      ],
+      [
+       -3.451244399899963,
+       40.50225639998137
+      ],
+      [
+       -3.451243499788038,
+       40.502256499708324
+      ],
+      [
+       -3.451242599676113,
+       40.50225660011831
+      ],
+      [
+       -3.4512417103439867,
+       40.5022567203371
+      ],
+      [
+       -3.451240820113563,
+       40.502256850118755
+      ],
+      [
+       -3.4512399298831062,
+       40.50225699014636
+      ],
+      [
+       -3.4512390396526493,
+       40.50225714998272
+      ],
+      [
+       -3.451238160201991,
+       40.50225730981903
+      ],
+      [
+       -3.451237279853002,
+       40.50225749014721
+      ],
+      [
+       -3.451236400402344,
+       40.50225768003826
+      ],
+      [
+       -3.451235529934856,
+       40.50225788017526
+      ],
+      [
+       -3.4512346702471004,
+       40.50225808987507
+      ],
+      [
+       -3.4512338096610815,
+       40.50225830982082
+      ],
+      [
+       -3.451232949973359,
+       40.50225855025839
+      ],
+      [
+       -3.4512321001670716,
+       40.502258800258836
+      ],
+      [
+       -3.451231260242285,
+       40.50225905025923
+      ],
+      [
+       -3.4512304203174993,
+       40.502259320068475
+      ],
+      [
+       -3.451229590274181,
+       40.502259600123615
+      ],
+      [
+       -3.451228770112331,
+       40.50225988974157
+      ],
+      [
+       -3.451227949950481,
+       40.5022601998514
+      ],
+      [
+       -3.4512271396700993,
+       40.50226050996124
+      ],
+      [
+       -3.4512263302880144,
+       40.50226083031695
+      ],
+      [
+       -3.4512255397705687,
+       40.5022611697984
+      ],
+      [
+       -3.45122475015142,
+       40.50226150996293
+      ],
+      [
+       -3.4512239704137726,
+       40.50226186993625
+      ],
+      [
+       -3.4512231897777954,
+       40.502262229909526
+      ],
+      [
+       -3.451222429803051,
+       40.5022626096916
+      ],
+      [
+       -3.451221669828306,
+       40.50226299015671
+      ],
+      [
+       -3.451220929616531,
+       40.502263389747526
+      ],
+      [
+       -3.451220190303053,
+       40.50226379002144
+      ],
+      [
+       -3.4512194599727133,
+       40.50226421010409
+      ],
+      [
+       -3.4512187503036396,
+       40.502264630186744
+      ],
+      [
+       -3.451218039736269,
+       40.50226507007819
+      ],
+      [
+       -3.451217339948663,
+       40.50226550996965
+      ],
+      [
+       -3.4512166500425256,
+       40.50226596966984
+      ],
+      [
+       -3.451215970017856,
+       40.50226643005312
+      ],
+      [
+       -3.451215309756123,
+       40.502266899999206
+      ],
+      [
+       -3.4512146503926866,
+       40.50226738019128
+      ],
+      [
+       -3.45121400989389,
+       40.50226786994616
+      ],
+      [
+       -3.451213370293423,
+       40.502268369946975
+      ],
+      [
+       -3.4512127495575617,
+       40.50226886994774
+      ],
+      [
+       -3.451212139601466,
+       40.5022693897573
+      ],
+      [
+       -3.4512115404251684,
+       40.502269910249936
+      ],
+      [
+       -3.4512109502320425,
+       40.50227044030543
+      ],
+      [
+       -3.451210379801819,
+       40.50227096967785
+      ],
+      [
+       -3.451209820151394,
+       40.502271520225165
+      ],
+      [
+       -3.45120927038247,
+       40.5022720700894
+      ],
+      [
+       -3.451208729596651,
+       40.50227263019956
+      ],
+      [
+       -3.4512082103704285,
+       40.50227319987255
+      ],
+      [
+       -3.451207700127344,
+       40.50227377022859
+      ],
+      [
+       -3.451207199765727,
+       40.5022743501475
+      ],
+      [
+       -3.4512067101839095,
+       40.50227494031234
+      ],
+      [
+       -3.4512062403649937,
+       40.502275529794105
+      ],
+      [
+       -3.451205790309048,
+       40.50227613020482
+      ],
+      [
+       -3.451205340253102,
+       40.502276740178395
+      ],
+      [
+       -3.451204909960059,
+       40.50227735015201
+      ],
+      [
+       -3.4512045003282825,
+       40.50227796968839
+      ],
+      [
+       -3.451204099679677,
+       40.50227858990789
+      ],
+      [
+       -3.451203709810837,
+       40.50227921969024
+      ],
+      [
+       -3.4512033397049326,
+       40.50227985015561
+      ],
+      [
+       -3.4512029803788273,
+       40.50228049018384
+      ],
+      [
+       -3.451202630035859,
+       40.50228113021207
+      ],
+      [
+       -3.451202310235626,
+       40.50228177980314
+      ],
+      [
+       -3.4512019904353926,
+       40.50228243007729
+      ],
+      [
+       -3.451201690398095,
+       40.50228307966836
+      ],
+      [
+       -3.4512014101237343,
+       40.50228374018838
+      ],
+      [
+       -3.4512011397308076,
+       40.50228440002537
+      ],
+      [
+       -3.451200889999181,
+       40.502285070108236
+      ],
+      [
+       -3.45120065014899,
+       40.50228574019111
+      ],
+      [
+       -3.451200420180266,
+       40.50228641027397
+      ],
+      [
+       -3.4512002198559797,
+       40.502287089919676
+      ],
+      [
+       -3.4512000204299578,
+       40.50228777024846
+      ],
+      [
+       -3.451199849750076,
+       40.50228844989415
+      ],
+      [
+       -3.451199689849959,
+       40.50228913022287
+      ],
+      [
+       -3.4511995398313107,
+       40.502289809868564
+      ],
+      [
+       -3.451199409575565,
+       40.50229049976017
+      ],
+      [
+       -3.451199299981119,
+       40.5022911903348
+      ],
+      [
+       -3.451199200268108,
+       40.50229188022641
+      ],
+      [
+       -3.451199120318066,
+       40.502292570117945
+      ],
+      [
+       -3.4511990502494587,
+       40.50229326000954
+      ],
+      [
+       -3.4511989999438217,
+       40.50229394990106
+      ],
+      [
+       -3.451198960417949,
+       40.50229465003852
+      ],
+      [
+       -3.451198949638151,
+       40.502295339930086
+      ],
+      [
+       -3.4511989397566825,
+       40.502296029821586
+      ],
+      [
+       -3.451198960417949,
+       40.50229672995902
+      ],
+      [
+       -3.4511989801808856,
+       40.50229741985057
+      ],
+      [
+       -3.4511990295882256,
+       40.50229810974205
+      ],
+      [
+       -3.4511990897753315,
+       40.50229880987952
+      ],
+      [
+       -3.4511991598439384,
+       40.50229949977099
+      ],
+      [
+       -3.451199259556916,
+       40.502300189662506
+      ],
+      [
+       -3.451199360168224,
+       40.50230088023704
+      ],
+      [
+       -3.4511994904239702,
+       40.5023015598826
+      ],
+      [
+       -3.4511996296628205,
+       40.50230224977405
+      ],
+      [
+       -3.4511997796814686,
+       40.50230293010267
+      ],
+      [
+       -3.4511999503613837,
+       40.50230360974822
+      ],
+      [
+       -3.4512001399059047,
+       40.502304290076836
+      ],
+      [
+       -3.4512003402302245,
+       40.50230496972237
+      ],
+      [
+       -3.4512005504359786,
+       40.50230563980503
+      ],
+      [
+       -3.4512007902861703,
+       40.50230630988769
+      ],
+      [
+       -3.4512010301363616,
+       40.50230697997034
+      ],
+      [
+       -3.4512012996309243,
+       40.502307650052984
+      ],
+      [
+       -3.4512015700238505,
+       40.50230830988975
+      ],
+      [
+       -3.451201870061148,
+       40.50230896016358
+      ],
+      [
+       -3.451202170098445,
+       40.50230962000032
+      ],
+      [
+       -3.4512024997801465,
+       40.502310260028274
+      ],
+      [
+       -3.4512028303601783,
+       40.50231091030214
+      ],
+      [
+       -3.451203189686284,
+       40.50231155033008
+      ],
+      [
+       -3.45120354991072,
+       40.50231218011207
+      ],
+      [
+       -3.4512039298980928,
+       40.50231280989411
+      ],
+      [
+       -3.4512043296484007,
+       40.50231343967609
+      ],
+      [
+       -3.4512047401784742,
+       40.502314059895255
+      ],
+      [
+       -3.451205159691719,
+       40.50231466986849
+      ],
+      [
+       -3.4512055998661966,
+       40.50231527984171
+      ],
+      [
+       -3.4512060499221757,
+       40.50231588025213
+      ],
+      [
+       -3.4512065197410577,
+       40.502316479979406
+      ],
+      [
+       -3.451207000339738,
+       40.50231707014387
+      ],
+      [
+       -3.4512074899215563,
+       40.50231765006241
+      ],
+      [
+       -3.451207990283173,
+       40.50231822998093
+      ],
+      [
+       -3.4512085104077257,
+       40.50231880033659
+      ],
+      [
+       -3.4512090404137465,
+       40.5023193597633
+      ],
+      [
+       -3.4512095901827036,
+       40.50231991031021
+      ],
+      [
+       -3.4512101399516606,
+       40.50232046017406
+      ],
+      [
+       -3.451210710381851,
+       40.502320999792005
+      ],
+      [
+       -3.4512112996766797,
+       40.50232154009298
+      ],
+      [
+       -3.451211889869806,
+       40.50232205990214
+      ],
+      [
+       -3.451212499825902,
+       40.5023225797113
+      ],
+      [
+       -3.4512131097819645,
+       40.50232308995763
+      ],
+      [
+       -3.4512137403992935,
+       40.50232358995798
+      ],
+      [
+       -3.4512143799997936,
+       40.502324079712466
+      ],
+      [
+       -3.4512150303800593,
+       40.50232455990412
+      ],
+      [
+       -3.45121569962493,
+       40.502325040095734
+      ],
+      [
+       -3.4512163697681313,
+       40.502325499795525
+      ],
+      [
+       -3.4512170497928008,
+       40.50232596017839
+      ],
+      [
+       -3.4512177495804064,
+       40.50232641031533
+      ],
+      [
+       -3.4512184502663423,
+       40.502326850206366
+      ],
+      [
+       -3.451219159935416,
+       40.502327279851485
+      ],
+      [
+       -3.4512198902657563,
+       40.50232769993374
+      ],
+      [
+       -3.451220619697766,
+       40.50232810977011
+      ],
+      [
+       -3.4512213599095407,
+       40.50232851004363
+      ],
+      [
+       -3.4512221198842856,
+       40.50232890007121
+      ],
+      [
+       -3.4512228798589963,
+       40.502329279852916
+      ],
+      [
+       -3.451223649715209,
+       40.50232965007175
+      ],
+      [
+       -3.4512244195714215,
+       40.502330010044666
+      ],
+      [
+       -3.4512252100888676,
+       40.502330350208844
+      ],
+      [
+       -3.4512259997079826,
+       40.50233068968994
+      ],
+      [
+       -3.4512268001068964,
+       40.50233102029125
+      ],
+      [
+       -3.4512276103872783,
+       40.50233133996356
+      ],
+      [
+       -3.4512284296508313,
+       40.50233163982718
+      ],
+      [
+       -3.451229249812681,
+       40.50233193969075
+      ],
+      [
+       -3.4512300798559994,
+       40.50233221974559
+      ],
+      [
+       -3.451230909899317,
+       40.502332499800424
+      ],
+      [
+       -3.451231749824137,
+       40.50233276004647
+      ],
+      [
+       -3.451232599630391,
+       40.50233301004664
+      ],
+      [
+       -3.451233450334942,
+       40.50233324980088
+      ],
+      [
+       -3.4512343100226976,
+       40.5023334799923
+      ],
+      [
+       -3.45123516971042,
+       40.50233369993776
+      ],
+      [
+       -3.4512360401779074,
+       40.50233390007452
+      ],
+      [
+       -3.4512369196285992,
+       40.502334089965366
+      ],
+      [
+       -3.4512377900960867,
+       40.5023342798562
+      ],
+      [
+       -3.4512386704450755,
+       40.502334449938246
+      ],
+      [
+       -3.451239559777202,
+       40.50233460021156
+      ],
+      [
+       -3.451240450007659,
+       40.50233474980181
+      ],
+      [
+       -3.451241340238082,
+       40.50233488982924
+      ],
+      [
+       -3.4512422295702425,
+       40.502335010047894
+      ],
+      [
+       -3.4512431296821338,
+       40.50233512002062
+      ],
+      [
+       -3.4512440297940588,
+       40.502335219747465
+      ],
+      [
+       -3.4512449299059837,
+       40.50233530991145
+      ],
+      [
+       -3.4512458300178754,
+       40.50233538026671
+      ],
+      [
+       -3.4512467400112685,
+       40.502335439692956
+      ],
+      [
+       -3.451247650004662,
+       40.502335499802285
+      ],
+      [
+       -3.4512485501165533,
+       40.50233552985694
+      ],
+      [
+       -3.4512494601099464,
+       40.50233555991161
+      ],
+      [
+       -3.4512503701033395,
+       40.502335579720345
+      ],
+      [
+       -3.4512512800967325,
+       40.502335579720345
+      ],
+      [
+       -3.4512521900900923,
+       40.502335570157484
+      ],
+      [
+       -3.4512531000834854,
+       40.50233554966568
+      ],
+      [
+       -3.4512540001954104,
+       40.50233551004816
+      ],
+      [
+       -3.4512549101887697,
+       40.50233546974762
+      ],
+      [
+       -3.451255820182163,
+       40.50233541032137
+      ],
+      [
+       -3.451256720294088,
+       40.502335339966116
+      ],
+      [
+       -3.4512576204059795,
+       40.502335260048056
+      ],
+      [
+       -3.451258519619574,
+       40.50233516032121
+      ],
+      [
+       -3.451259419731499,
+       40.50233505991129
+      ],
+      [
+       -3.451260319843424,
+       40.502334939692645
+      ],
+      [
+       -3.451261210073881,
+       40.50233480991113
+      ],
+      [
+       -3.4512621003043047,
+       40.502334669883744
+      ],
+      [
+       -3.4512629797549628,
+       40.502334510047575
+      ],
+      [
+       -3.4512638699854197,
+       40.5023343502114
+      ],
+      [
+       -3.451264750334409,
+       40.50233416988342
+      ],
+      [
+       -3.451265619903599,
+       40.502333979992585
+      ],
+      [
+       -3.45126649037112,
+       40.50233377985587
+      ],
+      [
+       -3.4512673599403105,
+       40.502333570156296
+      ],
+      [
+       -3.4512682196280324,
+       40.50233335021079
+      ],
+      [
+       -3.451269070332617,
+       40.50233310977349
+      ],
+      [
+       -3.4512699201388712,
+       40.50233285977332
+      ],
+      [
+       -3.4512707600636574,
+       40.502332609773156
+      ],
+      [
+       -3.4512715999884436,
+       40.50233233996425
+      ],
+      [
+       -3.4512724300317617,
+       40.502332059909406
+      ],
+      [
+       -3.4512732600750797,
+       40.50233177029172
+      ],
+      [
+       -3.4512740802369293,
+       40.50233146974507
+      ],
+      [
+       -3.4512748896190146,
+       40.50233115007276
+      ],
+      [
+       -3.4512756900179284,
+       40.50233082971733
+      ],
+      [
+       -3.451276490416842,
+       40.502330499799086
+      ],
+      [
+       -3.4512772800359905,
+       40.502330150072055
+      ],
+      [
+       -3.451278059773638,
+       40.502329799662014
+      ],
+      [
+       -3.4512788296298504,
+       40.50232943012624
+      ],
+      [
+       -3.451279589604595,
+       40.50232904966147
+      ],
+      [
+       -3.451280349579306,
+       40.502328669879816
+      ],
+      [
+       -3.4512810996725825,
+       40.502328270289325
+      ],
+      [
+       -3.451281830002889,
+       40.502327870015854
+      ],
+      [
+       -3.4512825603332296,
+       40.50232744993356
+      ],
+      [
+       -3.4512832798837714,
+       40.502327029851294
+      ],
+      [
+       -3.4512839895528447,
+       40.50232658996025
+      ],
+      [
+       -3.4512846902387473,
+       40.50232615006925
+      ],
+      [
+       -3.4512853702634168,
+       40.50232568968638
+      ],
+      [
+       -3.451286050288086,
+       40.50232522998659
+      ],
+      [
+       -3.4512867204313213,
+       40.502324760040864
+      ],
+      [
+       -3.4512873699132562,
+       40.502324279849255
+      ],
+      [
+       -3.451288020293521,
+       40.50232379009478
+      ],
+      [
+       -3.4512886500125197,
+       40.50232329009438
+      ],
+      [
+       -3.4512892698500837,
+       40.50232279009397
+      ],
+      [
+       -3.4512898896876143,
+       40.502322279847675
+      ],
+      [
+       -3.451290479880774,
+       40.5023217497926
+      ],
+      [
+       -3.4512910700739003,
+       40.50232121973755
+      ],
+      [
+       -3.451291650385592,
+       40.502320689682456
+      ],
+      [
+       -3.451292210036017,
+       40.50232013981862
+      ],
+      [
+       -3.451292759804974,
+       40.50231958995478
+      ],
+      [
+       -3.4512932898109616,
+       40.502319029845005
+      ],
+      [
+       -3.4512938198169825,
+       40.50231846017241
+      ],
+      [
+       -3.4512943300600667,
+       40.502317889816695
+      ],
+      [
+       -3.4512948304216837,
+       40.50231730989817
+      ],
+      [
+       -3.451295310122067,
+       40.5023167197337
+      ],
+      [
+       -3.451295779940949,
+       40.50231613025235
+      ],
+      [
+       -3.451296239878363,
+       40.50231552984195
+      ],
+      [
+       -3.451296680052874,
+       40.50231491986872
+      ],
+      [
+       -3.4512971103458834,
+       40.502314309895496
+      ],
+      [
+       -3.451297529859128,
+       40.50231368967632
+      ],
+      [
+       -3.4512979296094364,
+       40.502313070140225
+      ],
+      [
+       -3.4512983203765737,
+       40.50231243967518
+      ],
+      [
+       -3.4512986895841475,
+       40.50231180989318
+      ],
+      [
+       -3.4512990498085836,
+       40.502311169865195
+      ],
+      [
+       -3.4512993902700835,
+       40.50231052983726
+      ],
+      [
+       -3.451299719951785,
+       40.50230988024646
+      ],
+      [
+       -3.4513000298705503,
+       40.502309229972624
+      ],
+      [
+       -3.4513003299078475,
+       40.50230857969874
+      ],
+      [
+       -3.45130062006371,
+       40.50230791986199
+      ],
+      [
+       -3.4513008796768045,
+       40.50230726002528
+      ],
+      [
+       -3.4513011401882294,
+       40.50230658994263
+      ],
+      [
+       -3.451301380038421,
+       40.50230591985998
+      ],
+      [
+       -3.4513016001256767,
+       40.50230524977731
+      ],
+      [
+       -3.451301810331464,
+       40.50230457013178
+      ],
+      [
+       -3.451301999875985,
+       40.50230390004911
+      ],
+      [
+       -3.451302180437335,
+       40.50230321972049
+      ],
+      [
+       -3.4513023403374516,
+       40.502302529829
+      ],
+      [
+       -3.451302479576335,
+       40.50230185018345
+      ],
+      [
+       -3.4513026098320476,
+       40.502301160292
+      ],
+      [
+       -3.451302730206292,
+       40.502300469717476
+      ],
+      [
+       -3.451302820037835,
+       40.50229977982597
+      ],
+      [
+       -3.451302909869345,
+       40.502299089934446
+      ],
+      [
+       -3.4513029700564837,
+       40.50229840004296
+      ],
+      [
+       -3.451303020362121,
+       40.50229771015144
+      ],
+      [
+       -3.451303059887993,
+       40.502297010014004
+      ],
+      [
+       -3.4513030796509296,
+       40.50229632012251
+      ],
+      [
+       -3.4513030796509296,
+       40.502295630230954
+      ],
+      [
+       -3.451303069769461,
+       40.50229493009351
+      ],
+      [
+       -3.4513030401250573,
+       40.50229424020199
+      ],
+      [
+       -3.451302999700888,
+       40.50229355031042
+      ],
+      [
+       -3.4513029404120794,
+       40.50229285973581
+      ],
+      [
+       -3.4513028595637074,
+       40.50229216028135
+      ],
+      [
+       -3.4513027697321643,
+       40.50229146970673
+      ],
+      [
+       -3.4513026601377184,
+       40.50229077981518
+      ],
+      [
+       -3.451302539763474,
+       40.5022901001695
+      ],
+      [
+       -3.4513023996262597,
+       40.50228941027788
+      ],
+      [
+       -3.4513022397261435,
+       40.50228872994912
+      ],
+      [
+       -3.4513020699445587,
+       40.50228805030343
+      ],
+      [
+       -3.4513018902815062,
+       40.5022873699747
+      ],
+      [
+       -3.4513016899571864,
+       40.502286690328994
+      ],
+      [
+       -3.4513014698699642,
+       40.50228602024613
+      ],
+      [
+       -3.4513012399012406,
+       40.50228535016327
+      ],
+      [
+       -3.451300990169581,
+       40.50228468008036
+      ],
+      [
+       -3.451300729658156,
+       40.502284020243415
+      ],
+      [
+       -3.451300450282092,
+       40.50228335016053
+      ],
+      [
+       -3.4513001601262627,
+       40.50228269988639
+      ],
+      [
+       -3.4512998502074974,
+       40.50228205029532
+      ],
+      [
+       -3.451299530407264,
+       40.502281400021175
+      ],
+      [
+       -3.451299189945764,
+       40.502280749747065
+      ],
+      [
+       -3.451298839602796,
+       40.50228010971884
+      ],
+      [
+       -3.4512984703952228,
+       40.50227947993649
+      ],
+      [
+       -3.45129809040785,
+       40.50227885015419
+      ],
+      [
+       -3.4512976996407128,
+       40.50227821968877
+      ],
+      [
+       -3.4512972900089363,
+       40.50227760015234
+      ],
+      [
+       -3.4512968597159266,
+       40.502276990178764
+      ],
+      [
+       -3.4512964204397463,
+       40.502276380205195
+      ],
+      [
+       -3.4512959703838004,
+       40.50227577979448
+      ],
+      [
+       -3.451295510446353,
+       40.50227518006678
+      ],
+      [
+       -3.451295029847673,
+       40.502274600147885
+      ],
+      [
+       -3.4512945402658546,
+       40.50227400998309
+      ],
+      [
+       -3.45129403002277,
+       40.50227344031007
+      ],
+      [
+       -3.451293509898217,
+       40.50227286995402
+      ],
+      [
+       -3.4512929798921963,
+       40.50227230028099
+      ],
+      [
+       -3.4512924400047074,
+       40.50227174973368
+      ],
+      [
+       -3.4512918803542822,
+       40.50227119986944
+      ],
+      [
+       -3.451291309924092,
+       40.50227066025114
+      ],
+      [
+       -3.4512907296124338,
+       40.502270130195654
+      ],
+      [
+       -3.4512901304361363,
+       40.50226960014015
+      ],
+      [
+       -3.4512895303615085,
+       40.50226908033059
+      ],
+      [
+       -3.4512889096256476,
+       40.50226857008389
+      ],
+      [
+       -3.4512882799066493,
+       40.502268070083076
+      ],
+      [
+       -3.451287640306149,
+       40.502267580328194
+      ],
+      [
+       -3.4512869899258836,
+       40.50226710013617
+      ],
+      [
+       -3.4512863296641503,
+       40.502266619944145
+      ],
+      [
+       -3.4512856604192796,
+       40.50226616024395
+      ],
+      [
+       -3.4512849696148113,
+       40.50226569986067
+      ],
+      [
+       -3.4512842797086742,
+       40.50226524972329
+      ],
+      [
+       -3.4512835700396005,
+       40.502264809831885
+      ],
+      [
+       -3.451282860370527,
+       40.50226438018637
+      ],
+      [
+       -3.451282139921688,
+       40.50226396010366
+      ],
+      [
+       -3.4512813997098797,
+       40.502263550266946
+      ],
+      [
+       -3.4512806603964017,
+       40.50226314999305
+      ],
+      [
+       -3.4512799103031253,
+       40.50226275996508
+      ],
+      [
+       -3.451279150328414,
+       40.502262380183005
+      ],
+      [
+       -3.451278379573905,
+       40.50226202020973
+      ],
+      [
+       -3.451277599836224,
+       40.50226166023641
+      ],
+      [
+       -3.4512768200985433,
+       40.502261309826
+      ],
+      [
+       -3.4512760196996295,
+       40.50226096966147
+      ],
+      [
+       -3.4512752201990464,
+       40.502260639742886
+      ],
+      [
+       -3.4512744099186645,
+       40.502260320070185
+      ],
+      [
+       -3.451273599638249,
+       40.5022600202063
+      ],
+      [
+       -3.4512727803747296,
+       40.50225971965933
+      ],
+      [
+       -3.4512719503314115,
+       40.50225944028726
+      ],
+      [
+       -3.4512711104066254,
+       40.50225916023213
+      ],
+      [
+       -3.451270269583509,
+       40.50225889998574
+      ],
+      [
+       -3.4512694197772547,
+       40.50225864998535
+      ],
+      [
+       -3.451268569971001,
+       40.502258410230795
+      ],
+      [
+       -3.4512677102832785,
+       40.502258180039156
+      ],
+      [
+       -3.4512668496972254,
+       40.50225797033935
+      ],
+      [
+       -3.451265980128035,
+       40.502257759956464
+      ],
+      [
+       -3.4512651096605147,
+       40.50225757006541
+      ],
+      [
+       -3.4512642302098557,
+       40.502257380174356
+      ],
+      [
+       -3.451263349860867,
+       40.50225721009212
+      ],
+      [
+       -3.451262470410209,
+       40.502257059818625
+      ],
+      [
+       -3.4512615801797515,
+       40.502256910228155
+      ],
+      [
+       -3.4512606899493283,
+       40.5022567702006
+      ],
+      [
+       -3.4512597898374033,
+       40.50225664998182
+      ],
+      [
+       -3.4512588897254783,
+       40.502256540008915
+      ],
+      [
+       -3.4512580003933517,
+       40.502256440282004
+      ],
+      [
+       -3.451257090399959,
+       40.502256350117904
+      ],
+      [
+       -3.4512561902880674,
+       40.50225627976257
+      ],
+      [
+       -3.451255280294674,
+       40.50225622033625
+      ],
+      [
+       -3.451254380182749,
+       40.50225616978972
+      ],
+      [
+       -3.4512534701893895,
+       40.50225613017215
+      ],
+      [
+       -3.4512525601959965,
+       40.50225610011746
+      ],
+      [
+       -3.4512516502026034,
+       40.502256089871516
+      ],
+      [
+       -3.4512507500907117,
+       40.50225608030864
+      ],
+      [
+       -3.4512498400973186,
+       40.502256089871516
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 105.961097295,
+    "Shape__Length": 36.49148635960258,
+    "OBJECTID": 5418,
+    "GFID": "63BC2FCC-C3D0-4B05-B677-41CC48CA3DF0",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384184412000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5441,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4608508802420577,
+       40.49292009029817
+      ],
+      [
+       -3.4610015196303934,
+       40.49284914993521
+      ],
+      [
+       -3.4608151299887036,
+       40.492618459679896
+      ],
+      [
+       -3.460664489702071,
+       40.49268940985099
+      ],
+      [
+       -3.4608508802420577,
+       40.49292009029817
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 781.72700499,
+    "Shape__Length": 118.71432816774443,
+    "OBJECTID": 5441,
+    "GFID": "7300C953-AB36-44A1-BDD4-FAC567331C2F",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254072000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5490,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4405842604082806,
+       40.491860670337395
+      ],
+      [
+       -3.440798639757566,
+       40.492015369949385
+      ],
+      [
+       -3.440737849863984,
+       40.492064469726
+      ],
+      [
+       -3.4407807201642657,
+       40.492095410266174
+      ],
+      [
+       -3.4411454604241536,
+       40.491800809836754
+      ],
+      [
+       -3.4411025802423705,
+       40.49176986984393
+      ],
+      [
+       -3.441041790348789,
+       40.49181896980024
+      ],
+      [
+       -3.4408274101011727,
+       40.49166426973548
+      ],
+      [
+       -3.440730150403662,
+       40.49174283004525
+      ],
+      [
+       -3.4404728998557643,
+       40.491557189714115
+      ],
+      [
+       -3.4405134300447404,
+       40.49152445013767
+      ],
+      [
+       -3.440449109772099,
+       40.49147804029356
+      ],
+      [
+       -3.4403194298759745,
+       40.49158279014844
+      ],
+      [
+       -3.4403837402671815,
+       40.491629199920105
+      ],
+      [
+       -3.4404242695578606,
+       40.491596469943126
+      ],
+      [
+       -3.440681520105758,
+       40.49178211016564
+      ],
+      [
+       -3.4405842604082806,
+       40.491860670337395
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 2208.31460257,
+    "Shape__Length": 322.4332837682343,
+    "OBJECTID": 5490,
+    "GFID": "B18B73D4-1440-44A9-AA30-DA85E50E2C6E",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5424,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4687868202441696,
+       40.48815921019202
+      ],
+      [
+       -3.469055279970216,
+       40.488041920212936
+      ],
+      [
+       -3.4689843696566345,
+       40.48794686022252
+      ],
+      [
+       -3.468715960236259,
+       40.488070109971794
+      ],
+      [
+       -3.4687868202441696,
+       40.48815921019202
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 541.648568175,
+    "Shape__Length": 100.60615918353119,
+    "OBJECTID": 5424,
+    "GFID": "785A8D2D-A42D-4CBB-980F-780D4D4FE223",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384250687000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5275,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.462578309990725,
+       40.493506449743656
+      ],
+      [
+       -3.462529979730118,
+       40.49344546009621
+      ],
+      [
+       -3.4624823896813197,
+       40.49347141026653
+      ],
+      [
+       -3.462532530047211,
+       40.49352967002234
+      ],
+      [
+       -3.462578309990725,
+       40.493506449743656
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 65.082942885,
+    "Shape__Length": 33.260325057284916,
+    "OBJECTID": 5275,
+    "GFID": "8F5B056C-230C-4422-A04C-4804951001D6",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": 608.33000001,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1371217962000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5447,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.460474469968344,
+       40.49305775026776
+      ],
+      [
+       -3.4605356497307658,
+       40.49303054976336
+      ],
+      [
+       -3.460476270192194,
+       40.492952700077204
+      ],
+      [
+       -3.4604150904297386,
+       40.49297989992999
+      ],
+      [
+       -3.460474469968344,
+       40.49305775026776
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 103.92851798,
+    "Shape__Length": 42.12591388389508,
+    "OBJECTID": 5447,
+    "GFID": "4A52CB03-3F1C-4433-9C89-EAA91DE4BE1D",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384254256000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5461,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.4439677101286805,
+       40.48946776018827
+      ],
+      [
+       -3.4435672896840464,
+       40.48916190967216
+      ],
+      [
+       -3.4430666801357654,
+       40.48956407031276
+      ],
+      [
+       -3.4434838397874143,
+       40.48986344989385
+      ],
+      [
+       -3.4439677101286805,
+       40.48946776018827
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 5084.3276143,
+    "Shape__Length": 287.17767510126845,
+    "OBJECTID": 5461,
+    "GFID": "2AD161A9-9A64-4935-BFE4-830E02D10C51",
+    "PARENT_VS": null,
+    "VERTICALEXTENT": null,
+    "VERTICALEXTENTACCURACY": null,
+    "GEOIDUNDULATION": null,
+    "VERTICALDATUM": null,
+    "VERTICALACCURACY": null,
+    "HORIZONTALACCURACY": null,
+    "ELEVATION": null,
+    "HORIZONTALCONFLEVEL": null,
+    "HORIZONTARESOLUTION": null,
+    "VERTICALCONFLEVEL": null,
+    "VERTICALRESOLUTION": null,
+    "ELEVATIONREFERENCE": null,
+    "UNIT": "m",
+    "LASTMOD_DATE": 1384262930000,
+    "DATUM_CODE": null,
+    "HORIZONTALEXTENT": null
+   }
+  }
+ ]
+}

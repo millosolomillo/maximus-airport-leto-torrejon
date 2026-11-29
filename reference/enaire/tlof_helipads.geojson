@@ -1,0 +1,121 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 49,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.45051588956072,
+       40.5007073151306
+      ],
+      [
+       -3.450721698982229,
+       40.500872998691676
+      ],
+      [
+       -3.450933995138379,
+       40.50071469372903
+      ],
+      [
+       -3.4507318310802915,
+       40.50055079876004
+      ],
+      [
+       -3.45051588956072,
+       40.5007073151306
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1098.307310475,
+    "Shape__Length": 132.57057975678978,
+    "OBJECTID": 49,
+    "GFID": "54BF7F51-2BC7-489B-9032-5404E1EB5847",
+    "DESIGNATOR": "GUARDIA CIVIL",
+    "LENGTH": 24.5,
+    "WIDTH": 24.5,
+    "SLOPE": null,
+    "HELICOPTERCLASS": null,
+    "COMPOSITION": "CONC",
+    "CLASSPCN": null,
+    "PAVEMENTTYPEPCN": null,
+    "PAVEMENTSUBGRADEPCN": null,
+    "MAXTYREPRESSUREPCN": null,
+    "EVALUATIONMETHODPCN": null,
+    "CLASSLCN": null,
+    "WEIGHTSIWL": null,
+    "TYREPRESSURESIWL": null,
+    "ELEV_VAL": 610,
+    "ELEV_DATUM": "Alicante",
+    "ELEV_UOM": "m",
+    "PARENT_ADHP": "75AA39D1-FAFC-4F79-AC8F-20108E7A2347",
+    "PARENT_RWY": null,
+    "LASTMOD_DATE": 1621847601000,
+    "ABANDONED": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 69,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3.446621187950893,
+       40.50083866116506
+      ],
+      [
+       -3.446826997372369,
+       40.50100434508481
+      ],
+      [
+       -3.4470392926301883,
+       40.500846039748986
+      ],
+      [
+       -3.4468371285721338,
+       40.500682145100946
+      ],
+      [
+       -3.446621187950893,
+       40.50083866116506
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "Shape__Area": 1098.30722518,
+    "Shape__Length": 132.5705786884115,
+    "OBJECTID": 69,
+    "GFID": "540D82E4-D17B-4D26-81FB-09475444EF76",
+    "DESIGNATOR": "GUARDIA CIVIL",
+    "LENGTH": 24.5,
+    "WIDTH": 24.5,
+    "SLOPE": null,
+    "HELICOPTERCLASS": null,
+    "COMPOSITION": "CONC",
+    "CLASSPCN": null,
+    "PAVEMENTTYPEPCN": null,
+    "PAVEMENTSUBGRADEPCN": null,
+    "MAXTYREPRESSUREPCN": null,
+    "EVALUATIONMETHODPCN": null,
+    "CLASSLCN": null,
+    "WEIGHTSIWL": null,
+    "TYREPRESSURESIWL": null,
+    "ELEV_VAL": 610,
+    "ELEV_DATUM": "Alicante",
+    "ELEV_UOM": "m",
+    "PARENT_ADHP": "75AA39D1-FAFC-4F79-AC8F-20108E7A2347",
+    "PARENT_RWY": null,
+    "LASTMOD_DATE": 1754315050000,
+    "ABANDONED": 0
+   }
+  }
+ ]
+}
