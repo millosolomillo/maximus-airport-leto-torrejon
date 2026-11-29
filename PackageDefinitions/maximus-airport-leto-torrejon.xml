@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <AssetPackage Version="0.1.1">
-	<PackageOrderHint>CUSTOM_AIRPORT</PackageOrderHint>
 	<ItemSettings>
 		<ContentType>SCENERY</ContentType>
 		<Title>LETO</Title>
@@ -11,9 +10,10 @@
 		<VisibleInStore>false</VisibleInStore>
 		<CanBeReferenced>false</CanBeReferenced>
 	</Flags>
+	<PackageOrderHint>CUSTOM_AIRPORT</PackageOrderHint>
 	<AssetGroups>
 		<AssetGroup Name="ContentInfo">
-			<Type>ContentInfo</Type>
+			<Type Version="0">ContentInfo</Type>
 			<Flags>
 				<FSXCompatibility>false</FSXCompatibility>
 			</Flags>
@@ -21,7 +21,7 @@
 			<OutputDir>ContentInfo\maximus-airport-leto-torrejon\</OutputDir>
 		</AssetGroup>
 		<AssetGroup Name="scenery">
-			<Type>BGL</Type>
+			<Type Version="0">BGL</Type>
 			<Flags>
 				<FSXCompatibility>false</FSXCompatibility>
 			</Flags>
