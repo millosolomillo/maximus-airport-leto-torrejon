@@ -1575,6 +1575,8 @@
 			<ApproachLights end="SECONDARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="FALSE" offset="30.480000" spacing="30.480000" slope="0.000000"/>
 			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1459.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1459.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="639.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="639.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1369.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1369.000000" spacing="9.000000" pitch="3.000000"/>
 			<RunwayStart end="PRIMARY" lat="40.48513207620120" lon="-3.46025074478321" alt="617.72759866621345" heading="43.38000000000000"/>
