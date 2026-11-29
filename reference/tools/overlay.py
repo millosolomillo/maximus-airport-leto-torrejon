@@ -9,7 +9,7 @@ Imagery: Esri World Imagery tiles, cached in reference/.cache (not committed).
 Legend:  XML runway = yellow, blast pads = orange, taxi paths = cyan (RUNWAY type white,
          PARKING type green), hold-short points = red, PAPI = orange rings, runway starts = white arrows, parkings = lime circles,
          aprons = blue outline, helipad = magenta.
-         ENAIRE: taxiway polygons = dashed violet, holding positions = magenta X,
+         ENAIRE: taxiway polygons = dashed violet, apron polygons = dashed white, --gaps: red = official pavement with no XML apron, holding positions = magenta X,
          thresholds = red triangle, PAPI = yellow squares, TLOF = magenta square.
 """
 import argparse, io, math, os, sys, urllib.request
@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--no-enaire", action="store_true")
     ap.add_argument("--labels", action="store_true", help="label taxi point indices / parking numbers")
     ap.add_argument("--names", action="store_true", help="colour TAXI paths by taxiway name")
+    ap.add_argument("--gaps", action="store_true", help="fill ENAIRE apron/taxiway areas not covered by XML aprons (needs shapely)")
     a = ap.parse_args()
     bbox, z = PRESETS[a.preset] if a.preset else (a.bbox, 17)
     z = a.zoom or z
@@ -171,6 +172,11 @@ def main():
                 lo = sum(c[0] for c in rings[0]) / len(rings[0]); la = sum(c[1] for c in rings[0]) / len(rings[0])
                 x, y = P(la, lo)
                 ax.text(x, y, f["properties"]["DESIGNATOR"], color="#e9d5ff", fontsize=8, weight="bold")
+        for f in load_enaire("apron_elements.geojson")["features"]:
+            g = f["geometry"]
+            rings = [g["coordinates"][0]] if g["type"] == "Polygon" else [pl[0] for pl in g["coordinates"]]
+            for ring in rings:
+                poly(ax, [(la, lo) for lo, la in ring], color="white", lw=lw * 0.8, ls=(0, (4, 3)))
         for f in load_enaire("holding_positions.geojson")["features"]:
             lo, la = f["geometry"]["coordinates"]
             x, y = P(la, lo)
@@ -188,6 +194,24 @@ def main():
             g = f["geometry"]
             ring = g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0]
             poly(ax, [(la, lo) for lo, la in ring], color="magenta", lw=lw, ls=":")
+    if a.gaps:
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+        en = lambda la, lo: loc.en(la, lo)
+        cover = unary_union([Polygon([en(fl(v, "lat"), fl(v, "lon")) for v in apr.findall("Vertex")]).buffer(0)
+                             for apr in apt.iter("Apron") if len(apr.findall("Vertex")) >= 3])
+        for fn in ("apron_elements.geojson", "taxiway_elements.geojson"):
+            for f in load_enaire(fn)["features"]:
+                if f["properties"].get("TYPE") == "SHOULDER":
+                    continue
+                g = f["geometry"]
+                for pc in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                    gap = Polygon([en(la, lo) for lo, la in pc[0]]).buffer(0).difference(cover)
+                    for part in getattr(gap, "geoms", [gap]):
+                        if part.is_empty or part.area < 150:
+                            continue
+                        xy = [P(*loc.ll(x, y)) for x, y in part.exterior.coords]
+                        ax.fill([q[0] for q in xy], [q[1] for q in xy], color="red", alpha=0.45, lw=0)
     fig.savefig(a.out, dpi=dpi)
     print(a.out, img.size)
 
