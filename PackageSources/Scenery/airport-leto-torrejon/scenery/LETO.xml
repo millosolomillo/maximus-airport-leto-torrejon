@@ -43,7 +43,7 @@
 		<Vertex lat="40.49943771918943" lon="-3.43618444557096"/>
 		<Vertex lat="40.50034434650883" lon="-3.43620221470836"/>
 	</Polygon>
-	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="0.683000" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
+	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="-0.900000" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="1075" index="0" type="NORMAL" orientation="FORWARD" lat="40.49030999999731" lon="-3.46029000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1245" index="1" type="NORMAL" orientation="FORWARD" lat="40.49063703397078" lon="-3.46075304188507"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="701" index="2" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.48384999999773" lon="-3.46036000000000"/>
@@ -1599,6 +1599,7 @@
 			<RunwayStart end="SECONDARY" lat="40.50839604670040" lon="-3.43145315697358" alt="617.64794086012989" heading="223.38000000000000"/>
 		</Runway>
 		<Helipad parentGroupID="1" groupIndex="330" type="H" lat="40.50089312039847" lon="-3.44606999312996" alt="607.38002568762749" heading="224.561935" length="35.000000" width="35.000000" surface="CEMENT" closed="FALSE" transparent="TRUE"/>
+		<Helipad parentGroupID="1" groupIndex="1553" type="H" lat="40.50070833333334" lon="-3.45072222222222" alt="610.00000000000000" heading="226.100000" length="24.500000" width="24.500000" surface="CEMENT" closed="FALSE" transparent="FALSE"/>
 		<Aprons>
 			<Apron displayName="Apron (copy)" parentGroupID="1" groupIndex="14" surface="{AD658994-EB66-49E1-9005-05B9997A0262}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1" tiling="37.000000" offsetU="113" offsetV="137" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="158" green="157" blue="148" alpha="255" override="TRUE"/>
