@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--xml")
     ap.add_argument("--no-enaire", action="store_true")
     ap.add_argument("--labels", action="store_true", help="label taxi point indices / parking numbers")
+    ap.add_argument("--names", action="store_true", help="colour TAXI paths by taxiway name")
     a = ap.parse_args()
     bbox, z = PRESETS[a.preset] if a.preset else (a.bbox, 17)
     z = a.zoom or z
@@ -122,6 +123,7 @@ def main():
     pts = {int(p.get("index")): p for p in apt.findall("TaxiwayPoint")}
     pks = {int(p.get("index")): p for p in apt.findall("TaxiwayParking")}
     names = {int(t.get("index")): t.get("name") for t in apt.findall("TaxiName")}
+    labelled = set()
     for path in apt.findall("TaxiwayPath"):
         t = path.get("type")
         a_ = pts.get(int(path.get("start")))
@@ -130,10 +132,14 @@ def main():
             continue
         c = {"RUNWAY": "white", "PARKING": "#22c55e"}.get(t, "cyan")
         (x1, y1), (x2, y2) = P(fl(a_, "lat"), fl(a_, "lon")), P(fl(b_, "lat"), fl(b_, "lon"))
-        ax.plot([x1, x2], [y1, y2], color=c, lw=lw * 0.7)
-        nm = names.get(int(path.get("name") or 0), "")
-        if a.labels and nm:
-            ax.text((x1 + x2) / 2, (y1 + y2) / 2, nm, color="cyan", fontsize=6)
+        nm = names.get(int(path.get("name") or 0), "") if t == "TAXI" else ""
+        if a.names and t == "TAXI":
+            c = plt.cm.tab20(sorted(set(names.values())).index(nm) % 20) if nm else "#888888"
+            if nm and nm not in labelled:
+                labelled.add(nm)
+                ax.text((x1 + x2) / 2, (y1 + y2) / 2, nm, color="white", fontsize=9, weight="bold",
+                        bbox=dict(fc=c, ec="none", pad=1))
+        ax.plot([x1, x2], [y1, y2], color=c, lw=lw * (1.2 if a.names else 0.7))
     for i, p in pts.items():
         x, y = P(fl(p, "lat"), fl(p, "lon"))
         if "HOLD" in p.get("type"):
