@@ -34,6 +34,13 @@ def main():
     gidx = collections.Counter(e.get("groupIndex") for e in apt.iter() if e.get("groupIndex") is not None and e.get("parentGroupID") == "1")
     dup = [k for k, v in gidx.items() if v > 1]
     report("WARN" if dup else "OK", f"duplicate groupIndex inside airport: {dup[:15]}{'…' if len(dup) > 15 else ''}")
+    for tag in ("TaxiwayPoint", "TaxiwayParking"):
+        idx = collections.Counter(e.get("index") for e in apt.findall(tag))
+        d = [k for k, v in idx.items() if v > 1]
+        report("ERROR" if d else "OK", f"duplicate {tag} index: {d}")
+    shared = [int(e.get("index")) for t in ("TaxiwayPoint", "TaxiwayParking") for e in apt.findall(t)]
+    ok = sorted(shared) == list(range(len(shared)))
+    report("OK" if ok else "ERROR", f"point+parking indices form one contiguous range 0..{len(shared) - 1}: {ok}")
 
     # ---------- runway
     rwy = apt.find("Runway")
