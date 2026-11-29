@@ -1561,7 +1561,7 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="1213" type="RUNWAY" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="FALSE" start="335" end="334" width="30.000000" weightLimit="0" number="04" designator="NONE" drawSurface="FALSE" drawDetail="TRUE" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1212" type="RUNWAY" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="FALSE" start="327" end="335" width="30.000000" weightLimit="0" number="04" designator="NONE" drawSurface="FALSE" drawDetail="TRUE" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1214" type="RUNWAY" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="FALSE" start="334" end="342" width="30.000000" weightLimit="0" number="04" designator="NONE" drawSurface="FALSE" drawDetail="TRUE" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<Runway displayName="04-22" parentGroupID="1" groupIndex="1024" lat="40.49673499999773" lon="-3.44587250000000" alt="617.45877573918551" heading="43.33000564575195" length="3658.00000000000000" width="60.00000000000000" patternAltitude="304.79998779296875" surface="{2E0DE83F-B79A-4435-905C-DCBBEAC55C59}" transparent="FALSE" number="04" designator="NONE" primaryLanding="TRUE" primaryTakeoff="TRUE" primaryPattern="LEFT" secondaryLanding="TRUE" secondaryTakeoff="TRUE" secondaryPattern="LEFT" primaryMarkingBias="0.00000000000000" secondaryMarkingBias="0.00000000000000" groundMerging="FALSE" excludeVegetationAround="TRUE">
+		<Runway displayName="04-22" parentGroupID="1" groupIndex="1024" lat="40.49674601491930" lon="-3.44587428999611" alt="617.45877573918551" heading="43.38000000000000" length="3658.00000000000000" width="60.00000000000000" patternAltitude="304.79998779296875" surface="{2E0DE83F-B79A-4435-905C-DCBBEAC55C59}" transparent="FALSE" number="04" designator="NONE" primaryLanding="TRUE" primaryTakeoff="TRUE" primaryPattern="RIGHT" secondaryLanding="TRUE" secondaryTakeoff="TRUE" secondaryPattern="LEFT" primaryMarkingBias="0.00000000000000" secondaryMarkingBias="0.00000000000000" groundMerging="FALSE" excludeVegetationAround="TRUE">
 			<RunwayDeformation alt="599.510010" ratio="0.000000"/>
 			<RunwayDeformation alt="602.340027" ratio="0.247676"/>
 			<RunwayDeformation alt="607.500000" ratio="0.663751" controlPointBefore="-1.727173" controlPointAfter="3.394897"/>
@@ -1577,8 +1577,8 @@
 			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1459.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1369.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1369.000000" spacing="9.000000" pitch="3.000000"/>
-			<RunwayStart end="PRIMARY" lat="40.48511321764569" lon="-3.46022460364794" alt="617.72759866621345" heading="44.33000564575195"/>
-			<RunwayStart end="SECONDARY" lat="40.50839910345294" lon="-3.43145739414761" alt="617.64794086012989" heading="224.33000183105469"/>
+			<RunwayStart end="PRIMARY" lat="40.48513207620120" lon="-3.46025074478321" alt="617.72759866621345" heading="43.38000000000000"/>
+			<RunwayStart end="SECONDARY" lat="40.50839604670040" lon="-3.43145315697358" alt="617.64794086012989" heading="223.38000000000000"/>
 		</Runway>
 		<Helipad parentGroupID="1" groupIndex="330" type="H" lat="40.50089312039847" lon="-3.44606999312996" alt="607.38002568762749" heading="224.561935" length="35.000000" width="35.000000" surface="CEMENT" closed="FALSE" transparent="TRUE"/>
 		<Aprons>
