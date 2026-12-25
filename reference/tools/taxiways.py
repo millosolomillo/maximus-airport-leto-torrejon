@@ -388,6 +388,13 @@ def routes(apt):
 
 
 
+# C8: its two sides out to the edge lines and their curves to the runway; ENAIRE cuts the curves short
+C8_SIDES = ([(40.4881441, -3.4574499), (40.4881257, -3.4574726), (40.4881072, -3.4574468), (40.4880592, -3.4573974),
+              (40.4880088, -3.4573722), (40.4879574, -3.4573594), (40.4879096, -3.4573619), (40.4878608, -3.4573785),
+              (40.4878058, -3.4574191), (40.4877947, -3.4574036), (40.4879615, -3.4571966)],
+             [(40.4900818, -3.4597941), (40.4900994, -3.4597722), (40.4882864, -3.4572570), (40.4882435, -3.4571802),
+              (40.4882237, -3.4571201), (40.4882137, -3.4570512), (40.4882152, -3.4569828), (40.4882253, -3.4569263),
+              (40.4882606, -3.4568549), (40.4882494, -3.4568394), (40.4880924, -3.4570343)])
 # holding bay 22, far end: corner and south-east edge of the slabs, end of the stop bar and of the hold line
 BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
              (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
@@ -453,6 +460,10 @@ def turn_textures(s, nl, runway):
             surf, _, pts = JUNCTION[name]
             q = max(polygons(Polygon([to_xy(*p) for p in pts]).difference(runway)), key=lambda g: g.area)
             return shape(re.sub(r'(heading=")[^"]*', lambda h: "%s%.6f" % (h[1], surf[2]), m[0], count=1), q)
+        if name == "C8 (ENAIRE)":
+            g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', m[0])]).buffer(0)
+            g = g.union(unary_union([Polygon([to_xy(*p) for p in q]) for q in C8_SIDES])).difference(runway)
+            return shape(head(m[0], BEARING[name]), max(polygons(g), key=lambda q: q.area))
         if name in BEARING:
             return head(m[0], BEARING[name])
         if name not in BENDS:
