@@ -24,7 +24,8 @@ STRAIGHT, CURVE, OUT = 60.0, 30.0, 1.0
 BASES = os.path.join(os.path.dirname(__file__), "..", "twy_light_bases.json")
 SPACING = {"C6": 58.5, "C8": 31.0}     # measured on imagery
 DEPTH = {"C6": -4.3, "C8": 0.3}         # measured distance to the edge of the scenery pavement (negative = inside)
-C6_SHOULDER = 40.4828                   # south of here the scenery has no shoulder along C6
+C6_SOUTH = 40.4823                      # south of here the C6 lights stand nearer the taxiway: metres from the ENAIRE edge
+SOUTH_NW, SOUTH_SE = 1.6, 4.9
 NEAR = 8.0             # scenery edge taken as taxiway edge up to this far from the official taxiway (m)
 CLEAR = 5.0            # drop lights closer than this to a taxi path centreline: an aircraft crosses the edge there (m)
 FIRST_GROUP = 3001     # groupIndex of the first line
@@ -94,6 +95,7 @@ def light_lines(apt):
     with open(BASES) as fh:
         seen = json.load(fh)
     bases = {k: [Point((lo - LON0) * KX, (la - LAT0) * KY) for la, lo in seen[k]] for k in SPACING}
+    c6 = layer("taxiway_elements", lambda p: p["DESIGNATOR"] == "C6" and p["TYPE"] == "NORMAL")
     edge = pavement.buffer(OUT).boundary
     edge = edge.intersection(twy.buffer(NEAR)).difference(rwy.buffer(9)).difference(apron.buffer(5).difference(twy.buffer(3)))
     edge = linemerge(edge) if edge.geom_type == "MultiLineString" else edge
@@ -108,7 +110,7 @@ def light_lines(apt):
         if ln.length < 10:
             continue
         run = []
-        for p in [q for part, k in by_taxiway(ln, zones) for q in place(part, k, bases.get(k, []), pavement)]:
+        for p in [q for part, k in by_taxiway(ln, zones) for q in place(part, k, bases.get(k, []), pavement, c6)]:
             if paths.distance(p) < CLEAR:
                 dropped.append(p)
                 if len(run) > 1:
@@ -155,10 +157,10 @@ def by_taxiway(line, zones):
     return [(substring(line, a / n, b / n, normalized=True), t) for a, b, t in parts]
 
 
-def place(line, name, bases, pavement):
+def place(line, name, bases, pavement, c6=None):
     """Lights of one stretch: the bases that were seen, and even steps where none was."""
     step = SPACING.get(name, STRAIGHT)
-    seen = sorted((line.project(b), i) for i, b in enumerate(bases) if line.distance(b) < 9)
+    seen = sorted((line.project(b), i) for i, b in enumerate(bases) if line.distance(b) < (13 if b.y / KY + LAT0 < C6_SOUTH else 9))
     seen = [(s, bases[i]) for s, i in seen]
     depth = DEPTH.get(name, OUT)
     ground = pavement.boundary
@@ -173,8 +175,15 @@ def place(line, name, bases, pavement):
             return []
         out = []
         for p in light_points(substring(line, a, b), step):
-            inside = name == "C6" and p.y / KY + LAT0 < C6_SHOULDER
-            out.append(at(p, OUT if inside else depth))
+            if name == "C6" and p.y / KY + LAT0 < C6_SOUTH:
+                e = nearest_points(c6.boundary, p)[0]
+                k = c6.distance(p)
+                if 2 < k < 17:                                   # beside the taxiway, not round the holding bay
+                    d = SOUTH_NW if p.x - e.x < 0 else SOUTH_SE
+                    p = Point(e.x + (p.x - e.x) * d / k, e.y + (p.y - e.y) * d / k)
+                out.append(p)
+            else:
+                out.append(at(p, depth))
         return out
 
     if not seen:

@@ -25,6 +25,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/fetch_enaire.py` | Re-download the ENAIRE layers for LETO. |
 | `tools/validate.py` | Check `LETO.xml` against ENAIRE/AIP + taxi network sanity checks. |
 | `tools/twy_lights.py` | Write the blue taxiway edge lights of `LETO.xml` along the edge of the pavement drawn in the scenery (`--write`). |
+| `tools/taxiways.py` | Add the missing taxiway shoulders and taxi paths, and make the drawn paths transparent (`--write`, once; then run `twy_lights.py --write`). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
 
@@ -47,3 +48,8 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | Helicopter area | 40°30'02.550"N 003°27'02.600"W, 610 m, 24.5 × 24.5 m (Guardia Civil, APN PE 9) |
 | ABN | 40°29'21"N 003°26'08"W, alternating flashing white/green (IMC only) |
 | Navaids | ILS ITJA 109.50 RWY 22, TACAN TJZ CH72X, DVOR/DME VTZ 115.10 |
+
+## Pendiente / To do
+- **Aprons al norte de la pista: zona INTA y zona SAER de la Guardia Civil** (después de las calles de rodaje). Ya visto en esa zona:
+  - C81: el apron sale del polígono de ENAIRE y mide unos 34 m de ancho; el asfalto real, unos 16 m. Las luces de C81 siguen ese borde y habrá que recolocarlas.
+  - Ramal de C81 al hangar del INTA: tiene ruta, pero no pavimento. El tramo 456-455 sigue dibujado por eso.

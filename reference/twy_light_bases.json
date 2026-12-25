@@ -1,5 +1,5 @@
 {
- "description": "Taxiway edge light bases of C6 and C8 seen on recent aerial imagery (positions only, about 1 m). C6: every 58-59 m along the middle of the shoulder. C8: every 31 m on the edge of the pavement. [lat, lon]",
+ "description": "Taxiway edge light bases of C6 and C8 seen on recent aerial imagery (positions only, about 1 m). C6: every 58-60 m along the shoulder (south of C1, 1.6 m from the ENAIRE taxiway edge on the NW side and 4.9 m on the SE side). C8: every 31 m on the edge of the pavement. [lat, lon]",
  "C6": [
   [
    40.4854691,
@@ -96,6 +96,54 @@
   [
    40.4966948,
    -3.4410353
+  ],
+  [
+   40.4819929,
+   -3.4592564
+  ],
+  [
+   40.4815998,
+   -3.4597428
+  ],
+  [
+   40.4812034,
+   -3.4602332
+  ],
+  [
+   40.4808103,
+   -3.4607196
+  ],
+  [
+   40.4804172,
+   -3.461206
+  ],
+  [
+   40.4798046,
+   -3.4619639
+  ],
+  [
+   40.4796015,
+   -3.4622152
+  ],
+  [
+   40.4788439,
+   -3.4626632
+  ],
+  [
+   40.4786408,
+   -3.4629145
+  ],
+  [
+   40.4778546,
+   -3.4638872
+  ],
+  [
+   40.4774582,
+   -3.4643776
+  ],
+  [
+   40.4770618,
+   -3.464868
   ]
  ],
  "C8": [
