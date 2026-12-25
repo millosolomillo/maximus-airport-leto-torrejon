@@ -977,27 +977,27 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="2130" index="993" type="NORMAL" orientation="FORWARD" lat="40.49467859920440" lon="-3.43879402717379"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="2131" index="994" type="NORMAL" orientation="FORWARD" lat="40.49467993280496" lon="-3.43869394803025"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="2142" index="995" type="NORMAL" orientation="FORWARD" lat="40.49511357778663" lon="-3.43814540489044"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3134" index="996" type="NORMAL" orientation="FORWARD" lat="40.48850100000000" lon="-3.46374800000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3136" index="997" type="NORMAL" orientation="FORWARD" lat="40.48856400000000" lon="-3.46403700000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3138" index="998" type="NORMAL" orientation="FORWARD" lat="40.48865500000000" lon="-3.46447100000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3140" index="999" type="NORMAL" orientation="FORWARD" lat="40.48874300000000" lon="-3.46490500000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3142" index="1000" type="NORMAL" orientation="FORWARD" lat="40.48881200000000" lon="-3.46523100000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3144" index="1001" type="NORMAL" orientation="FORWARD" lat="40.48884500000000" lon="-3.46548400000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3146" index="1002" type="NORMAL" orientation="FORWARD" lat="40.48883200000000" lon="-3.46566500000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3148" index="1003" type="NORMAL" orientation="FORWARD" lat="40.48877100000000" lon="-3.46579100000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3150" index="1004" type="NORMAL" orientation="FORWARD" lat="40.48868800000000" lon="-3.46585300000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3153" index="1005" type="NORMAL" orientation="FORWARD" lat="40.47883314048416" lon="-3.46294803223854"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3155" index="1006" type="NORMAL" orientation="FORWARD" lat="40.47804773651603" lon="-3.46391971117578"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3157" index="1007" type="NORMAL" orientation="FORWARD" lat="40.47746306299241" lon="-3.46464303264786"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3159" index="1008" type="NORMAL" orientation="FORWARD" lat="40.49630000000000" lon="-3.43652000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3161" index="1009" type="NORMAL" orientation="FORWARD" lat="40.49648000000000" lon="-3.43622000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3163" index="1010" type="NORMAL" orientation="FORWARD" lat="40.49680000000000" lon="-3.43577000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3165" index="1011" type="NORMAL" orientation="FORWARD" lat="40.49746764089685" lon="-3.43483151217283"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3167" index="1012" type="NORMAL" orientation="FORWARD" lat="40.49785900568125" lon="-3.43434676261956"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3169" index="1013" type="NORMAL" orientation="FORWARD" lat="40.49832522418117" lon="-3.43376929789801"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3171" index="1014" type="NORMAL" orientation="FORWARD" lat="40.49862174312463" lon="-3.43340202506892"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3173" index="1015" type="NORMAL" orientation="FORWARD" lat="40.49888000000000" lon="-3.43302000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3175" index="1016" type="NORMAL" orientation="FORWARD" lat="40.49926000000000" lon="-3.43257000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3135" index="996" type="NORMAL" orientation="FORWARD" lat="40.48850100000000" lon="-3.46374800000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3137" index="997" type="NORMAL" orientation="FORWARD" lat="40.48856400000000" lon="-3.46403700000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3139" index="998" type="NORMAL" orientation="FORWARD" lat="40.48865500000000" lon="-3.46447100000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3141" index="999" type="NORMAL" orientation="FORWARD" lat="40.48874300000000" lon="-3.46490500000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3143" index="1000" type="NORMAL" orientation="FORWARD" lat="40.48881200000000" lon="-3.46523100000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3145" index="1001" type="NORMAL" orientation="FORWARD" lat="40.48884500000000" lon="-3.46548400000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3147" index="1002" type="NORMAL" orientation="FORWARD" lat="40.48883200000000" lon="-3.46566500000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3149" index="1003" type="NORMAL" orientation="FORWARD" lat="40.48877100000000" lon="-3.46579100000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3151" index="1004" type="NORMAL" orientation="FORWARD" lat="40.48868800000000" lon="-3.46585300000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3154" index="1005" type="NORMAL" orientation="FORWARD" lat="40.47883314048416" lon="-3.46294803223854"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3156" index="1006" type="NORMAL" orientation="FORWARD" lat="40.47804773651603" lon="-3.46391971117578"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3158" index="1007" type="NORMAL" orientation="FORWARD" lat="40.47746306299241" lon="-3.46464303264786"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3160" index="1008" type="NORMAL" orientation="FORWARD" lat="40.49630000000000" lon="-3.43652000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3162" index="1009" type="NORMAL" orientation="FORWARD" lat="40.49648000000000" lon="-3.43622000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3164" index="1010" type="NORMAL" orientation="FORWARD" lat="40.49680000000000" lon="-3.43577000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3166" index="1011" type="NORMAL" orientation="FORWARD" lat="40.49746764089685" lon="-3.43483151217283"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3168" index="1012" type="NORMAL" orientation="FORWARD" lat="40.49785900568125" lon="-3.43434676261956"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3170" index="1013" type="NORMAL" orientation="FORWARD" lat="40.49832522418117" lon="-3.43376929789801"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3172" index="1014" type="NORMAL" orientation="FORWARD" lat="40.49862174312463" lon="-3.43340202506892"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3174" index="1015" type="NORMAL" orientation="FORWARD" lat="40.49888000000000" lon="-3.43302000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3176" index="1016" type="NORMAL" orientation="FORWARD" lat="40.49926000000000" lon="-3.43257000000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1198" index="55" type="RAMP_MIL_CARGO" lat="40.48008999302319" lon="-3.45681996377672" heading="223.000000" radius="15.000000" name="PARKING" number="0" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1203" index="56" type="RAMP_MIL_CARGO" lat="40.48031999999775" lon="-3.45716000000000" heading="223.000000" radius="15.000000" name="PARKING" number="1" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1238" index="57" type="RAMP_MIL_CARGO" lat="40.48054999999911" lon="-3.45748000000000" heading="223.000000" radius="15.000000" name="PARKING" number="3" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
@@ -1746,7 +1746,7 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="1291" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="25" end="19" width="24.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="363" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="355" end="20" width="24.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="389" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="393" end="20" width="24.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="1409" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" leftEdge="SOLID" rightEdge="SOLID" start="19" end="343" width="24.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="1409" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="19" end="343" width="24.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="742" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="346" end="344" width="30.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="404" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="422" end="344" width="24.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="834" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="377" end="345" width="30.000000" weightLimit="0" name="9" drawSurface="FALSE" drawDetail="TRUE" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
@@ -1859,8 +1859,8 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="1084" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="425" end="454" width="24.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1317" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="448" end="27" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1403" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="27" end="28" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="665" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" leftEdge="SOLID" rightEdge="SOLID" start="26" end="332" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="669" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" leftEdge="SOLID" rightEdge="SOLID" start="332" end="333" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="665" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="26" end="332" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="669" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="332" end="333" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1316" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="451" end="448" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1311" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="26" end="449" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1312" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="449" end="450" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
@@ -2015,7 +2015,7 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="1848" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="758" end="783" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1849" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="783" end="800" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1850" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="800" end="634" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3177" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="634" end="817" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3178" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="634" end="817" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1851" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="817" end="834" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1852" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="834" end="851" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1853" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="851" end="854" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
@@ -2170,28 +2170,28 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="2141" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="993" end="994" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="2143" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="994" end="995" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="2144" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="995" end="595" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3135" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="426" end="996" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3137" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="996" end="997" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3139" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="997" end="998" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3141" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="998" end="999" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3143" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="999" end="1000" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3145" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1000" end="1001" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3147" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1001" end="1002" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3149" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1002" end="1003" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3151" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1003" end="1004" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3152" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1004" end="427" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3154" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="21" end="1005" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3156" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1005" end="1006" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3158" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1006" end="1007" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3160" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="855" end="1008" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3162" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1008" end="1009" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3164" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1009" end="1010" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3166" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1010" end="1011" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3168" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1011" end="1012" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3170" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1012" end="1013" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3172" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1013" end="1014" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3174" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1014" end="1015" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3176" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1015" end="1016" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3136" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="426" end="996" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3138" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="996" end="997" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3140" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="997" end="998" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3142" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="998" end="999" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3144" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="999" end="1000" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3146" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1000" end="1001" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3148" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1001" end="1002" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3150" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1002" end="1003" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3152" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1003" end="1004" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3153" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1004" end="427" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3155" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="21" end="1005" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3157" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1005" end="1006" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3159" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1006" end="1007" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3161" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="855" end="1008" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3163" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1008" end="1009" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3165" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1009" end="1010" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3167" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1010" end="1011" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3169" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1011" end="1012" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3171" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1012" end="1013" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3173" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1013" end="1014" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3175" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1014" end="1015" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3177" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1015" end="1016" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<Runway displayName="04-22" parentGroupID="1" groupIndex="1024" lat="40.49674601491930" lon="-3.44587428999611" alt="617.45877573918551" heading="43.38000106811523" length="3658.00000000000000" width="60.00000000000000" patternAltitude="304.79998779296875" surface="{2E0DE83F-B79A-4435-905C-DCBBEAC55C59}" transparent="FALSE" number="04" designator="NONE" primaryLanding="TRUE" primaryTakeoff="TRUE" primaryPattern="RIGHT" secondaryLanding="TRUE" secondaryTakeoff="TRUE" secondaryPattern="LEFT" primaryMarkingBias="0.00000000000000" secondaryMarkingBias="0.00000000000000" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeBuildingAround="TRUE">
 			<RunwayDeformation alt="599.510010" ratio="0.000000"/>
 			<RunwayDeformation alt="602.340027" ratio="0.247676"/>
@@ -4223,7 +4223,7 @@
 				<Vertex lat="40.49947500000000" lon="-3.44043800000000"/>
 			</Apron>
 			<Apron displayName="Old platform yellow 1" parentGroupID="1" groupIndex="3129" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-18" tiling="36.010000" heading="5.515240" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="150" green="142" blue="72" alpha="255" override="TRUE"/>
+				<Coloration red="140" green="139" blue="108" alpha="255" override="TRUE"/>
 				<Vertex lat="40.49922400000000" lon="-3.43974200000000"/>
 				<Vertex lat="40.49925400000000" lon="-3.43972000000000"/>
 				<Vertex lat="40.49927000000000" lon="-3.43968500000000"/>
@@ -4234,7 +4234,7 @@
 				<Vertex lat="40.49918800000000" lon="-3.43956000000000"/>
 			</Apron>
 			<Apron displayName="Old platform yellow 2" parentGroupID="1" groupIndex="3130" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-18" tiling="36.010000" heading="5.515240" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="150" green="142" blue="72" alpha="255" override="TRUE"/>
+				<Coloration red="140" green="139" blue="108" alpha="255" override="TRUE"/>
 				<Vertex lat="40.49912300000000" lon="-3.43958100000000"/>
 				<Vertex lat="40.49915000000000" lon="-3.43956300000000"/>
 				<Vertex lat="40.49916600000000" lon="-3.43953400000000"/>
@@ -4245,7 +4245,7 @@
 				<Vertex lat="40.49908700000000" lon="-3.43940800000000"/>
 			</Apron>
 			<Apron displayName="Old platform yellow 3" parentGroupID="1" groupIndex="3131" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-18" tiling="36.010000" heading="5.515240" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="150" green="142" blue="72" alpha="255" override="TRUE"/>
+				<Coloration red="140" green="139" blue="108" alpha="255" override="TRUE"/>
 				<Vertex lat="40.49902100000000" lon="-3.43944100000000"/>
 				<Vertex lat="40.49904800000000" lon="-3.43941900000000"/>
 				<Vertex lat="40.49906300000000" lon="-3.43938800000000"/>
@@ -4256,14 +4256,32 @@
 				<Vertex lat="40.49897300000000" lon="-3.43926900000000"/>
 			</Apron>
 			<Apron displayName="Old platform yellow 4" parentGroupID="1" groupIndex="3132" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-18" tiling="36.010000" heading="5.515240" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="150" green="142" blue="72" alpha="255" override="TRUE"/>
+				<Coloration red="140" green="139" blue="108" alpha="255" override="TRUE"/>
 				<Vertex lat="40.49891500000000" lon="-3.43929700000000"/>
 				<Vertex lat="40.49894200000000" lon="-3.43928300000000"/>
 				<Vertex lat="40.49895500000000" lon="-3.43926100000000"/>
 				<Vertex lat="40.49895300000000" lon="-3.43922100000000"/>
 				<Vertex lat="40.49890400000000" lon="-3.43921800000000"/>
 			</Apron>
-			<Apron displayName="Old corner C4-C6" parentGroupID="1" groupIndex="3133" surface="{145118E4-731D-42CB-BC8D-5762FBF287F7}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="0" tiling="18.010000" heading="6.108652" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="asphalt C7-C63" parentGroupID="1" groupIndex="3133" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-2" tiling="36.010000" heading="4.756022" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50582700000000" lon="-3.43255300000000"/>
+				<Vertex lat="40.50556900000000" lon="-3.43255300000000"/>
+				<Vertex lat="40.50557300000000" lon="-3.43222200000000"/>
+				<Vertex lat="40.50553200000000" lon="-3.43137300000000"/>
+				<Vertex lat="40.50583200000000" lon="-3.43137300000000"/>
+				<Vertex lat="40.50584100000000" lon="-3.43146300000000"/>
+				<Vertex lat="40.50589400000000" lon="-3.43149400000000"/>
+				<Vertex lat="40.50598200000000" lon="-3.43146300000000"/>
+				<Vertex lat="40.50634400000000" lon="-3.43114600000000"/>
+				<Vertex lat="40.50631400000000" lon="-3.43123900000000"/>
+				<Vertex lat="40.50642700000000" lon="-3.43140100000000"/>
+				<Vertex lat="40.50637900000000" lon="-3.43145900000000"/>
+				<Vertex lat="40.50594700000000" lon="-3.43185200000000"/>
+				<Vertex lat="40.50585500000000" lon="-3.43195600000000"/>
+				<Vertex lat="40.50581600000000" lon="-3.43208400000000"/>
+			</Apron>
+			<Apron displayName="Old corner C4-C6" parentGroupID="1" groupIndex="3134" surface="{145118E4-731D-42CB-BC8D-5762FBF287F7}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="0" tiling="18.010000" heading="6.108652" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Vertex lat="40.49827600000000" lon="-3.43969400000000"/>
 				<Vertex lat="40.49835100000000" lon="-3.43960600000000"/>
 				<Vertex lat="40.49833700000000" lon="-3.43957400000000"/>
@@ -4295,6 +4313,689 @@
 			<PaintedLine parentGroupID="1" groupIndex="358" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.50790999999770" lon="-3.43059959715079"/>
 				<Vertex lat="40.50961999999814" lon="-3.42848000000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C1 SW" parentGroupID="1" groupIndex="3301" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48457550000000" lon="-3.46043880000000"/>
+				<Vertex lat="40.48439370000000" lon="-3.46051470000000"/>
+				<Vertex lat="40.48423990000000" lon="-3.46058680000000"/>
+				<Vertex lat="40.48413620000000" lon="-3.46062880000000"/>
+				<Vertex lat="40.48409840000000" lon="-3.46064680000000"/>
+				<Vertex lat="40.48405870000000" lon="-3.46065560000000"/>
+				<Vertex lat="40.48401760000000" lon="-3.46066160000000"/>
+				<Vertex lat="40.48400410000000" lon="-3.46065910000000"/>
+				<Vertex lat="40.48397720000000" lon="-3.46065100000000"/>
+				<Vertex lat="40.48392320000000" lon="-3.46063250000000"/>
+				<Vertex lat="40.48391120000000" lon="-3.46062320000000"/>
+				<Vertex lat="40.48382960000000" lon="-3.46052530000000"/>
+				<Vertex lat="40.48372840000000" lon="-3.46038020000000"/>
+				<Vertex lat="40.48357880000000" lon="-3.46017270000000"/>
+				<Vertex lat="40.48350630000000" lon="-3.46006610000000"/>
+				<Vertex lat="40.48347990000000" lon="-3.46002530000000"/>
+				<Vertex lat="40.48346390000000" lon="-3.45999630000000"/>
+				<Vertex lat="40.48341940000000" lon="-3.45990490000000"/>
+				<Vertex lat="40.48339530000000" lon="-3.45986140000000"/>
+				<Vertex lat="40.48336980000000" lon="-3.45981940000000"/>
+				<Vertex lat="40.48328710000000" lon="-3.45970080000000"/>
+				<Vertex lat="40.48319410000000" lon="-3.45957060000000"/>
+				<Vertex lat="40.48303450000000" lon="-3.45941600000000"/>
+				<Vertex lat="40.48294300000000" lon="-3.45928350000000"/>
+				<Vertex lat="40.48285780000000" lon="-3.45919430000000"/>
+				<Vertex lat="40.48271380000000" lon="-3.45905950000000"/>
+				<Vertex lat="40.48258290000000" lon="-3.45893160000000"/>
+				<Vertex lat="40.48249050000000" lon="-3.45885640000000"/>
+				<Vertex lat="40.48242550000000" lon="-3.45883040000000"/>
+				<Vertex lat="40.48241210000000" lon="-3.45882910000000"/>
+				<Vertex lat="40.48234450000000" lon="-3.45883260000000"/>
+				<Vertex lat="40.48229310000000" lon="-3.45885630000000"/>
+				<Vertex lat="40.48228060000000" lon="-3.45886340000000"/>
+				<Vertex lat="40.48221140000000" lon="-3.45892110000000"/>
+				<Vertex lat="40.48210110000000" lon="-3.45905440000000"/>
+				<Vertex lat="40.48194370000000" lon="-3.45925170000000"/>
+				<Vertex lat="40.48184410000000" lon="-3.45937320000000"/>
+				<Vertex lat="40.48168290000000" lon="-3.45957750000000"/>
+				<Vertex lat="40.48152170000000" lon="-3.45978190000000"/>
+				<Vertex lat="40.48136050000000" lon="-3.45998620000000"/>
+				<Vertex lat="40.48119930000000" lon="-3.46019060000000"/>
+				<Vertex lat="40.48103810000000" lon="-3.46039490000000"/>
+				<Vertex lat="40.48087690000000" lon="-3.46059920000000"/>
+				<Vertex lat="40.48071570000000" lon="-3.46080360000000"/>
+				<Vertex lat="40.48055450000000" lon="-3.46100790000000"/>
+				<Vertex lat="40.48039330000000" lon="-3.46121230000000"/>
+				<Vertex lat="40.48023200000000" lon="-3.46141660000000"/>
+				<Vertex lat="40.48007080000000" lon="-3.46162090000000"/>
+				<Vertex lat="40.47990960000000" lon="-3.46182530000000"/>
+				<Vertex lat="40.47974840000000" lon="-3.46202960000000"/>
+				<Vertex lat="40.47958720000000" lon="-3.46223400000000"/>
+				<Vertex lat="40.47942600000000" lon="-3.46243830000000"/>
+				<Vertex lat="40.47926480000000" lon="-3.46264260000000"/>
+				<Vertex lat="40.47910360000000" lon="-3.46284700000000"/>
+				<Vertex lat="40.47894240000000" lon="-3.46305130000000"/>
+				<Vertex lat="40.47878120000000" lon="-3.46325570000000"/>
+				<Vertex lat="40.47862000000000" lon="-3.46346000000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C6 SE south" parentGroupID="1" groupIndex="3302" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48293200000000" lon="-3.45751160000000"/>
+				<Vertex lat="40.48290720000000" lon="-3.45761390000000"/>
+				<Vertex lat="40.48289540000000" lon="-3.45766830000000"/>
+				<Vertex lat="40.48288870000000" lon="-3.45768500000000"/>
+				<Vertex lat="40.48287940000000" lon="-3.45769990000000"/>
+				<Vertex lat="40.48284190000000" lon="-3.45775440000000"/>
+				<Vertex lat="40.48278400000000" lon="-3.45783050000000"/>
+				<Vertex lat="40.48264740000000" lon="-3.45800500000000"/>
+				<Vertex lat="40.48251070000000" lon="-3.45817960000000"/>
+				<Vertex lat="40.48243920000000" lon="-3.45826300000000"/>
+				<Vertex lat="40.48234140000000" lon="-3.45838780000000"/>
+				<Vertex lat="40.48218320000000" lon="-3.45858250000000"/>
+				<Vertex lat="40.48202490000000" lon="-3.45877730000000"/>
+				<Vertex lat="40.48186670000000" lon="-3.45897200000000"/>
+				<Vertex lat="40.48170840000000" lon="-3.45916670000000"/>
+				<Vertex lat="40.48155020000000" lon="-3.45936150000000"/>
+				<Vertex lat="40.48139190000000" lon="-3.45955620000000"/>
+				<Vertex lat="40.48123370000000" lon="-3.45975090000000"/>
+				<Vertex lat="40.48107540000000" lon="-3.45994570000000"/>
+				<Vertex lat="40.48091720000000" lon="-3.46014040000000"/>
+				<Vertex lat="40.48075890000000" lon="-3.46033510000000"/>
+				<Vertex lat="40.48060070000000" lon="-3.46052980000000"/>
+				<Vertex lat="40.48044240000000" lon="-3.46072460000000"/>
+				<Vertex lat="40.48028420000000" lon="-3.46091930000000"/>
+				<Vertex lat="40.48012590000000" lon="-3.46111400000000"/>
+				<Vertex lat="40.47996770000000" lon="-3.46130880000000"/>
+				<Vertex lat="40.47980940000000" lon="-3.46150350000000"/>
+				<Vertex lat="40.47965120000000" lon="-3.46169820000000"/>
+				<Vertex lat="40.47949290000000" lon="-3.46189300000000"/>
+				<Vertex lat="40.47933470000000" lon="-3.46208770000000"/>
+				<Vertex lat="40.47926820000000" lon="-3.46204580000000"/>
+				<Vertex lat="40.47920000000000" lon="-3.46213000000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C1 E - C6 - C2 SW" parentGroupID="1" groupIndex="3303" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48288780000000" lon="-3.45850190000000"/>
+				<Vertex lat="40.48283530000000" lon="-3.45848860000000"/>
+				<Vertex lat="40.48282560000000" lon="-3.45847830000000"/>
+				<Vertex lat="40.48280850000000" lon="-3.45845560000000"/>
+				<Vertex lat="40.48280040000000" lon="-3.45844240000000"/>
+				<Vertex lat="40.48278630000000" lon="-3.45839500000000"/>
+				<Vertex lat="40.48278340000000" lon="-3.45837820000000"/>
+				<Vertex lat="40.48278680000000" lon="-3.45825070000000"/>
+				<Vertex lat="40.48286950000000" lon="-3.45808940000000"/>
+				<Vertex lat="40.48297990000000" lon="-3.45795840000000"/>
+				<Vertex lat="40.48300180000000" lon="-3.45793730000000"/>
+				<Vertex lat="40.48304720000000" lon="-3.45789790000000"/>
+				<Vertex lat="40.48306870000000" lon="-3.45787640000000"/>
+				<Vertex lat="40.48311020000000" lon="-3.45783100000000"/>
+				<Vertex lat="40.48318030000000" lon="-3.45774780000000"/>
+				<Vertex lat="40.48321420000000" lon="-3.45767090000000"/>
+				<Vertex lat="40.48322980000000" lon="-3.45764190000000"/>
+				<Vertex lat="40.48333730000000" lon="-3.45745910000000"/>
+				<Vertex lat="40.48336900000000" lon="-3.45740150000000"/>
+				<Vertex lat="40.48339920000000" lon="-3.45734280000000"/>
+				<Vertex lat="40.48343420000000" lon="-3.45728870000000"/>
+				<Vertex lat="40.48346170000000" lon="-3.45724950000000"/>
+				<Vertex lat="40.48353850000000" lon="-3.45714940000000"/>
+				<Vertex lat="40.48366370000000" lon="-3.45699380000000"/>
+				<Vertex lat="40.48378890000000" lon="-3.45683810000000"/>
+				<Vertex lat="40.48391410000000" lon="-3.45668240000000"/>
+				<Vertex lat="40.48403930000000" lon="-3.45652680000000"/>
+				<Vertex lat="40.48412850000000" lon="-3.45641840000000"/>
+				<Vertex lat="40.48423620000000" lon="-3.45628340000000"/>
+				<Vertex lat="40.48434380000000" lon="-3.45614850000000"/>
+				<Vertex lat="40.48445240000000" lon="-3.45601490000000"/>
+				<Vertex lat="40.48460550000000" lon="-3.45581410000000"/>
+				<Vertex lat="40.48475850000000" lon="-3.45561340000000"/>
+				<Vertex lat="40.48483340000000" lon="-3.45551080000000"/>
+				<Vertex lat="40.48487720000000" lon="-3.45544290000000"/>
+				<Vertex lat="40.48489570000000" lon="-3.45541690000000"/>
+				<Vertex lat="40.48500030000000" lon="-3.45527810000000"/>
+				<Vertex lat="40.48509710000000" lon="-3.45515430000000"/>
+				<Vertex lat="40.48520690000000" lon="-3.45502250000000"/>
+				<Vertex lat="40.48527490000000" lon="-3.45493600000000"/>
+				<Vertex lat="40.48546580000000" lon="-3.45479770000000"/>
+				<Vertex lat="40.48565660000000" lon="-3.45465940000000"/>
+				<Vertex lat="40.48574270000000" lon="-3.45460860000000"/>
+				<Vertex lat="40.48575550000000" lon="-3.45460400000000"/>
+				<Vertex lat="40.48586230000000" lon="-3.45458270000000"/>
+				<Vertex lat="40.48587560000000" lon="-3.45458320000000"/>
+				<Vertex lat="40.48597000000000" lon="-3.45459910000000"/>
+				<Vertex lat="40.48602080000000" lon="-3.45462560000000"/>
+				<Vertex lat="40.48607110000000" lon="-3.45465500000000"/>
+				<Vertex lat="40.48608280000000" lon="-3.45466480000000"/>
+				<Vertex lat="40.48611570000000" lon="-3.45469790000000"/>
+				<Vertex lat="40.48617740000000" lon="-3.45476820000000"/>
+				<Vertex lat="40.48624190000000" lon="-3.45486030000000"/>
+				<Vertex lat="40.48636430000000" lon="-3.45502650000000"/>
+				<Vertex lat="40.48648660000000" lon="-3.45519270000000"/>
+				<Vertex lat="40.48657860000000" lon="-3.45532320000000"/>
+				<Vertex lat="40.48665420000000" lon="-3.45542500000000"/>
+				<Vertex lat="40.48672800000000" lon="-3.45552920000000"/>
+				<Vertex lat="40.48687770000000" lon="-3.45573480000000"/>
+				<Vertex lat="40.48697040000000" lon="-3.45586430000000"/>
+				<Vertex lat="40.48706310000000" lon="-3.45599380000000"/>
+				<Vertex lat="40.48714280000000" lon="-3.45610300000000"/>
+				<Vertex lat="40.48722240000000" lon="-3.45621220000000"/>
+				<Vertex lat="40.48733560000000" lon="-3.45638980000000"/>
+				<Vertex lat="40.48736810000000" lon="-3.45644750000000"/>
+				<Vertex lat="40.48740850000000" lon="-3.45656070000000"/>
+				<Vertex lat="40.48742250000000" lon="-3.45666550000000"/>
+				<Vertex lat="40.48742230000000" lon="-3.45678970000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C2 NE - C3 W" parentGroupID="1" groupIndex="3304" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48796720000000" lon="-3.45625660000000"/>
+				<Vertex lat="40.48789220000000" lon="-3.45630010000000"/>
+				<Vertex lat="40.48779780000000" lon="-3.45632830000000"/>
+				<Vertex lat="40.48775540000000" lon="-3.45632910000000"/>
+				<Vertex lat="40.48771420000000" lon="-3.45632710000000"/>
+				<Vertex lat="40.48768590000000" lon="-3.45632300000000"/>
+				<Vertex lat="40.48756700000000" lon="-3.45627100000000"/>
+				<Vertex lat="40.48755440000000" lon="-3.45626220000000"/>
+				<Vertex lat="40.48753040000000" lon="-3.45624210000000"/>
+				<Vertex lat="40.48749690000000" lon="-3.45621170000000"/>
+				<Vertex lat="40.48745450000000" lon="-3.45616550000000"/>
+				<Vertex lat="40.48739760000000" lon="-3.45608750000000"/>
+				<Vertex lat="40.48734870000000" lon="-3.45602650000000"/>
+				<Vertex lat="40.48730430000000" lon="-3.45595990000000"/>
+				<Vertex lat="40.48716480000000" lon="-3.45576590000000"/>
+				<Vertex lat="40.48702530000000" lon="-3.45557200000000"/>
+				<Vertex lat="40.48688590000000" lon="-3.45537800000000"/>
+				<Vertex lat="40.48674640000000" lon="-3.45518410000000"/>
+				<Vertex lat="40.48661530000000" lon="-3.45500390000000"/>
+				<Vertex lat="40.48648420000000" lon="-3.45482370000000"/>
+				<Vertex lat="40.48636060000000" lon="-3.45465990000000"/>
+				<Vertex lat="40.48627340000000" lon="-3.45452870000000"/>
+				<Vertex lat="40.48626680000000" lon="-3.45451470000000"/>
+				<Vertex lat="40.48622500000000" lon="-3.45440690000000"/>
+				<Vertex lat="40.48622040000000" lon="-3.45439100000000"/>
+				<Vertex lat="40.48620730000000" lon="-3.45432300000000"/>
+				<Vertex lat="40.48619620000000" lon="-3.45425340000000"/>
+				<Vertex lat="40.48619480000000" lon="-3.45423580000000"/>
+				<Vertex lat="40.48619670000000" lon="-3.45418250000000"/>
+				<Vertex lat="40.48620280000000" lon="-3.45409360000000"/>
+				<Vertex lat="40.48620550000000" lon="-3.45407620000000"/>
+				<Vertex lat="40.48623420000000" lon="-3.45397590000000"/>
+				<Vertex lat="40.48631530000000" lon="-3.45381710000000"/>
+				<Vertex lat="40.48635490000000" lon="-3.45372300000000"/>
+				<Vertex lat="40.48641690000000" lon="-3.45358350000000"/>
+				<Vertex lat="40.48642570000000" lon="-3.45356990000000"/>
+				<Vertex lat="40.48655770000000" lon="-3.45341360000000"/>
+				<Vertex lat="40.48675040000000" lon="-3.45327890000000"/>
+				<Vertex lat="40.48682230000000" lon="-3.45322730000000"/>
+				<Vertex lat="40.48685770000000" lon="-3.45319990000000"/>
+				<Vertex lat="40.48690970000000" lon="-3.45317640000000"/>
+				<Vertex lat="40.48698780000000" lon="-3.45314400000000"/>
+				<Vertex lat="40.48715870000000" lon="-3.45308100000000"/>
+				<Vertex lat="40.48734500000000" lon="-3.45302320000000"/>
+				<Vertex lat="40.48747600000000" lon="-3.45297910000000"/>
+				<Vertex lat="40.48767070000000" lon="-3.45291870000000"/>
+				<Vertex lat="40.48786550000000" lon="-3.45285830000000"/>
+				<Vertex lat="40.48806020000000" lon="-3.45279800000000"/>
+				<Vertex lat="40.48825490000000" lon="-3.45273760000000"/>
+				<Vertex lat="40.48845260000000" lon="-3.45267390000000"/>
+				<Vertex lat="40.48860440000000" lon="-3.45262720000000"/>
+				<Vertex lat="40.48875630000000" lon="-3.45258060000000"/>
+				<Vertex lat="40.48886160000000" lon="-3.45254580000000"/>
+				<Vertex lat="40.48905310000000" lon="-3.45248690000000"/>
+				<Vertex lat="40.48924470000000" lon="-3.45242810000000"/>
+				<Vertex lat="40.48943620000000" lon="-3.45236930000000"/>
+				<Vertex lat="40.48962770000000" lon="-3.45231040000000"/>
+				<Vertex lat="40.48983810000000" lon="-3.45224490000000"/>
+				<Vertex lat="40.49004840000000" lon="-3.45217930000000"/>
+				<Vertex lat="40.49025880000000" lon="-3.45211380000000"/>
+				<Vertex lat="40.49046910000000" lon="-3.45204830000000"/>
+				<Vertex lat="40.49067950000000" lon="-3.45198280000000"/>
+				<Vertex lat="40.49088990000000" lon="-3.45191730000000"/>
+				<Vertex lat="40.49110020000000" lon="-3.45185170000000"/>
+				<Vertex lat="40.49131060000000" lon="-3.45178620000000"/>
+				<Vertex lat="40.49133000000000" lon="-3.45178200000000"/>
+				<Vertex lat="40.49134910000000" lon="-3.45178280000000"/>
+				<Vertex lat="40.49136800000000" lon="-3.45178670000000"/>
+				<Vertex lat="40.49138650000000" lon="-3.45179390000000"/>
+				<Vertex lat="40.49140410000000" lon="-3.45180470000000"/>
+				<Vertex lat="40.49142030000000" lon="-3.45181910000000"/>
+				<Vertex lat="40.49143440000000" lon="-3.45183740000000"/>
+				<Vertex lat="40.49144530000000" lon="-3.45185970000000"/>
+				<Vertex lat="40.49145170000000" lon="-3.45188500000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C3 E - C6 - C4 SW" parentGroupID="1" groupIndex="3305" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49247610000000" lon="-3.45061880000000"/>
+				<Vertex lat="40.49244800000000" lon="-3.45064730000000"/>
+				<Vertex lat="40.49230710000000" lon="-3.45077450000000"/>
+				<Vertex lat="40.49216620000000" lon="-3.45090170000000"/>
+				<Vertex lat="40.49200230000000" lon="-3.45102480000000"/>
+				<Vertex lat="40.49183850000000" lon="-3.45114780000000"/>
+				<Vertex lat="40.49182270000000" lon="-3.45115780000000"/>
+				<Vertex lat="40.49165960000000" lon="-3.45125780000000"/>
+				<Vertex lat="40.49149640000000" lon="-3.45135780000000"/>
+				<Vertex lat="40.49132820000000" lon="-3.45144090000000"/>
+				<Vertex lat="40.49115990000000" lon="-3.45152410000000"/>
+				<Vertex lat="40.49112610000000" lon="-3.45154030000000"/>
+				<Vertex lat="40.49094470000000" lon="-3.45160970000000"/>
+				<Vertex lat="40.49076340000000" lon="-3.45167910000000"/>
+				<Vertex lat="40.49057660000000" lon="-3.45173740000000"/>
+				<Vertex lat="40.49038970000000" lon="-3.45179580000000"/>
+				<Vertex lat="40.49020290000000" lon="-3.45185410000000"/>
+				<Vertex lat="40.49001610000000" lon="-3.45191240000000"/>
+				<Vertex lat="40.48982920000000" lon="-3.45197080000000"/>
+				<Vertex lat="40.48964240000000" lon="-3.45202910000000"/>
+				<Vertex lat="40.48945680000000" lon="-3.45208280000000"/>
+				<Vertex lat="40.48929820000000" lon="-3.45213140000000"/>
+				<Vertex lat="40.48911770000000" lon="-3.45218770000000"/>
+				<Vertex lat="40.48893720000000" lon="-3.45224410000000"/>
+				<Vertex lat="40.48875670000000" lon="-3.45230040000000"/>
+				<Vertex lat="40.48866450000000" lon="-3.45233110000000"/>
+				<Vertex lat="40.48847960000000" lon="-3.45238850000000"/>
+				<Vertex lat="40.48826860000000" lon="-3.45245650000000"/>
+				<Vertex lat="40.48812290000000" lon="-3.45250090000000"/>
+				<Vertex lat="40.48797720000000" lon="-3.45254530000000"/>
+				<Vertex lat="40.48792270000000" lon="-3.45255230000000"/>
+				<Vertex lat="40.48784120000000" lon="-3.45255710000000"/>
+				<Vertex lat="40.48781400000000" lon="-3.45256000000000"/>
+				<Vertex lat="40.48767820000000" lon="-3.45256390000000"/>
+				<Vertex lat="40.48766460000000" lon="-3.45256410000000"/>
+				<Vertex lat="40.48756680000000" lon="-3.45255300000000"/>
+				<Vertex lat="40.48752620000000" lon="-3.45250180000000"/>
+				<Vertex lat="40.48751830000000" lon="-3.45248650000000"/>
+				<Vertex lat="40.48751260000000" lon="-3.45244900000000"/>
+				<Vertex lat="40.48750650000000" lon="-3.45239570000000"/>
+				<Vertex lat="40.48750960000000" lon="-3.45237910000000"/>
+				<Vertex lat="40.48752750000000" lon="-3.45233170000000"/>
+				<Vertex lat="40.48754720000000" lon="-3.45226780000000"/>
+				<Vertex lat="40.48758900000000" lon="-3.45217830000000"/>
+				<Vertex lat="40.48761110000000" lon="-3.45213490000000"/>
+				<Vertex lat="40.48768420000000" lon="-3.45200990000000"/>
+				<Vertex lat="40.48777990000000" lon="-3.45188690000000"/>
+				<Vertex lat="40.48789860000000" lon="-3.45174190000000"/>
+				<Vertex lat="40.48798670000000" lon="-3.45163040000000"/>
+				<Vertex lat="40.48803720000000" lon="-3.45157120000000"/>
+				<Vertex lat="40.48808580000000" lon="-3.45150930000000"/>
+				<Vertex lat="40.48820460000000" lon="-3.45136320000000"/>
+				<Vertex lat="40.48828770000000" lon="-3.45125850000000"/>
+				<Vertex lat="40.48837090000000" lon="-3.45115390000000"/>
+				<Vertex lat="40.48846000000000" lon="-3.45104430000000"/>
+				<Vertex lat="40.48858200000000" lon="-3.45088980000000"/>
+				<Vertex lat="40.48870410000000" lon="-3.45073540000000"/>
+				<Vertex lat="40.48882610000000" lon="-3.45058090000000"/>
+				<Vertex lat="40.48894810000000" lon="-3.45042650000000"/>
+				<Vertex lat="40.48907920000000" lon="-3.45026310000000"/>
+				<Vertex lat="40.48921030000000" lon="-3.45009980000000"/>
+				<Vertex lat="40.48934140000000" lon="-3.44993640000000"/>
+				<Vertex lat="40.48947880000000" lon="-3.44976840000000"/>
+				<Vertex lat="40.48961630000000" lon="-3.44960030000000"/>
+				<Vertex lat="40.48977930000000" lon="-3.44939850000000"/>
+				<Vertex lat="40.48994240000000" lon="-3.44919660000000"/>
+				<Vertex lat="40.49010540000000" lon="-3.44899480000000"/>
+				<Vertex lat="40.49026840000000" lon="-3.44879300000000"/>
+				<Vertex lat="40.49043150000000" lon="-3.44859120000000"/>
+				<Vertex lat="40.49059450000000" lon="-3.44838930000000"/>
+				<Vertex lat="40.49075750000000" lon="-3.44818750000000"/>
+				<Vertex lat="40.49092050000000" lon="-3.44798570000000"/>
+				<Vertex lat="40.49108360000000" lon="-3.44778380000000"/>
+				<Vertex lat="40.49124660000000" lon="-3.44758200000000"/>
+				<Vertex lat="40.49140960000000" lon="-3.44738020000000"/>
+				<Vertex lat="40.49157270000000" lon="-3.44717840000000"/>
+				<Vertex lat="40.49173570000000" lon="-3.44697650000000"/>
+				<Vertex lat="40.49189870000000" lon="-3.44677470000000"/>
+				<Vertex lat="40.49206180000000" lon="-3.44657290000000"/>
+				<Vertex lat="40.49222480000000" lon="-3.44637110000000"/>
+				<Vertex lat="40.49238780000000" lon="-3.44616920000000"/>
+				<Vertex lat="40.49255080000000" lon="-3.44596740000000"/>
+				<Vertex lat="40.49271390000000" lon="-3.44576560000000"/>
+				<Vertex lat="40.49287690000000" lon="-3.44556370000000"/>
+				<Vertex lat="40.49303990000000" lon="-3.44536190000000"/>
+				<Vertex lat="40.49320300000000" lon="-3.44516010000000"/>
+				<Vertex lat="40.49336600000000" lon="-3.44495830000000"/>
+				<Vertex lat="40.49352900000000" lon="-3.44475640000000"/>
+				<Vertex lat="40.49369210000000" lon="-3.44455460000000"/>
+				<Vertex lat="40.49385510000000" lon="-3.44435280000000"/>
+				<Vertex lat="40.49401810000000" lon="-3.44415090000000"/>
+				<Vertex lat="40.49418110000000" lon="-3.44394910000000"/>
+				<Vertex lat="40.49434420000000" lon="-3.44374730000000"/>
+				<Vertex lat="40.49450720000000" lon="-3.44354550000000"/>
+				<Vertex lat="40.49467020000000" lon="-3.44334360000000"/>
+				<Vertex lat="40.49483330000000" lon="-3.44314180000000"/>
+				<Vertex lat="40.49499630000000" lon="-3.44294000000000"/>
+				<Vertex lat="40.49515930000000" lon="-3.44273820000000"/>
+				<Vertex lat="40.49532240000000" lon="-3.44253630000000"/>
+				<Vertex lat="40.49548540000000" lon="-3.44233450000000"/>
+				<Vertex lat="40.49564840000000" lon="-3.44213270000000"/>
+				<Vertex lat="40.49581140000000" lon="-3.44193080000000"/>
+				<Vertex lat="40.49597450000000" lon="-3.44172900000000"/>
+				<Vertex lat="40.49613750000000" lon="-3.44152720000000"/>
+				<Vertex lat="40.49630050000000" lon="-3.44132540000000"/>
+				<Vertex lat="40.49646360000000" lon="-3.44112350000000"/>
+				<Vertex lat="40.49662660000000" lon="-3.44092170000000"/>
+				<Vertex lat="40.49667730000000" lon="-3.44086230000000"/>
+				<Vertex lat="40.49677680000000" lon="-3.44074140000000"/>
+				<Vertex lat="40.49688980000000" lon="-3.44060000000000"/>
+				<Vertex lat="40.49700270000000" lon="-3.44045850000000"/>
+				<Vertex lat="40.49711660000000" lon="-3.44031810000000"/>
+				<Vertex lat="40.49723050000000" lon="-3.44017770000000"/>
+				<Vertex lat="40.49730890000000" lon="-3.44007860000000"/>
+				<Vertex lat="40.49743940000000" lon="-3.43992200000000"/>
+				<Vertex lat="40.49754690000000" lon="-3.43978640000000"/>
+				<Vertex lat="40.49765440000000" lon="-3.43965070000000"/>
+				<Vertex lat="40.49774870000000" lon="-3.43953510000000"/>
+				<Vertex lat="40.49784310000000" lon="-3.43941950000000"/>
+				<Vertex lat="40.49787450000000" lon="-3.43938400000000"/>
+				<Vertex lat="40.49788710000000" lon="-3.43937700000000"/>
+				<Vertex lat="40.49795220000000" lon="-3.43935150000000"/>
+				<Vertex lat="40.49800570000000" lon="-3.43934270000000"/>
+				<Vertex lat="40.49801900000000" lon="-3.43934350000000"/>
+				<Vertex lat="40.49809880000000" lon="-3.43936250000000"/>
+				<Vertex lat="40.49818540000000" lon="-3.43941290000000"/>
+				<Vertex lat="40.49819720000000" lon="-3.43942130000000"/>
+				<Vertex lat="40.49827600000000" lon="-3.43949100000000"/>
+				<Vertex lat="40.49837660000000" lon="-3.43963080000000"/>
+				<Vertex lat="40.49847140000000" lon="-3.43975740000000"/>
+				<Vertex lat="40.49859050000000" lon="-3.43992740000000"/>
+				<Vertex lat="40.49868430000000" lon="-3.44005560000000"/>
+				<Vertex lat="40.49872260000000" lon="-3.44010540000000"/>
+				<Vertex lat="40.49883230000000" lon="-3.44026210000000"/>
+				<Vertex lat="40.49894690000000" lon="-3.44042120000000"/>
+				<Vertex lat="40.49906150000000" lon="-3.44058020000000"/>
+				<Vertex lat="40.49917610000000" lon="-3.44073930000000"/>
+				<Vertex lat="40.49921390000000" lon="-3.44079020000000"/>
+				<Vertex lat="40.49929060000000" lon="-3.44090270000000"/>
+				<Vertex lat="40.49936730000000" lon="-3.44101520000000"/>
+				<Vertex lat="40.49944550000000" lon="-3.44113760000000"/>
+				<Vertex lat="40.49947240000000" lon="-3.44117760000000"/>
+				<Vertex lat="40.49950360000000" lon="-3.44123590000000"/>
+				<Vertex lat="40.49951780000000" lon="-3.44126710000000"/>
+				<Vertex lat="40.49952320000000" lon="-3.44128340000000"/>
+				<Vertex lat="40.49953140000000" lon="-3.44137280000000"/>
+				<Vertex lat="40.49951490000000" lon="-3.44145970000000"/>
+				<Vertex lat="40.49949110000000" lon="-3.44152360000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C4 NE" parentGroupID="1" groupIndex="3306" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49970360000000" lon="-3.44106910000000"/>
+				<Vertex lat="40.49959680000000" lon="-3.44092010000000"/>
+				<Vertex lat="40.49949000000000" lon="-3.44077110000000"/>
+				<Vertex lat="40.49939600000000" lon="-3.44064300000000"/>
+				<Vertex lat="40.49930190000000" lon="-3.44051490000000"/>
+				<Vertex lat="40.49920920000000" lon="-3.44038510000000"/>
+				<Vertex lat="40.49911660000000" lon="-3.44025530000000"/>
+				<Vertex lat="40.49896720000000" lon="-3.44004900000000"/>
+				<Vertex lat="40.49881780000000" lon="-3.43984270000000"/>
+				<Vertex lat="40.49872510000000" lon="-3.43971290000000"/>
+				<Vertex lat="40.49863240000000" lon="-3.43958320000000"/>
+				<Vertex lat="40.49848250000000" lon="-3.43937750000000"/>
+				<Vertex lat="40.49838210000000" lon="-3.43923300000000"/>
+				<Vertex lat="40.49831630000000" lon="-3.43914340000000"/>
+				<Vertex lat="40.49824430000000" lon="-3.43903670000000"/>
+				<Vertex lat="40.49809710000000" lon="-3.43882800000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C4 NE corner" parentGroupID="1" groupIndex="3307" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49970880000000" lon="-3.44082430000000"/>
+				<Vertex lat="40.49970490000000" lon="-3.44106750000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C5 N" parentGroupID="1" groupIndex="3308" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49996220000000" lon="-3.44138260000000"/>
+				<Vertex lat="40.49991240000000" lon="-3.44129500000000"/>
+				<Vertex lat="40.49989760000000" lon="-3.44116880000000"/>
+				<Vertex lat="40.49989540000000" lon="-3.44109590000000"/>
+				<Vertex lat="40.49989690000000" lon="-3.44102360000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C7 S - C62 NW" parentGroupID="1" groupIndex="3309" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50556300000000" lon="-3.43431960000000"/>
+				<Vertex lat="40.50557010000000" lon="-3.43408660000000"/>
+				<Vertex lat="40.50557520000000" lon="-3.43380860000000"/>
+				<Vertex lat="40.50558030000000" lon="-3.43353050000000"/>
+				<Vertex lat="40.50558220000000" lon="-3.43335110000000"/>
+				<Vertex lat="40.50558610000000" lon="-3.43313040000000"/>
+				<Vertex lat="40.50559000000000" lon="-3.43290970000000"/>
+				<Vertex lat="40.50559520000000" lon="-3.43265170000000"/>
+				<Vertex lat="40.50560050000000" lon="-3.43239380000000"/>
+				<Vertex lat="40.50559840000000" lon="-3.43237640000000"/>
+				<Vertex lat="40.50558410000000" lon="-3.43232590000000"/>
+				<Vertex lat="40.50557730000000" lon="-3.43231130000000"/>
+				<Vertex lat="40.50554260000000" lon="-3.43228250000000"/>
+				<Vertex lat="40.50553070000000" lon="-3.43227420000000"/>
+				<Vertex lat="40.50548970000000" lon="-3.43227000000000"/>
+				<Vertex lat="40.50547730000000" lon="-3.43227680000000"/>
+				<Vertex lat="40.50544120000000" lon="-3.43230140000000"/>
+				<Vertex lat="40.50543080000000" lon="-3.43231240000000"/>
+				<Vertex lat="40.50540240000000" lon="-3.43235010000000"/>
+				<Vertex lat="40.50528540000000" lon="-3.43249850000000"/>
+				<Vertex lat="40.50519130000000" lon="-3.43261390000000"/>
+				<Vertex lat="40.50509720000000" lon="-3.43272930000000"/>
+				<Vertex lat="40.50498950000000" lon="-3.43286460000000"/>
+				<Vertex lat="40.50488180000000" lon="-3.43300000000000"/>
+				<Vertex lat="40.50482380000000" lon="-3.43309440000000"/>
+				<Vertex lat="40.50469660000000" lon="-3.43325380000000"/>
+				<Vertex lat="40.50459750000000" lon="-3.43337480000000"/>
+				<Vertex lat="40.50449850000000" lon="-3.43349580000000"/>
+				<Vertex lat="40.50436110000000" lon="-3.43366710000000"/>
+				<Vertex lat="40.50426680000000" lon="-3.43378180000000"/>
+				<Vertex lat="40.50417250000000" lon="-3.43389650000000"/>
+				<Vertex lat="40.50405970000000" lon="-3.43403730000000"/>
+				<Vertex lat="40.50394700000000" lon="-3.43417800000000"/>
+				<Vertex lat="40.50387720000000" lon="-3.43426210000000"/>
+				<Vertex lat="40.50373310000000" lon="-3.43444110000000"/>
+				<Vertex lat="40.50358890000000" lon="-3.43462020000000"/>
+				<Vertex lat="40.50344480000000" lon="-3.43479920000000"/>
+				<Vertex lat="40.50335450000000" lon="-3.43490660000000"/>
+				<Vertex lat="40.50321090000000" lon="-3.43508630000000"/>
+				<Vertex lat="40.50306720000000" lon="-3.43526610000000"/>
+				<Vertex lat="40.50292360000000" lon="-3.43544580000000"/>
+				<Vertex lat="40.50283470000000" lon="-3.43555510000000"/>
+				<Vertex lat="40.50275450000000" lon="-3.43565060000000"/>
+				<Vertex lat="40.50260710000000" lon="-3.43583380000000"/>
+				<Vertex lat="40.50245970000000" lon="-3.43601700000000"/>
+				<Vertex lat="40.50233550000000" lon="-3.43616760000000"/>
+				<Vertex lat="40.50221120000000" lon="-3.43631820000000"/>
+				<Vertex lat="40.50206410000000" lon="-3.43650170000000"/>
+				<Vertex lat="40.50193480000000" lon="-3.43665840000000"/>
+				<Vertex lat="40.50182300000000" lon="-3.43679630000000"/>
+				<Vertex lat="40.50171130000000" lon="-3.43693410000000"/>
+				<Vertex lat="40.50159950000000" lon="-3.43707200000000"/>
+				<Vertex lat="40.50150170000000" lon="-3.43719460000000"/>
+				<Vertex lat="40.50142220000000" lon="-3.43729120000000"/>
+				<Vertex lat="40.50128010000000" lon="-3.43746870000000"/>
+				<Vertex lat="40.50113800000000" lon="-3.43764620000000"/>
+				<Vertex lat="40.50098780000000" lon="-3.43783180000000"/>
+				<Vertex lat="40.50083750000000" lon="-3.43801750000000"/>
+				<Vertex lat="40.50068720000000" lon="-3.43820310000000"/>
+				<Vertex lat="40.50053700000000" lon="-3.43838880000000"/>
+				<Vertex lat="40.50045970000000" lon="-3.43848840000000"/>
+				<Vertex lat="40.50037160000000" lon="-3.43859870000000"/>
+				<Vertex lat="40.50027220000000" lon="-3.43872780000000"/>
+				<Vertex lat="40.50017280000000" lon="-3.43885690000000"/>
+				<Vertex lat="40.50008300000000" lon="-3.43896080000000"/>
+				<Vertex lat="40.50004960000000" lon="-3.43898760000000"/>
+				<Vertex lat="40.50002880000000" lon="-3.43900800000000"/>
+				<Vertex lat="40.50001770000000" lon="-3.43901700000000"/>
+				<Vertex lat="40.49998060000000" lon="-3.43903670000000"/>
+				<Vertex lat="40.49995460000000" lon="-3.43904770000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C62 SE" parentGroupID="1" groupIndex="3310" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49995370000000" lon="-3.43865400000000"/>
+				<Vertex lat="40.50003590000000" lon="-3.43858840000000"/>
+				<Vertex lat="40.50013250000000" lon="-3.43848690000000"/>
+				<Vertex lat="40.50018510000000" lon="-3.43845490000000"/>
+				<Vertex lat="40.50034090000000" lon="-3.43826250000000"/>
+				<Vertex lat="40.50049670000000" lon="-3.43807000000000"/>
+				<Vertex lat="40.50065250000000" lon="-3.43787760000000"/>
+				<Vertex lat="40.50080830000000" lon="-3.43768520000000"/>
+				<Vertex lat="40.50096410000000" lon="-3.43749270000000"/>
+				<Vertex lat="40.50111990000000" lon="-3.43730030000000"/>
+				<Vertex lat="40.50119750000000" lon="-3.43720160000000"/>
+				<Vertex lat="40.50132510000000" lon="-3.43704320000000"/>
+				<Vertex lat="40.50145270000000" lon="-3.43688470000000"/>
+				<Vertex lat="40.50160310000000" lon="-3.43669990000000"/>
+				<Vertex lat="40.50175350000000" lon="-3.43651500000000"/>
+				<Vertex lat="40.50190390000000" lon="-3.43633010000000"/>
+				<Vertex lat="40.50205430000000" lon="-3.43614530000000"/>
+				<Vertex lat="40.50219780000000" lon="-3.43597020000000"/>
+				<Vertex lat="40.50234130000000" lon="-3.43579500000000"/>
+				<Vertex lat="40.50249570000000" lon="-3.43560380000000"/>
+				<Vertex lat="40.50265020000000" lon="-3.43541250000000"/>
+				<Vertex lat="40.50280460000000" lon="-3.43522130000000"/>
+				<Vertex lat="40.50295910000000" lon="-3.43503010000000"/>
+				<Vertex lat="40.50311350000000" lon="-3.43483890000000"/>
+				<Vertex lat="40.50326800000000" lon="-3.43464760000000"/>
+				<Vertex lat="40.50342240000000" lon="-3.43445640000000"/>
+				<Vertex lat="40.50355050000000" lon="-3.43429860000000"/>
+				<Vertex lat="40.50367860000000" lon="-3.43414080000000"/>
+				<Vertex lat="40.50383070000000" lon="-3.43395190000000"/>
+				<Vertex lat="40.50398280000000" lon="-3.43376290000000"/>
+				<Vertex lat="40.50412080000000" lon="-3.43359310000000"/>
+				<Vertex lat="40.50425880000000" lon="-3.43342330000000"/>
+				<Vertex lat="40.50439680000000" lon="-3.43325350000000"/>
+				<Vertex lat="40.50453480000000" lon="-3.43308360000000"/>
+				<Vertex lat="40.50467280000000" lon="-3.43291380000000"/>
+				<Vertex lat="40.50481080000000" lon="-3.43274400000000"/>
+				<Vertex lat="40.50482060000000" lon="-3.43273180000000"/>
+				<Vertex lat="40.50487480000000" lon="-3.43264390000000"/>
+				<Vertex lat="40.50497760000000" lon="-3.43251490000000"/>
+				<Vertex lat="40.50508040000000" lon="-3.43238600000000"/>
+				<Vertex lat="40.50516410000000" lon="-3.43228250000000"/>
+				<Vertex lat="40.50524790000000" lon="-3.43217900000000"/>
+				<Vertex lat="40.50531610000000" lon="-3.43209220000000"/>
+				<Vertex lat="40.50536670000000" lon="-3.43203290000000"/>
+				<Vertex lat="40.50549010000000" lon="-3.43192350000000"/>
+				<Vertex lat="40.50554220000000" lon="-3.43186770000000"/>
+				<Vertex lat="40.50555130000000" lon="-3.43185500000000"/>
+				<Vertex lat="40.50558100000000" lon="-3.43179660000000"/>
+				<Vertex lat="40.50558560000000" lon="-3.43178030000000"/>
+				<Vertex lat="40.50560040000000" lon="-3.43171240000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C7 N - C63 NW" parentGroupID="1" groupIndex="3311" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50588990000000" lon="-3.43405940000000"/>
+				<Vertex lat="40.50586690000000" lon="-3.43407900000000"/>
+				<Vertex lat="40.50583980000000" lon="-3.43408370000000"/>
+				<Vertex lat="40.50582630000000" lon="-3.43408180000000"/>
+				<Vertex lat="40.50581320000000" lon="-3.43407620000000"/>
+				<Vertex lat="40.50580140000000" lon="-3.43406750000000"/>
+				<Vertex lat="40.50578220000000" lon="-3.43404230000000"/>
+				<Vertex lat="40.50577460000000" lon="-3.43400780000000"/>
+				<Vertex lat="40.50577370000000" lon="-3.43399010000000"/>
+				<Vertex lat="40.50577860000000" lon="-3.43376350000000"/>
+				<Vertex lat="40.50578350000000" lon="-3.43353700000000"/>
+				<Vertex lat="40.50578840000000" lon="-3.43331040000000"/>
+				<Vertex lat="40.50579100000000" lon="-3.43313650000000"/>
+				<Vertex lat="40.50579350000000" lon="-3.43296270000000"/>
+				<Vertex lat="40.50579790000000" lon="-3.43275750000000"/>
+				<Vertex lat="40.50580230000000" lon="-3.43255230000000"/>
+				<Vertex lat="40.50580560000000" lon="-3.43228460000000"/>
+				<Vertex lat="40.50580940000000" lon="-3.43210620000000"/>
+				<Vertex lat="40.50583210000000" lon="-3.43200330000000"/>
+				<Vertex lat="40.50587130000000" lon="-3.43193030000000"/>
+				<Vertex lat="40.50587980000000" lon="-3.43191650000000"/>
+				<Vertex lat="40.50592940000000" lon="-3.43185480000000"/>
+				<Vertex lat="40.50594010000000" lon="-3.43184350000000"/>
+				<Vertex lat="40.50603080000000" lon="-3.43176400000000"/>
+				<Vertex lat="40.50610910000000" lon="-3.43169280000000"/>
+				<Vertex lat="40.50619970000000" lon="-3.43161420000000"/>
+				<Vertex lat="40.50624350000000" lon="-3.43157230000000"/>
+				<Vertex lat="40.50634100000000" lon="-3.43147500000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C63 SE" parentGroupID="1" groupIndex="3312" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50638380000000" lon="-3.43112240000000"/>
+				<Vertex lat="40.50620250000000" lon="-3.43128100000000"/>
+				<Vertex lat="40.50602120000000" lon="-3.43143960000000"/>
+				<Vertex lat="40.50598700000000" lon="-3.43146910000000"/>
+				<Vertex lat="40.50593990000000" lon="-3.43150630000000"/>
+				<Vertex lat="40.50588520000000" lon="-3.43150750000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C9 N west" parentGroupID="1" groupIndex="3313" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50084280000000" lon="-3.45005240000000"/>
+				<Vertex lat="40.50084020000000" lon="-3.44994550000000"/>
+				<Vertex lat="40.50084160000000" lon="-3.44987440000000"/>
+				<Vertex lat="40.50085170000000" lon="-3.44958320000000"/>
+				<Vertex lat="40.50086170000000" lon="-3.44929190000000"/>
+				<Vertex lat="40.50087180000000" lon="-3.44900070000000"/>
+				<Vertex lat="40.50088180000000" lon="-3.44870940000000"/>
+				<Vertex lat="40.50089190000000" lon="-3.44841820000000"/>
+				<Vertex lat="40.50090010000000" lon="-3.44822290000000"/>
+				<Vertex lat="40.50090830000000" lon="-3.44802770000000"/>
+				<Vertex lat="40.50091400000000" lon="-3.44785890000000"/>
+				<Vertex lat="40.50091980000000" lon="-3.44769020000000"/>
+				<Vertex lat="40.50092910000000" lon="-3.44745350000000"/>
+				<Vertex lat="40.50093850000000" lon="-3.44721680000000"/>
+				<Vertex lat="40.50094780000000" lon="-3.44698010000000"/>
+				<Vertex lat="40.50095840000000" lon="-3.44669010000000"/>
+				<Vertex lat="40.50096900000000" lon="-3.44640000000000"/>
+				<Vertex lat="40.50097950000000" lon="-3.44611000000000"/>
+				<Vertex lat="40.50099010000000" lon="-3.44582000000000"/>
+				<Vertex lat="40.50100070000000" lon="-3.44552990000000"/>
+				<Vertex lat="40.50101130000000" lon="-3.44523990000000"/>
+				<Vertex lat="40.50102260000000" lon="-3.44496050000000"/>
+				<Vertex lat="40.50103390000000" lon="-3.44468120000000"/>
+				<Vertex lat="40.50104520000000" lon="-3.44440180000000"/>
+				<Vertex lat="40.50105650000000" lon="-3.44412240000000"/>
+				<Vertex lat="40.50106310000000" lon="-3.44393580000000"/>
+				<Vertex lat="40.50106970000000" lon="-3.44374920000000"/>
+				<Vertex lat="40.50107790000000" lon="-3.44350030000000"/>
+				<Vertex lat="40.50108610000000" lon="-3.44325150000000"/>
+				<Vertex lat="40.50108700000000" lon="-3.44319820000000"/>
+				<Vertex lat="40.50108480000000" lon="-3.44314500000000"/>
+				<Vertex lat="40.50107270000000" lon="-3.44307730000000"/>
+				<Vertex lat="40.50104210000000" lon="-3.44300200000000"/>
+				<Vertex lat="40.50100010000000" lon="-3.44293500000000"/>
+				<Vertex lat="40.50097180000000" lon="-3.44289780000000"/>
+				<Vertex lat="40.50088830000000" lon="-3.44278040000000"/>
+				<Vertex lat="40.50083120000000" lon="-3.44270440000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C9 S west" parentGroupID="1" groupIndex="3314" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50069230000000" lon="-3.45005230000000"/>
+				<Vertex lat="40.50070110000000" lon="-3.44982150000000"/>
+				<Vertex lat="40.50070990000000" lon="-3.44959070000000"/>
+				<Vertex lat="40.50071870000000" lon="-3.44935980000000"/>
+				<Vertex lat="40.50072750000000" lon="-3.44912900000000"/>
+				<Vertex lat="40.50073590000000" lon="-3.44889220000000"/>
+				<Vertex lat="40.50074440000000" lon="-3.44865550000000"/>
+				<Vertex lat="40.50075280000000" lon="-3.44841870000000"/>
+				<Vertex lat="40.50076260000000" lon="-3.44816000000000"/>
+				<Vertex lat="40.50077250000000" lon="-3.44790120000000"/>
+				<Vertex lat="40.50078230000000" lon="-3.44764250000000"/>
+				<Vertex lat="40.50079220000000" lon="-3.44738380000000"/>
+				<Vertex lat="40.50080200000000" lon="-3.44712510000000"/>
+				<Vertex lat="40.50081190000000" lon="-3.44686630000000"/>
+				<Vertex lat="40.50082170000000" lon="-3.44660760000000"/>
+				<Vertex lat="40.50083050000000" lon="-3.44635010000000"/>
+				<Vertex lat="40.50083930000000" lon="-3.44609260000000"/>
+				<Vertex lat="40.50084930000000" lon="-3.44582620000000"/>
+				<Vertex lat="40.50085510000000" lon="-3.44570200000000"/>
+				<Vertex lat="40.50086320000000" lon="-3.44546220000000"/>
+				<Vertex lat="40.50087120000000" lon="-3.44522250000000"/>
+				<Vertex lat="40.50088080000000" lon="-3.44497650000000"/>
+				<Vertex lat="40.50089050000000" lon="-3.44473040000000"/>
+				<Vertex lat="40.50090010000000" lon="-3.44448440000000"/>
+				<Vertex lat="40.50090970000000" lon="-3.44423840000000"/>
+				<Vertex lat="40.50091940000000" lon="-3.44399230000000"/>
+				<Vertex lat="40.50092900000000" lon="-3.44374630000000"/>
+				<Vertex lat="40.50091810000000" lon="-3.44345960000000"/>
+				<Vertex lat="40.50091070000000" lon="-3.44319130000000"/>
+				<Vertex lat="40.50090900000000" lon="-3.44317400000000"/>
+				<Vertex lat="40.50089560000000" lon="-3.44312450000000"/>
+				<Vertex lat="40.50088950000000" lon="-3.44310920000000"/>
+				<Vertex lat="40.50082140000000" lon="-3.44299820000000"/>
+				<Vertex lat="40.50076810000000" lon="-3.44291660000000"/>
+				<Vertex lat="40.50071360000000" lon="-3.44283620000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C9 N east" parentGroupID="1" groupIndex="3315" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50067080000000" lon="-3.44247810000000"/>
+				<Vertex lat="40.50059650000000" lon="-3.44237260000000"/>
+				<Vertex lat="40.50055480000000" lon="-3.44230110000000"/>
+				<Vertex lat="40.50053090000000" lon="-3.44225550000000"/>
+				<Vertex lat="40.50051590000000" lon="-3.44220390000000"/>
+				<Vertex lat="40.50049340000000" lon="-3.44211880000000"/>
+				<Vertex lat="40.50048170000000" lon="-3.44203010000000"/>
+				<Vertex lat="40.50048220000000" lon="-3.44188700000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWY edge line C9 S east" parentGroupID="1" groupIndex="3316" type="EDGE_LINE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.50056550000000" lon="-3.44259330000000"/>
+				<Vertex lat="40.50049050000000" lon="-3.44248680000000"/>
+				<Vertex lat="40.50044680000000" lon="-3.44244120000000"/>
+				<Vertex lat="40.50040120000000" lon="-3.44239890000000"/>
+				<Vertex lat="40.50033800000000" lon="-3.44236000000000"/>
+				<Vertex lat="40.50031230000000" lon="-3.44234620000000"/>
+				<Vertex lat="40.50023140000000" lon="-3.44232090000000"/>
+				<Vertex lat="40.50016260000000" lon="-3.44232140000000"/>
+				<Vertex lat="40.50014890000000" lon="-3.44232320000000"/>
+				<Vertex lat="40.50008120000000" lon="-3.44233870000000"/>
+				<Vertex lat="40.50006790000000" lon="-3.44234290000000"/>
+				<Vertex lat="40.50005540000000" lon="-3.44234950000000"/>
+				<Vertex lat="40.50000160000000" lon="-3.44240620000000"/>
+				<Vertex lat="40.49997920000000" lon="-3.44242590000000"/>
+				<Vertex lat="40.49990230000000" lon="-3.44249990000000"/>
 			</PaintedLine>
 		</PaintedElements>
 		<ApronEdgeLights>
@@ -4611,8 +5312,8 @@
 				<Vertex lat="40.50530426331760" lon="-3.43054782917781"/>
 				<Vertex lat="40.50529085174665" lon="-3.43104518329219"/>
 				<Vertex lat="40.50555134172807" lon="-3.43131031569112"/>
-				<Vertex lat="40.50555169780601" lon="-3.43162870082076"/>
-				<Vertex lat="40.50539296544412" lon="-3.43185858849385"/>
+				<Vertex lat="40.50553408753319" lon="-3.43160308630174"/>
+				<Vertex lat="40.50540021028926" lon="-3.43185206326182"/>
 				<Vertex lat="40.50519957258508" lon="-3.43204990547874"/>
 				<Vertex lat="40.50481370277875" lon="-3.43252777632135"/>
 				<Vertex lat="40.50442783297241" lon="-3.43300564716395"/>

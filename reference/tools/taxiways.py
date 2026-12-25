@@ -3,7 +3,7 @@
 The pavement of the taxiways is drawn with <Apron> objects and the taxi paths are transparent. This script adds the
 shoulders that had no apron, 1 m under the existing pavement so there is no seam. Where recent aerial imagery shows a
 width other than ENAIRE's, the measured width is used: SHOULDERS gives it in metres from the ENAIRE taxiway edge.
-Run once, then run twy_lights.py: the lights follow the new edge of the pavement.
+Run once, then run twy_lights.py, as the lights follow the new edge of the pavement, and twy_edge_lines.py.
 
 The simulator turns an apron texture anticlockwise: joints along a street of bearing B need heading = 360 - B (measured
 on a screenshot of C62, C61, C4 and C5). The aprons first taken from ENAIRE had heading = B, so they are corrected here.
@@ -105,18 +105,23 @@ OLD = [
         (40.499344, -3.439307), (40.499379, -3.439379), (40.499414, -3.439465), (40.499443, -3.439551),
         (40.499464, -3.439637), (40.499478, -3.439720), (40.499485, -3.439807), (40.499482, -3.440022),
         (40.499477, -3.440237), (40.499475, -3.440438)]),
-    ("platform yellow 1", "{8361", 36.01, 44, (150, 142, 72), -18, [
+    ("platform yellow 1", "{8361", 36.01, 44, (140, 139, 108), -18, [
         (40.499224, -3.439742), (40.499254, -3.439720), (40.499270, -3.439685), (40.499274, -3.439642),
         (40.499265, -3.439599), (40.499243, -3.439570), (40.499216, -3.439555), (40.499188, -3.439560)]),
-    ("platform yellow 2", "{8361", 36.01, 44, (150, 142, 72), -18, [
+    ("platform yellow 2", "{8361", 36.01, 44, (140, 139, 108), -18, [
         (40.499123, -3.439581), (40.499150, -3.439563), (40.499166, -3.439534), (40.499172, -3.439494),
         (40.499163, -3.439455), (40.499141, -3.439426), (40.499112, -3.439408), (40.499087, -3.439408)]),
-    ("platform yellow 3", "{8361", 36.01, 44, (150, 142, 72), -18, [
+    ("platform yellow 3", "{8361", 36.01, 44, (140, 139, 108), -18, [
         (40.499021, -3.439441), (40.499048, -3.439419), (40.499063, -3.439388), (40.499066, -3.439347),
         (40.499055, -3.439304), (40.499030, -3.439276), (40.498999, -3.439261), (40.498973, -3.439269)]),
-    ("platform yellow 4", "{8361", 36.01, 44, (150, 142, 72), -18, [
+    ("platform yellow 4", "{8361", 36.01, 44, (140, 139, 108), -18, [
         (40.498915, -3.439297), (40.498942, -3.439283), (40.498955, -3.439261), (40.498953, -3.439221),
         (40.498904, -3.439218)]),
+    ("asphalt C7-C63", "{8361", 36.01, 87.5, (132, 132, 132), -2, [        # over the slabs, which end west of the junction
+        (40.505827, -3.432553), (40.505569, -3.432553), (40.505573, -3.432222), (40.505532, -3.431373),
+        (40.505832, -3.431373), (40.505841, -3.431463), (40.505894, -3.431494), (40.505982, -3.431463),
+        (40.506344, -3.431146), (40.506314, -3.431239), (40.506427, -3.431401), (40.506379, -3.431459),
+        (40.505947, -3.431852), (40.505855, -3.431956), (40.505816, -3.432084)]),
     ("corner C4-C6", "{1451", 18.01, 10, None, 0, [
         (40.498276, -3.439694), (40.498351, -3.439606), (40.498337, -3.439574), (40.498293, -3.439511),
         (40.498246, -3.439463), (40.498193, -3.439420), (40.498136, -3.439383), (40.498076, -3.439356),
@@ -241,7 +246,7 @@ def new_aprons(apt):
             out += [(name, wanted[name][0], -4 - i, c) for c in no_holes(full)]
         under = under.union(g)
     for name, surf, tiling, bearing, rgb, prio, pts in OLD:
-        out.append(("Old " + name, (surf, tiling, along(bearing), rgb), prio, Polygon([to_xy(*p) for p in pts])))
+        out.append((("" if "C7" in name else "Old ") + name, (surf, tiling, along(bearing), rgb), prio, Polygon([to_xy(*p) for p in pts])))
     return out
 
 
@@ -378,7 +383,7 @@ def main():
     group = FIRST_GROUP
     body = []
     for name, (surf, til, head, rgb), prio, g in aprons:
-        name = name if name.startswith("Old") else f"{TAG} {name}"
+        name = name if name.startswith(("Old", "asphalt")) else f"{TAG} {name}"
         body.append(f'\t\t\t<Apron displayName="{name}" parentGroupID="1" groupIndex="{group}" surface="{guid[surf]}" '
                     f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
                     f'tiling="{til:.6f}" heading="{head:.6f}" falloff="0.000000" opacity="255" groundMerging="FALSE" '
