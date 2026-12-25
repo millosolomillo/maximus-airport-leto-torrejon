@@ -105,6 +105,36 @@ def main():
     seen = collections.Counter((min(p.get("start"), p.get("end")), max(p.get("start"), p.get("end")), p.get("type")) for p in paths)
     dups = [k for k, v in seen.items() if v > 1]
     report("WARN" if dups else "OK", f"duplicate paths: {dups}")
+    # a parking must hang off PARKING paths only: a TAXI path through its stand is a stray link
+    en = {i: loc.en(fl(p, "lat"), fl(p, "lon")) for i, p in pts.items()}
+    segs = [(int(p.get("start")), int(p.get("end"))) for p in paths if p.get("type") == "TAXI"]
+
+    def seg_dist(c, a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        l2 = dx * dx + dy * dy
+        t = max(0, min(1, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / l2)) if l2 else 0
+        return ((a[0] + t * dx - c[0]) ** 2 + (a[1] + t * dy - c[1]) ** 2) ** 0.5
+
+    through = [(s, e, f"{p.get('name')}-{p.get('number')}") for p in pks.values() for s, e in segs
+               if seg_dist(loc.en(fl(p, "lat"), fl(p, "lon")), en[s], en[e]) < fl(p, "radius")]
+    report("WARN" if through else "OK", f"taxi paths crossing a parking stand: {through}")
+    # two TAXI paths lying on top of each other = duplicated, unconnected lane
+    overlap = []
+    for i, (a, b) in enumerate(segs):
+        for c, d in segs[i + 1:]:
+            (ax, ay), (bx, by), (cx, cy), (dx, dy) = en[a], en[b], en[c], en[d]
+            if min(ax, bx) > max(cx, dx) or max(ax, bx) < min(cx, dx) or min(ay, by) > max(cy, dy) or max(ay, by) < min(cy, dy):
+                continue
+            l1 = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+            l2 = ((dx - cx) ** 2 + (dy - cy) ** 2) ** 0.5
+            if l1 < 5 or l2 < 5:
+                continue
+            ux, uy = (bx - ax) / l1, (by - ay) / l1
+            o1, o2 = ((cx - ax) * -uy + (cy - ay) * ux), ((dx - ax) * -uy + (dy - ay) * ux)
+            t1, t2 = sorted(((cx - ax) * ux + (cy - ay) * uy, (dx - ax) * ux + (dy - ay) * uy))
+            if abs(o1) < 1 and abs(o2) < 1 and min(t2, l1) - max(t1, 0) > 5:
+                overlap.append(((a, b), (c, d)))
+    report("WARN" if overlap else "OK", f"overlapping taxi paths (duplicated lanes): {len(overlap)} {overlap[:4]}")
     names = {t.get("index"): t.get("name") for t in apt.findall("TaxiName")}
     unnamed = sum(1 for p in paths if p.get("type") == "TAXI" and not names.get(p.get("name"), ""))
     report("INFO", f"TAXI paths without name: {unnamed} / {sum(1 for p in paths if p.get('type') == 'TAXI')}; names: {sorted(set(names.values()) - {''})}")
