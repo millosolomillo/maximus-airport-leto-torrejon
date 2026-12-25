@@ -3286,7 +3286,6 @@
 				<Vertex lat="40.49893207664443" lon="-3.43974499761736"/>
 				<Vertex lat="40.49855362257653" lon="-3.43923202635036"/>
 				<Vertex lat="40.49890693135588" lon="-3.43923690820683"/>
-				<Vertex lat="40.49926024013524" lon="-3.43924179006330"/>
 			</EdgeLights>
 			<EdgeLights displayName="TWY edge 14" parentGroupID="1" groupIndex="3014" snapToVertices="TRUE">
 				<Vertex lat="40.49955995881115" lon="-3.43658894947332"/>

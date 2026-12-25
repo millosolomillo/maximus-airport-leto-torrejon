@@ -110,6 +110,8 @@ def light_lines(apt):
     seen, clean = [], []                                         # lines that meet: keep one light of each close pair
     for r in lines:
         r = [p for p in r if all(p.distance(q) >= 6 for q in seen)]
+        if len(r) > 2 and r[0].distance(r[-1]) < 6:              # closed loop: do not repeat its first light
+            r.pop()
         seen += r
         if len(r) > 1:
             clean.append(r)
