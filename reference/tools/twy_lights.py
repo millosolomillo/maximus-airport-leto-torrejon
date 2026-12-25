@@ -129,6 +129,8 @@ def light_lines(apt):
     for r in lines:
         keep = []
         for p in r:                                              # a base that was seen wins over a computed light
+            if p in real and keep and keep[-1] in real and p.distance(keep[-1]) < 6:
+                continue                                         # the same base seen on two images
             if all(p.distance(q) >= 6 for q in seen) and (p in real or all(p.distance(q) >= 10 for q in keep[-1:])):
                 if p in real and keep and keep[-1] not in real and p.distance(keep[-1]) < 10:
                     keep.pop()

@@ -30,7 +30,7 @@ def along(bearing):
     return math.radians(360 - bearing)
 
 
-GREY = {k: ("{8361", 36.01, along(b), (135, 135, 135)) for k, b in {"C62": 43.3, "C7": 87.5, "C63": 34.5, "C61": 133.3}.items()}
+GREY = {k: ("{8361", 36.01, along(b), (v, v, v)) for k, b, v in (("C62", 43.3, 132), ("C61", 133.3, 135))}
 SLAB = ("{1451", 20.01, 5.532694, None)
 C9 = ("{5F17", 17.010002, along(87.2), (123, 123, 123))
 C9_BEND = ("{5F17", 17.010002, along(133), (123, 123, 123))
@@ -42,10 +42,6 @@ C6 = ("{BAD8", 51.010002, 3.944444, (139, 139, 128))
 SHOULDERS = [
     ("C62 NW", GREY["C62"], (40.50035, -3.43860), (40.50500, -3.43300), [10.6]),
     ("C62 SE", GREY["C62"], (40.50025, -3.43836), (40.50520, -3.43205), [11.7]),
-    ("C7 N", GREY["C7"], (40.50585, -3.43470), (40.50595, -3.43225), [9.2]),
-    ("C7 S", GREY["C7"], (40.50555, -3.43480), (40.50562, -3.43290), [9.2]),
-    ("C63 NW", GREY["C63"], (40.50610, -3.43185), (40.50710, -3.43100), [10.2]),
-    ("C63 SE", GREY["C63"], (40.50605, -3.43130), (40.50690, -3.43062), [11.5]),
     ("C9 N", C9, (40.50078, -3.45030), (40.50112, -3.44320), [8.3, 8.8, 9.8]),
     ("C9 N bend", C9_BEND, (40.50112, -3.44320), (40.50062, -3.44205), [9.8, 6.7, 3.6, 3.6, 3.6, 3.6, 3.6, 1.6, 0.2]),
     ("C9 S", C9, (40.50056, -3.45000), (40.50085, -3.44360), [2.9, 2.2, 1.4]),
@@ -55,14 +51,20 @@ SHOULDERS = [
 ]
 # ENAIRE polygons that the scenery lacks: name, surface, layer type, designators, lat/lon box, extra metres
 OFFICIAL = [
-    ("C7", GREY["C7"], "SHOULDER", ("C7",), (40.4999, -3.4396, 40.5071, -3.4290), 0),
-    ("C63", GREY["C63"], "SHOULDER", ("C63",), (40.4999, -3.4396, 40.5071, -3.4290), 0),
     ("C62", GREY["C62"], "SHOULDER", ("C62",), (40.4999, -3.4396, 40.5071, -3.4290), 0),
     ("C61 E", GREY["C61"], "SHOULDER", ("C6", "C61"), (40.4966, -3.4386, 40.4982, -3.4368), 1.5),
     ("C2 corner", C2, "SHOULDER", ("C2", "C6"), (40.48555, -3.45495, 40.48606, -3.45465), 0),
     ("C5 N", C5, "NORMAL", ("C5",), (40.4995, -3.4418, 40.5007, -3.4360), 0),
     ("C6 S strip", C6, "NORMAL", ("C6",), (40.4785, -3.4635, 40.4827, -3.4580), 0),
     ("C6 S end", SLAB, "SHOULDER", ("C6",), (40.4755, -3.4680, 40.47925, -3.4628), 0),
+]
+
+# shoulder of C6 south that ENAIRE lacks and imagery shows
+FILL = [
+    ("SE at the cross street", SLAB, [(40.479307, -3.462192), (40.479890, -3.461471), (40.479794, -3.461337), (40.479211, -3.462059)]),
+    ("NW at the cross street", SLAB, [(40.479097, -3.462813), (40.479307, -3.462554), (40.479374, -3.462648), (40.479164, -3.462907)]),
+    ("NW at C1", SLAB, [(40.481881, -3.459333), (40.482104, -3.459058), (40.482172, -3.459153), (40.481949, -3.459428)]),
+    ("SE to the apron", SLAB, [(40.481864, -3.459004), (40.482924, -3.457707), (40.482832, -3.457577), (40.481772, -3.458874)]),
 ]
 
 # old pavement read on imagery: name, bearing of the joints, tint, priority, outline. The triangle C4-C5-C61 is an abandoned
@@ -117,11 +119,6 @@ OLD = [
     ("platform yellow 4", "{8361", 36.01, 44, (140, 139, 108), -18, [
         (40.498915, -3.439297), (40.498942, -3.439283), (40.498955, -3.439261), (40.498953, -3.439221),
         (40.498904, -3.439218)]),
-    ("asphalt C7-C63", "{8361", 36.01, 87.5, (132, 132, 132), -2, [        # over the slabs, which end west of the junction
-        (40.505827, -3.432553), (40.505569, -3.432553), (40.505573, -3.432222), (40.505532, -3.431373),
-        (40.505832, -3.431373), (40.505841, -3.431463), (40.505894, -3.431494), (40.505982, -3.431463),
-        (40.506344, -3.431146), (40.506314, -3.431239), (40.506427, -3.431401), (40.506379, -3.431459),
-        (40.505947, -3.431852), (40.505855, -3.431956), (40.505816, -3.432084)]),
     ("corner C4-C6", "{1451", 18.01, 10, None, 0, [
         (40.498276, -3.439694), (40.498351, -3.439606), (40.498337, -3.439574), (40.498293, -3.439511),
         (40.498246, -3.439463), (40.498193, -3.439420), (40.498136, -3.439383), (40.498076, -3.439356),
@@ -131,8 +128,66 @@ OLD = [
         (40.498250, -3.439665)]),
 ]
 
+# C7, C63 and the apron of the north-east hangar, read on imagery fitted to the official ortophoto (every image agrees within
+# 0.3 m, and the runway edge with the scenery's): asphalt up to the grass and slabs on top, which end in steps. The slabs of C7
+# end at the yellow lines. The first two replace the outlines that came from ENAIRE, 0.5 to 1.8 m off and turned 0.8 degrees.
+JUNCTION = {
+    "C7 (ENAIRE)": (("{BAD8", 51.010002, along(88.3), (139, 139, 128)), -3, [
+        (40.505907, -3.434108), (40.505894, -3.434061), (40.505883, -3.434072), (40.505871, -3.434081),
+        (40.505858, -3.434085), (40.505844, -3.434086), (40.505831, -3.434084), (40.505818, -3.434079),
+        (40.505806, -3.434070), (40.505796, -3.434058), (40.505788, -3.434044), (40.505783, -3.434028),
+        (40.505779, -3.433993), (40.505779, -3.433940), (40.505787, -3.433708), (40.505790, -3.433530),
+        (40.505797, -3.433244), (40.505802, -3.432950), (40.505812, -3.432569), (40.505608, -3.432557),
+        (40.505590, -3.433354), (40.505587, -3.433533), (40.505575, -3.434088), (40.505567, -3.434320),
+        (40.505551, -3.434372), (40.505536, -3.434430), (40.505516, -3.434488), (40.505492, -3.434534),
+        (40.505475, -3.434627)]),
+    "C63 (ENAIRE)": (("{BAD8", 51.010002, along(34.5), (139, 139, 128)), -3, [
+        (40.506295, -3.431224), (40.506320, -3.431193), (40.506493, -3.430985), (40.506517, -3.431023),
+        (40.506540, -3.430993), (40.506682, -3.430822), (40.506703, -3.430854), (40.506753, -3.430795),
+        (40.506871, -3.430664), (40.506904, -3.430654), (40.507076, -3.430900), (40.507061, -3.430917),
+        (40.507039, -3.430890), (40.507005, -3.430920), (40.506950, -3.430983), (40.506873, -3.431088),
+        (40.506851, -3.431052), (40.506796, -3.431107), (40.506756, -3.431155), (40.506686, -3.431253),
+        (40.506662, -3.431221), (40.506625, -3.431260), (40.506560, -3.431344), (40.506498, -3.431422),
+        (40.506475, -3.431385), (40.506439, -3.431425), (40.506413, -3.431379), (40.506332, -3.431278)]),
+    "hangar slabs": (("{BAD8", 51.010002, along(88.3), (139, 139, 128)), -3, [
+        (40.505841, -3.431349), (40.505842, -3.431303), (40.505894, -3.431306), (40.505896, -3.431261),
+        (40.505937, -3.431263), (40.505939, -3.431217), (40.505984, -3.431220), (40.505985, -3.431170),
+        (40.506032, -3.431173), (40.506034, -3.431123), (40.506074, -3.431126), (40.506076, -3.431077),
+        (40.506120, -3.431080), (40.506130, -3.430602), (40.506015, -3.430599), (40.505529, -3.430588),
+        (40.505374, -3.430580), (40.505361, -3.431052), (40.505403, -3.431054), (40.505402, -3.431099),
+        (40.505448, -3.431102), (40.505446, -3.431149), (40.505491, -3.431152), (40.505489, -3.431198),
+        (40.505536, -3.431200), (40.505535, -3.431245), (40.505590, -3.431248), (40.505588, -3.431297),
+        (40.505627, -3.431299), (40.505625, -3.431337)]),
+    "asphalt C63": (("{8361", 36.01, along(34.5), (132, 132, 132)), -15, [
+        (40.505935, -3.432076), (40.505958, -3.432030), (40.505923, -3.432109), (40.505949, -3.432054),
+        (40.505979, -3.432007), (40.506013, -3.431968), (40.506198, -3.431801), (40.506383, -3.431632),
+        (40.506569, -3.431465), (40.506756, -3.431301), (40.506943, -3.431135), (40.507131, -3.430974),
+        (40.507219, -3.430892), (40.506954, -3.430480), (40.506937, -3.430499), (40.506822, -3.430593),
+        (40.506709, -3.430690), (40.506561, -3.430824), (40.506412, -3.430957), (40.506263, -3.431089),
+        (40.506113, -3.431221), (40.506130, -3.431212), (40.506056, -3.431278), (40.506000, -3.431323),
+        (40.505945, -3.431358), (40.505919, -3.431369), (40.505840, -3.431378), (40.505823, -3.431998)]),
+    "asphalt C7": (("{8361", 36.01, along(88.3), (132, 132, 132)), -16, [
+        (40.505952, -3.434111), (40.505947, -3.434010), (40.505912, -3.433972), (40.505893, -3.433983),
+        (40.505876, -3.433976), (40.505862, -3.433940), (40.505861, -3.433834), (40.505869, -3.433538),
+        (40.505877, -3.433184), (40.505882, -3.432889), (40.505891, -3.432570), (40.505894, -3.432416),
+        (40.505897, -3.432239), (40.505904, -3.432157), (40.505923, -3.432099), (40.505958, -3.432030),
+        (40.505978, -3.431984), (40.505919, -3.431369), (40.505907, -3.431350), (40.505924, -3.431318),
+        (40.505958, -3.431285), (40.506002, -3.431252), (40.506049, -3.431207), (40.506100, -3.431163),
+        (40.506142, -3.431123), (40.506175, -3.431090), (40.506187, -3.431061), (40.506190, -3.430979),
+        (40.506185, -3.430919), (40.506195, -3.430813), (40.506201, -3.430591), (40.505309, -3.430540),
+        (40.505308, -3.430668), (40.505305, -3.430904), (40.505304, -3.431044), (40.505323, -3.431083),
+        (40.505358, -3.431120), (40.505402, -3.431158), (40.505450, -3.431202), (40.505493, -3.431246),
+        (40.505532, -3.431296), (40.505558, -3.431323), (40.505553, -3.431510), (40.505546, -3.431651),
+        (40.505527, -3.431721), (40.505489, -3.431778), (40.505442, -3.431829), (40.505421, -3.432543),
+        (40.505456, -3.432509), (40.505483, -3.432502), (40.505505, -3.432506), (40.505523, -3.432525),
+        (40.505530, -3.432549), (40.505529, -3.432691), (40.505524, -3.433046), (40.505516, -3.433400),
+        (40.505510, -3.433636), (40.505505, -3.433931), (40.505497, -3.434108), (40.505486, -3.434226),
+        (40.505471, -3.434343), (40.505449, -3.434460), (40.505419, -3.434553), (40.505385, -3.434634),
+        (40.505337, -3.434714), (40.505334, -3.434809)]),
+}
+
 # bearing of the joints in the aprons taken from ENAIRE; C9 and C81 are cut at their bend: (point, bearings each side)
-BEARING = {"C62 (ENAIRE)": 43.3, "C7 (ENAIRE)": 87.5, "C63 (ENAIRE)": 34.5, "C8 (ENAIRE)": 133.4, "C6 (ENAIRE)": 43.3,
+BEARING = {"C62 (ENAIRE)": 43.3, "C8 (ENAIRE)": 133.4, "C6 (ENAIRE)": 43.3,
            "PE7 (ENAIRE)": 43.3, "PE8 (ENAIRE)": 43.3, "APN-S (ENAIRE)": 43.3, "C81-APN (ENAIRE)": 151}
 BENDS = {"C9 (ENAIRE)": ((40.50098, -3.44335), 87.2, 133), "C81 (ENAIRE)": ((40.48848, -3.46362), 105, 60)}
 
@@ -202,14 +257,20 @@ def polygons(g):
     return [q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and not q.is_empty]
 
 
-def new_aprons(apt):
-    old = [Polygon([to_xy(fl(v, "lat"), fl(v, "lon")) for v in a.findall("Vertex")]).buffer(0)
-           for a in apt.iter("Apron") if len(a.findall("Vertex")) > 2]
-    paved = unary_union(old).buffer(.05)
+def runway_area(apt):
     loc = Local(fl(apt, "lat"), fl(apt, "lon"))                  # the scenery's runway: ENAIRE's edge is 2 m off
     shapes = [runway_geometry(r, loc) for r in apt.findall("Runway")]
-    runway = unary_union([Polygon([to_xy(*p) for p in o]).buffer(0)
-                          for g in shapes for o in [g["outline"]] + [q for _, _, q in g["pads"]]]).buffer(-.1)
+    return unary_union([Polygon([to_xy(*p) for p in o]).buffer(0)
+                        for g in shapes for o in [g["outline"]] + [q for _, _, q in g["pads"]]]).buffer(-.1)
+
+
+def new_aprons(apt):
+    old = [Polygon([to_xy(fl(v, "lat"), fl(v, "lon")) for v in a.findall("Vertex")]).buffer(0)
+           for a in apt.iter("Apron") if len(a.findall("Vertex")) > 2 and a.get("displayName") not in JUNCTION]
+    junction = {k: Polygon([to_xy(*p) for p in v[-1]]) for k, v in JUNCTION.items()}
+    old += junction.values()
+    paved = unary_union(old).buffer(.05)
+    runway = runway_area(apt)
     twy = layer("taxiway_elements", lambda p: p["TYPE"] == "NORMAL").buffer(.05)
     rings = [q.exterior for q in polygons(twy)]
     rings += [r for q in polygons(twy) for r in q.interiors]
@@ -224,8 +285,10 @@ def new_aprons(apt):
         g = layer("taxiway_elements", lambda p: p["DESIGNATOR"] in des and p["TYPE"] == kind)
         g = g.intersection(box(*to_xy(la0, lo0), *to_xy(la1, lo1))).buffer(extra)
         want("C6 S" if name == "C6 S end" else name, surf, g)
+    for name, surf, pts in FILL:
+        want("C6 S", surf, Polygon([to_xy(*p) for p in pts]))
     new, done = {}, paved.union(runway).union(Polygon([to_xy(*p) for p in OLD[-1][-1]]))
-    for name, (surf, parts) in sorted(wanted.items(), key=lambda kv: kv[0] in ("C7", "C63", "C62")):
+    for name, (surf, parts) in sorted(wanted.items(), key=lambda kv: kv[0] == "C62"):
         new[name] = unary_union(parts).difference(done)
         done = done.union(new[name])
     # close the narrow gaps left between two pieces of pavement, and round the inner corners
@@ -246,7 +309,10 @@ def new_aprons(apt):
             out += [(name, wanted[name][0], -4 - i, c) for c in no_holes(full)]
         under = under.union(g)
     for name, surf, tiling, bearing, rgb, prio, pts in OLD:
-        out.append((("" if "C7" in name else "Old ") + name, (surf, tiling, along(bearing), rgb), prio, Polygon([to_xy(*p) for p in pts])))
+        out.append(("Old " + name, (surf, tiling, along(bearing), rgb), prio, Polygon([to_xy(*p) for p in pts])))
+    for name, (surf, prio, _) in JUNCTION.items():
+        if "ENAIRE" not in name:
+            out += [(name, surf, prio, q) for q in polygons(junction[name].difference(runway)) if q.area > 5]
     return out
 
 
@@ -312,7 +378,7 @@ def stub_shapes(old):
     return main, max(polygons(arm), key=lambda g: g.area), max(polygons(pad), key=lambda g: g.area)
 
 
-def turn_textures(s, nl):
+def turn_textures(s, nl, runway):
     """Align the joints of the aprons taken from ENAIRE; cut C9 and C81 at their bend so each leg has its own."""
     group = max(int(g) for g in re.findall(r'groupIndex="(\d+)"', s)) + 1000
 
@@ -334,6 +400,10 @@ def turn_textures(s, nl):
             extra = m[0].replace('"STUB (ENAIRE)"', '"STUB plane stand"').replace('priority="-3"', 'priority="-4"')
             extra, group = re.sub(r'groupIndex="\d+"', f'groupIndex="{group}"', extra, count=1), group + 1
             return shape(head(m[0], 89), arm) + shape(head(extra, 43.4), pad)
+        if name in JUNCTION:
+            surf, _, pts = JUNCTION[name]
+            q = max(polygons(Polygon([to_xy(*p) for p in pts]).difference(runway)), key=lambda g: g.area)
+            return shape(re.sub(r'(heading=")[^"]*', lambda h: "%s%.6f" % (h[1], surf[2]), m[0], count=1), q)
         if name in BEARING:
             return head(m[0], BEARING[name])
         if name not in BENDS:
@@ -383,7 +453,7 @@ def main():
     group = FIRST_GROUP
     body = []
     for name, (surf, til, head, rgb), prio, g in aprons:
-        name = name if name.startswith(("Old", "asphalt")) else f"{TAG} {name}"
+        name = name if name.startswith(("Old", *JUNCTION)) else f"{TAG} {name}"
         body.append(f'\t\t\t<Apron displayName="{name}" parentGroupID="1" groupIndex="{group}" surface="{guid[surf]}" '
                     f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
                     f'tiling="{til:.6f}" heading="{head:.6f}" falloff="0.000000" opacity="255" groundMerging="FALSE" '
@@ -393,7 +463,7 @@ def main():
         body += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(c) for c in g.exterior.coords[:-1]]
         body.append("\t\t\t</Apron>")
         group += 1
-    s = turn_textures(s, nl)
+    s = turn_textures(s, nl, runway_area(apt))
     s, k = re.subn(r"\t\t</Aprons>", lambda m: nl.join(body) + nl + m[0], s)
     assert k == 1
 
