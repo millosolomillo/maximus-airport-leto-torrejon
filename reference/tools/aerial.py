@@ -19,15 +19,21 @@ import argparse, hashlib, io, json, math, os, sys, time, urllib.parse, urllib.re
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from letoxml import ROOT
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 WMTS = "https://idem.comunidad.madrid/srvimagenes2/ogc/wmts/visorcartografia2?"
 CACHE = os.path.join(ROOT, "reference", ".cache")
 MAX_SRC_Z = 19
 AREA = os.path.join(ROOT, "reference", "aerial_area.json")
 # shift: metres (east, north) added to the photo to line it up, measured with "align".
-# colour: (scale, offset) for R, G, B. 2009 is tuned to the ground around it in the simulator; 2025 is matched to the
-# tones of 2009 in a ring around the base, where both are sharp.
+# colour: (scale, offset) for R, G, B; 2025 is matched to the tones of 2009 in a ring around the base, where both are
+# sharp. The tone map below is then applied to both.
+# How much darker (R, G, B) Bing is than our photo over the same ground, measured in the simulator just outside each
+# edge of the blurred box; it eases into TONE_CENTRE over TONE_RAMP metres.
+BOX = (40.46367, -3.48267, 40.51380, -3.40576)          # S, W, N, E of the blurred Bing imagery
+TONE_EDGE = {"W": (0.77, 0.76, 0.75), "E": (0.93, 0.86, 0.86), "N": (0.835, 0.845, 0.885), "S": (0.91, 0.86, 0.85)}
+TONE_CENTRE = (0.90, 0.86, 0.87)
+TONE_RAMP = 1000.0
 PHOTOS = {
     "2009": dict(layer="fotosAereasHistoricas_2000-2009_orto-50cm-2009-etrs89", shift=(1.3, 1.3),
                  colour=((0.96, 0), (1.01, 0), (0.90, 0))),
@@ -135,10 +141,33 @@ def soft_mask(poly, feather, lod, x0, y0, W, H, k=16):
     return m.crop((pad, pad, pad + W * 256 // k, pad + H * 256 // k))
 
 
-def build(out, area, old, feather=25.0, lod=18, max_seconds=None, block=8, k=16):
+def tone_map(lod, x0, y0, W, H, n=4):
+    """RGB multiplier (255 = 1.0) over W x H tiles from tile (x0, y0), n samples per tile side."""
+    mpp = m_per_px(40.49, lod)
+    s, w, no, e = BOX
+    (wx, ny), (ex, sy) = px(no, w, lod), px(s, e, lod)
+    data = []
+    for j in range(H * n):
+        y = (y0 + (j + .5) / n) * 256
+        for i in range(W * n):
+            x = (x0 + (i + .5) / n) * 256
+            k = {}
+            for edge, dist in (("W", x - wx), ("E", ex - x), ("N", y - ny), ("S", sy - y)):
+                t = max(0.0, 1 - max(0.0, dist) * mpp / TONE_RAMP)
+                k[edge] = t * t * (3 - 2 * t)
+            tot = sum(k.values())
+            f = 1 / tot if tot > 1 else 1.0
+            data.append(tuple(round(255 * (c + sum(k[q] * f * (TONE_EDGE[q][b] - c) for q in k)))
+                              for b, c in enumerate(TONE_CENTRE)))
+    im = Image.new("RGB", (W * n, H * n))
+    im.putdata(data)
+    return im
+
+
+def build(out, area, old, feather=100.0, lod=18, max_seconds=None, block=8, k=16):
     t0 = time.time()
     os.makedirs(out, exist_ok=True)
-    job = hashlib.sha1(repr((area, old, feather, lod, block, PHOTOS, os.path.abspath(out))).encode()).hexdigest()[:12]
+    job = hashlib.sha1(repr((area, old, feather, lod, block, PHOTOS, BOX, TONE_EDGE, TONE_CENTRE, TONE_RAMP, os.path.abspath(out))).encode()).hexdigest()[:12]
     done_file = os.path.join(CACHE, f"done_{job}.txt")
     done = set(open(done_file).read().split()) if os.path.exists(done_file) else set()
     pts = [px(la, lo, lod) for la, lo in area]
@@ -146,7 +175,8 @@ def build(out, area, old, feather=25.0, lod=18, max_seconds=None, block=8, k=16)
     y0, y1 = int(min(p[1] for p in pts) // 256), int(max(p[1] for p in pts) // 256)
     W, H = x1 - x0 + 1, y1 - y0 + 1
     alpha = soft_mask(area, feather, lod, x0, y0, W, H, k)
-    use09 = soft_mask(old, feather, lod, x0, y0, W, H, k)
+    tone = tone_map(lod, x0, y0, W, H)
+    use09 = soft_mask(old, 25.0, lod, x0, y0, W, H, k)
     total = len(range(0, W, block)) * len(range(0, H, block))
     n = seen = 0
     for bx in range(0, W, block):
@@ -166,6 +196,8 @@ def build(out, area, old, feather=25.0, lod=18, max_seconds=None, block=8, k=16)
                 im = photo_block("2009" if hi else "2025", *org, *size, lod)
                 if hi and lo < 255:
                     im = Image.composite(im, photo_block("2025", *org, *size, lod), m.resize(size, Image.BILINEAR))
+                box = tuple(v * 4 for v in (bx, by, bx + nx, by + ny))
+                im = ImageChops.multiply(im, tone.resize(size, Image.BILINEAR, box))
                 im.putalpha(a.resize(size, Image.BILINEAR))
                 for i in range(nx):
                     for j in range(ny):
@@ -191,7 +223,7 @@ if __name__ == "__main__":
     b.add_argument("--bbox", nargs=4, type=float, metavar=("S", "W", "N", "E"), help="instead of the whole area")
     b.add_argument("--lod", type=int, default=18)
     b.add_argument("--max-seconds", type=float)
-    b.add_argument("--feather", type=float, default=25.0, help="metres over which a photo fades out at its edge")
+    b.add_argument("--feather", type=float, default=100.0, help="metres over which the photo fades into Bing")
     a = ap.parse_args()
     if a.cmd == "align":
         align(a.photo)

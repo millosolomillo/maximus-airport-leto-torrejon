@@ -1,21 +1,37 @@
 {
- "description": "Ground photo area. 'area' = the box of blurred Bing imagery in MSFS (7x6 tiles at level 15), grown ~30 m so the fade-out happens over sharp imagery. 'photo2009' = zone censored in the 2025 orthophoto (air base, golf course, radio station), where the 2009 one is used. [lat, lon]",
+ "description": "Ground photo area. 'area' = the box of blurred Bing imagery in MSFS (7x6 tiles at level 15), plus its SW corner past the RWY 04 extension, grown ~105 m so the fade-out happens over sharp imagery. 'photo2009' = zone censored in the 2025 orthophoto (air base, golf course, radio station), where the 2009 one is used. [lat, lon]",
  "area": [
   [
-   40.463366,
-   -3.482966
+   40.462723,
+   -3.404521
   ],
   [
-   40.463366,
-   -3.405462
+   40.514742,
+   -3.404521
   ],
   [
-   40.514099,
-   -3.405462
+   40.514742,
+   -3.483906
   ],
   [
-   40.514099,
-   -3.482966
+   40.481325,
+   -3.483906
+  ],
+  [
+   40.481325,
+   -3.4894
+  ],
+  [
+   40.458543,
+   -3.4894
+  ],
+  [
+   40.458543,
+   -3.464946
+  ],
+  [
+   40.462723,
+   -3.464946
   ]
  ],
  "photo2009": [
