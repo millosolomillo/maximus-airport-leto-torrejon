@@ -365,6 +365,11 @@ def routes(apt):
     s = centred([(40.49752, -3.43490), (40.49790, -3.43440), (40.49835, -3.43380), (40.49862, -3.43340)], stub)
     s += [to_xy(40.49888, -3.43302), to_xy(40.49926, -3.43257)]
     moved = {"426": west[0], "427": to_xy(40.48846, -3.46607)}
+    # C7: its centreline ran 1 degree askew, up to 5 m from the middle; the old paint on imagery is midway between the lines
+    moved |= {"22": to_xy(40.5056614, -3.4346974),
+              "715": to_xy(40.5057013, -3.4329366),
+              "25": to_xy(40.5057248, -3.4318974),
+              "23": to_xy(40.5057573, -3.4304602)}
     # 634 stopped 5 m short of the lane behind the shelters: bring it onto the lane 800-817
     a, b, p, q = (np.array(node[k]) for k in ("636", "634", "800", "817"))
     u, v = b - a, q - p

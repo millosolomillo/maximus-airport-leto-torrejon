@@ -60,10 +60,10 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="1329" index="19" type="NORMAL" orientation="FORWARD" lat="40.50656999995697" lon="-3.43113000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1417" index="20" type="NORMAL" orientation="FORWARD" lat="40.50881999999768" lon="-3.42888000000000"/>
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="803" index="21" type="NORMAL" orientation="FORWARD" lat="40.47941999999774" lon="-3.46216000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1062" index="22" type="NORMAL" orientation="FORWARD" lat="40.50560338736160" lon="-3.43476995687412"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1063" index="23" type="NORMAL" orientation="FORWARD" lat="40.50574261358358" lon="-3.43045994353301"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1062" index="22" type="NORMAL" orientation="FORWARD" lat="40.50566140000000" lon="-3.43469740000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1063" index="23" type="NORMAL" orientation="FORWARD" lat="40.50575730000000" lon="-3.43046020000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1007" index="24" type="NORMAL" orientation="FORWARD" lat="40.49638999999634" lon="-3.44102000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1288" index="25" type="NORMAL" orientation="FORWARD" lat="40.50570999999771" lon="-3.43189000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1288" index="25" type="NORMAL" orientation="FORWARD" lat="40.50572480000000" lon="-3.43189740000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1297" index="26" type="HOLD_SHORT" orientation="REVERSE" lat="40.50084254918843" lon="-3.44285830468762"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1402" index="27" type="NORMAL" orientation="FORWARD" lat="40.50099914909738" lon="-3.44320545660753"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1404" index="28" type="NORMAL" orientation="FORWARD" lat="40.50074999999771" lon="-3.44985000000000"/>
@@ -712,7 +712,7 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="798" index="712" type="NORMAL" orientation="FORWARD" lat="40.48253934156668" lon="-3.45846493254726"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="800" index="713" type="NORMAL" orientation="FORWARD" lat="40.48257196552007" lon="-3.45828482559692"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1548" index="714" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.49982011717890" lon="-3.43969990261881"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1550" index="715" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.50567128160771" lon="-3.43293591066796"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1550" index="715" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.50570130000000" lon="-3.43293660000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1568" index="717" type="NORMAL" orientation="FORWARD" lat="40.49733892687642" lon="-3.43852477629972"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1570" index="718" type="NORMAL" orientation="FORWARD" lat="40.49738237451751" lon="-3.43837374075612"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1572" index="719" type="NORMAL" orientation="FORWARD" lat="40.49739610291556" lon="-3.43833609451581"/>
