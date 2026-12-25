@@ -1,3 +1,3 @@
 <CGLBuilder>
-	<CGL type="SecondaryAerialImage" input="Tiles" directory="aerial_base"/>
+	<CGL type="SecondaryAerialImage" input="Tiles" directory="aerial_tiles"/>
 </CGLBuilder>

@@ -9,11 +9,13 @@ Official data used to validate the scenery. / Datos oficiales usados para valida
   The PDFs are not stored here; key values are summarised below.
 - **Satellite imagery** for visual checks: Esri World Imagery tiles, only cached locally in `.cache/` (not committed).
   Not redistributable: reference only, never in the package.
-- **Ortofoto 2009** (`spacm_vuelo2009_50cm`, 50 cm) — © Comunidad de Madrid / Sistema Cartográfico Nacional, CC BY 4.0.
-  The only openly licensed imagery found that is sharp over the base (PNOA and regional flights of 2011-2025 are
-  blurred there; SPOT 2018 and Pléiades 2016 have no open licence). Used for the ground photo; credit it in the package.
+- **Ortofoto 2025** (`spacm_vuelo2025_25cm`, 25 cm, true ortho) and **Ortofoto 2009** (`spacm_vuelo2009_50cm`, 50 cm) —
+  © Comunidad de Madrid / Sistema Cartográfico Nacional, CC BY 4.0: credit them in the package. MSFS shows a blurred box
+  of Bing imagery around LETO (7×6 tiles at level 15); the ground photo fills it with 2025, and with 2009 where 2025 is
+  censored (base, golf course, radio station). 2009 is the only open imagery found that is sharp there: PNOA and regional
+  flights of 2011-2025 are blurred, SPOT 2018 and Pléiades 2016 have no open licence.
   It is the second package of the project (`maximus-leto-foto2009`). Its tiles are not in git: generate them once with
-  `python reference/tools/aerial.py build PackageSources/CGL/aerial_base` (needs `pillow`, ~10 min, 0.5 GB) before building.
+  `python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles` (needs `pillow`) before building.
 
 ## Tools / Herramientas
 Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
@@ -22,7 +24,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 |---|---|
 | `tools/fetch_enaire.py` | Re-download the ENAIRE layers for LETO. |
 | `tools/validate.py` | Check `LETO.xml` against ENAIRE/AIP + taxi network sanity checks. |
-| `tools/aerial.py` | Build the MSFS aerial-image tiles from the 2009 orthophoto (`build OUT --bbox S W N E`). |
+| `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
 
 ## AIP summary / Resumen del AIP (AMDT 404/26)
