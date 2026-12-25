@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Write the taxiway edge lights of LETO.xml from the official ENAIRE pavement polygons.
+"""Write the taxiway edge lights of LETO.xml along the edge of the pavement drawn in the scenery itself.
 
 Usage:  python reference/tools/twy_lights.py [--xml PATH] [--write]      (needs shapely)
 
 The AIP only says "TWY lights: edge only"; no source publishes the position of each light. Lights go 1 m outside the
-edge of the taxiway pavement, at most 60 m apart on straights and 20 m on curves, and are left out where the pavement
-opens to the runway, to an apron or to another taxiway. Each line is an <EdgeLights snapToVertices="TRUE">: one light
+pavement of the scenery (its aprons, which include the shoulders, and its drawn taxi paths), at most 60 m apart on
+straights and 20 m on curves. ENAIRE polygons only tell which stretches of that edge belong to a taxiway; lights are
+left out where the pavement opens to the runway, to an apron or to another taxiway. Each line is an <EdgeLights snapToVertices="TRUE">: one light
 per vertex, so the (transparent) taxiway paths keep their widths. --write also switches off the edge lights of the
 taxi paths, which would be doubled.
 """
 import argparse, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from letoxml import XML_PATH, fl, load_enaire, load_xml
+from letoxml import XML_PATH, Local, fl, load_enaire, load_xml, runway_geometry
 from shapely import transform
-from shapely.geometry import LineString, Point, shape
+from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import linemerge, unary_union
 
 LAT0, LON0, KX, KY = 40.49, -3.445, 84640.0, 111040.0
 STRAIGHT, CURVE, OUT = 60.0, 20.0, 1.0
+NEAR = 8.0             # scenery edge taken as taxiway edge up to this far from the official taxiway (m)
 CLEAR = 5.0            # drop lights closer than this to a taxi path centreline: an aircraft crosses the edge there (m)
 FIRST_GROUP = 3001     # groupIndex of the first line
 
@@ -58,14 +60,31 @@ def light_points(line):
     return out
 
 
+def scenery_pavement(apt, points):
+    xy = lambda lat, lon: ((lon - LON0) * KX, (lat - LAT0) * KY)
+    parts = [Polygon([xy(fl(v, "lat"), fl(v, "lon")) for v in a.findall("Vertex")]).buffer(0)
+             for a in apt.iter("Apron") if a.get("drawSurface") != "FALSE" and len(a.findall("Vertex")) > 2]
+    for t in apt.findall("TaxiwayPath"):
+        a, b = points.get(t.get("start")), points.get(t.get("end"))
+        if t.get("type") == "TAXI" and t.get("drawSurface") == "TRUE" and a and b and a != b:
+            parts.append(LineString([a, b]).buffer(fl(t, "width") / 2, cap_style="flat"))
+    loc = Local(fl(apt, "lat"), fl(apt, "lon"))
+    for rwy in apt.findall("Runway"):
+        g = runway_geometry(rwy, loc)
+        parts += [Polygon([xy(*p) for p in o]) for o in [g["outline"]] + [q for _, _, q in g["pads"]]]
+    solid = unary_union(parts).buffer(1.5).buffer(-1.5)          # closes the seams between aprons
+    solid = getattr(solid, "geoms", [solid])
+    return unary_union([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 400]) for q in solid])
+
+
 def light_lines(apt):
-    twy = layer("taxiway_elements", lambda p: p["TYPE"] == "NORMAL")
+    twy = layer("taxiway_elements")                              # taxiways with their shoulders
     apron, rwy = layer("apron_elements"), layer("runway_elements")
-    paved = unary_union([twy, apron.buffer(1), rwy.buffer(1)]).buffer(2).buffer(-2)
-    edge = paved.buffer(OUT).boundary.intersection(twy.buffer(OUT + 1.5)).difference(rwy.buffer(7)).difference(apron.buffer(5))
-    edge = linemerge(edge) if edge.geom_type == "MultiLineString" else edge
     pt = {p.get("index"): ((fl(p, "lon") - LON0) * KX, (fl(p, "lat") - LAT0) * KY) for p in apt.findall("TaxiwayPoint")}
     pk = {p.get("index"): ((fl(p, "lon") - LON0) * KX, (fl(p, "lat") - LAT0) * KY) for p in apt.findall("TaxiwayParking")}
+    edge = scenery_pavement(apt, pt).buffer(OUT).boundary
+    edge = edge.intersection(twy.buffer(NEAR)).difference(rwy.buffer(9)).difference(apron.buffer(5).difference(twy.buffer(3)))
+    edge = linemerge(edge) if edge.geom_type == "MultiLineString" else edge
     paths = []
     for t in apt.findall("TaxiwayPath"):
         a, b = pt.get(t.get("start")), (pk if t.get("type") == "PARKING" else pt).get(t.get("end"))
@@ -88,6 +107,13 @@ def light_lines(apt):
         if len(run) > 1:
             lines.append(run)
     lines.sort(key=lambda r: (r[0].y, r[0].x))
+    seen, clean = [], []                                         # lines that meet: keep one light of each close pair
+    for r in lines:
+        r = [p for p in r if all(p.distance(q) >= 6 for q in seen)]
+        seen += r
+        if len(r) > 1:
+            clean.append(r)
+    lines = clean
     return lines, dropped, paths
 
 

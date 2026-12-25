@@ -24,7 +24,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 |---|---|
 | `tools/fetch_enaire.py` | Re-download the ENAIRE layers for LETO. |
 | `tools/validate.py` | Check `LETO.xml` against ENAIRE/AIP + taxi network sanity checks. |
-| `tools/twy_lights.py` | Write the blue taxiway edge lights of `LETO.xml` along the official pavement edge (`--write`). |
+| `tools/twy_lights.py` | Write the blue taxiway edge lights of `LETO.xml` along the edge of the pavement drawn in the scenery (`--write`). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
 
