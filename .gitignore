@@ -2,3 +2,5 @@
 /Packages
 /PackagesMetadata
 *.xml.user
+# ground photo tiles (0.5 GB): python reference/tools/aerial.py build PackageSources/CGL/aerial_base
+/PackageSources/CGL/aerial_base

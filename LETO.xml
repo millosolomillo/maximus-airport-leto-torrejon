@@ -5,6 +5,7 @@
 	<PublishingGroupTemporaryOutputDirectory>_PublishingGroupInt</PublishingGroupTemporaryOutputDirectory>
 	<Packages>
 		<Package>PackageDefinitions\maximus-airport-leto-torrejon.xml</Package>
+		<Package>PackageDefinitions\maximus-leto-foto2009.xml</Package>
 	</Packages>
 	<PublishingGroups/>
 </Project>

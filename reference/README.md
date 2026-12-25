@@ -12,6 +12,8 @@ Official data used to validate the scenery. / Datos oficiales usados para valida
 - **Ortofoto 2009** (`spacm_vuelo2009_50cm`, 50 cm) — © Comunidad de Madrid / Sistema Cartográfico Nacional, CC BY 4.0.
   The only openly licensed imagery found that is sharp over the base (PNOA and regional flights of 2011-2025 are
   blurred there; SPOT 2018 and Pléiades 2016 have no open licence). Used for the ground photo; credit it in the package.
+  It is the second package of the project (`maximus-leto-foto2009`). Its tiles are not in git: generate them once with
+  `python reference/tools/aerial.py build PackageSources/CGL/aerial_base` (needs `pillow`, ~10 min, 0.5 GB) before building.
 
 ## Tools / Herramientas
 Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
