@@ -5,6 +5,9 @@ shoulders that had no apron, 1 m under the existing pavement so there is no seam
 width other than ENAIRE's, the measured width is used: SHOULDERS gives it in metres from the ENAIRE taxiway edge.
 Run once, then run twy_lights.py: the lights follow the new edge of the pavement.
 
+The simulator turns an apron texture anticlockwise: joints along a street of bearing B need heading = 360 - B (measured
+on a screenshot of C62, C61, C4 and C5). The aprons first taken from ENAIRE had heading = B, so they are corrected here.
+
     python reference/tools/taxiways.py [--xml PATH] [--write]
 """
 import argparse, math, re
@@ -19,24 +22,32 @@ from twy_lights import KX, KY, LAT0, LON0, layer
 TAG = "TWY shoulder"
 FIRST_GROUP = 3101
 OVERLAP = 1.0
+GAP = 3.0
 # surface, tiling, heading, rgb (None = no tint): all of them already used next to each place
-GREY = ("{8361", 36.01, 3.88627, (135, 135, 135))
+
+
+def along(bearing):
+    return math.radians(360 - bearing)
+
+
+GREY = {k: ("{8361", 36.01, along(b), (135, 135, 135)) for k, b in {"C62": 43.3, "C7": 87.5, "C63": 34.5, "C61": 133.3}.items()}
 SLAB = ("{1451", 20.01, 5.532694, None)
-C9 = ("{5F17", 17.010002, 1.696446, (123, 123, 123))
+C9 = ("{5F17", 17.010002, along(87.2), (123, 123, 123))
+C9_BEND = ("{5F17", 17.010002, along(133), (123, 123, 123))
 C2 = ("{5F17", 18.0, 5.515241, (155, 155, 155))
 C4 = ("{8361", 32.01, 5.515241, (132, 132, 132))
 C5 = ("{76E7", 42.0, 1.605703, (116, 116, 116))
 C6 = ("{BAD8", 51.010002, 3.944444, (139, 139, 128))
 # name, surface, from, to (points near the taxiway edge), widths at even steps between both
 SHOULDERS = [
-    ("C62 NW", GREY, (40.50035, -3.43860), (40.50500, -3.43300), [10.6]),
-    ("C62 SE", GREY, (40.50025, -3.43836), (40.50520, -3.43205), [11.7]),
-    ("C7 N", GREY, (40.50585, -3.43470), (40.50595, -3.43225), [9.2]),
-    ("C7 S", GREY, (40.50555, -3.43480), (40.50562, -3.43290), [9.2]),
-    ("C63 NW", GREY, (40.50610, -3.43185), (40.50710, -3.43100), [10.2]),
-    ("C63 SE", GREY, (40.50605, -3.43130), (40.50690, -3.43062), [11.5]),
+    ("C62 NW", GREY["C62"], (40.50035, -3.43860), (40.50500, -3.43300), [10.6]),
+    ("C62 SE", GREY["C62"], (40.50025, -3.43836), (40.50520, -3.43205), [11.7]),
+    ("C7 N", GREY["C7"], (40.50585, -3.43470), (40.50595, -3.43225), [9.2]),
+    ("C7 S", GREY["C7"], (40.50555, -3.43480), (40.50562, -3.43290), [9.2]),
+    ("C63 NW", GREY["C63"], (40.50610, -3.43185), (40.50710, -3.43100), [10.2]),
+    ("C63 SE", GREY["C63"], (40.50605, -3.43130), (40.50690, -3.43062), [11.5]),
     ("C9 N", C9, (40.50078, -3.45030), (40.50112, -3.44320), [8.3, 8.8, 9.8]),
-    ("C9 N bend", C9, (40.50112, -3.44320), (40.50062, -3.44205), [9.8, 3.6, 3.6, 3.6, 3.6]),
+    ("C9 N bend", C9_BEND, (40.50112, -3.44320), (40.50062, -3.44205), [9.8, 3.6, 3.6, 3.6, 3.6]),
     ("C9 S", C9, (40.50056, -3.45000), (40.50085, -3.44360), [2.9, 2.2, 1.4]),
     ("C6 S NW", SLAB, (40.48205, -3.45945), (40.47928, -3.46262), [10.8]),
     ("C6 S SE", SLAB, (40.48200, -3.45895), (40.47975, -3.46160), [9.5]),
@@ -44,8 +55,10 @@ SHOULDERS = [
 ]
 # ENAIRE polygons that the scenery lacks: name, surface, layer type, designators, lat/lon box, extra metres
 OFFICIAL = [
-    ("C62-C7-C63", GREY, "SHOULDER", ("C62", "C7", "C63"), (40.5000, -3.4390, 40.5071, -3.4290), 0),
-    ("C61 E", GREY, "SHOULDER", ("C6", "C61"), (40.4966, -3.4386, 40.4982, -3.4368), 1.5),
+    ("C7", GREY["C7"], "SHOULDER", ("C7",), (40.4999, -3.4396, 40.5071, -3.4290), 0),
+    ("C63", GREY["C63"], "SHOULDER", ("C63",), (40.4999, -3.4396, 40.5071, -3.4290), 0),
+    ("C62", GREY["C62"], "SHOULDER", ("C62",), (40.4999, -3.4396, 40.5071, -3.4290), 0),
+    ("C61 E", GREY["C61"], "SHOULDER", ("C6", "C61"), (40.4966, -3.4386, 40.4982, -3.4368), 1.5),
     ("C2 corner", C2, "SHOULDER", ("C2", "C6"), (40.48555, -3.45495, 40.48606, -3.45465), 0),
     ("C5 N", C5, "NORMAL", ("C5",), (40.4995, -3.4418, 40.5007, -3.4360), 0),
     ("C6 S strip", C6, "NORMAL", ("C6",), (40.4785, -3.4635, 40.4827, -3.4580), 0),
@@ -56,6 +69,11 @@ OFFICIAL = [
 TRACED = [("C4 corner", C4, [(40.498234, -3.439649), (40.498185, -3.439609), (40.498133, -3.439584),
                                (40.498071, -3.439581), (40.498009, -3.439602), (40.497960, -3.439625),
                                (40.497952, -3.439440), (40.498143, -3.439520), (40.498228, -3.439633)])]
+
+# bearing of the joints in the aprons taken from ENAIRE; C9 and C81 are cut at their bend: (point, bearings each side)
+BEARING = {"C62 (ENAIRE)": 43.3, "C7 (ENAIRE)": 87.5, "C63 (ENAIRE)": 34.5, "C8 (ENAIRE)": 133.4, "C6 (ENAIRE)": 43.3,
+           "PE7 (ENAIRE)": 43.3, "PE8 (ENAIRE)": 43.3, "APN-S (ENAIRE)": 43.3, "STUB (ENAIRE)": 43.4, "C81-APN (ENAIRE)": 151}
+BENDS = {"C9 (ENAIRE)": ((40.50098, -3.44335), 87.2, 133), "C81 (ENAIRE)": ((40.48848, -3.46362), 105, 60)}
 
 
 def to_xy(lat, lon):
@@ -103,30 +121,39 @@ def new_aprons(apt):
     rings = [q.exterior for q in polygons(twy)]
     rings += [r for q in polygons(twy) for r in q.interiors]
     wanted = {}
+
+    def want(key, surf, g):
+        wanted.setdefault(key, [surf, []])[1].append(g)
+
     for name, surf, a, b, w in SHOULDERS:
-        key = name.split(" ")[0] if surf is not GREY else "C62-C7-C63"
-        wanted.setdefault((key + (" S" if surf is SLAB else ""), surf), []).append(strip(rings, a, b, w))
+        want("C6 S" if surf is SLAB else "C9 bend" if surf is C9_BEND else name.split(" ")[0], surf, strip(rings, a, b, w))
     for name, surf, kind, des, (la0, lo0, la1, lo1), extra in OFFICIAL:
         g = layer("taxiway_elements", lambda p: p["DESIGNATOR"] in des and p["TYPE"] == kind)
         g = g.intersection(box(*to_xy(la0, lo0), *to_xy(la1, lo1))).buffer(extra)
-        key = "C6 S" if name == "C6 S end" else name
-        wanted.setdefault((key, surf), []).append(g)
+        want("C6 S" if name == "C6 S end" else name, surf, g)
     for name, surf, pts in TRACED:
-        wanted.setdefault((name, surf), []).append(Polygon([to_xy(*p) for p in pts]).buffer(0))
-    out, done = [], paved
-    for (name, surf), parts in wanted.items():
-        g = unary_union(parts)
-        if surf is GREY:
-            g = g.buffer(2.5).buffer(-2.5)                       # round the inner corners between strips
-        g = g.difference(done).difference(runway).buffer(-.4, join_style=2).buffer(.4, join_style=2)
-        done = done.union(g)
+        want(name, surf, Polygon([to_xy(*p) for p in pts]).buffer(0))
+    new, done = {}, paved.union(runway)
+    for name, (surf, parts) in sorted(wanted.items(), key=lambda kv: kv[0] in ("C7", "C63", "C62")):
+        new[name] = unary_union(parts).difference(done)
+        done = done.union(new[name])
+    # close the narrow gaps left between two pieces of pavement, and round the inner corners
+    for q in polygons(done.buffer(GAP).buffer(-GAP).difference(done.buffer(.02))):
+        near = max(new, key=lambda k: new[k].intersection(q.buffer(.3)).area)
+        if new[near].intersection(q.buffer(.3)).area > .2:
+            new[near] = unary_union([new[near], q.buffer(.05)])
+    out, under = [], paved
+    for i, (name, g) in enumerate(new.items()):
+        g = g.difference(under).buffer(-.3, join_style=2).buffer(.3, join_style=2)
         for q in polygons(g):
-            if q.area < 40:
+            if q.area < 12:
                 continue
-            full = q.buffer(OVERLAP, join_style=2, mitre_limit=2).intersection(q.union(paved)).buffer(0)  # tuck it under
-            full = max(polygons(full), key=lambda x: x.area).simplify(.08)
-            full = Polygon(full.exterior, [r for r in full.interiors if Polygon(r).area > 1])
-            out += [(name, surf, c) for c in no_holes(full)]
+            full = q.buffer(OVERLAP, join_style=2, mitre_limit=2).intersection(q.union(under)).buffer(0)  # tuck it under
+            full = max(polygons(full), key=lambda x: x.area)
+            full = Polygon(full.exterior, [h for h in full.interiors if Polygon(h).area > 1])
+            full = max(polygons(full.buffer(.1).buffer(-.2).buffer(.1).simplify(.05).buffer(0)), key=lambda x: x.area)
+            out += [(name, wanted[name][0], -4 - i, c) for c in no_holes(full)]
+        under = under.union(g)
     return out
 
 
@@ -181,6 +208,45 @@ def routes(apt):
     return dict(west=west[1:], south=south, stub=s, join=join, moved=moved)
 
 
+
+def turn_textures(s, nl):
+    """Align the joints of the aprons taken from ENAIRE; cut C9 and C81 at their bend so each leg has its own."""
+    group = max(int(g) for g in re.findall(r'groupIndex="(\d+)"', s)) + 1000
+
+    def head(block, bearing):
+        return re.sub(r'(<Apron [^>]*heading=")[^"]*', lambda m: "%s%.6f" % (m[1], along(bearing)), block, count=1)
+
+    def fix(m):
+        nonlocal group
+        name = m[1]
+        if name in BEARING:
+            return head(m[0], BEARING[name])
+        if name not in BENDS:
+            return m[0]
+        at, west, east = BENDS[name]
+        g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', m[0])]).buffer(0)
+        x, y = to_xy(*at)
+        a = math.radians((west + east) / 2)                      # the cut runs across the mean direction
+        d, n = np.array([math.sin(a), math.cos(a)]), np.array([math.cos(a), -math.sin(a)])
+        c, far = np.array([x, y]), 3000
+        half = Polygon([c - n * far - d * .3, c + n * far - d * .3, c + n * far + d * far, c - n * far + d * far])
+        sides = [(east, g.intersection(half)), (west, g.difference(half.buffer(-.6)))]
+        lead, tail = re.match(r"(.*?)(?:\t*<Vertex [^>]*/>\r?\n)+(.*)", m[0], re.S).groups()
+        out = []
+        for i, (bearing, q) in enumerate(sides):
+            for q in polygons(q):
+                if q.area < 5:
+                    continue
+                b = head(lead, bearing)
+                if out:
+                    b, group = re.sub(r'groupIndex="\d+"', f'groupIndex="{group}"', b, count=1), group + 1
+                out.append(b + "".join('\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(v) + nl
+                                       for v in q.exterior.coords[:-1]) + tail)
+        return "".join(out)
+
+    return re.sub(r'\t\t\t<Apron displayName="([^"]*\(ENAIRE\))".*?</Apron>\r?\n', fix, s, flags=re.S)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--xml", default=XML_PATH)
@@ -191,7 +257,7 @@ def main():
         raise SystemExit("already applied")
     guid = {e.get("surface")[:5]: e.get("surface") for e in apt.iter("Apron")}
     aprons, r = new_aprons(apt), routes(apt)
-    for name, _, g in aprons:
+    for name, _, _, g in aprons:
         print(f"{name:12} {g.area:7.0f} m2 {len(g.exterior.coords):4} vertices")
     drawn = sum(t.get("drawSurface") == "TRUE" for t in apt.findall("TaxiwayPath"))
     print(f"{len(aprons)} aprons, {sum(g.area for *_, g in aprons):.0f} m2; {drawn} drawn paths")
@@ -203,9 +269,9 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     group = FIRST_GROUP
     body = []
-    for i, (name, (surf, til, head, rgb), g) in enumerate(aprons):
+    for name, (surf, til, head, rgb), prio, g in aprons:
         body.append(f'\t\t\t<Apron displayName="{TAG} {name}" parentGroupID="1" groupIndex="{group}" surface="{guid[surf]}" '
-                    f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" '
+                    f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
                     f'tiling="{til:.6f}" heading="{head:.6f}" falloff="0.000000" opacity="255" groundMerging="FALSE" '
                     f'excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">')
         if rgb:
@@ -213,6 +279,7 @@ def main():
         body += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(c) for c in g.exterior.coords[:-1]]
         body.append("\t\t\t</Apron>")
         group += 1
+    s = turn_textures(s, nl)
     s, k = re.subn(r"\t\t</Aprons>", lambda m: nl.join(body) + nl + m[0], s)
     assert k == 1
 
