@@ -977,27 +977,27 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="2130" index="993" type="NORMAL" orientation="FORWARD" lat="40.49467859920440" lon="-3.43879402717379"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="2131" index="994" type="NORMAL" orientation="FORWARD" lat="40.49467993280496" lon="-3.43869394803025"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="2142" index="995" type="NORMAL" orientation="FORWARD" lat="40.49511357778663" lon="-3.43814540489044"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3131" index="996" type="NORMAL" orientation="FORWARD" lat="40.48850100000000" lon="-3.46374800000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3133" index="997" type="NORMAL" orientation="FORWARD" lat="40.48856400000000" lon="-3.46403700000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3135" index="998" type="NORMAL" orientation="FORWARD" lat="40.48865500000000" lon="-3.46447100000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3137" index="999" type="NORMAL" orientation="FORWARD" lat="40.48874300000000" lon="-3.46490500000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3139" index="1000" type="NORMAL" orientation="FORWARD" lat="40.48881200000000" lon="-3.46523100000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3141" index="1001" type="NORMAL" orientation="FORWARD" lat="40.48884500000000" lon="-3.46548400000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3143" index="1002" type="NORMAL" orientation="FORWARD" lat="40.48883200000000" lon="-3.46566500000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3145" index="1003" type="NORMAL" orientation="FORWARD" lat="40.48877100000000" lon="-3.46579100000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3147" index="1004" type="NORMAL" orientation="FORWARD" lat="40.48868800000000" lon="-3.46585300000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3150" index="1005" type="NORMAL" orientation="FORWARD" lat="40.47883314048416" lon="-3.46294803223854"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3152" index="1006" type="NORMAL" orientation="FORWARD" lat="40.47804773651603" lon="-3.46391971117578"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3154" index="1007" type="NORMAL" orientation="FORWARD" lat="40.47746306299241" lon="-3.46464303264786"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3156" index="1008" type="NORMAL" orientation="FORWARD" lat="40.49630000000000" lon="-3.43652000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3158" index="1009" type="NORMAL" orientation="FORWARD" lat="40.49648000000000" lon="-3.43622000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3160" index="1010" type="NORMAL" orientation="FORWARD" lat="40.49680000000000" lon="-3.43577000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3162" index="1011" type="NORMAL" orientation="FORWARD" lat="40.49746764089685" lon="-3.43483151217283"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3164" index="1012" type="NORMAL" orientation="FORWARD" lat="40.49785900568125" lon="-3.43434676261956"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3166" index="1013" type="NORMAL" orientation="FORWARD" lat="40.49832522418117" lon="-3.43376929789801"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3168" index="1014" type="NORMAL" orientation="FORWARD" lat="40.49862174312463" lon="-3.43340202506892"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3170" index="1015" type="NORMAL" orientation="FORWARD" lat="40.49888000000000" lon="-3.43302000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="3172" index="1016" type="NORMAL" orientation="FORWARD" lat="40.49926000000000" lon="-3.43257000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3132" index="996" type="NORMAL" orientation="FORWARD" lat="40.48850100000000" lon="-3.46374800000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3134" index="997" type="NORMAL" orientation="FORWARD" lat="40.48856400000000" lon="-3.46403700000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3136" index="998" type="NORMAL" orientation="FORWARD" lat="40.48865500000000" lon="-3.46447100000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3138" index="999" type="NORMAL" orientation="FORWARD" lat="40.48874300000000" lon="-3.46490500000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3140" index="1000" type="NORMAL" orientation="FORWARD" lat="40.48881200000000" lon="-3.46523100000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3142" index="1001" type="NORMAL" orientation="FORWARD" lat="40.48884500000000" lon="-3.46548400000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3144" index="1002" type="NORMAL" orientation="FORWARD" lat="40.48883200000000" lon="-3.46566500000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3146" index="1003" type="NORMAL" orientation="FORWARD" lat="40.48877100000000" lon="-3.46579100000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3148" index="1004" type="NORMAL" orientation="FORWARD" lat="40.48868800000000" lon="-3.46585300000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3151" index="1005" type="NORMAL" orientation="FORWARD" lat="40.47883314048416" lon="-3.46294803223854"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3153" index="1006" type="NORMAL" orientation="FORWARD" lat="40.47804773651603" lon="-3.46391971117578"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3155" index="1007" type="NORMAL" orientation="FORWARD" lat="40.47746306299241" lon="-3.46464303264786"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3157" index="1008" type="NORMAL" orientation="FORWARD" lat="40.49630000000000" lon="-3.43652000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3159" index="1009" type="NORMAL" orientation="FORWARD" lat="40.49648000000000" lon="-3.43622000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3161" index="1010" type="NORMAL" orientation="FORWARD" lat="40.49680000000000" lon="-3.43577000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3163" index="1011" type="NORMAL" orientation="FORWARD" lat="40.49746764089685" lon="-3.43483151217283"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3165" index="1012" type="NORMAL" orientation="FORWARD" lat="40.49785900568125" lon="-3.43434676261956"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3167" index="1013" type="NORMAL" orientation="FORWARD" lat="40.49832522418117" lon="-3.43376929789801"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3169" index="1014" type="NORMAL" orientation="FORWARD" lat="40.49862174312463" lon="-3.43340202506892"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3171" index="1015" type="NORMAL" orientation="FORWARD" lat="40.49888000000000" lon="-3.43302000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="3173" index="1016" type="NORMAL" orientation="FORWARD" lat="40.49926000000000" lon="-3.43257000000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1198" index="55" type="RAMP_MIL_CARGO" lat="40.48008999302319" lon="-3.45681996377672" heading="223.000000" radius="15.000000" name="PARKING" number="0" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1203" index="56" type="RAMP_MIL_CARGO" lat="40.48031999999775" lon="-3.45716000000000" heading="223.000000" radius="15.000000" name="PARKING" number="1" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1238" index="57" type="RAMP_MIL_CARGO" lat="40.48054999999911" lon="-3.45748000000000" heading="223.000000" radius="15.000000" name="PARKING" number="3" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
@@ -2015,7 +2015,7 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="1848" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="758" end="783" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1849" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="783" end="800" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1850" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="800" end="634" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3174" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="634" end="817" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3175" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="634" end="817" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1851" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="817" end="834" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1852" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="834" end="851" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1853" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="851" end="854" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
@@ -2170,28 +2170,28 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="2141" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="993" end="994" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="2143" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="994" end="995" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="2144" type="TAXI" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" centerLine="TRUE" start="995" end="595" width="30.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3132" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="426" end="996" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3134" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="996" end="997" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3136" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="997" end="998" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3138" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="998" end="999" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3140" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="999" end="1000" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3142" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1000" end="1001" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3144" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1001" end="1002" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3146" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1002" end="1003" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3148" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1003" end="1004" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3149" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1004" end="427" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3151" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="21" end="1005" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3153" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1005" end="1006" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3155" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1006" end="1007" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3157" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="855" end="1008" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3159" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1008" end="1009" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3161" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1009" end="1010" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3163" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1010" end="1011" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3165" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1011" end="1012" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3167" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1012" end="1013" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3169" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1013" end="1014" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3171" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1014" end="1015" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="3173" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1015" end="1016" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3133" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="426" end="996" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3135" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="996" end="997" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3137" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="997" end="998" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3139" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="998" end="999" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3141" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="999" end="1000" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3143" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1000" end="1001" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3145" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1001" end="1002" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3147" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1002" end="1003" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3149" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1003" end="1004" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3150" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1004" end="427" width="18.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3152" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="21" end="1005" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3154" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1005" end="1006" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3156" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1006" end="1007" width="24.000000" weightLimit="0" name="6" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3158" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="855" end="1008" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3160" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1008" end="1009" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3162" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1009" end="1010" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3164" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1010" end="1011" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3166" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1011" end="1012" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3168" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1012" end="1013" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3170" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1013" end="1014" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3172" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1014" end="1015" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="3174" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1015" end="1016" width="20.000000" weightLimit="0" name="0" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<Runway displayName="04-22" parentGroupID="1" groupIndex="1024" lat="40.49674601491930" lon="-3.44587428999611" alt="617.45877573918551" heading="43.38000106811523" length="3658.00000000000000" width="60.00000000000000" patternAltitude="304.79998779296875" surface="{2E0DE83F-B79A-4435-905C-DCBBEAC55C59}" transparent="FALSE" number="04" designator="NONE" primaryLanding="TRUE" primaryTakeoff="TRUE" primaryPattern="RIGHT" secondaryLanding="TRUE" secondaryTakeoff="TRUE" secondaryPattern="LEFT" primaryMarkingBias="0.00000000000000" secondaryMarkingBias="0.00000000000000" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeBuildingAround="TRUE">
 			<RunwayDeformation alt="599.510010" ratio="0.000000"/>
 			<RunwayDeformation alt="602.340027" ratio="0.247676"/>
@@ -4048,7 +4048,18 @@
 				<Vertex lat="40.50562500000000" lon="-3.43133700000000"/>
 				<Vertex lat="40.50584100000000" lon="-3.43134900000000"/>
 			</Apron>
-			<Apron displayName="asphalt C63" parentGroupID="1" groupIndex="3129" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-15" tiling="36.010000" heading="5.681047" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="slabs behind the hangar" parentGroupID="1" groupIndex="3129" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="51.010002" heading="4.742060" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="139" green="139" blue="128" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50599600000000" lon="-3.43010400000000"/>
+				<Vertex lat="40.50582500000000" lon="-3.43009400000000"/>
+				<Vertex lat="40.50582300000000" lon="-3.43014800000000"/>
+				<Vertex lat="40.50572400000000" lon="-3.43014200000000"/>
+				<Vertex lat="40.50572600000000" lon="-3.43008900000000"/>
+				<Vertex lat="40.50554600000000" lon="-3.43007800000000"/>
+				<Vertex lat="40.50554000000000" lon="-3.43023800000000"/>
+				<Vertex lat="40.50599000000000" lon="-3.43026400000000"/>
+			</Apron>
+			<Apron displayName="asphalt C63" parentGroupID="1" groupIndex="3130" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-15" tiling="36.010000" heading="5.681047" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
 				<Vertex lat="40.50595800000000" lon="-3.43203000000000"/>
 				<Vertex lat="40.50592300000000" lon="-3.43210900000000"/>
@@ -4079,7 +4090,7 @@
 				<Vertex lat="40.50582300000000" lon="-3.43199800000000"/>
 				<Vertex lat="40.50593500000000" lon="-3.43207600000000"/>
 			</Apron>
-			<Apron displayName="asphalt C7" parentGroupID="1" groupIndex="3130" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-16" tiling="36.010000" heading="4.742060" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="asphalt C7" parentGroupID="1" groupIndex="3131" surface="{83612162-C9A1-4E1E-A783-1A725E9A2B3F}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-16" tiling="36.010000" heading="4.742060" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
 				<Vertex lat="40.50591200000000" lon="-3.43397200000000"/>
 				<Vertex lat="40.50589300000000" lon="-3.43398300000000"/>
@@ -4110,6 +4121,21 @@
 				<Vertex lat="40.50618500000000" lon="-3.43091900000000"/>
 				<Vertex lat="40.50619500000000" lon="-3.43081300000000"/>
 				<Vertex lat="40.50620100000000" lon="-3.43059100000000"/>
+				<Vertex lat="40.50620900000000" lon="-3.43028800000000"/>
+				<Vertex lat="40.50619300000000" lon="-3.43026300000000"/>
+				<Vertex lat="40.50619000000000" lon="-3.43022900000000"/>
+				<Vertex lat="40.50610000000000" lon="-3.43021900000000"/>
+				<Vertex lat="40.50599200000000" lon="-3.43022200000000"/>
+				<Vertex lat="40.50599600000000" lon="-3.43010400000000"/>
+				<Vertex lat="40.50582500000000" lon="-3.43009400000000"/>
+				<Vertex lat="40.50582300000000" lon="-3.43014800000000"/>
+				<Vertex lat="40.50572400000000" lon="-3.43014200000000"/>
+				<Vertex lat="40.50572600000000" lon="-3.43008900000000"/>
+				<Vertex lat="40.50554600000000" lon="-3.43007800000000"/>
+				<Vertex lat="40.50553700000000" lon="-3.43020600000000"/>
+				<Vertex lat="40.50536100000000" lon="-3.43019800000000"/>
+				<Vertex lat="40.50532500000000" lon="-3.43021400000000"/>
+				<Vertex lat="40.50531500000000" lon="-3.43030200000000"/>
 				<Vertex lat="40.50530900000000" lon="-3.43054000000000"/>
 				<Vertex lat="40.50530800000000" lon="-3.43066800000000"/>
 				<Vertex lat="40.50530500000000" lon="-3.43090400000000"/>
@@ -5239,11 +5265,11 @@
 				<Vertex lat="40.50055721554006" lon="-3.44179459085786"/>
 			</EdgeLights>
 			<EdgeLights displayName="TWY edge 14" parentGroupID="1" groupIndex="3014" snapToVertices="TRUE">
-				<Vertex lat="40.50530315686924" lon="-3.43053104972039"/>
-				<Vertex lat="40.50529580787562" lon="-3.43104885681484"/>
-				<Vertex lat="40.50549496024272" lon="-3.43126503266157"/>
-				<Vertex lat="40.50554069618028" lon="-3.43157604793002"/>
-				<Vertex lat="40.50540617670251" lon="-3.43184656467481"/>
+				<Vertex lat="40.50530192800019" lon="-3.43046309870959"/>
+				<Vertex lat="40.50529524997339" lon="-3.43104670481299"/>
+				<Vertex lat="40.50549403223727" lon="-3.43126384291099"/>
+				<Vertex lat="40.50554076194661" lon="-3.43157472320826"/>
+				<Vertex lat="40.50540652042003" lon="-3.43184625459623"/>
 				<Vertex lat="40.50519957258508" lon="-3.43204990547874"/>
 				<Vertex lat="40.50481370277875" lon="-3.43252777632135"/>
 				<Vertex lat="40.50442783297241" lon="-3.43300564716395"/>
@@ -5296,13 +5322,13 @@
 				<Vertex lat="40.50766391387887" lon="-3.42956795659970"/>
 				<Vertex lat="40.50729899080235" lon="-3.43001952807793"/>
 				<Vertex lat="40.50693406772585" lon="-3.43047109955616"/>
-				<Vertex lat="40.50682286315352" lon="-3.43057837412297"/>
-				<Vertex lat="40.50670404624118" lon="-3.43068013426088"/>
-				<Vertex lat="40.50635054264147" lon="-3.43099718918916"/>
-				<Vertex lat="40.50599604873776" lon="-3.43131232019098"/>
-				<Vertex lat="40.50606796814827" lon="-3.43120477590644"/>
-				<Vertex lat="40.50619524871900" lon="-3.43093327155398"/>
-				<Vertex lat="40.50620663560259" lon="-3.43058182054526"/>
+				<Vertex lat="40.50682279247339" lon="-3.43057843189629"/>
+				<Vertex lat="40.50670390792663" lon="-3.43068025621440"/>
+				<Vertex lat="40.50637729328421" lon="-3.43097349063317"/>
+				<Vertex lat="40.50605129054343" lon="-3.43126791383211"/>
+				<Vertex lat="40.50617825272474" lon="-3.43110160298037"/>
+				<Vertex lat="40.50620430042529" lon="-3.43080230691274"/>
+				<Vertex lat="40.50621252628841" lon="-3.43049573956650"/>
 			</EdgeLights>
 		</ApronEdgeLights>
 		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="FALSE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
