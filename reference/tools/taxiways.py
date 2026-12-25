@@ -370,6 +370,14 @@ def routes(apt):
               "715": to_xy(40.5057013, -3.4329366),
               "25": to_xy(40.5057248, -3.4318974),
               "23": to_xy(40.5057573, -3.4304602)}
+    # holding bay 22: the centreline ran on top of the edge line; on imagery it turns 3.5 m inside it
+    moved |= {"415": to_xy(40.5096105, -3.4286240),
+              "408": to_xy(40.5096060, -3.4285678),
+              "405": to_xy(40.5095808, -3.4285243),
+              "368": to_xy(40.5093580, -3.4282169),
+              "423": to_xy(40.5093114, -3.4281625),
+              "369": to_xy(40.5092798, -3.4281530),
+              "403": to_xy(40.5092439, -3.4281634)}
     # 634 stopped 5 m short of the lane behind the shelters: bring it onto the lane 800-817
     a, b, p, q = (np.array(node[k]) for k in ("636", "634", "800", "817"))
     u, v = b - a, q - p
@@ -380,6 +388,13 @@ def routes(apt):
 
 
 
+# holding bay 22, far end: corner and south-east edge of the slabs, end of the stop bar and of the hold line
+BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
+             (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
+BAY_BAR = [(40.5095955, -3.4284914), (40.5096104, -3.4285120)]
+BAY_HOLD = (40.5096030, -3.4285017)
+
+
 def stub_shapes(old):
     """Strip with the round stand, arm and plane stand; the later ones reach a little under the earlier ones."""
     main = Polygon(old[:9] + [to_xy(*p) for p in STUB_MAIN] + old[-2:]).buffer(0)
@@ -388,6 +403,28 @@ def stub_shapes(old):
     pad = pad.union(pad.buffer(OVERLAP).intersection(arm))
     arm = arm.union(arm.buffer(OVERLAP).intersection(main))
     return main, max(polygons(arm), key=lambda g: g.area), max(polygons(pad), key=lambda g: g.area)
+
+
+def holding_bay_22(s, nl):
+    """The user's slabs, stop bar and hold line ran up to 3.5 m past the edge line at the far end: end them where imagery does."""
+    def edit(tag, group, change):
+        nonlocal s
+        pat = rf'(\t*<{tag} [^>]*groupIndex="{group}"[^>]*>.*?)((?:\t*<Vertex [^>]*/>\r?\n)+)'
+        m = re.search(pat, s, re.S)
+        assert m and m[1].count(f"<{tag} ") == 1, group
+        lines = m[2].splitlines(keepends=True)
+        tab = re.match(r"\t*", lines[0])[0]
+        out = change(lines, lambda p: tab + '<Vertex lat="%.14f" lon="%.14f"/>' % p + nl)
+        s = s[:m.start(2)] + "".join(out) + s[m.end(2):]
+
+    def slabs(v, line):
+        assert len(v) == 28
+        return [line(p) for p in BAY_SLABS[:-1]] + v[1:-1] + [line(BAY_SLABS[-1])]
+
+    edit("Apron", 356, slabs)
+    edit("Apron", 333, lambda v, line: [v[0], line(BAY_BAR[0]), line(BAY_BAR[1]), v[3]])
+    edit("PaintedLine", 358, lambda v, line: [v[0], line(BAY_HOLD)])
+    return s
 
 
 def turn_textures(s, nl, runway):
@@ -476,6 +513,7 @@ def main():
         body.append("\t\t\t</Apron>")
         group += 1
     s = turn_textures(s, nl, runway_area(apt))
+    s = holding_bay_22(s, nl)
     s, k = re.subn(r"\t\t</Aprons>", lambda m: nl.join(body) + nl + m[0], s)
     assert k == 1
 
