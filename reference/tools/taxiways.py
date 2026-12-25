@@ -72,8 +72,37 @@ TRACED = [("C4 corner", C4, [(40.498234, -3.439649), (40.498185, -3.439609), (40
 
 # bearing of the joints in the aprons taken from ENAIRE; C9 and C81 are cut at their bend: (point, bearings each side)
 BEARING = {"C62 (ENAIRE)": 43.3, "C7 (ENAIRE)": 87.5, "C63 (ENAIRE)": 34.5, "C8 (ENAIRE)": 133.4, "C6 (ENAIRE)": 43.3,
-           "PE7 (ENAIRE)": 43.3, "PE8 (ENAIRE)": 43.3, "APN-S (ENAIRE)": 43.3, "STUB (ENAIRE)": 43.4, "C81-APN (ENAIRE)": 151}
+           "PE7 (ENAIRE)": 43.3, "PE8 (ENAIRE)": 43.3, "APN-S (ENAIRE)": 43.3, "C81-APN (ENAIRE)": 151}
 BENDS = {"C9 (ENAIRE)": ((40.50098, -3.44335), 87.2, 133), "C81 (ENAIRE)": ((40.48848, -3.46362), 105, 60)}
+
+# north-east stub, traced on imagery: ENAIRE's outline had a step at the neck of the round stand and a wrong plane stand.
+# The end next to the apron keeps the first 9 and the last 2 vertices of the old outline.
+STUB_MAIN = [(40.498401, -3.433841), (40.498506, -3.433708), (40.498600, -3.433597), (40.498675, -3.433511),
+             (40.498746, -3.433412), (40.498819, -3.433313), (40.498890, -3.433215), (40.498937, -3.433166),
+             (40.499003, -3.433104), (40.499059, -3.433072), (40.499115, -3.433062), (40.499190, -3.433062),
+             (40.499265, -3.433062), (40.499340, -3.433055), (40.499406, -3.433030), (40.499475, -3.432986),
+             (40.499532, -3.432931), (40.499580, -3.432857), (40.499618, -3.432759), (40.499640, -3.432660),
+             (40.499646, -3.432561), (40.499638, -3.432463), (40.499614, -3.432364), (40.499577, -3.432285),
+             (40.499528, -3.432216), (40.499472, -3.432155), (40.499406, -3.432105), (40.499340, -3.432076),
+             (40.499275, -3.432068), (40.499200, -3.432073), (40.499125, -3.432098), (40.499059, -3.432137),
+             (40.499007, -3.432192), (40.498960, -3.432261), (40.498924, -3.432327), (40.498900, -3.432413),
+             (40.498888, -3.432512), (40.498885, -3.432611), (40.498883, -3.432709), (40.498868, -3.432783),
+             (40.498843, -3.432857), (40.498812, -3.432919), (40.498772, -3.432981), (40.498725, -3.433037),
+             (40.498690, -3.433084), (40.498446, -3.433412), (40.498407, -3.433461), (40.498350, -3.433518),
+             (40.498230, -3.433671), (40.498140, -3.433794), (40.498056, -3.433905)]
+STUB_ARM = [(40.498690, -3.433084), (40.498688, -3.432759), (40.498692, -3.432561), (40.498697, -3.432438),
+            (40.498714, -3.432339), (40.498740, -3.432280), (40.498647, -3.432192), (40.498587, -3.432123),
+            (40.498542, -3.432189), (40.498519, -3.432142), (40.498489, -3.432081), (40.498478, -3.432007),
+            (40.498482, -3.431933), (40.498504, -3.431866), (40.498538, -3.431827), (40.498431, -3.431684),
+            (40.498373, -3.431735), (40.498332, -3.431822), (40.498311, -3.431933), (40.498309, -3.432031),
+            (40.498320, -3.432105), (40.498350, -3.432216), (40.498393, -3.432339), (40.498437, -3.432463),
+            (40.498472, -3.432574), (40.498487, -3.432665), (40.498489, -3.432857), (40.498483, -3.433178),
+            (40.498480, -3.433326), (40.498446, -3.433412)]
+STUB_PAD = [(40.498740, -3.432280), (40.498787, -3.432295), (40.498843, -3.432315), (40.498947, -3.432216),
+            (40.499091, -3.432019), (40.499063, -3.431957), (40.499063, -3.431859), (40.499078, -3.431802),
+            (40.498984, -3.431681), (40.498956, -3.431691), (40.498872, -3.431691), (40.498830, -3.431642),
+            (40.498755, -3.431711), (40.498675, -3.431834), (40.498587, -3.431945), (40.498594, -3.431982),
+            (40.498633, -3.432051), (40.498587, -3.432123), (40.498647, -3.432192)]
 
 
 def to_xy(lat, lon):
@@ -209,6 +238,16 @@ def routes(apt):
 
 
 
+def stub_shapes(old):
+    """Strip with the round stand, arm and plane stand; the later ones reach a little under the earlier ones."""
+    main = Polygon(old[:9] + [to_xy(*p) for p in STUB_MAIN] + old[-2:]).buffer(0)
+    arm = Polygon([to_xy(*p) for p in STUB_ARM]).buffer(0)
+    pad = Polygon([to_xy(*p) for p in STUB_PAD]).buffer(0)
+    pad = pad.union(pad.buffer(OVERLAP).intersection(arm))
+    arm = arm.union(arm.buffer(OVERLAP).intersection(main))
+    return main, max(polygons(arm), key=lambda g: g.area), max(polygons(pad), key=lambda g: g.area)
+
+
 def turn_textures(s, nl):
     """Align the joints of the aprons taken from ENAIRE; cut C9 and C81 at their bend so each leg has its own."""
     group = max(int(g) for g in re.findall(r'groupIndex="(\d+)"', s)) + 1000
@@ -216,9 +255,21 @@ def turn_textures(s, nl):
     def head(block, bearing):
         return re.sub(r'(<Apron [^>]*heading=")[^"]*', lambda m: "%s%.6f" % (m[1], along(bearing)), block, count=1)
 
+    def shape(block, g):
+        lead, tail = re.match(r"(.*?)(?:\t*<Vertex [^>]*/>\r?\n)+(.*)", block, re.S).groups()
+        return lead + "".join('\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(v) + nl for v in g.exterior.coords[:-1]) + tail
+
     def fix(m):
         nonlocal group
         name = m[1]
+        if name.startswith("STUB"):
+            old = [to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', m[0])]
+            main, arm, pad = stub_shapes(old)
+            if 'priority="-2"' in m[0]:
+                return shape(head(m[0], 43.4), main)
+            extra = m[0].replace('"STUB (ENAIRE)"', '"STUB plane stand"').replace('priority="-3"', 'priority="-4"')
+            extra, group = re.sub(r'groupIndex="\d+"', f'groupIndex="{group}"', extra, count=1), group + 1
+            return shape(head(m[0], 89), arm) + shape(head(extra, 43.4), pad)
         if name in BEARING:
             return head(m[0], BEARING[name])
         if name not in BENDS:
@@ -231,17 +282,15 @@ def turn_textures(s, nl):
         c, far = np.array([x, y]), 3000
         half = Polygon([c - n * far - d * .3, c + n * far - d * .3, c + n * far + d * far, c - n * far + d * far])
         sides = [(east, g.intersection(half)), (west, g.difference(half.buffer(-.6)))]
-        lead, tail = re.match(r"(.*?)(?:\t*<Vertex [^>]*/>\r?\n)+(.*)", m[0], re.S).groups()
         out = []
         for i, (bearing, q) in enumerate(sides):
             for q in polygons(q):
                 if q.area < 5:
                     continue
-                b = head(lead, bearing)
+                b = head(m[0], bearing)
                 if out:
                     b, group = re.sub(r'groupIndex="\d+"', f'groupIndex="{group}"', b, count=1), group + 1
-                out.append(b + "".join('\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(v) + nl
-                                       for v in q.exterior.coords[:-1]) + tail)
+                out.append(shape(b, q))
         return "".join(out)
 
     return re.sub(r'\t\t\t<Apron displayName="([^"]*\(ENAIRE\))".*?</Apron>\r?\n', fix, s, flags=re.S)
@@ -320,7 +369,7 @@ def main():
     chain("426", r["west"], "427", 12, 18)
     chain("21", r["south"], None, 6, 24)
     n = chain("855", r["join"][::-1], None, 0, 20, painted=False)
-    chain(n, r["stub"], None, 0, 20)
+    chain(n, r["stub"], None, 0, 20, painted=False)               # no line painted on imagery
     # the lane 800-817 now passes through 634
     m = re.search(r'\t\t<TaxiwayPath [^>]*start="800" end="817"[^>]*/>\r?\n', s)
     g1 = re.search(r'groupIndex="(\d+)"', m[0])[1]

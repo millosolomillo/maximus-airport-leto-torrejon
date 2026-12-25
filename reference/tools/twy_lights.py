@@ -85,7 +85,8 @@ def scenery_pavement(apt, points):
 
 
 def light_lines(apt):
-    twy = layer("taxiway_elements")                              # taxiways with their shoulders
+    stub = layer("taxiway_elements", lambda p: p["DESIGNATOR"] == "STUB")            # imagery shows no lights there
+    twy = layer("taxiway_elements", lambda p: p["DESIGNATOR"] != "STUB")            # taxiways with their shoulders
     apron, rwy = layer("apron_elements"), layer("runway_elements")
     pt = {p.get("index"): ((fl(p, "lon") - LON0) * KX, (fl(p, "lat") - LAT0) * KY) for p in apt.findall("TaxiwayPoint")}
     pk = {p.get("index"): ((fl(p, "lon") - LON0) * KX, (fl(p, "lat") - LAT0) * KY) for p in apt.findall("TaxiwayParking")}
@@ -98,6 +99,7 @@ def light_lines(apt):
     c6 = layer("taxiway_elements", lambda p: p["DESIGNATOR"] == "C6" and p["TYPE"] == "NORMAL")
     edge = pavement.buffer(OUT).boundary
     edge = edge.intersection(twy.buffer(NEAR)).difference(rwy.buffer(9)).difference(apron.buffer(5).difference(twy.buffer(3)))
+    edge = edge.difference(stub.buffer(NEAR))
     edge = linemerge(edge) if edge.geom_type == "MultiLineString" else edge
     paths = []
     for t in apt.findall("TaxiwayPath"):
