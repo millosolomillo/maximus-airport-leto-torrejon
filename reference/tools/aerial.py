@@ -26,6 +26,8 @@ SRC_Z = 19
 AREA = os.path.join(ROOT, "reference", "aerial_area.json")
 SHIFT_M = (1.3, 1.3)            # metres (east, north) added to the photo to line it up; measured with "align"
 
+GAIN = (0.96, 1.01, 0.90)       # R, G, B: the photo is redder than the MSFS ground around it (measured in the sim)
+
 
 def px(lat, lon, z):
     n = 256 * 2 ** z
@@ -102,7 +104,7 @@ def build(out, poly, feather=25.0, lod=19, max_seconds=None, block=8):
     """Write RGBA tiles at `lod` covering poly [(lat, lon), ...]; alpha fades to 0 over `feather` metres inside its edge."""
     t0 = time.time()
     os.makedirs(out, exist_ok=True)
-    job = hashlib.sha1(repr((poly, feather, SHIFT_M, block, os.path.abspath(out))).encode()).hexdigest()[:12]
+    job = hashlib.sha1(repr((poly, feather, SHIFT_M, GAIN, block, os.path.abspath(out))).encode()).hexdigest()[:12]
     done_file = os.path.join(CACHE, f"done_{lod}_{job}.txt")
     done = set(open(done_file).read().split()) if os.path.exists(done_file) else set()
     pts = [px(la, lo, lod) for la, lo in poly]
@@ -139,6 +141,7 @@ def build(out, poly, feather=25.0, lod=19, max_seconds=None, block=8):
             src = mosaic(wx0, wy0, wx0 + nx * 256 // int(f) + 12, wy0 + ny * 256 // int(f) + 12)
             im = src.transform((nx * 256, ny * 256), Image.AFFINE,
                                (1 / f, 0, (bx * 256 - sx) / f - wx0, 0, 1 / f, (by * 256 - sy) / f - wy0), Image.BICUBIC)
+            im = im.point([min(255, round(v * g)) for g in GAIN for v in range(256)])
             im.putalpha(a)
             for i in range(nx):
                 for j in range(ny):
