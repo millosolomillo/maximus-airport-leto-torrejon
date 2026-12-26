@@ -55,7 +55,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 ## Pendiente / To do
 - **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); sin comprobar aún en el simulador. Queda:
   - Números del SAER: los dedujo el autor mirando la imagen (helicópteros 1-8, aviones 9-11; las flechas dan el primer y el último puesto de cada lado). Están dibujados con aprons pequeños.
-  - Las dos H del autor son correctas: la del SAER está en la posición del AIP (AD 2.16) y la de C9 coincide con la señal que se ve en la imagen (el polígono de ENAIRE para esa, 40.50084, -3.44679, está unos 60 m al oeste). En el SAER las líneas se cortan en el cuadrado de la H y dos placas van 8,5 m más al norte que en la realidad.
+  - Helipuertos: el del SAER está en la posición del AIP (AD 2.16), pero en la imagen no hay nada pintado; funciona sin suelo ni letra (`NONE` y transparente). El de C9 coincide con la señal de la imagen (el polígono de ENAIRE para ese, 40.50084, -3.44679, está unos 60 m al oeste).
   - Ver si conviene añadir texturas de parches y juntas oscuras (SAER, PE7).
   - PE7: las líneas gastadas de los puestos, los tres círculos y el triángulo no están pintados.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).

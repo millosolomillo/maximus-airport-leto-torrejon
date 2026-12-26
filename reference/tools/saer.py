@@ -3,8 +3,8 @@
 Everything was measured on recent aerial imagery, in metres from the south-west corner of the apron: s along its south edge,
 t to the north. The numbers are the author's reading of the imagery: helicopters 1 to 8, aeroplanes 9 to 11. Plates with a
 point give the first and last stand to that side, one above the other as seen by an arriving pilot, with an arrow between.
-The AIP (AD 2.16) gives yellow taxi lines up to the stands, and the author's H stands at its official position. No H can be
-seen on imagery, where a taxi line and two plates are: the lines stop at its square and the plates move PLATES_UP m north.
+The AIP (AD 2.16) gives yellow taxi lines up to the stands and a helipad on the apron, but imagery shows nothing painted there:
+the author's helipad keeps working at its official position without surface or marking.
 Taxi lines are DEFAULT and the edge is EDGE_LINE_SOLID, as on C9 (both yellow); stands and road are EDGE_SERVICE_SOLID and
 SERVICE_DASHED (white). The simulator bends a line between its points, so a line with corners is painted as separate
 straight lines. The plates and dark squares are small aprons.
@@ -46,9 +46,8 @@ PLANES = [0, 52.5, 104.5]                                                 # aero
 LOOP = [(31.8, 20.9), (28.7, 23), (26.7, 26.3), (26, 29.3), (26.5, 33.3), (28, 36.3), (30.7, 38.3), (35.3, 39.9), (38, 41), (40.5, 42.2)]
 LARGE = 61.8
 
-H_SQUARE = [(108.7, 19.2), (133.1, 18.8), (133.5, 43.2), (109.1, 43.6)]      # the author's helipad, 24.5 x 24.5 m
-PLATES_UP = 8.5
-# plates with one pointed side; the two beside the H come first
+HELIPAD = re.compile(r'<Helipad [^>]*lat="40\.500708[^>]*>')                  # the author's, at the position of the AIP
+# plates with one pointed side
 SIGNS = [("1", "<", "4", (0, 1)), ("5", ">", "8", (0, 1)), ("10", ">", "11", (-1, 0)),          # texts and direction of travel
          ("1", ">", "8", (-.762, .647)), ("9", "<", "11", (-.762, .647))]
 POINTED = [
@@ -113,12 +112,9 @@ def arrow(s, t, way):
 def lines():
     """[(name, type, points)]"""
     out = []
-    square = Polygon(H_SQUARE).buffer(.3, join_style="mitre")
 
     def add(name, *paths):
-        for p in paths:
-            rest = LineString(p).difference(square) if TYPES[name] == TAXI else LineString(p)
-            out.extend((name, TYPES[name], list(q.coords)) for q in getattr(rest, "geoms", [rest]) if q.length > .5)
+        out.extend((name, TYPES[name], p) for p in paths)
 
     def straight(name, *corners):
         add(name, *([a, b] for a, b in zip(corners, corners[1:])))
@@ -182,14 +178,13 @@ def grown(p, by):
 def aprons():
     """[(name, look, points)]"""
     plates = [box(LARGE, 20.9 + up, 3.5, 5.3) for up in PLANES] + [box(s, t, 2.2, 2) for t in ROWS for s in SMALL]
-    pointed = [[(s, t + (PLATES_UP if i < 2 else 0)) for s, t in p] for i, p in enumerate(POINTED)]
-    plates += pointed
+    plates += POINTED
     marks = []
     for i, up in enumerate(PLANES):
         marks += text(str(9 + i), (LARGE, 20.9 + up), (-1, 0), 2.3)
     for k, t in enumerate(ROWS):                                    # read when turning into the stand
         marks += text(str(1 + k), (SMALL[0], t), (-1, 0), 1.35) + text(str(5 + k), (SMALL[1], t), (1, 0), 1.35)
-    for p, (first, way, last, (a, b)) in zip(pointed, SIGNS):
+    for p, (first, way, last, (a, b)) in zip(POINTED, SIGNS):
         c = Polygon(p).centroid
         for label, along in ((first, 3.2), (way, 0), (last, -3.2)):
             marks += text(label, (c.x + a * along, c.y + b * along), (a, b), 1.9)
@@ -214,6 +209,8 @@ def main():
         s = fh.read()
     nl = "\r\n" if "\r\n" in s else "\n"
     s = re.sub(r'\t*<(Apron|PaintedLine) displayName="%s .*?</\1\s*>\r?\n' % TAG, "", s, flags=re.S)
+    s, n = HELIPAD.subn(lambda m: re.sub(r'transparent="\w+"', 'transparent="TRUE"', re.sub(r'type="\w+"', 'type="NONE"', m[0])), s)
+    assert n == 1
     flat, painted = aprons(), lines()
     used = {int(g) for g in re.findall(r'groupIndex="(\d+)"', s)}
     if used & set(range(FIRST_GROUP, FIRST_GROUP + len(flat) + len(painted))):
