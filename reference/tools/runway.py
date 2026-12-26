@@ -1,9 +1,10 @@
 """Paint the marks of runway 04-22 in LETO.xml by hand, as on recent imagery (reference/runway_marks.json).
 
 The simulator paints runway marks to the FAA standard (aiming points about 300 m from the threshold), cannot write "04D" and
-does not know a threshold in the middle of the runway. So its centreline, touchdown zone and aiming points are switched off
-and drawn here as small aprons, with the 04D threshold, the arresting cables and the dark patches of erased marks. Its edge
-lines, thresholds and numbers 04 and 22 stay for now. The runway itself is not touched: same length, ends and lights.
+does not know a threshold in the middle of the runway. So all its marks except the edge lines are switched off and drawn here
+as small aprons, with the 04D threshold, the arresting cables and the dark patches of erased marks. "precision" must be off
+too: it paints touchdown zone and aiming points by itself. It also makes the last edge lights yellow, so those turn white.
+The runway keeps its length, ends and other lights.
 The automatic blast pads are removed: beyond the thresholds the ground photo shows the old runway.
 
 Aprons normally go under a runway; the priorities above 1000000000 are what the editor writes for "Force Draw Above Runways".
@@ -24,13 +25,17 @@ TAG = "RWY"
 FIRST_GROUP = 5800
 CENTRE, HEADING, HALF = (40.49674601491930, -3.44587428999611), 43.38000106811523, 1829
 MARKS = os.path.join(ROOT, "reference", "runway_marks.json")
-OFF = ["fixedDistance", "alternateFixedDistance", "touchdown", "alternateTouchdown", "dashes"]
+OFF = ["fixedDistance", "alternateFixedDistance", "touchdown", "alternateTouchdown", "dashes",
+       "threshold", "alternateThreshold", "ident", "precision", "alternatePrecision"]
 
 ABOVE = 1000000000
 LOOKS = {"slab": ("5F176ECE", 17.010002, (150, 146, 134), ABOVE + 9),
          "worn": ("27C94335", 18.01, (74, 72, 76), ABOVE + 10),
+         "ghost": ("5F176ECE", 17.010002, (132, 129, 129), ABOVE + 10),
+         "outline": ("27C94335", 18.01, (62, 58, 48), ABOVE + 11),
          "erased": ("27C94335", 18.01, (28, 28, 32), ABOVE + 11),
-         "white": ("5F176ECE", 17.010002, (236, 236, 230), ABOVE + 12),
+         "white": ("5F176ECE", 17.010002, (218, 217, 210), ABOVE + 12),
+         "pale": ("5F176ECE", 17.010002, (184, 182, 176), ABOVE + 12),
          "yellow": ("5F176ECE", 17.010002, (232, 214, 70), ABOVE + 13),
          "cable": ("5F176ECE", 17.010002, (24, 24, 24), ABOVE + 14)}
 

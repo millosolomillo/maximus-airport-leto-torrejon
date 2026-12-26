@@ -29,7 +29,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/twy_edge_lines.py` | Paint the yellow taxiway edge lines of `twy_edge_lines.json`, measured on aerial imagery (`--write`; it can be run again). |
 | `tools/saer.py` | Paint the SAER apron (PE9): lighter concrete, stands, taxi and road lines, yellow plates (`--write`; it can be run again). |
 | `tools/claex.py` | Paint the yellow taxi lines in use and the plates of the CLAEX apron, PE7, and add its two parkings (`--write`; it can be run again, after `saer_parkings.py`). |
-| `tools/runway.py` + `runway_marks.json` | Hand-painted marks of runway 04-22 (centreline, touchdown zone, aiming points, 04D threshold, arresting cables, erased marks); switches off those of the simulator and removes the blast pads. Run it last. |
+| `tools/runway.py` + `runway_marks.json` | Hand-painted marks of runway 04-22 (thresholds, numbers, 04D, centreline, touchdown zone, aiming points, arresting cables, erased marks); switches off those of the simulator and removes the blast pads. Run it last. |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
@@ -72,8 +72,10 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 - **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
 - **Pista**, comparada con el AIP:
   - Decidido con el autor: dibujar solo la pista válida (3658 m). Los dos Blast Pad automáticos ya están quitados; fuera de los umbrales se ve la foto del suelo. Comprobar en el simulador cómo se rueda por esa zona.
-  - Primera prueba hecha en `runway.py`: eje, zona de toma, puntos de visada, 04D con sus marcas borradas y el cable de 550 m. Comprobar en el simulador que lo pintado se ve encima de la pista (prioridad 1000000000+, la opción «Force Draw Above Runways»).
-  - Después: los otros dos cables (1829 y 3098 m: añadirlos a `drawn`), el resto de parches oscuros, umbrales y números 04 y 22, líneas de borde, hormigón en los 149 m de cada extremo y desgaste (goma, juntas, grietas).
+  - Visto en el simulador: lo pintado con prioridad 1000000000+ («Force Draw Above Runways») sale encima de la pista.
+  - Hecho en `runway.py`: umbrales, números, 04D, eje, zona de toma, puntos de visada, los tres cables y las marcas borradas. De MSFS solo quedan las líneas de borde.
+  - Con `precision` apagado (pinta marcas FAA por su cuenta) se pierden las luces de borde amarillas de los últimos 600 m, que el AIP sí da: buscar cómo ponerlas a mano.
+  - Después: hormigón en los 149 m de cada extremo, parches de asfalto (C4 y a unos 2040 m) y desgaste (goma, juntas, grietas).
   - Umbral 04D: la imagen y las coordenadas del AIP lo sitúan a unos 925 m del 04; las distancias del AIP (2752 m) darían 906 m.
   - Alturas: la pista ya lleva las del AIP (599,5 / 602,3 / 607,5 / 617,7 m) en `RunwayDeformation`. Una malla de terreno (LiDAR del IGN) solo haría falta si el terreno de alrededor no casa en el simulador; dejarlo para el final.
   - Luces de aproximación: CALVERT en las dos cabeceras, pero con distinta separación (50 m en la 04, 30,48 m en la 22) y ajuste al terreno; sin luces de identificación de umbral, que el AIP sí da.
