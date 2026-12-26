@@ -1,7 +1,7 @@
 """Write the airport's own instrument approaches, from the AIP charts AD 2-LETO IAC (for now ILS Z and ILS Y RWY 22).
 
 From the charts: points, courses, altitudes, missed approach, holding and the 185 kt limit of its turn. DUKKE is a designated point
-(ENR 4.4) and is taken from the simulator; the other points have no published name.
+(ENR 4.4), but the simulator does not find it as an en-route waypoint, so it is written too; the other points have no published name.
 
 NOT published, worked out here:
 - the leg types (CF, FD, VI, HM...), read from the chart and the same MSFS uses for these two approaches;
@@ -55,6 +55,7 @@ def from_aid(aid, true_bearing, nm):
 
 # own points (they are written)
 POINTS = {
+    "DUKKE": at("403711.2N", "0025415.0W"),        # IAC 1 and 2: IAF and missed approach
     "RBO10": from_aid("RBO", 131.83, 10.0),        # IAC 1: R-132 RBO, 10.0 DME
     "VTZ19": from_aid("VTZ", 43.36, 19.0),         # IAC 1: R-044 VTZ, 19.0 DME
     "IF22Z": at("403842.6N", "0031541.6W"),        # IAC 1: IF
@@ -62,9 +63,8 @@ POINTS = {
     "IA22Y": at("404257.1N", "0031023.8W"),        # IAC 2: IAF
     "FP22Y": at("403358.5N", "0032134.8W"),        # IAC 2: FAP
 }
-# points that are already in the simulator, or stations and thresholds
+# stations and thresholds
 OTHERS = {
-    "DUKKE": ("WAYPOINT", at("403711.2N", "0025415.0W")),
     "TJZ": AIDS["TJZ"],
     "RW22": ("RUNWAY", at("403031.3907N", "0032551.774W")),
 }
