@@ -158,6 +158,103 @@
 		<Vertex lat="40.51245430000000" lon="-3.42821490000000"/>
 		<Vertex lat="40.51127620000000" lon="-3.42967330000000"/>
 	</Polygon>
+	<Polygon version="0.5.0" displayName="Cleared - hangars and tower" groupIndex="9101" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{DF59CCE2-8307-5E88-AD1B-2B4FC4E4EEC2}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.47855800000000" lon="-3.45800110000000"/>
+		<Vertex lat="40.49825930000000" lon="-3.43361370000000"/>
+		<Vertex lat="40.49744290000000" lon="-3.43248190000000"/>
+		<Vertex lat="40.49299210000000" lon="-3.43799140000000"/>
+		<Vertex lat="40.49325190000000" lon="-3.43835150000000"/>
+		<Vertex lat="40.49194280000000" lon="-3.43997190000000"/>
+		<Vertex lat="40.49143560000000" lon="-3.43926890000000"/>
+		<Vertex lat="40.49055200000000" lon="-3.44036270000000"/>
+		<Vertex lat="40.49096640000000" lon="-3.44093710000000"/>
+		<Vertex lat="40.48998460000000" lon="-3.44215240000000"/>
+		<Vertex lat="40.48969710000000" lon="-3.44278430000000"/>
+		<Vertex lat="40.48799530000000" lon="-3.44489090000000"/>
+		<Vertex lat="40.48669340000000" lon="-3.44617780000000"/>
+		<Vertex lat="40.48608680000000" lon="-3.44653920000000"/>
+		<Vertex lat="40.48191090000000" lon="-3.45170830000000"/>
+		<Vertex lat="40.48216450000000" lon="-3.45205990000000"/>
+		<Vertex lat="40.47799520000000" lon="-3.45722090000000"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Cleared - CLAEX hangar" groupIndex="9102" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{4DC93A71-5528-5065-9CFB-99AA07A5D1D1}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.49074290000000" lon="-3.46161520000000"/>
+		<Vertex lat="40.49213050000000" lon="-3.45989750000000"/>
+		<Vertex lat="40.49266250000000" lon="-3.46063490000000"/>
+		<Vertex lat="40.49127490000000" lon="-3.46235250000000"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Cleared - INTA hangar" groupIndex="9103" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{1D36E9CC-FBF0-5EB0-B43A-2D9F992193AC}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.49075670000000" lon="-3.46461790000000"/>
+		<Vertex lat="40.49075890000000" lon="-3.46451780000000"/>
+		<Vertex lat="40.49114720000000" lon="-3.46371670000000"/>
+		<Vertex lat="40.49122360000000" lon="-3.46371950000000"/>
+		<Vertex lat="40.49229340000000" lon="-3.46452610000000"/>
+		<Vertex lat="40.49234290000000" lon="-3.46459470000000"/>
+		<Vertex lat="40.49234070000000" lon="-3.46469470000000"/>
+		<Vertex lat="40.49202320000000" lon="-3.46544330000000"/>
+		<Vertex lat="40.49197090000000" lon="-3.46550810000000"/>
+		<Vertex lat="40.49189450000000" lon="-3.46550530000000"/>
+		<Vertex lat="40.49080620000000" lon="-3.46468650000000"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Cleared - INTA by the taxiway" groupIndex="9104" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{F3C07C4D-6605-59AD-BFC9-782CA65EC91C}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.48962740000000" lon="-3.46280110000000"/>
+		<Vertex lat="40.48962960000000" lon="-3.46270100000000"/>
+		<Vertex lat="40.49025510000000" lon="-3.46125430000000"/>
+		<Vertex lat="40.49030750000000" lon="-3.46118950000000"/>
+		<Vertex lat="40.49038390000000" lon="-3.46119230000000"/>
+		<Vertex lat="40.49068880000000" lon="-3.46144990000000"/>
+		<Vertex lat="40.49117720000000" lon="-3.46301350000000"/>
+		<Vertex lat="40.49111990000000" lon="-3.46349540000000"/>
+		<Vertex lat="40.49106750000000" lon="-3.46356020000000"/>
+		<Vertex lat="40.49065770000000" lon="-3.46350050000000"/>
+		<Vertex lat="40.48967690000000" lon="-3.46286960000000"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Cleared - SAER" groupIndex="9105" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{152F7290-7FC1-520B-8656-DE02675CCB9A}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50032950000000" lon="-3.45279960000000"/>
+		<Vertex lat="40.50203130000000" lon="-3.45069300000000"/>
+		<Vertex lat="40.50303330000000" lon="-3.45208200000000"/>
+		<Vertex lat="40.50133150000000" lon="-3.45418850000000"/>
+	</Polygon>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.100006" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>

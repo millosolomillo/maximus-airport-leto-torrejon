@@ -1,5 +1,5 @@
 {
- "description": "Where the simulator's own trees must not appear: runway, taxiways, aprons and the grass and fields around them, traced on imagery leaving out the pine woods, the stream and the built-up areas. [lat, lon] SAER: also the pine woods around that apron, up to the perimeter track, by request of the author, who will place the trees by hand. Approach 22: the field between the slab and the stream, bare on imagery, and 12 m on each side of the light masts.",
+ "description": "Where the simulator's own trees must not appear: runway, taxiways, aprons and the grass and fields around them, traced on imagery leaving out the pine woods, the stream and the built-up areas. [lat, lon] SAER: also the pine woods around that apron, up to the perimeter track, by request of the author, who will place the trees by hand. Approach 22: the field between the slab and the stream, bare on imagery, and 12 m on each side of the light masts. 'cleared': also without the simulator's buildings, for the 3D models that will replace them: the hangar line with the tower, and the hangars of CLAEX, INTA and SAER, from ENAIRE's building outlines and the 2009 photo.",
  "areas": {
   "airfield": [
    [40.470488, -3.4763252],
@@ -106,6 +106,65 @@
    [40.5118482, -3.4273747],
    [40.5124543, -3.4282149],
    [40.5112762, -3.4296733]
+  ]
+ },
+ "cleared": {
+  "hangars and tower": [
+   [40.4785580, -3.4580011],
+   [40.4982593, -3.4336137],
+   [40.4974429, -3.4324819],
+   [40.4929921, -3.4379914],
+   [40.4932519, -3.4383515],
+   [40.4919428, -3.4399719],
+   [40.4914356, -3.4392689],
+   [40.4905520, -3.4403627],
+   [40.4909664, -3.4409371],
+   [40.4899846, -3.4421524],
+   [40.4896971, -3.4427843],
+   [40.4879953, -3.4448909],
+   [40.4866934, -3.4461778],
+   [40.4860868, -3.4465392],
+   [40.4819109, -3.4517083],
+   [40.4821645, -3.4520599],
+   [40.4779952, -3.4572209]
+  ],
+  "CLAEX hangar": [
+   [40.4907429, -3.4616152],
+   [40.4921305, -3.4598975],
+   [40.4926625, -3.4606349],
+   [40.4912749, -3.4623525]
+  ],
+  "INTA hangar": [
+   [40.4907567, -3.4646179],
+   [40.4907589, -3.4645178],
+   [40.4911472, -3.4637167],
+   [40.4912236, -3.4637195],
+   [40.4922934, -3.4645261],
+   [40.4923429, -3.4645947],
+   [40.4923407, -3.4646947],
+   [40.4920232, -3.4654433],
+   [40.4919709, -3.4655081],
+   [40.4918945, -3.4655053],
+   [40.4908062, -3.4646865]
+  ],
+  "INTA by the taxiway": [
+   [40.4896274, -3.4628011],
+   [40.4896296, -3.4627010],
+   [40.4902551, -3.4612543],
+   [40.4903075, -3.4611895],
+   [40.4903839, -3.4611923],
+   [40.4906888, -3.4614499],
+   [40.4911772, -3.4630135],
+   [40.4911199, -3.4634954],
+   [40.4910675, -3.4635602],
+   [40.4906577, -3.4635005],
+   [40.4896769, -3.4628696]
+  ],
+  "SAER": [
+   [40.5003295, -3.4527996],
+   [40.5020313, -3.4506930],
+   [40.5030333, -3.4520820],
+   [40.5013315, -3.4541885]
   ]
  }
 }
