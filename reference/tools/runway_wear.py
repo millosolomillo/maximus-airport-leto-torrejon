@@ -34,8 +34,9 @@ CONCRETE = look(STONE, (143, 142, 128), 4)
 # lanes of the concrete, on imagery: t from, t to, colour
 LANES = [(24.5, EDGE, (130, 128, 114)), (15, 24.5, (137, 136, 123)), (8.6, 12.9, (134, 133, 118)), (-8, 8.6, (146, 146, 136)),
          (-24.5, -20.5, (136, 134, 121)), (-EDGE, -24.5, (130, 128, 114))]
+C1 = (151, 149, 141)               # tint that gives the brightness of taxiway C1 in the simulator
 # side (1 = left), s from, s to, colour; at the entry of C1 the concrete goes on up to the runway
-SHOULDER = [(1, 2, 151, (90, 86, 84)), (-1, .5, 83.5, (130, 128, 114)), (-1, 83.5, 151, (92, 88, 85)),
+SHOULDER = [(1, 2, 151, (90, 86, 84)), (-1, .5, 83.5, C1), (-1, 83.5, 151, (92, 88, 85)),
             (1, 151, 2360, (66, 64, 70)), (-1, 151, 2360, (66, 64, 70)), (1, 2360, 3509, (104, 100, 98)), (-1, 2360, 3509, (104, 100, 98))]
 # old runway beyond THR 04: its first 449 m are drawn (there the pavement changes); the rest is the photo with an undrawn apron
 OLD, OLD_COLOUR, OLD_WIDTH = -448.9, (121, 118, 107), (-32.6, 33)
@@ -107,6 +108,8 @@ def wear():
     out += [("concrete lane", look(STONE, rgb, 5, 215, .4), rect(0, 151, a, b)) for a, b, rgb in LANES]
     out.append(("light patch", look(STONE, (124, 119, 109), 6), rect(151, 173.3, -EDGE, -17.7)))
     out += [("shoulder", look(STONE if b <= 151 else DARK, rgb, -40), rect(a, b, *sorted((g * 29.5, g * 34)))) for g, a, b, rgb in SHOULDER]
+    # the runway's own asphalt shows 1.5 m outside the edge line: covered where C1 comes in
+    out.append(("shoulder C1", look(STONE, C1, 4), rect(.5, 83.5, -33, -29.95)))
     out += [("old runway", look(STONE, OLD_COLOUR, -30), rect(OLD, -.1, *OLD_WIDTH)),
             ("old runway hard", look(STONE, OLD_COLOUR, -50), rect(-1450, OLD, *OLD_WIDTH))]
     old = random.Random(449)                                       # its own dice: the rest of the wear stays as it was
