@@ -1,6 +1,6 @@
-"""Place the simulator's own windsock at the three positions of ENAIRE (enaire/wdi.geojson), lit at night.
+"""Place the simulator's own windsock at the three positions of ENAIRE (enaire/wdi.geojson).
 
-ENAIRE gives them as not lit; the light is a decision of the author. Pole height and sock length are not published: the
+"lighted" is on, but the default windsock ignores it in the simulator (ENAIRE gives them as not lit). Pole height and sock length are not published: the
 simulator's defaults are kept. It can be run again: its windsocks are replaced.
 
     python reference/tools/windsocks.py [--xml PATH] [--write]
