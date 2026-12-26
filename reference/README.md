@@ -56,3 +56,4 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Ramal de C81 al hangar del INTA: tiene ruta, pero no pavimento. El tramo 456-455 sigue dibujado por eso.
   - PE7: el material parece una capa de desgaste semitransparente puesta sobre el terreno; seguramente necesite hormigón opaco debajo, como C8.
   - C8 junto a la pista: en la realidad es asfalto (unos 30 m) y ahora es hormigón; se puede usar el asfalto de C2.
+- **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
