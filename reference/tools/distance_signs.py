@@ -1,8 +1,9 @@
 """Place the 18 runway distance remaining signs of distance_signs.json as MSFS taxiway signs.
 
-MSFS has no white on black, so they use the "location" type (yellow on black), to be replaced by 3D models. "heading" is
-taken to be where the face looks at with justification LEFT, as in published airports. It can be run again: its signs are
-replaced.
+MSFS has no white on black, so they use the "location" type (yellow on black), to be replaced by 3D models. With
+justification LEFT the face looks 90 degrees to the right of "heading" (seen in the simulator). A sign has a minimum width
+and aligns its text to the left, so the number goes between two spaces ("_") to be centred. It can be run again: its signs
+are replaced.
 
     python reference/tools/distance_signs.py [--xml PATH] [--write]
 """
@@ -31,7 +32,7 @@ def main():
     s = re.sub(rf'\t\t<TaxiwaySign displayName="{TAG} [^>]*/>\r?\n', "", s)
     body = "".join(
         f'\t\t<TaxiwaySign displayName="{TAG} {g["runway"]} - {g["number"]}" parentGroupID="1" groupIndex="{FIRST_GROUP + i}" lat="{g["lat"]:.14f}" '
-        f'lon="{g["lon"]:.14f}" heading="{g["faces"]:.6f}" label="l{g["number"]}" justification="LEFT" size="{SIZE}"/>{nl}' for i, g in enumerate(signs))
+        f'lon="{g["lon"]:.14f}" heading="{(g["faces"] - 90) % 360:.6f}" label="l_{g["number"]}_" justification="LEFT" size="{SIZE}"/>{nl}' for i, g in enumerate(signs))
     print(f"{len(signs)} signs")
     if a.write:
         end = "\t\t</LightPreset>" + nl
