@@ -91,4 +91,5 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Mangas de viento (AIP: junto a THR 04, THR 22 y C8) y carteles de distancia junto a la pista: faltan.
   - 04D: sin sus luces simples de 420 m ni su PAPI (unidades visibles solo a la izquierda, a 1192 m del umbral 04). En el simulador quedarían siempre encendidas a la vez que las de la 04: decidir si se ponen.
   - ILS ITJA 109,50 definido en el proyecto y borrado el de MSFS (`deleteAllILSs`), por decisión del autor. Según el SDK, así los datos de navegación de LETO dejan de actualizarse y algún procedimiento puede no cargar: comprobar que la aproximación ILS 22 sale en el FMS. Las aproximaciones, el TACAN y el VOR siguen siendo los de MSFS. No publicados y estimados: anchura del haz (2,7°) y alturas del localizador (597 m) y de la senda (613,3 m).
+  - **Para más adelante** (decidido con el autor): el resto de la navegación de LETO como propia: aproximaciones, salidas y llegadas, TACAN TJZ y VOR VTZ. Hasta entonces, la de MSFS.
   - Líneas de borde de C3: se quedan a unos 4 y 6 m de la pista; sin comparar con imagen reciente.
