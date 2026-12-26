@@ -1,6 +1,6 @@
 """Write the airport's own instrument approaches, from the AIP charts AD 2-LETO IAC.
 
-Done: ILS Z, ILS Y, LOC Z, LOC Y, VOR and TACAN RWY 22 (IAC 1 to 5 and 10). To do: LOC A and B, VOR A and B, and the HI ones.
+Done: ILS Z, ILS Y, LOC Z, LOC Y, VOR and TACAN RWY 22 (IAC 1 to 5 and 10), VOR A and VOR B (IAC 8 and 9). To do: LOC A and B, and the HI ones.
 
 From the charts: points, courses, altitudes, missed approach, holding and the 185 kt limit of its turn. DUKKE is a designated point
 (ENR 4.4), but the simulator does not find it as an en-route waypoint, so it is written too; the other points have no published name.
@@ -18,7 +18,12 @@ NOT published, worked out here:
 - "turn left as soon as possible" (VOR): straight on to 2430 ft, 400 ft over the aerodrome, and then left. The minimum is 2460, so at once;
 - the altitude at the missed approach point: that of the descent path, which crosses THR 22 at 50 ft. It is not the minimum;
 - the angle of the TACAN: 3.24 and not the published 5.3 % (3.03), which would pass 39 ft below the 2700 ft of its step-down point;
-- the holding at the initial fix of ILS Y, LOC Y and TACAN is left out: coded as a leg, the FMS would always fly it.
+- the holding at the initial fix (D044R, ASBIN and TOBEK) is left out: coded as a leg, the FMS would always fly it;
+- VOR A and VOR B have no runway: they are circling only. D144J and D155O (their IF), FD012 and FD009 (their FAF) are the usual names;
+- VOR A: 2.2 and 3.6 DME PDT are where the turn to R-324 PDT starts. The chart gives 5000 ft up to 2.2 DME; from TOBEK to 3.6 DME it
+  gives none and the 5000 ft of its holding are kept;
+- VOR A and VOR B, altitude at VTZ (missed approach point): 3480 ft, the highest circling minimum (category D). The charts give no slope;
+- VOR A and VOR B, missed approach: the 185 kt are for the turn, but the only leg there is goes on to DUKKE.
 MSFS has no TACAN approach type: it is a VOR with suffix T, on TJZ. The VOR one is VORDME, because the chart requires DME.
 
 theta is the radial of the station: LETO's are set to 1 W and RBO to 0 (DUKKE is 131.83 true from it, published as R-132). It can be run again: its points and approaches are replaced.
@@ -35,7 +40,7 @@ from letoxml import XML_PATH
 
 GEOD = Geod(ellps="WGS84")
 NM = 1852.0
-STATION_VAR = {"RBO": 0.0}                         # west; 1 for the airport's own
+STATION_VAR = {"RBO": 0.0, "PDT": 0.0, "SSY": 0.0}  # west; 1 for the airport's own and BRA: what the printed radials give
 AIRPORT_MAGVAR = "359.066667"
 
 
@@ -50,11 +55,14 @@ def at(lat, lon):
     return dms(lat), dms(lon)
 
 
-# recommended aids: ENAIRE (VTZ, TJZ, LOC) and ENR 4.1 (RBO)
+# recommended aids: ENAIRE (VTZ, TJZ, LOC) and ENR 4.1 (RBO, PDT, BRA, SSY)
 AIDS = {
     "VTZ": ("VOR", at("402832.17N", "0032819.32W")),
     "TJZ": ("VOR", at("402956.0192N", "0032643.7571W")),
     "RBO": ("VOR", at("405113.9N", "0031447.9W")),
+    "PDT": ("VOR", at("401510.5N", "0032052.9W")),
+    "BRA": ("VOR", at("402808.9N", "0033327.1W")),
+    "SSY": ("VOR", at("403247.1N", "0033430.7W")),
     "ITJA": ("LOCALIZER", at("402843.1356N", "0032805.758W")),
 }
 
@@ -81,11 +89,17 @@ POINTS = {
     "FT22": at("403402.2N", "0032135.9W"),         # IAC 10: FAF
     "MT22": at("403109.1N", "0032512.4W"),         # IAC 10: MAPT
     "27TAC": from_aid("TJZ", 43.63, 2.7),          # IAC 10: SDF, 2.7 DME TJZ
+    "ASBIN": at("401518.3N", "0031034.8W"),        # IAC 8 and 9: IAF
+    "TOBEK": at("401146.7N", "0032528.0W"),        # IAC 8 and 9: IAF
+    "D144J": at("401957.0N", "0032529.7W"),        # IAC 8: IF
+    "FD012": at("402405.0N", "0032930.2W"),        # IAC 8: FAF
+    "D155O": at("401932.8N", "0032625.8W"),        # IAC 9: IF
+    "FD009": at("402403.9N", "0032910.9W"),        # IAC 9: FAF
 }
 POINTS["CF22Y"] = from_aid("ITJA", 43.37, GEOD.inv(AIDS["ITJA"][1][1], AIDS["ITJA"][1][0], *POINTS["FF22Y"][::-1])[2] / NM + 2.0)
 # stations and thresholds
 OTHERS = {
-    "TJZ": AIDS["TJZ"],
+    "TJZ": AIDS["TJZ"], "VTZ": AIDS["VTZ"], "PDT": AIDS["PDT"],
     "RW22": ("RUNWAY", at("403031.3907N", "0032551.774W")),
 }
 
@@ -104,6 +118,9 @@ TABLE = [
     ("CF22", "VTZ", 43.36, 14.00), ("CF22", "ITJA", 43.37, None), ("FF22Z", "ITJA", 43.37, None), ("FF22Y", "ITJA", 43.37, None),
     ("ML22", "ITJA", 43.37, None), ("D044R", "TJZ", 43.63, 18.00),
     ("FD22", "VTZ", 43.36, 7.65), ("MD22", "VTZ", 43.36, 3.55), ("FT22", "TJZ", 43.63, 5.67), ("MT22", "TJZ", 43.63, 1.68),
+    ("ASBIN", "PDT", 89.00, 7.88), ("TOBEK", "PDT", 226.00, 4.89),
+    ("D144J", "BRA", 143.38, 10.20), ("FD012", "BRA", 143.38, 5.06), ("FD012", "VTZ", 191.46, 4.54),
+    ("D155O", "SSY", 154.95, 14.60), ("FD009", "SSY", 154.95, 9.62), ("FD009", "VTZ", 188.36, 4.52),
 ]
 ILS_DME = {"CF22": 11.27, "FF22Z": 4.80, "FF22Y": 4.80, "ML22": 0.80}      # printed DME ILS distances
 
@@ -206,6 +223,19 @@ def missed_tjz(start):
 D044R = leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",))
 TO_CF22Y = leg("CF", "CF22Y", by="ITJA", course=224, nm=between("D044R", "CF22Y"), alt=3600)
 
+def vor_circling(by, inbound, start, faf, course):
+    """Final and missed approach of VOR A and VOR B: they only change in the IF, the FAF and their courses."""
+    return dict(
+        type="VOR", runway=None, faf=faf, faf_alt=3500, heading=course,
+        final=[
+            leg("IF", start, by=by, alt=4000, flags=("isIF",)),
+            leg("CF", faf, by=by, course=inbound, nm=between(start, faf), alt=3500, flags=("isFAF",)),
+            leg("CF", "VTZ", over=True, by="VTZ", course=course, nm=between(faf, "VTZ"), alt=3480, how="A", flags=("isMAP",))],
+        missed=[
+            leg("CF", "DUKKE", turn="R", by="VTZ", course=72, nm=between("VTZ", "DUKKE"), alt=6000, how="A", speed=185),
+            leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)])
+
+
 APPROACHES = [
     dict(name="ILS Z RWY 22", type="ILS", suffix="Z", faf="FF22Z", iaf="DUKKE", iaf_alt=6000,
          transition=from_dukke("ITJA"),
@@ -243,6 +273,26 @@ APPROACHES = [
              leg("CF", "MT22", over=True, by="TJZ", course=224, nm=between("27TAC", "MT22"), alt=round(path("MT22", SLOPE_TACAN)), how="A",
                  angle=360 - SLOPE_TACAN, flags=("isMAP",))],
          missed=missed_tjz("MT22")),
+    dict(name="VOR A", suffix="A", **vor_circling("BRA", 324, "D144J", "FD012", 12),
+         transitions=[
+             ("ASBIN", 6000, [
+                 leg("IF", "ASBIN", by="PDT", alt=6000, flags=("isIAF",)),
+                 leg("FD", "ASBIN", by="PDT", course=269, nm=2.2, alt=5000),
+                 leg("CF", "PDT", by="PDT", course=269, nm=2.2),
+                 leg("CF", "D144J", by="PDT", course=324, nm=between("PDT", "D144J"), alt=4000)]),
+             ("TOBEK", 5000, [
+                 leg("IF", "TOBEK", by="PDT", alt=5000, flags=("isIAF",)),
+                 leg("FD", "TOBEK", by="PDT", course=46, nm=3.6, alt=5000),
+                 leg("CF", "D144J", by="PDT", course=324, nm=between("PDT", "D144J"), alt=4000)])]),
+    dict(name="VOR B", suffix="B", **vor_circling("SSY", 335, "D155O", "FD009", 9),
+         transitions=[
+             ("ASBIN", 6000, [
+                 leg("IF", "ASBIN", by="PDT", alt=6000, flags=("isIAF",)),
+                 leg("CF", "PDT", over=True, by="PDT", course=269, nm=between("ASBIN", "PDT"), alt=5000),
+                 leg("CF", "D155O", by="SSY", course=335, nm=between("PDT", "D155O"), alt=4000)]),
+             ("TOBEK", 5000, [
+                 leg("IF", "TOBEK", by="PDT", alt=5000, flags=("isIAF",)),
+                 leg("CF", "D155O", by="SSY", course=335, nm=between("TOBEK", "D155O"), alt=4000)])]),
 ]
 
 
@@ -266,13 +316,17 @@ def check():
 
 
 def approach(d):
+    runway = "" if d.get("runway", 22) is None else 'runway="22" '
     suffix = f'suffix="{d["suffix"]}" ' if d["suffix"] else ""
-    out = [f'\t\t<Approach type="{d["type"]}" runway="22" {suffix}{fix(d["faf"])} altitude="3600F" heading="224.0" missedAltitude="6000F">']
+    out = [f'\t\t<Approach type="{d["type"]}" {runway}{suffix}{fix(d["faf"])} altitude="{d.get("faf_alt", 3600)}F" '
+           f'heading="{d.get("heading", 224):.1f}" missedAltitude="6000F">']
     for tag, legs in (("ApproachLegs", d["final"]), ("MissedApproachLegs", d["missed"])):
         out += [f"\t\t\t<{tag}>"] + ["\t\t\t\t" + x for x in legs] + [f"\t\t\t</{tag}>"]
-    out += [f'\t\t\t<Transition transitionType="FULL" {fix(d["iaf"])} altitude="{d["iaf_alt"]}F" name="{d["iaf"]}">', "\t\t\t\t<TransitionLegs>"]
-    out += ["\t\t\t\t\t" + x for x in d["transition"]]
-    return out + ["\t\t\t\t</TransitionLegs>", "\t\t\t</Transition>", "\t\t</Approach>"]
+    for iaf, alt, legs in d.get("transitions") or [(d["iaf"], d["iaf_alt"], d["transition"])]:
+        out += [f'\t\t\t<Transition transitionType="FULL" {fix(iaf)} altitude="{alt}F" name="{iaf}">', "\t\t\t\t<TransitionLegs>"]
+        out += ["\t\t\t\t\t" + x for x in legs]
+        out += ["\t\t\t\t</TransitionLegs>", "\t\t\t</Transition>"]
+    return out + ["\t\t</Approach>"]
 
 
 def main():
