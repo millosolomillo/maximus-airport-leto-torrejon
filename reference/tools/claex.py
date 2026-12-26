@@ -1,9 +1,11 @@
-"""Paint the yellow taxi lines in use on the CLAEX apron (PE7) in LETO.xml, and the plates beside them.
+"""Paint the yellow taxi lines in use on the CLAEX apron (PE7) in LETO.xml and the plates beside them, and add two parkings.
 
 Measured on recent aerial imagery, in metres along the runway bearing from NORTH_O and to the left of it. The imagery also shows
 pale lines about 2 m from these, circles, a wheel and a triangle: old markings that were removed, not painted here. The number 1
 on the plates is the author's reading; a third plate, right of the way in, was removed too. The first path of the apron no longer paints its own centreline.
-It can be run again: what it wrote before is replaced. Run it after saer.py.
+The parkings (NW_PARKING 1 and 2) are on the first and third lines of the north row, the first where imagery shows an aeroplane:
+in from the middle taxi line, out forwards along the northern one. Their taxi paths draw nothing.
+It can be run again: what it wrote before is replaced. Run it after saer.py and saer_parkings.py.
 
     python reference/tools/claex.py [--xml PATH] [--write]
 """
@@ -15,6 +17,7 @@ import numpy as np
 
 from letoxml import XML_PATH
 from saer import BLACK, TAXI, YELLOW, box, clean, grown, insert, smooth, text
+from saer_parkings import insert as insert_parkings
 from taxiways import NORTH_B, NORTH_O
 from twy_lights import KX, KY, LAT0, LON0
 
@@ -42,6 +45,21 @@ UPPER = [(-1295.5, 615, -1287.9, -1288.6), (-1279, 614.5, -1270.3, -1270.8), (-1
 LAST = [(-1231, 613.4), (-1227.3, 612.2), (-1224.7, 609.3), (-1223.3, 605.3), (-1223.1, 600), (-1224.1, 571), (-1224.9, 535),
         (-1225.3, 526.5), (-1227, 522.4), (-1230, 519.2), (-1233.5, 517.4), (-1239, 516.9)]
 PLATES = [(-1349.85, 505.2, 1.5, 3), (-1355.2, 553.7, 1.7, 3)]                 # each with a 1, read when coming in
+
+FIRST_PARKING_GROUP = 5700
+FIGHTER = ("RAMP_MIL_COMBAT", 11)                                # type and radius, as the author's
+STANDS = [(-1288.2, 594), (-1252.5, 594)]
+
+
+def network():
+    """Nodes, taxi paths and parkings, as in saer_parkings.py, along the painted lines."""
+    node = {"a": (-1353.5, 526), "b": (-1356.9, 541), "c": (-1356.5, 556), "d": (-1349.5, 566.5), "m0": (-1294, 565.3), "m1": (-1258.5, 564.4),
+            "up0": (-1288.7, 573.5), "up1": (-1253.4, 573.5), "out0": (-1287.9, 605.5), "out1": (-1252.1, 605.5),
+            "turn0": (-1290.5, 611.5), "turn1": (-1254.8, 611), "n0": (-1296, 615), "n1": (-1261, 614.1),
+            "nw": (-1346.5, 616), "corner": (-1354.6, 609.5), "west": (-1356.4, 595)}
+    chains = ["in a b c d m0 m1", "m0 up0", "m1 up1", "out0 turn0 n0 nw corner west c", "out1 turn1 n1 n0"]
+    taxi = [pair for c in chains for pair in zip(c.split(), c.split()[1:])]
+    return node, taxi, [(k + 1, FIGHTER, p, (NORTH_B - 90) % 360, [f"up{k}", f"out{k}"]) for k, p in enumerate(STANDS)]
 
 
 def lines():
@@ -83,7 +101,8 @@ def main():
     flat += [("number", BLACK[:3] + (5,), q) for p in PLATES for q in text("1", p[:2], (0, 1), 1.9)]
     painted = lines()
     s = insert(clean(s, TAG), nl, TAG, FIRST_GROUP, NORTH_B, latlon, flat, painted)
-    print(f"{len(flat)} aprons, {len(painted)} lines")
+    s, summary = insert_parkings(s, nl, FIRST_PARKING_GROUP, OLD_PATH[0], "NW_PARKING", latlon, *network())
+    print(f"{len(flat)} aprons, {len(painted)} lines, {summary}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
             fh.write(s)

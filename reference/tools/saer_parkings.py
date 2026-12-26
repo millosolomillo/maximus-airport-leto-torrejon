@@ -49,21 +49,17 @@ def network():
     return node, taxi, sorted(parkings)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--xml", default=XML_PATH)
-    ap.add_argument("--write", action="store_true")
-    a = ap.parse_args()
-    with open(a.xml, encoding="utf-8", newline="") as fh:
-        s = fh.read()
-    nl = "\r\n" if "\r\n" in s else "\n"
-    ours = "|".join(str(FIRST_GROUP + i) for i in range(GROUPS))
+def insert(s, nl, first, entry, name, place, node, taxi, parkings):
+    """Write these nodes, paths and parkings into the text of LETO.xml, replacing those of the same groups.
+
+    `entry` is the existing node called "in"; `place` gives the latitude and longitude of a point. Returns the text and a summary."""
+    ours = "|".join(str(first + i) for i in range(GROUPS))
     s = re.sub(rf'\t*<Taxiway(Point|Parking|Path) [^>]*groupIndex="({ours})"[^>]*/>\r?\n', "", s)
     if re.search(rf'groupIndex="({ours})"', s):
         raise SystemExit("group indices already in use")
-    assert re.search(rf'<TaxiwayPoint [^>]*\bindex="{ENTRY}"', s)
+    assert re.search(rf'<TaxiwayPoint [^>]*\bindex="{entry}"', s)
     free = 1 + max(int(i) for i in re.findall(r'<Taxiway(?:Point|Parking) [^>]*\bindex="(\d+)"', s))
-    group = FIRST_GROUP
+    group = first
 
     def add(tag, text):
         nonlocal group
@@ -76,27 +72,38 @@ def main():
             'excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"')
 
     out = {"TaxiwayPoint": [], "TaxiwayParking": [], "TaxiwayPath": []}
-    node, taxi, parkings = network()
-    index = {"in": ENTRY}
-    for name, p in node.items():
-        index[name] = str(free)
-        add("TaxiwayPoint", f'index="{free}" type="NORMAL" orientation="FORWARD" lat="%.14f" lon="%.14f"' % latlon(p))
+    index = {"in": entry}
+    for key, p in node.items():
+        index[key] = str(free)
+        add("TaxiwayPoint", f'index="{free}" type="NORMAL" orientation="FORWARD" lat="%.14f" lon="%.14f"' % place(p))
         free += 1
     for p, q in taxi:
         path("TAXI", index[p], index[q], 15)
     for number, (kind, radius), p, heading, nodes in parkings:
-        add("TaxiwayParking", f'index="{free}" type="{kind}" lat="%.14f" lon="%.14f" ' % latlon(p)
-            + f'heading="{heading:.6f}" radius="{radius:.6f}" name="N_PARKING" number="{number}" suffix="NONE" numberMarking="FALSE" '
+        add("TaxiwayParking", f'index="{free}" type="{kind}" lat="%.14f" lon="%.14f" ' % place(p)
+            + f'heading="{heading:.6f}" radius="{radius:.6f}" name="{name}" number="{number}" suffix="NONE" numberMarking="FALSE" '
             'has3DMesh="FALSE" drawDirt="FALSE" touchdown="FALSE" centralZone="FALSE" helicopterStand="FALSE" alignmentLine="FALSE" '
             'collocatedWithTLOF="FALSE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"')
         for n in nodes:
             path("PARKING", index[n], free, 2 * radius)
         free += 1
-    assert group <= FIRST_GROUP + GROUPS
+    assert group <= first + GROUPS
     for tag, new in out.items():
         at = s.index(nl, s.rindex(f"<{tag} ")) + len(nl)
         s = s[:at] + nl.join(new) + nl + s[at:]
-    print(", ".join(f"{len(v)} {k}" for k, v in out.items()))
+    return s, ", ".join(f"{len(v)} {k}" for k, v in out.items())
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--xml", default=XML_PATH)
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args()
+    with open(a.xml, encoding="utf-8", newline="") as fh:
+        s = fh.read()
+    nl = "\r\n" if "\r\n" in s else "\n"
+    s, summary = insert(s, nl, FIRST_GROUP, ENTRY, "N_PARKING", latlon, *network())
+    print(summary)
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
             fh.write(s)

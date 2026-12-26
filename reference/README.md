@@ -28,7 +28,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/taxiways.py` | Add the missing taxiway shoulders and taxi paths, and make the drawn paths transparent (`--write`, once; then run `twy_lights.py --write`). |
 | `tools/twy_edge_lines.py` | Paint the yellow taxiway edge lines of `twy_edge_lines.json`, measured on aerial imagery (`--write`; it can be run again). |
 | `tools/saer.py` | Paint the SAER apron (PE9): lighter concrete, stands, taxi and road lines, yellow plates (`--write`; it can be run again). |
-| `tools/claex.py` | Paint the yellow taxi lines in use and the plates of the CLAEX apron, PE7 (`--write`; it can be run again, after `saer.py`). |
+| `tools/claex.py` | Paint the yellow taxi lines in use and the plates of the CLAEX apron, PE7, and add its two parkings (`--write`; it can be run again, after `saer_parkings.py`). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
@@ -61,7 +61,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Puestos 9 a 11 del SAER: parking normal de avión (C-212 / CN-235, el que se ve en la imagen); no consta si también son para helicópteros.
   - Ver si conviene añadir texturas de parches y juntas oscuras (SAER, PE7).
   - CLAEX (PE7): pintadas solo las líneas amarillas en uso. El «1» de las dos placas lo dedujo el autor mirando la imagen.
-  - Comprobar en el simulador: que N Parking 1 a 11 salgan en el mapa, que 9 a 11 admitan helicóptero y que los números se lean a ras de suelo.
+  - Comprobar en el simulador: que N Parking 1 a 11 y NW Parking 1 y 2 (CLAEX) salgan en el mapa, que 9 a 11 admitan helicóptero y que los números se lean a ras de suelo.
 - **Detalles para afinar después** (vistos en el simulador; hacerlos junto con las texturas):
   - SAER: las líneas amarillas casi se pierden sobre el hormigón claro; oscurecer un poco el hormigón, no cambiar el tipo de línea.
   - SAER: el amarillo de las placas es demasiado vivo; en la imagen está gastado.
