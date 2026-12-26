@@ -58,4 +58,9 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - PE7: el material parece una capa de desgaste semitransparente puesta sobre el terreno; seguramente necesite hormigón opaco debajo, como C8.
   - C8 junto a la pista: en la realidad es asfalto (unos 30 m) y ahora es hormigón; se puede usar el asfalto de C2.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
-- **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
+- **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
+- **Pista**, comparada con el AIP:
+  - Luces de aproximación: CALVERT en las dos cabeceras, pero con distinta separación (50 m en la 04, 30,48 m en la 22) y ajuste al terreno; sin luces de identificación de umbral, que el AIP sí da.
+  - 04D: falta todo (umbral, «04D», luces simples de 420 m y PAPI a 1190 m del umbral 04).
+  - El archivo no define ILS: comprobar en el simulador que ITJA 109,50 (pista 22) sale bien.
+  - Líneas de borde de C3: se quedan a unos 4 y 6 m de la pista; sin comparar con imagen reciente.
