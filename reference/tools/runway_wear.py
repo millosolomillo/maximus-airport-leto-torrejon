@@ -3,8 +3,8 @@
 Where each thing lies was measured on recent imagery; the single streaks are drawn at random, always the same. The runway
 material of the simulator already has small cracks, so only the regular joints are drawn.
 Metres: s along the runway from THR 04, t to the left. Everything here is a see-through apron (opacity, soft edges) except the
-concrete of the 04 end (that of the 22 end is the author's) and the shoulders. The old runway beyond THR 04 is the ground
-photo, which the simulator rolls on as grass: a nearly invisible layer on it gives it a hard surface.
+concrete of the 04 end (that of the 22 end is the author's), the shoulders and the old runway next to THR 04. The simulator
+rolls on the ground photo as on earth, and a nearly invisible apron does not change that, so that part is drawn.
 The simulator bakes aprons into the terrain texture (about 4 cm per pixel), so their number should not cost frames, but the
 baking is not free: the streaks of a stretch are one simple shape, joined by lines 2 cm wide.
 """
@@ -21,7 +21,7 @@ DARK, STONE = ("27C94335", 18.01), ("5F176ECE", 17.010002)
 
 
 def look(surface, rgb, level, opacity=255, falloff=0):
-    return (*surface, rgb, ABOVE + level if level > -100 else level + 60, opacity, falloff)
+    return (*surface, rgb, ABOVE + level if level > 0 else level, opacity, falloff)
 
 
 def rect(s0, s1, t0, t1):
@@ -30,9 +30,8 @@ def rect(s0, s1, t0, t1):
 
 CONCRETE = look(("0D7DFD04", 21.010002), (133, 133, 126), 4)        # as the author's at the 22 end
 SHOULDER = [(2, 2360, (66, 64, 70)), (2360, 3509, (104, 100, 98))]
-# old runway: s from, s to, t from, t to, colour (that of the photo, so that the layer only adds grain)
-HARD = [(-460, -.2, -32.5, 32.5, (160, 149, 136)), (-1450, -460, -21.5, 21.5, (101, 99, 88)),
-        (-1450, -460, 21.5, 32, (128, 118, 103)), (-1450, -460, -32, -21.5, (153, 144, 129))]
+# old runway beyond THR 04: its first 449 m are drawn (there the pavement changes); the rest is the photo with an undrawn apron
+OLD, OLD_COLOUR, OLD_WIDTH = -448.9, (150, 142, 126), (-32.6, 33)
 
 # name, s from, s to, t from, t to, colour, opacity
 TONES = [("dark asphalt", 151, 173.5, -EDGE, EDGE, (60, 57, 66), 55), ("dark asphalt", 151, 573, -EDGE, EDGE, (72, 68, 80), 50),
@@ -99,8 +98,15 @@ def wear():
     rnd = random.Random(422)
     out = [("concrete 04", CONCRETE, rect(-.2, 151, -EDGE, EDGE))]
     for a, b, rgb in SHOULDER:
-        out += [("shoulder", look(DARK, rgb, -100), rect(a, b, *sorted((g * 29.5, g * 34)))) for g in (1, -1)]
-    out += [("old runway", look(DARK, rgb, -110, 36), rect(a, b, c, d)) for a, b, c, d, rgb in HARD]
+        out += [("shoulder", look(DARK, rgb, -40), rect(a, b, *sorted((g * 29.5, g * 34)))) for g in (1, -1)]
+    out += [("old runway", look(STONE, OLD_COLOUR, -30), rect(OLD, -.1, *OLD_WIDTH)),
+            ("old runway hard", look(STONE, OLD_COLOUR, -50), rect(-1450, OLD, *OLD_WIDTH))]
+    old = random.Random(449)                                       # its own dice: the rest of the wear stays as it was
+    for k in range(18):
+        size, w = old.uniform(80, 300), old.uniform(.5, 2.4)
+        s, t = old.uniform(OLD, -.1 - size), old.uniform(-31, 31)
+        rgb, op = ((190, 184, 172), old.randint(18, 40)) if k % 2 else ((84, 79, 72), old.randint(18, 45))
+        out.append(("old runway stripe", look(STONE, rgb, -29, op, .3), sliver(s, t, size, w)))
     out += [("tone " + name, look(DARK, rgb, 5, op), rect(a, b, c, d)) for name, a, b, c, d, rgb, op in TONES]
 
     # the author's slab beyond THR 22, a little less pink

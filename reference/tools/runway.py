@@ -39,7 +39,9 @@ LOOKS = {"slab": ("5F176ECE", 17.010002, (150, 146, 134), ABOVE + 9),
          "white": ("5F176ECE", 17.010002, (218, 217, 210), ABOVE + 12),
          "pale": ("5F176ECE", 17.010002, (184, 182, 176), ABOVE + 12),
          "old white": ("5F176ECE", 17.010002, (204, 198, 188), ABOVE + 12, 170, 0),
-         "net": ("27C94335", 18.01, (92, 86, 78), ABOVE + 12, 120, 0),
+         "net": ("27C94335", 18.01, (92, 86, 78), ABOVE + 11, 50, 0),
+         "rope": ("27C94335", 18.01, (34, 30, 26), ABOVE + 14, 225, 0),
+         "chevron": ("5F176ECE", 17.010002, (228, 216, 122), ABOVE + 12),
          "yellow": ("5F176ECE", 17.010002, (232, 214, 70), ABOVE + 13),
          "cable": ("5F176ECE", 17.010002, (24, 24, 24), ABOVE + 14)}
 
@@ -92,6 +94,7 @@ def main():
     s = s.replace(marks[0], new)
     flat = aprons()
     s = insert(s, nl, TAG, FIRST_GROUP, HEADING, latlon, flat, [])
+    s = re.sub(r'(displayName="RWY old runway hard"[^>]*)drawSurface="TRUE" drawDetail="TRUE"', r'\1drawSurface="FALSE" drawDetail="FALSE"', s)
     print(f"{len(flat)} aprons, groups {FIRST_GROUP}-{FIRST_GROUP + len(flat) - 1}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
