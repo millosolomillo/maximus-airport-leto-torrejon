@@ -4,8 +4,9 @@ The simulator's own ground has a trench 64 to 75 m from the south edge of the ap
 its middle. It was measured in MSFS 2024 with an aircraft taxiing over the whole apron. Each patch goes from one side of the trench to
 the other at the mean height the ground has there, within 0.12 m on every pass measured, and FALLOFF joins it to the ground around.
 Without surface nor forceElevation the simulator ignores a Rectangle; with forceElevation="TRUE" its edge is a sharp cut. One ramp for
-the whole apron was tried before: it left a step where C9 comes in. The altitude of a Rectangle is not the GROUND ALTITUDE the simulator
-gives: a patch at 608.005 m came out at 606.665 m (one point, aircraft parked on it), hence OFFSET. It can be run again.
+the whole apron was tried before: it left a step where C9 comes in. Without
+forceElevation the ground does not come out at the altitude written: 608.005 m gave 606.665 m and 609.345 m gave 607.52 m at the same
+point, so the altitudes are worked out from those two builds. It can be run again.
 
     python reference/tools/saer_ground.py [--xml PATH] [--write]
 """
@@ -19,10 +20,10 @@ from twy_lights import KX, KY
 
 SURFACE = "{47D48287-3ADE-4FC5-8BEC-B6B36901E612}"       # the one the editor writes, and the SDK's own sample has
 T0, T1, FALLOFF = 63.0, 78.0, 8.0                        # metres from the south edge of the apron, to the north-west
-OFFSET = 1.34                                            # the ground comes out this much below the altitude asked for (measured in the sim)
-PATCHES = [                                              # name, index, from and to (metres along the south edge), wanted height at T0 and T1
-    ("Ground - SAER W", 9161, -2.0, 108.0, 607.77, 608.06),
-    ("Ground - SAER E", 9162, 133.0, 200.0, 607.90, 608.11),
+GAIN = 0.638                                             # metres the ground goes up per metre of altitude, from two builds measured in the sim
+PATCHES = [                                              # name, index, from and to (metres along the south edge); at T0 and at T1: altitude in
+    ("Ground - SAER W", 9161, -2.0, 108.0, (609.11, 607.37, 607.77), (609.40, 607.64, 608.06)),    # the last build, ground it gave, ground wanted
+    ("Ground - SAER E", 9162, 133.0, 200.0, (609.24, 607.42, 607.90), (609.45, 607.635, 608.11)),
 ]
 
 
@@ -31,11 +32,15 @@ def latlon(s, t):
     return (ORIGIN[0] + (s * math.cos(b) + t * math.sin(b)) / KY, ORIGIN[1] + (s * math.sin(b) - t * math.cos(b)) / KX)
 
 
+def altitude(asked, got, wanted):
+    return asked + (wanted - got) / GAIN
+
+
 def rectangle(name, index, s0, s1, z0, z1):
     (la, lo), (la2, lo2) = latlon((s0 + s1) / 2, T0), latlon((s0 + s1) / 2, T1)
     return (f'\t<Rectangle displayName="{name}" groupIndex="{index}" width="{s1 - s0:.6f}" falloff="{FALLOFF:.6f}" surface="{SURFACE}"'
-            f' priority="0" precision="TRUE" forceElevation="FALSE" latitude="{la:.14f}" longitude="{lo:.14f}" altitude="{z0 + OFFSET:.6f}"'
-            f' latitude2="{la2:.14f}" longitude2="{lo2:.14f}" altitude2="{z1 + OFFSET:.6f}"/>')
+            f' priority="0" precision="TRUE" forceElevation="FALSE" latitude="{la:.14f}" longitude="{lo:.14f}" altitude="{altitude(*z0):.6f}"'
+            f' latitude2="{la2:.14f}" longitude2="{lo2:.14f}" altitude2="{altitude(*z1):.6f}"/>')
 
 
 def main():
