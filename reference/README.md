@@ -27,6 +27,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/twy_lights.py` | Write the blue taxiway edge lights of `LETO.xml` along the edge of the pavement drawn in the scenery (`--write`). |
 | `tools/taxiways.py` | Add the missing taxiway shoulders and taxi paths, and make the drawn paths transparent (`--write`, once; then run `twy_lights.py --write`). |
 | `tools/twy_edge_lines.py` | Paint the yellow taxiway edge lines of `twy_edge_lines.json`, measured on aerial imagery (`--write`; it can be run again). |
+| `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
 
@@ -57,3 +58,4 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - PE7: el material parece una capa de desgaste semitransparente puesta sobre el terreno; seguramente necesite hormigón opaco debajo, como C8.
   - C8 junto a la pista: en la realidad es asfalto (unos 30 m) y ahora es hormigón; se puede usar el asfalto de C2.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
+- **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Recomendado: colocarlos según imagen reciente, no según la foto de 2009.

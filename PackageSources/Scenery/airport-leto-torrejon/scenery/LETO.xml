@@ -36,6 +36,91 @@
 		<Vertex lat="40.49943771918943" lon="-3.43618444557096"/>
 		<Vertex lat="40.50034434650883" lon="-3.43620221470836"/>
 	</Polygon>
+	<Polygon version="0.5.0" displayName="No trees - airfield" groupIndex="9001" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{06D36E6F-0676-56ED-A8E2-F5130458CA93}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.47048800000000" lon="-3.47632520000000"/>
+		<Vertex lat="40.47153990000000" lon="-3.47778460000000"/>
+		<Vertex lat="40.47241790000000" lon="-3.47693920000000"/>
+		<Vertex lat="40.47487140000000" lon="-3.47690370000000"/>
+		<Vertex lat="40.47548410000000" lon="-3.47655010000000"/>
+		<Vertex lat="40.47900720000000" lon="-3.47713890000000"/>
+		<Vertex lat="40.48283010000000" lon="-3.47711180000000"/>
+		<Vertex lat="40.48429450000000" lon="-3.47415680000000"/>
+		<Vertex lat="40.48535210000000" lon="-3.47235690000000"/>
+		<Vertex lat="40.48616580000000" lon="-3.47004660000000"/>
+		<Vertex lat="40.48634640000000" lon="-3.46754590000000"/>
+		<Vertex lat="40.48717680000000" lon="-3.46594660000000"/>
+		<Vertex lat="40.48772050000000" lon="-3.46584120000000"/>
+		<Vertex lat="40.48853030000000" lon="-3.46670660000000"/>
+		<Vertex lat="40.48883180000000" lon="-3.46600730000000"/>
+		<Vertex lat="40.48856160000000" lon="-3.46374080000000"/>
+		<Vertex lat="40.48860320000000" lon="-3.46328270000000"/>
+		<Vertex lat="40.48990760000000" lon="-3.46036360000000"/>
+		<Vertex lat="40.49080480000000" lon="-3.46160830000000"/>
+		<Vertex lat="40.49208070000000" lon="-3.46002530000000"/>
+		<Vertex lat="40.49127630000000" lon="-3.45890940000000"/>
+		<Vertex lat="40.49264330000000" lon="-3.45753870000000"/>
+		<Vertex lat="40.49324540000000" lon="-3.45768610000000"/>
+		<Vertex lat="40.49434710000000" lon="-3.45680710000000"/>
+		<Vertex lat="40.49480870000000" lon="-3.45607190000000"/>
+		<Vertex lat="40.49533930000000" lon="-3.45508840000000"/>
+		<Vertex lat="40.49635780000000" lon="-3.45512570000000"/>
+		<Vertex lat="40.49766430000000" lon="-3.45659440000000"/>
+		<Vertex lat="40.49923470000000" lon="-3.45464610000000"/>
+		<Vertex lat="40.49927380000000" lon="-3.45280890000000"/>
+		<Vertex lat="40.49955690000000" lon="-3.45148210000000"/>
+		<Vertex lat="40.49968060000000" lon="-3.45165380000000"/>
+		<Vertex lat="40.50089260000000" lon="-3.45307720000000"/>
+		<Vertex lat="40.50220480000000" lon="-3.45128660000000"/>
+		<Vertex lat="40.50118210000000" lon="-3.44995370000000"/>
+		<Vertex lat="40.50122720000000" lon="-3.44932850000000"/>
+		<Vertex lat="40.50430260000000" lon="-3.44551320000000"/>
+		<Vertex lat="40.50381650000000" lon="-3.44440890000000"/>
+		<Vertex lat="40.50402740000000" lon="-3.44048860000000"/>
+		<Vertex lat="40.50459950000000" lon="-3.43904700000000"/>
+		<Vertex lat="40.51052310000000" lon="-3.43161690000000"/>
+		<Vertex lat="40.51152230000000" lon="-3.42956410000000"/>
+		<Vertex lat="40.51150560000000" lon="-3.42885310000000"/>
+		<Vertex lat="40.51014080000000" lon="-3.42713160000000"/>
+		<Vertex lat="40.50950420000000" lon="-3.42710830000000"/>
+		<Vertex lat="40.50781010000000" lon="-3.42888480000000"/>
+		<Vertex lat="40.50665000000000" lon="-3.42951090000000"/>
+		<Vertex lat="40.50588260000000" lon="-3.42965000000000"/>
+		<Vertex lat="40.50492240000000" lon="-3.42986550000000"/>
+		<Vertex lat="40.50413720000000" lon="-3.43083960000000"/>
+		<Vertex lat="40.50315570000000" lon="-3.43205730000000"/>
+		<Vertex lat="40.50349610000000" lon="-3.43252940000000"/>
+		<Vertex lat="40.50186020000000" lon="-3.43455890000000"/>
+		<Vertex lat="40.50043530000000" lon="-3.43266800000000"/>
+		<Vertex lat="40.49928870000000" lon="-3.43116340000000"/>
+		<Vertex lat="40.49861770000000" lon="-3.43126420000000"/>
+		<Vertex lat="40.49757080000000" lon="-3.43256300000000"/>
+		<Vertex lat="40.49819660000000" lon="-3.43368920000000"/>
+		<Vertex lat="40.47977700000000" lon="-3.45654070000000"/>
+		<Vertex lat="40.47937030000000" lon="-3.45709410000000"/>
+		<Vertex lat="40.48027990000000" lon="-3.45835600000000"/>
+		<Vertex lat="40.47792430000000" lon="-3.46127840000000"/>
+		<Vertex lat="40.47833780000000" lon="-3.46190360000000"/>
+		<Vertex lat="40.47160360000000" lon="-3.47030690000000"/>
+		<Vertex lat="40.47122060000000" lon="-3.47183900000000"/>
+		<Vertex lat="40.47132300000000" lon="-3.47301280000000"/>
+		<Vertex lat="40.47215660000000" lon="-3.47425520000000"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="No trees - fields SW" groupIndex="9002" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{57783F7D-8721-58D7-B848-B910C3D63210}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.47817550000000" lon="-3.46174720000000"/>
+		<Vertex lat="40.47720700000000" lon="-3.46294870000000"/>
+		<Vertex lat="40.47567220000000" lon="-3.46322670000000"/>
+		<Vertex lat="40.47309400000000" lon="-3.46463660000000"/>
+		<Vertex lat="40.47184930000000" lon="-3.46325380000000"/>
+		<Vertex lat="40.47576220000000" lon="-3.45839940000000"/>
+	</Polygon>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.100006" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype/>
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="1075" index="0" type="NORMAL" orientation="FORWARD" lat="40.49030999999731" lon="-3.46029000000000"/>
