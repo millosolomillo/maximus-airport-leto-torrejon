@@ -20657,6 +20657,24 @@
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.043661 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.043661 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
+		<TaxiwaySign displayName="Distance 04 - 9" parentGroupID="1" groupIndex="9301" lat="40.49102200000000" lon="-3.45364800000000" heading="223.400000" label="l9" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 8" parentGroupID="1" groupIndex="9302" lat="40.49301700000000" lon="-3.45117850000000" heading="223.400000" label="l8" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 7" parentGroupID="1" groupIndex="9303" lat="40.49501200000000" lon="-3.44870900000000" heading="223.400000" label="l7" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 6" parentGroupID="1" groupIndex="9304" lat="40.49699130000000" lon="-3.44625890000000" heading="223.400000" label="l6" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 5" parentGroupID="1" groupIndex="9305" lat="40.49900200000000" lon="-3.44376990000000" heading="223.400000" label="l5" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 4" parentGroupID="1" groupIndex="9306" lat="40.50099700000000" lon="-3.44130040000000" heading="223.400000" label="l4" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 3" parentGroupID="1" groupIndex="9307" lat="40.50299200000000" lon="-3.43883080000000" heading="223.400000" label="l3" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 2" parentGroupID="1" groupIndex="9308" lat="40.50498700000000" lon="-3.43636130000000" heading="223.400000" label="l2" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 04 - 1" parentGroupID="1" groupIndex="9309" lat="40.50698200000000" lon="-3.43389180000000" heading="223.400000" label="l1" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 9" parentGroupID="1" groupIndex="9310" lat="40.50246560000000" lon="-3.43810120000000" heading="43.400000" label="l9" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 8" parentGroupID="1" groupIndex="9311" lat="40.50047060000000" lon="-3.44057070000000" heading="43.400000" label="l8" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 7" parentGroupID="1" groupIndex="9312" lat="40.49847560000000" lon="-3.44304030000000" heading="43.400000" label="l7" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 6" parentGroupID="1" groupIndex="9313" lat="40.49646490000000" lon="-3.44552930000000" heading="43.400000" label="l6" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 5" parentGroupID="1" groupIndex="9314" lat="40.49448560000000" lon="-3.44797930000000" heading="43.400000" label="l5" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 4" parentGroupID="1" groupIndex="9315" lat="40.49241450000000" lon="-3.45034340000000" heading="43.400000" label="l4" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 3" parentGroupID="1" groupIndex="9316" lat="40.49049560000000" lon="-3.45291840000000" heading="43.400000" label="l3" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 2" parentGroupID="1" groupIndex="9317" lat="40.48850060000000" lon="-3.45538790000000" heading="43.400000" label="l2" justification="LEFT" size="SIZE5"/>
+		<TaxiwaySign displayName="Distance 22 - 1" parentGroupID="1" groupIndex="9318" lat="40.48650560000000" lon="-3.45785750000000" heading="43.400000" label="l1" justification="LEFT" size="SIZE5"/>
 		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="TRUE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
 	</Airport>
 </FSData>
