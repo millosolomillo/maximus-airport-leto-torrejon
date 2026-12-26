@@ -226,6 +226,39 @@ def latlon(p):
     return LAT0 + y / KY, LON0 + x / KX
 
 
+def insert(s, nl, tag, first, bearing, place, flat, painted):
+    """Write these aprons and painted lines into the text of LETO.xml; `place` gives the latitude and longitude of a point."""
+    used = {int(g) for g in re.findall(r'groupIndex="(\d+)"', s)}
+    if used & set(range(first, first + len(flat) + len(painted))):
+        raise SystemExit("group indices already in use")
+    group = first
+    vertices = lambda pts: ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % place(p) for p in pts]
+    body, marks = [], []
+    for name, (surf, til, rgb, prio), pts in flat:
+        guid = re.search(r'surface="(\{%s[^"]*)"' % surf, s)[1]
+        body.append(f'\t\t\t<Apron displayName="{tag} {name}" parentGroupID="1" groupIndex="{group}" surface="{guid}" '
+                    f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
+                    f'tiling="{til:.6f}" heading="{math.radians(360 - bearing):.6f}" falloff="0.000000" opacity="255" '
+                    'groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">')
+        body.append('\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb)
+        body += vertices(pts) + ["\t\t\t</Apron>"]
+        group += 1
+    for name, kind, pts in painted:
+        marks.append(f'\t\t\t<PaintedLine displayName="{tag} {name}" parentGroupID="1" groupIndex="{group}" '
+                     f'type="{kind}" outlineType="NO_OUTLINE" trueAngle="NONE">')
+        marks += vertices(pts) + ["\t\t\t</PaintedLine>"]
+        group += 1
+    for close, new in (("</Aprons>", body), ("</PaintedElements>", marks)):
+        assert s.count(close) == 1
+        at = s.rindex("\n", 0, s.index(close)) + 1
+        s = s[:at] + nl.join(new) + nl + s[at:]
+    return s
+
+
+def clean(s, tag):
+    return re.sub(r'\t*<(Apron|PaintedLine) displayName="%s .*?</\1\s*>\r?\n' % tag, "", s, flags=re.S)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--xml", default=XML_PATH)
@@ -234,34 +267,11 @@ def main():
     with open(a.xml, encoding="utf-8", newline="") as fh:
         s = fh.read()
     nl = "\r\n" if "\r\n" in s else "\n"
-    s = re.sub(r'\t*<(Apron|PaintedLine) displayName="%s .*?</\1\s*>\r?\n' % TAG, "", s, flags=re.S)
+    s = clean(s, TAG)
     s, n = HELIPAD.subn(lambda m: re.sub(r'transparent="\w+"', 'transparent="TRUE"', re.sub(r'type="\w+"', 'type="NONE"', m[0])), s)
     assert n == 1
     flat, painted = aprons(), lines()
-    used = {int(g) for g in re.findall(r'groupIndex="(\d+)"', s)}
-    if used & set(range(FIRST_GROUP, FIRST_GROUP + len(flat) + len(painted))):
-        raise SystemExit("group indices already in use")
-    group = FIRST_GROUP
-    vertices = lambda pts: ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(p) for p in pts]
-    body, marks = [], []
-    for name, (surf, til, rgb, prio), pts in flat:
-        guid = re.search(r'surface="(\{%s[^"]*)"' % surf, s)[1]
-        body.append(f'\t\t\t<Apron displayName="{TAG} {name}" parentGroupID="1" groupIndex="{group}" surface="{guid}" '
-                    f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
-                    f'tiling="{til:.6f}" heading="{math.radians(360 - BEARING):.6f}" falloff="0.000000" opacity="255" '
-                    'groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">')
-        body.append('\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb)
-        body += vertices(pts) + ["\t\t\t</Apron>"]
-        group += 1
-    for name, kind, pts in painted:
-        marks.append(f'\t\t\t<PaintedLine displayName="{TAG} {name}" parentGroupID="1" groupIndex="{group}" '
-                     f'type="{kind}" outlineType="NO_OUTLINE" trueAngle="NONE">')
-        marks += vertices(pts) + ["\t\t\t</PaintedLine>"]
-        group += 1
-    for close, new in (("</Aprons>", body), ("</PaintedElements>", marks)):
-        assert s.count(close) == 1
-        at = s.rindex("\n", 0, s.index(close)) + 1
-        s = s[:at] + nl.join(new) + nl + s[at:]
+    s = insert(s, nl, TAG, FIRST_GROUP, BEARING, latlon, flat, painted)
     print(f"{len(flat)} aprons, {len(painted)} lines")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:

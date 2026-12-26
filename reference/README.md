@@ -28,6 +28,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/taxiways.py` | Add the missing taxiway shoulders and taxi paths, and make the drawn paths transparent (`--write`, once; then run `twy_lights.py --write`). |
 | `tools/twy_edge_lines.py` | Paint the yellow taxiway edge lines of `twy_edge_lines.json`, measured on aerial imagery (`--write`; it can be run again). |
 | `tools/saer.py` | Paint the SAER apron (PE9): lighter concrete, stands, taxi and road lines, yellow plates (`--write`; it can be run again). |
+| `tools/claex.py` | Paint the yellow taxi lines in use and the plates of the CLAEX apron, PE7 (`--write`; it can be run again, after `saer.py`). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
@@ -59,12 +60,13 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Helipuertos: el del SAER está en la posición del AIP (AD 2.16), pero en la imagen no hay nada pintado; funciona sin suelo ni letra (`NONE` y transparente). El de C9 coincide con la señal de la imagen (el polígono de ENAIRE para ese, 40.50084, -3.44679, está unos 60 m al oeste). Ninguno de los dos tiene punto de inicio (`Start`) en el archivo: según el SDK, sin él no se puede salir de ahí desde el mapa.
   - Puestos 9 a 11 del SAER: parking normal de avión (C-212 / CN-235, el que se ve en la imagen); no consta si también son para helicópteros.
   - Ver si conviene añadir texturas de parches y juntas oscuras (SAER, PE7).
-  - PE7: las líneas gastadas de los puestos, los tres círculos y el triángulo no están pintados.
+  - CLAEX (PE7): pintadas solo las líneas amarillas en uso. Las tres placas van en blanco porque no se lee el texto.
   - Comprobar en el simulador: que N Parking 1 a 11 salgan en el mapa, que 9 a 11 admitan helicóptero y que los números se lean a ras de suelo.
 - **Detalles para afinar después** (vistos en el simulador; hacerlos junto con las texturas):
   - SAER: las líneas amarillas casi se pierden sobre el hormigón claro; oscurecer un poco el hormigón, no cambiar el tipo de línea.
   - SAER: el amarillo de las placas es demasiado vivo; en la imagen está gastado.
   - INTA: C81 sale lila y las losas de C8, PE7 y el puesto oeste verdosas; en la imagen todo es del mismo beige. Igualar el tono.
+  - CLAEX (PE7): añadir muy tenues las marcas borradas (líneas blanquecinas, círculos, rueda y triángulo), la línea clara paralela al hangar, la franja oscura central y los parches claros.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
 - **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
 - **Pista**, comparada con el AIP:
