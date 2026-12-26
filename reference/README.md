@@ -78,7 +78,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Con `precision` apagado (pinta marcas FAA por su cuenta) se pierden las luces de borde amarillas de los últimos 600 m, que el AIP sí da: buscar cómo ponerlas a mano.
   - Desgaste hecho en `runway_wear.py` y sin ver en el simulador. Comprobar: opacidad y bordes difuminados, tono y fps. Son 150 aprons; MSFS los hornea en la textura del terreno (confirmado por el equipo del SDK en 2021 y en la documentación de 2024), pero el coste de ese horneado no está publicado.
   - Pista vieja tras el umbral 04: es la foto y el simulador la trataba como hierba. Lleva encima una capa casi invisible hasta 1450 m para que sea suelo duro: comprobar que funciona.
-  - Zona tras el umbral 22 (grupo 357, del autor): losa rosada sin flechas que tapa la foto. Preguntar si se quita y se hace como en la 04.
+  - Zona tras el umbral 22: se queda la losa del autor (grupo 357). La pintura de hoy no es la de 2009 (las primeras flechas repintadas en amarillo, el resto casi blancas), así que está pintada a mano, con la red de frenado del AIP (3698 m).
   - Umbral 04D: la imagen y las coordenadas del AIP lo sitúan a unos 925 m del 04; las distancias del AIP (2752 m) darían 906 m.
   - Alturas: la pista ya lleva las del AIP (599,5 / 602,3 / 607,5 / 617,7 m) en `RunwayDeformation`. Una malla de terreno (LiDAR del IGN) solo haría falta si el terreno de alrededor no casa en el simulador; dejarlo para el final.
   - Luces de aproximación: CALVERT en las dos cabeceras, pero con distinta separación (50 m en la 04, 30,48 m en la 22) y ajuste al terreno; sin luces de identificación de umbral, que el AIP sí da.

@@ -103,6 +103,9 @@ def wear():
     out += [("old runway", look(DARK, rgb, -110, 36), rect(a, b, c, d)) for a, b, c, d, rgb in HARD]
     out += [("tone " + name, look(DARK, rgb, 5, op), rect(a, b, c, d)) for name, a, b, c, d, rgb, op in TONES]
 
+    # the author's slab beyond THR 22, a little less pink
+    out.append(("slab 22 tone", look(STONE, (150, 141, 120), 3, 80), rect(3660, 3982.5, -31, 32)))
+
     for a, b in ((151, 1800), (1800, 3507)):                       # long stripes of the paving machine
         for k in range(20):
             size = rnd.uniform(200, 700)
