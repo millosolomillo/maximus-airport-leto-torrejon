@@ -3,12 +3,10 @@
     python3 reference/tools/runway_aids.py [--write]
 
 - Runway lights: high intensity, last 900 m of the centreline coded in red.
-- Approach lights of 04: barrettes of 4 lights every 30 m up to 900 m and one crossbar of 30 m at 300 m, as light rows, flush with the
-  pavement. That is one of the two CAT I systems of the rules (RD 862/2009, 5.3.4.10-19). Recent imagery shows the barrettes and an old
-  night video of an approach shows the crossbar and no other; the ADC chart draws the other system (Calvert).
-- Approach lights of 22: the simulator's ALSF1 without strobes, the closest to the CAT I of the AIP: barrettes (of 5 lights, really 4) and
-  one crossbar at 300 m; the few red lights next to the threshold are not real. A cockpit video about 14 years old shows the CAT II/III
-  layout (red side rows, bars at 150 and 300 m: ALSF2), which the AIP no longer publishes. Beyond the slab the lights stand on masts.
+- Approach lights of both ends: the simulator's ALSF1 without strobes, the closest to the CAT I of the AIP (RD 862/2009, 5.3.4.10-19):
+  barrettes every 30 m up to 900 m and one crossbar at 300 m, as imagery and an old night video of 04 show. Its barrettes have 5 lights,
+  really 4, and the few red lights next to the threshold are not real. The ADC chart draws the other CAT I system (Calvert).
+  Barrettes made by hand for 04 (commit d376586) had 4 lights and more brightness by day, but were seen from behind too.
 - Green wing bar of 22 (AIP): the green row of ALSF1 goes on beyond the runway edges, so none is drawn by hand.
 - PAPI: distance to the threshold in the AIP (369 and 465 m), which is where the official 2009 orthophoto shows them.
 - ILS ITJA of runway 22 (localizer, glide slope and DME) defined here; that of the simulator is deleted (deleteAllILSs), so its
@@ -19,21 +17,11 @@ import re
 import sys
 
 import letoxml
-import runway
 
 THR22_ELEV, GP_BEHIND, RDH = 617.7, 404, 16.8          # metres; reference datum height
 GP_ALT = THR22_ELEV + RDH - GP_BEHIND * 0.0524078      # height from which 3 degrees gives that RDH; the AIP does not publish it
 
 PAPI = {True: 369, False: 465}                        # metres from the threshold: runway 04, runway 22
-
-
-FIRST_GROUP = 6501                                    # groupIndex of the first light row
-WHITE = "APP white"
-BARRETTE = (-2.25, -.75, .75, 2.25)
-CROSSBAR = (4.5, 6.6, 8.7, 10.8, 12.9, 15)
-# colour, intensity (cd) and height (m), both estimated by eye; 2000 cd dazzled by day and 300 by night.
-# Written as the editor saves it: numbers apart by spaces (the SDK page says commas, and the compiler rejects them).
-PRESETS = {WHITE: ("255 244 222", 50, .1)}
 
 
 def dms(d, m, s):
@@ -57,29 +45,11 @@ def put(tag, **values):
     return tag
 
 
-def rows():
-    """Light rows as (name, preset, points); points in metres from THR 04 along the runway and to its left."""
-    out = [("APP 04 barrettes", WHITE, [(-30 * k, t) for k in range(1, 31)]) for t in BARRETTE]
-    return out + [("APP 04 crossbar", WHITE, [(-300, g * t) for t in CROSSBAR]) for g in (1, -1)]
-
-
-def lights(s, nl):
+def no_hand_made(s):
+    """Remove the light rows, presets and light support that earlier versions of this tool wrote."""
     s = re.sub(r'[ \t]*<EdgeLights displayName="(?:APP|THR) .*?</EdgeLights>\r?\n', "", s, flags=re.S)
     s = re.sub(r'[ \t]*<LightPreset name="(?:APP|THR) .*?</LightPreset>\r?\n', "", s, flags=re.S)
-    s = re.sub(r'[ \t]*<LightSupport displayName="APP [^>]*/>\r?\n', "", s)
-    body = []
-    for i, (name, preset, pts) in enumerate(rows()):
-        body.append(f'\t\t\t<EdgeLights displayName="{name}" parentGroupID="1" groupIndex="{FIRST_GROUP + i}" preset="{preset}" snapToVertices="TRUE">')
-        body += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon(p) for p in pts] + ["\t\t\t</EdgeLights>"]
-    after = ["\t\t</ApronEdgeLights>"]
-    for name, (rgb, cd, up) in PRESETS.items():
-        after += [f'\t\t<LightPreset name="{name}" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">',
-                  f'\t\t\t<Light relativePosition="0.000000 {up:.6f} 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" '
-                  f'type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="{rgb}" intensity="{cd:.6f}" '
-                  'duration="0.000000" period="0.000000" phase="0.000000"/>',
-                  "\t\t</LightPreset>"]
-    assert s.count("\t\t</ApronEdgeLights>") == 1
-    return s.replace("\t\t</ApronEdgeLights>", nl.join(body + after))
+    return re.sub(r'[ \t]*<LightSupport displayName="APP [^>]*/>\r?\n', "", s)
 
 
 def main():
@@ -87,12 +57,12 @@ def main():
     a = s.index("<Runway "); b = s.index("</Runway>", a)
     r, nl = s[a:b], "\r\n" if "\r\n" in s else "\n"
     r = re.sub(r"<Lights [^>]*/>", lambda m: put(m[0], center="HIGH", edge="HIGH", centerRed="TRUE"), r)
-    r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], system="NONE" if "PRIMARY" in m[0] else "ALSF1", reil="TRUE", endLights="TRUE", offset="30.000000", spacing="30.000000"), r)
+    r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], system="ALSF1", reil="TRUE", endLights="TRUE", offset="30.000000", spacing="30.000000"), r)
     r = re.sub(r"<Vasi [^>]*/>", lambda m: put(m[0], biasZ=f"{1829 - PAPI['PRIMARY' in m[0]]:.6f}"), r)
     r = re.sub(r"[ \t]*<Ils .*?</Ils>\r?\n", "", r, flags=re.S)
     i = r.index("<RunwayStart "); i = r.rindex("\n", 0, i) + 1
     r = r[:i] + "".join("\t\t\t" + x + nl for x in ILS.split("\n")) + r[i:]
-    s = lights(s[:a] + r + s[b:], nl)
+    s = no_hand_made(s[:a] + r + s[b:])
     s, n = re.subn(r'deleteAllILSs="\w+"', 'deleteAllILSs="TRUE"', s)
     assert n == 1
     print(f"glide slope at {GP_ALT:.1f} m")
