@@ -54,12 +54,17 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | Navaids | ILS ITJA 109.50 RWY 22, TACAN TJZ CH72X, DVOR/DME VTZ 115.10 |
 
 ## Pendiente / To do
-- **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); sin comprobar aún en el simulador. Queda:
+- **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); vistos en el simulador. Queda:
   - Números del SAER: los dedujo el autor mirando la imagen (helicópteros 1-8, aviones 9-11; las flechas dan el primer y el último puesto de cada lado). Están dibujados con aprons pequeños.
   - Helipuertos: el del SAER está en la posición del AIP (AD 2.16), pero en la imagen no hay nada pintado; funciona sin suelo ni letra (`NONE` y transparente). El de C9 coincide con la señal de la imagen (el polígono de ENAIRE para ese, 40.50084, -3.44679, está unos 60 m al oeste). Ninguno de los dos tiene punto de inicio (`Start`) en el archivo: según el SDK, sin él no se puede salir de ahí desde el mapa.
   - Puestos 9 a 11 del SAER: parking normal de avión (C-212 / CN-235, el que se ve en la imagen); no consta si también son para helicópteros.
   - Ver si conviene añadir texturas de parches y juntas oscuras (SAER, PE7).
   - PE7: las líneas gastadas de los puestos, los tres círculos y el triángulo no están pintados.
+  - Comprobar en el simulador: que N Parking 1 a 11 salgan en el mapa, que 9 a 11 admitan helicóptero y que los números se lean a ras de suelo.
+- **Detalles para afinar después** (vistos en el simulador; hacerlos junto con las texturas):
+  - SAER: las líneas amarillas casi se pierden sobre el hormigón claro; oscurecer un poco el hormigón, no cambiar el tipo de línea.
+  - SAER: el amarillo de las placas es demasiado vivo; en la imagen está gastado.
+  - INTA: C81 sale lila y las losas de C8, PE7 y el puesto oeste verdosas; en la imagen todo es del mismo beige. Igualar el tono.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
 - **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
 - **Pista**, comparada con el AIP:
