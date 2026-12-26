@@ -395,6 +395,12 @@ C8_SIDES = ([(40.4881441, -3.4574499), (40.4881257, -3.4574726), (40.4881072, -3
              [(40.4900818, -3.4597941), (40.4900994, -3.4597722), (40.4882864, -3.4572570), (40.4882435, -3.4571802),
               (40.4882237, -3.4571201), (40.4882137, -3.4570512), (40.4882152, -3.4569828), (40.4882253, -3.4569263),
               (40.4882606, -3.4568549), (40.4882494, -3.4568394), (40.4880924, -3.4570343)])
+# These two surfaces look like see-through wear layers (seen in the simulator on C8): the author always lays them on top of another apron. Where an ENAIRE apron
+# has one straight on the terrain the ground photo shows through, so it gets the author's concrete below it.
+WEAR = ("753613C7", "AD658994")
+CONCRETE = ("5F176ECE", 25.01, (155, 155, 155), -24)            # as the author's south platform; under everything else
+C8_ASPHALT = ("27C94335", 18.01, (91, 94, 96), -2)              # as the author's C2, from the end of the slabs to the runway
+C8_ASPHALT_AREA = [(40.4879663, -3.4577191), (40.4884898, -3.4570697), (40.4882998, -3.4567201), (40.4877109, -3.4574507)]
 # holding bay 22, far end: corner and south-east edge of the slabs, end of the stop bar and of the hold line
 BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
              (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
@@ -445,6 +451,30 @@ def turn_textures(s, nl, runway):
         lead, tail = re.match(r"(.*?)(?:\t*<Vertex [^>]*/>\r?\n)+(.*)", block, re.S).groups()
         return lead + "".join('\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(v) + nl for v in g.exterior.coords[:-1]) + tail
 
+    def layer_of(block, name, look, g):
+        nonlocal group
+        surf, til, rgb, prio = look
+        guid = re.search(r'surface="(\{%s[^"]*)"' % surf, s)[1]
+        for k, v in dict(displayName=name, groupIndex=group, surface=guid, tiling="%.6f" % til, priority=prio).items():
+            block = re.sub(r'(\b%s=")[^"]*' % k, lambda m: m[1] + str(v), block, count=1)
+        block = re.sub(r'\s*<Coloration [^>]*/>', "", block)
+        block = re.sub(r'(<Apron [^>]*>)', lambda m: m[1] + nl + '\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb, block, count=1)
+        group += 1
+        return shape(block, g)
+
+    def opaque(m):
+        """Lay the author's concrete under the aprons that only have wear."""
+        block = fix(m)
+        if not re.search(r'surface="\{(?:%s)' % "|".join(WEAR), block):
+            return block
+        g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', block)]).buffer(0)
+        short = m[1].replace(" (ENAIRE)", "")
+        block += layer_of(block, short + " concrete", CONCRETE, max(polygons(g), key=lambda q: q.area))
+        if short == "C8":
+            q = g.intersection(Polygon([to_xy(*p) for p in C8_ASPHALT_AREA]))
+            block += layer_of(block.split("</Apron>")[0] + "</Apron>" + nl, "C8 asphalt", C8_ASPHALT, max(polygons(q), key=lambda k: k.area))
+        return block
+
     def fix(m):
         nonlocal group
         name = m[1]
@@ -487,7 +517,7 @@ def turn_textures(s, nl, runway):
                 out.append(shape(b, q))
         return "".join(out)
 
-    return re.sub(r'\t\t\t<Apron displayName="([^"]*\(ENAIRE\))".*?</Apron>\r?\n', fix, s, flags=re.S)
+    return re.sub(r'\t\t\t<Apron displayName="([^"]*\(ENAIRE\))".*?</Apron>\r?\n', opaque, s, flags=re.S)
 
 
 def main():
