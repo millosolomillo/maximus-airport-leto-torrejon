@@ -145,7 +145,9 @@
 		<Vertex lat="40.49918210000000" lon="-3.45113400000000"/>
 	</Polygon>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.100006" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
-		<AirportArchetype/>
+		<AirportArchetype>
+			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>
+		</AirportArchetype>
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="1075" index="0" type="NORMAL" orientation="FORWARD" lat="40.49030720856656" lon="-3.46029379754569"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1244" index="1" type="NORMAL" orientation="FORWARD" lat="40.49063703397078" lon="-3.46075304188507"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="701" index="2" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.48384999999773" lon="-3.46036000000000"/>
@@ -20129,25 +20131,6 @@
 				<Vertex lat="40.49019500000000" lon="-3.46034690000000"/>
 				<Vertex lat="40.49019150000000" lon="-3.46033930000000"/>
 			</PaintedLine>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 		</PaintedElements>
 		<ApronEdgeLights>
 			<EdgeLights displayName="TWY edge 1" parentGroupID="1" groupIndex="3001" snapToVertices="TRUE">

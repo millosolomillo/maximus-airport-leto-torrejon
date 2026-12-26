@@ -75,6 +75,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 - **Pista**, comparada con el AIP:
   - Decidido con el autor: dibujar solo la pista válida (3658 m). Los dos Blast Pad automáticos ya están quitados; fuera de los umbrales se ve la foto del suelo. Comprobar en el simulador cómo se rueda por esa zona.
   - Visto en el simulador: lo pintado con prioridad 1000000000+ («Force Draw Above Runways») sale encima de la pista.
+  - MSFS reparte sobre la pista parches oscuros (rectángulos) que pisaban el 0 del 04 y no están en las fotos: quitados con `RunwayPatchOpacity` = 0 en `AirportArchetype`. Las grietas son otro ajuste (`RunwayCrackOpacity`) y se quedan.
   - Hecho en `runway.py`: umbrales, números, 04D, eje, zona de toma, puntos de visada, los tres cables y las marcas borradas. De MSFS solo quedan las líneas de borde.
   - Con `precision` apagado (pinta marcas FAA por su cuenta) se pierden las luces de borde amarillas de los últimos 600 m, que el AIP sí da: buscar cómo ponerlas a mano.
   - Desgaste hecho en `runway_wear.py` y visto en el simulador: tono bien y fps aceptables según el autor. MSFS hornea los aprons en la textura del terreno (documentación de 2024), pero no publica cuánto cuesta.

@@ -6,6 +6,8 @@ as small aprons, with the 04D threshold, the arresting cables and the dark patch
 too: it paints touchdown zone and aiming points by itself. It also makes the last edge lights yellow, so those turn white.
 The runway keeps its length, ends and other lights.
 The automatic blast pads are removed: beyond the thresholds the ground photo shows the old runway.
+The simulator scatters dark repair patches over the runway, marks included, that imagery does not show: switched off with
+RunwayPatchOpacity. Its cracks have their own setting and stay.
 
 Aprons normally go under a runway; the priorities above 1000000000 are what the editor writes for "Force Draw Above Runways".
 The wear (concrete, tones, rubber, joints) comes from runway_wear.py. It can be run again: what it wrote before is replaced.
@@ -94,7 +96,11 @@ def main():
     s = s.replace(marks[0], new)
     flat = aprons()
     s = insert(s, nl, TAG, FIRST_GROUP, HEADING, latlon, flat, [])
+    s = re.sub(r"(?:[ \t]*\r?\n){2,}([ \t]*</PaintedElements>)", lambda m: nl + m[1], s)        # insert() adds an empty line each time
     s = re.sub(r'(displayName="RWY old runway hard"[^>]*)drawSurface="TRUE" drawDetail="TRUE"', r'\1drawSurface="FALSE" drawDetail="FALSE"', s)
+    s, n = re.subn(r"<AirportArchetype\s*/>|<AirportArchetype>.*?</AirportArchetype>",
+                   nl.join(["<AirportArchetype>", '\t\t\t<ParamOverride name="RunwayPatchOpacity" value="0.0"/>', "\t\t</AirportArchetype>"]), s, flags=re.S)
+    assert n == 1
     print(f"{len(flat)} aprons, groups {FIRST_GROUP}-{FIRST_GROUP + len(flat) - 1}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
