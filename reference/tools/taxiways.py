@@ -395,12 +395,10 @@ C8_SIDES = ([(40.4881441, -3.4574499), (40.4881257, -3.4574726), (40.4881072, -3
              [(40.4900818, -3.4597941), (40.4900994, -3.4597722), (40.4882864, -3.4572570), (40.4882435, -3.4571802),
               (40.4882237, -3.4571201), (40.4882137, -3.4570512), (40.4882152, -3.4569828), (40.4882253, -3.4569263),
               (40.4882606, -3.4568549), (40.4882494, -3.4568394), (40.4880924, -3.4570343)])
-# These two surfaces look like see-through wear layers (seen in the simulator on C8): the author always lays them on top of another apron. Where an ENAIRE apron
-# has one straight on the terrain the ground photo shows through, so it gets the author's concrete below it.
-WEAR = ("753613C7", "AD658994")
+# Surface 753613C7 looks like a see-through wear layer (seen in the simulator on C8): the author always lays it on top of
+# another apron. These ENAIRE aprons have it straight on the terrain, so they get the author's concrete below.
+WEAR = ("C8 (ENAIRE)", "PE8 (ENAIRE)", "APN-S (ENAIRE)")         # PE7 has the same problem: left for the north side
 CONCRETE = ("5F176ECE", 25.01, (155, 155, 155), -24)            # as the author's south platform; under everything else
-C8_ASPHALT = ("27C94335", 18.01, (91, 94, 96), -2)              # as the author's C2, from the end of the slabs to the runway
-C8_ASPHALT_AREA = [(40.4879663, -3.4577191), (40.4884898, -3.4570697), (40.4882998, -3.4567201), (40.4877109, -3.4574507)]
 # holding bay 22, far end: corner and south-east edge of the slabs, end of the stop bar and of the hold line
 BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
              (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
@@ -465,14 +463,11 @@ def turn_textures(s, nl, runway):
     def opaque(m):
         """Lay the author's concrete under the aprons that only have wear."""
         block = fix(m)
-        if not re.search(r'surface="\{(?:%s)' % "|".join(WEAR), block):
+        if m[1] not in WEAR:
             return block
         g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', block)]).buffer(0)
         short = m[1].replace(" (ENAIRE)", "")
         block += layer_of(block, short + " concrete", CONCRETE, max(polygons(g), key=lambda q: q.area))
-        if short == "C8":
-            q = g.intersection(Polygon([to_xy(*p) for p in C8_ASPHALT_AREA]))
-            block += layer_of(block.split("</Apron>")[0] + "</Apron>" + nl, "C8 asphalt", C8_ASPHALT, max(polygons(q), key=lambda k: k.area))
         return block
 
     def fix(m):

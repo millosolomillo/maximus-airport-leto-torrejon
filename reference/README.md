@@ -54,3 +54,5 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 - **Aprons al norte de la pista: zona INTA y zona SAER de la Guardia Civil** (después de las calles de rodaje). Ya visto en esa zona:
   - C81: el apron sale del polígono de ENAIRE y mide unos 34 m de ancho; el asfalto real, unos 16 m. Las luces de C81 siguen ese borde y habrá que recolocarlas.
   - Ramal de C81 al hangar del INTA: tiene ruta, pero no pavimento. El tramo 456-455 sigue dibujado por eso.
+  - PE7: el material parece una capa de desgaste semitransparente puesta sobre el terreno; seguramente necesite hormigón opaco debajo, como C8.
+  - C8 junto a la pista: en la realidad es asfalto (unos 30 m) y ahora es hormigón; se puede usar el asfalto de C2.
