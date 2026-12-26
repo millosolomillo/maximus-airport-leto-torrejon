@@ -4,7 +4,8 @@ The simulator's own ground has a trench across the apron, 64 to 75 m from its so
 patch in the middle of the south half. The heights were measured in MSFS 2024 with an aircraft taxiing over the whole apron (610 points);
 the slope is the straight line that fits them best without the trench: 606.99 m at the south edge and 1.27 % up to the north-west.
 The largest change is 0.5 m, at the south-west corner. The Rectangle covers the pavement and 2 m around it, and FALLOFF joins it to the
-ground outside. It has no surface, so the ground keeps its material. It can be run again.
+ground outside. Without surface and forceElevation the simulator ignores it (the editor shows "Enable Terraforming" off): both are
+written as the editor saves them when it is on. It can be run again.
 
     python reference/tools/saer_ground.py [--xml PATH] [--write]
 """
@@ -20,6 +21,7 @@ NAME, INDEX = "Ground - SAER", 9161
 S0, S1, T0, T1 = -2.0, 202.0, -2.0, 180.0          # metres along the south edge (north-east), and from it to the north-west
 SOUTH, SLOPE = 606.991, 0.01268                    # height at the south edge, metres per metre
 FALLOFF = 20.0
+SURFACE = "{47D48287-3ADE-4FC5-8BEC-B6B36901E612}"       # the one the editor writes, and the SDK's own sample has
 
 
 def latlon(s, t):
@@ -30,7 +32,8 @@ def latlon(s, t):
 def rectangle():
     s = (S0 + S1) / 2
     (la, lo), (la2, lo2) = latlon(s, T0), latlon(s, T1)
-    return (f'\t<Rectangle displayName="{NAME}" groupIndex="{INDEX}" width="{S1 - S0:.6f}" falloff="{FALLOFF:.6f}" priority="0" precision="TRUE"'
+    return (f'\t<Rectangle displayName="{NAME}" groupIndex="{INDEX}" width="{S1 - S0:.6f}" falloff="{FALLOFF:.6f}" surface="{SURFACE}"'
+            f' priority="0" precision="TRUE" forceElevation="TRUE"'
             f' latitude="{la:.14f}" longitude="{lo:.14f}" altitude="{SOUTH + SLOPE * T0:.6f}"'
             f' latitude2="{la2:.14f}" longitude2="{lo2:.14f}" altitude2="{SOUTH + SLOPE * T1:.6f}"/>')
 
