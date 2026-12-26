@@ -428,9 +428,9 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="1063" index="23" type="NORMAL" orientation="FORWARD" lat="40.50575730000000" lon="-3.43046020000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1007" index="24" type="NORMAL" orientation="FORWARD" lat="40.49638999999634" lon="-3.44102000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1288" index="25" type="NORMAL" orientation="FORWARD" lat="40.50572480000000" lon="-3.43189740000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1297" index="26" type="HOLD_SHORT" orientation="REVERSE" lat="40.50084254918843" lon="-3.44285830468762"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1402" index="27" type="NORMAL" orientation="FORWARD" lat="40.50099914909738" lon="-3.44320545660753"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1404" index="28" type="NORMAL" orientation="FORWARD" lat="40.50074999999771" lon="-3.44985000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1297" index="26" type="HOLD_SHORT" orientation="REVERSE" lat="40.50084750000000" lon="-3.44285223000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1402" index="27" type="NORMAL" orientation="FORWARD" lat="40.50101219000000" lon="-3.44320635000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1404" index="28" type="NORMAL" orientation="FORWARD" lat="40.50076529000000" lon="-3.44985099000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="801" index="29" type="NORMAL" orientation="FORWARD" lat="40.48253728954742" lon="-3.45837795766233"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="799" index="30" type="NORMAL" orientation="FORWARD" lat="40.48241161636256" lon="-3.45852874315178"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1450" index="31" type="NORMAL" orientation="FORWARD" lat="40.48297999999775" lon="-3.45915000000000"/>
@@ -702,7 +702,7 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="1307" index="329" type="NORMAL" orientation="REVERSE" lat="40.49965681957244" lon="-3.44225580351923"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1309" index="330" type="NORMAL" orientation="REVERSE" lat="40.49977321782842" lon="-3.44150608511272"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1308" index="331" type="NORMAL" orientation="REVERSE" lat="40.49975295125866" lon="-3.44192114675697"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1305" index="332" type="NORMAL" orientation="REVERSE" lat="40.50032369285918" lon="-3.44212892230913"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1305" index="332" type="NORMAL" orientation="REVERSE" lat="40.50032698000000" lon="-3.44212485000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1299" index="333" type="NORMAL" orientation="REVERSE" lat="40.50021973874700" lon="-3.44198554249307"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1503" index="334" type="NORMAL" orientation="FORWARD" lat="40.50021693376329" lon="-3.44156201825381"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1502" index="335" type="NORMAL" orientation="FORWARD" lat="40.49989966071401" lon="-3.44196112874051"/>
@@ -818,12 +818,12 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="451" index="445" type="NORMAL" orientation="FORWARD" lat="40.50013999999774" lon="-3.43666000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="424" index="446" type="NORMAL" orientation="FORWARD" lat="40.50002052166160" lon="-3.43664781615150"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="435" index="447" type="NORMAL" orientation="FORWARD" lat="40.50014008458134" lon="-3.43665032052196"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1298" index="448" type="NORMAL" orientation="FORWARD" lat="40.50099949068792" lon="-3.44319212543160"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1292" index="449" type="NORMAL" orientation="FORWARD" lat="40.50094316708199" lon="-3.44300035345565"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1295" index="450" type="NORMAL" orientation="FORWARD" lat="40.50094999999727" lon="-3.44301000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1296" index="451" type="NORMAL" orientation="FORWARD" lat="40.50100064504721" lon="-3.44312960332090"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1294" index="452" type="NORMAL" orientation="FORWARD" lat="40.50097513514740" lon="-3.44304760568607"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1293" index="453" type="NORMAL" orientation="FORWARD" lat="40.50099351210703" lon="-3.44308339846239"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1298" index="448" type="NORMAL" orientation="FORWARD" lat="40.50101206000000" lon="-3.44319297000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1292" index="449" type="NORMAL" orientation="FORWARD" lat="40.50094846000000" lon="-3.44299389000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1295" index="450" type="NORMAL" orientation="FORWARD" lat="40.50095542000000" lon="-3.44300372000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1296" index="451" type="NORMAL" orientation="FORWARD" lat="40.50101052000000" lon="-3.44312873000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1294" index="452" type="NORMAL" orientation="FORWARD" lat="40.50098047000000" lon="-3.44304214000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1293" index="453" type="NORMAL" orientation="FORWARD" lat="40.50100021000000" lon="-3.44307986000000"/>
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="1081" index="454" type="NORMAL" orientation="FORWARD" lat="40.48884908688835" lon="-3.46263798410174"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="329" index="456" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.49018733272626" lon="-3.46355368107339"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="244" index="457" type="NORMAL" orientation="FORWARD" lat="40.49732999987715" lon="-3.43964999986880"/>
@@ -1368,7 +1368,7 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="3183" index="1020" type="NORMAL" orientation="FORWARD" lat="40.49862174312463" lon="-3.43340202506892"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="3185" index="1021" type="NORMAL" orientation="FORWARD" lat="40.49888000000000" lon="-3.43302000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="3187" index="1022" type="NORMAL" orientation="FORWARD" lat="40.49926000000000" lon="-3.43257000000000"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="5400" index="1023" type="NORMAL" orientation="FORWARD" lat="40.50073306992738" lon="-3.45046419186400"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="5400" index="1023" type="NORMAL" orientation="FORWARD" lat="40.50074009327043" lon="-3.45046469307172"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="5401" index="1024" type="NORMAL" orientation="FORWARD" lat="40.50072872656488" lon="-3.45065249436051"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="5402" index="1025" type="NORMAL" orientation="FORWARD" lat="40.50075022273953" lon="-3.45073841163653"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="5403" index="1026" type="NORMAL" orientation="FORWARD" lat="40.50041292296828" lon="-3.45096097626987"/>
@@ -17694,99 +17694,95 @@
 			</PaintedLine>
 			<PaintedLine displayName="SAER taxi line" parentGroupID="1" groupIndex="5147" type="DEFAULT" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.50148886890468" lon="-3.45163950103254"/>
-				<Vertex lat="40.50145589789788" lon="-3.45159927903450"/>
-				<Vertex lat="40.50142292689107" lon="-3.45155905703646"/>
-				<Vertex lat="40.50138995588426" lon="-3.45151883503842"/>
-				<Vertex lat="40.50135698487746" lon="-3.45147861304038"/>
-				<Vertex lat="40.50132401387066" lon="-3.45143839104234"/>
-				<Vertex lat="40.50129104286385" lon="-3.45139816904430"/>
-				<Vertex lat="40.50125807185705" lon="-3.45135794704625"/>
-				<Vertex lat="40.50122510085024" lon="-3.45131772504821"/>
-				<Vertex lat="40.50119212984344" lon="-3.45127750305017"/>
-				<Vertex lat="40.50115915883664" lon="-3.45123728105213"/>
-				<Vertex lat="40.50112618782983" lon="-3.45119705905409"/>
-				<Vertex lat="40.50109321682302" lon="-3.45115683705605"/>
-				<Vertex lat="40.50106024581622" lon="-3.45111661505801"/>
-				<Vertex lat="40.50102727480942" lon="-3.45107639305997"/>
-				<Vertex lat="40.50099430380261" lon="-3.45103617106192"/>
-				<Vertex lat="40.50096133279581" lon="-3.45099594906388"/>
-				<Vertex lat="40.50092836178900" lon="-3.45095572706584"/>
-				<Vertex lat="40.50089539078220" lon="-3.45091550506780"/>
-				<Vertex lat="40.50086241977539" lon="-3.45087528306976"/>
-				<Vertex lat="40.50082944876859" lon="-3.45083506107172"/>
-				<Vertex lat="40.50079647776280" lon="-3.45079483907267"/>
-				<Vertex lat="40.50077012085377" lon="-3.45076264187942"/>
-				<Vertex lat="40.50076360752763" lon="-3.45075451797021"/>
-				<Vertex lat="40.50075728951564" lon="-3.45074620322015"/>
-				<Vertex lat="40.50075139277924" lon="-3.45073748333216"/>
-				<Vertex lat="40.50074615676254" lon="-3.45072815429182"/>
-				<Vertex lat="40.50074172710435" lon="-3.45071815195411"/>
-				<Vertex lat="40.50073814373483" lon="-3.45070755888630"/>
-				<Vertex lat="40.50073536726497" lon="-3.45069651139053"/>
-				<Vertex lat="40.50073326156910" lon="-3.45068514688640"/>
-				<Vertex lat="40.50073163737987" lon="-3.45067359195461"/>
-				<Vertex lat="40.50073037757078" lon="-3.45066193658742"/>
-				<Vertex lat="40.50072947071535" lon="-3.45065022224394"/>
-				<Vertex lat="40.50072890842017" lon="-3.45063846425042"/>
-				<Vertex lat="40.50072861004213" lon="-3.45062667583196"/>
-				<Vertex lat="40.50072846865385" lon="-3.45061487177954"/>
-				<Vertex lat="40.50072842947263" lon="-3.45060306308505"/>
-				<Vertex lat="40.50072850196835" lon="-3.45059125549323"/>
-				<Vertex lat="40.50072871007762" lon="-3.45057945122424"/>
-				<Vertex lat="40.50072904378963" lon="-3.45056765030826"/>
-				<Vertex lat="40.50072945928811" lon="-3.45055585159966"/>
-				<Vertex lat="40.50073177927074" lon="-3.45049686474616"/>
-				<Vertex lat="40.50073434757841" lon="-3.45043789581236"/>
-				<Vertex lat="40.50073719184762" lon="-3.45037894776231"/>
-				<Vertex lat="40.50074001146689" lon="-3.45031999845493"/>
-				<Vertex lat="40.50074051412702" lon="-3.45030820516873"/>
-				<Vertex lat="40.50074094116231" lon="-3.45029640765498"/>
-				<Vertex lat="40.50074127786103" lon="-3.45028460509129"/>
-				<Vertex lat="40.50074153981050" lon="-3.45027279834900"/>
-				<Vertex lat="40.50074255154701" lon="-3.45021374797832"/>
-				<Vertex lat="40.50074354277462" lon="-3.45015469625017"/>
-				<Vertex lat="40.50074470352087" lon="-3.45009565001266"/>
-				<Vertex lat="40.50074594338725" lon="-3.45003660633782"/>
-				<Vertex lat="40.50074718358920" lon="-3.44997756267385"/>
-				<Vertex lat="40.50074842379116" lon="-3.44991851900988"/>
-				<Vertex lat="40.50074966399311" lon="-3.44985947534591"/>
-				<Vertex lat="40.50074985002340" lon="-3.44985061879631"/>
+				<Vertex lat="40.50145589170712" lon="-3.45159927148228"/>
+				<Vertex lat="40.50142291450957" lon="-3.45155904193202"/>
+				<Vertex lat="40.50138993731201" lon="-3.45151881238175"/>
+				<Vertex lat="40.50135696011446" lon="-3.45147858283149"/>
+				<Vertex lat="40.50132398291690" lon="-3.45143835328122"/>
+				<Vertex lat="40.50129100571935" lon="-3.45139812373096"/>
+				<Vertex lat="40.50125802852179" lon="-3.45135789418070"/>
+				<Vertex lat="40.50122505132423" lon="-3.45131766463043"/>
+				<Vertex lat="40.50119207412668" lon="-3.45127743508017"/>
+				<Vertex lat="40.50115909692912" lon="-3.45123720552990"/>
+				<Vertex lat="40.50112611973157" lon="-3.45119697597964"/>
+				<Vertex lat="40.50109314253401" lon="-3.45115674642937"/>
+				<Vertex lat="40.50106016533645" lon="-3.45111651687911"/>
+				<Vertex lat="40.50102718813890" lon="-3.45107628732885"/>
+				<Vertex lat="40.50099421094134" lon="-3.45103605777858"/>
+				<Vertex lat="40.50096123374379" lon="-3.45099582822832"/>
+				<Vertex lat="40.50092825654623" lon="-3.45095559867805"/>
+				<Vertex lat="40.50089527934868" lon="-3.45091536912779"/>
+				<Vertex lat="40.50086230215112" lon="-3.45087513957753"/>
+				<Vertex lat="40.50082932495356" lon="-3.45083491002726"/>
+				<Vertex lat="40.50079634775709" lon="-3.45079468047593"/>
+				<Vertex lat="40.50076998659449" lon="-3.45076247655283"/>
+				<Vertex lat="40.50076347428534" lon="-3.45075434892078"/>
+				<Vertex lat="40.50075716109104" lon="-3.45074602677236"/>
+				<Vertex lat="40.50075127461363" lon="-3.45073729447318"/>
+				<Vertex lat="40.50074605355279" lon="-3.45072794953139"/>
+				<Vertex lat="40.50074164122614" lon="-3.45071793133003"/>
+				<Vertex lat="40.50073807602138" lon="-3.45070732482586"/>
+				<Vertex lat="40.50073531929439" lon="-3.45069626699769"/>
+				<Vertex lat="40.50073324524936" lon="-3.45068489592297"/>
+				<Vertex lat="40.50073170194541" lon="-3.45067333968325"/>
+				<Vertex lat="40.50073064479368" lon="-3.45066169087895"/>
+				<Vertex lat="40.50073013835514" lon="-3.45064999398568"/>
+				<Vertex lat="40.50073019450297" lon="-3.45063826523291"/>
+				<Vertex lat="40.50073067596787" lon="-3.45062651507106"/>
+				<Vertex lat="40.50073137960138" lon="-3.45061475333268"/>
+				<Vertex lat="40.50073365062445" lon="-3.45057943867786"/>
+				<Vertex lat="40.50073698796830" lon="-3.45052052465939"/>
+				<Vertex lat="40.50074019885484" lon="-3.45046159821112"/>
+				<Vertex lat="40.50074309361877" lon="-3.45040264347862"/>
+				<Vertex lat="40.50074594389194" lon="-3.45034368477831"/>
+				<Vertex lat="40.50074760489212" lon="-3.45030830612874"/>
+				<Vertex lat="40.50074810308922" lon="-3.45029650937654"/>
+				<Vertex lat="40.50074855683769" lon="-3.45028470952405"/>
+				<Vertex lat="40.50075053254155" lon="-3.45022568982214"/>
+				<Vertex lat="40.50075246811646" lon="-3.45016666729053"/>
+				<Vertex lat="40.50075466697248" lon="-3.45010766154474"/>
+				<Vertex lat="40.50075710482012" lon="-3.45004867103618"/>
+				<Vertex lat="40.50075954603222" lon="-3.44998968074212"/>
+				<Vertex lat="40.50076198724434" lon="-3.44993069044807"/>
+				<Vertex lat="40.50076442845646" lon="-3.44987170015402"/>
+				<Vertex lat="40.50076528288071" lon="-3.44985105355110"/>
 			</PaintedLine>
 			<PaintedLine displayName="SAER taxi line" parentGroupID="1" groupIndex="5148" type="DEFAULT" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.50029088382948" lon="-3.45113315333455"/>
-				<Vertex lat="40.50032155498172" lon="-3.45108988140543"/>
-				<Vertex lat="40.50035222613396" lon="-3.45104660947632"/>
-				<Vertex lat="40.50038289728621" lon="-3.45100333754720"/>
-				<Vertex lat="40.50041356843845" lon="-3.45096006561809"/>
-				<Vertex lat="40.50044423959069" lon="-3.45091679368897"/>
-				<Vertex lat="40.50047491074293" lon="-3.45087352175986"/>
-				<Vertex lat="40.50050558189518" lon="-3.45083024983074"/>
-				<Vertex lat="40.50053625304741" lon="-3.45078697790163"/>
-				<Vertex lat="40.50056692419966" lon="-3.45074370597251"/>
-				<Vertex lat="40.50059759535190" lon="-3.45070043404340"/>
-				<Vertex lat="40.50062826650407" lon="-3.45065716211420"/>
-				<Vertex lat="40.50065892429413" lon="-3.45061387522913"/>
-				<Vertex lat="40.50066501665486" lon="-3.45060517397960"/>
-				<Vertex lat="40.50067103513510" lon="-3.45059639003760"/>
-				<Vertex lat="40.50067693103784" lon="-3.45058746889986"/>
-				<Vertex lat="40.50068268581892" lon="-3.45057838984105"/>
-				<Vertex lat="40.50068832711717" lon="-3.45056918411033"/>
-				<Vertex lat="40.50069389938360" lon="-3.45055990363965"/>
-				<Vertex lat="40.50069941382097" lon="-3.45055057116529"/>
-				<Vertex lat="40.50070480361460" lon="-3.45054114353586"/>
-				<Vertex lat="40.50070990654532" lon="-3.45053150196559"/>
-				<Vertex lat="40.50071453070910" lon="-3.45052150418381"/>
-				<Vertex lat="40.50071859602478" lon="-3.45051109215138"/>
-				<Vertex lat="40.50072219250404" lon="-3.45050034118473"/>
-				<Vertex lat="40.50072545098455" lon="-3.45048937906949"/>
-				<Vertex lat="40.50072836613370" lon="-3.45047827409405"/>
-				<Vertex lat="40.50073077916286" lon="-3.45046701280600"/>
-				<Vertex lat="40.50073255083587" lon="-3.45045556474253"/>
-				<Vertex lat="40.50073373234052" lon="-3.45044394654159"/>
-				<Vertex lat="40.50073453543455" lon="-3.45043221940465"/>
-				<Vertex lat="40.50073517032057" lon="-3.45042044385382"/>
-				<Vertex lat="40.50073803661516" lon="-3.45036147741409"/>
-				<Vertex lat="40.50074117325241" lon="-3.45029660964284"/>
+				<Vertex lat="40.50032156870068" lon="-3.45108986205025"/>
+				<Vertex lat="40.50035225357188" lon="-3.45104657076595"/>
+				<Vertex lat="40.50038293844308" lon="-3.45100327948165"/>
+				<Vertex lat="40.50041362331428" lon="-3.45095998819735"/>
+				<Vertex lat="40.50044430818549" lon="-3.45091669691305"/>
+				<Vertex lat="40.50047499305668" lon="-3.45087340562875"/>
+				<Vertex lat="40.50050567792789" lon="-3.45083011434445"/>
+				<Vertex lat="40.50053636279909" lon="-3.45078682306015"/>
+				<Vertex lat="40.50056704767029" lon="-3.45074353177585"/>
+				<Vertex lat="40.50059773254149" lon="-3.45070024049155"/>
+				<Vertex lat="40.50062841741261" lon="-3.45065694920716"/>
+				<Vertex lat="40.50065908835662" lon="-3.45061364233450"/>
+				<Vertex lat="40.50066518210431" lon="-3.45060493569526"/>
+				<Vertex lat="40.50067120050765" lon="-3.45059614472505"/>
+				<Vertex lat="40.50067709513071" lon="-3.45058721521154"/>
+				<Vertex lat="40.50068284873001" lon="-3.45057812786664"/>
+				<Vertex lat="40.50068849047413" lon="-3.45056891546026"/>
+				<Vertex lat="40.50069406746799" lon="-3.45055963155581"/>
+				<Vertex lat="40.50069960238959" lon="-3.45055030542315"/>
+				<Vertex lat="40.50070506587400" lon="-3.45054091610308"/>
+				<Vertex lat="40.50071037211475" lon="-3.45053139085531"/>
+				<Vertex lat="40.50071541947229" lon="-3.45052164239292"/>
+				<Vertex lat="40.50072016711106" lon="-3.45051163688065"/>
+				<Vertex lat="40.50072465849348" lon="-3.45050142008646"/>
+				<Vertex lat="40.50072892982742" lon="-3.45049105687387"/>
+				<Vertex lat="40.50073287600498" lon="-3.45048054621505"/>
+				<Vertex lat="40.50073622497174" lon="-3.45046980254735"/>
+				<Vertex lat="40.50073871378495" lon="-3.45045873128212"/>
+				<Vertex lat="40.50074032958255" lon="-3.45044732855580"/>
+				<Vertex lat="40.50074133014671" lon="-3.45043569233244"/>
+				<Vertex lat="40.50074203030348" lon="-3.45042394210219"/>
+				<Vertex lat="40.50074491591698" lon="-3.45036495749054"/>
+				<Vertex lat="40.50074776868088" lon="-3.45030596041230"/>
+				<Vertex lat="40.50074819659546" lon="-3.45029711085056"/>
 			</PaintedLine>
 			<PaintedLine displayName="SAER taxi line" parentGroupID="1" groupIndex="5149" type="DEFAULT" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.50123923069458" lon="-3.45224327393468"/>

@@ -23,7 +23,7 @@ MIDDLE, WEST = 123.3, 67.0                               # the two taxi lines al
 
 def network():
     """Nodes {name: point}, taxi paths [(a, b)], parkings [(number, look, point, heading, nodes)] in the frame of saer.py."""
-    node = {"join": (139, 18.3), "turn": (127, 28.8), "middle": (MIDDLE, 35.5), "south": (84, 20.9), "bend": (71.3, 26.3)}
+    node = {"join": (139.5, 18.9), "turn": (127, 28.8), "middle": (MIDDLE, 35.5), "south": (84, 20.9), "bend": (71.3, 26.3)}
     taxi = [("in", "join"), ("join", "turn"), ("turn", "middle"), ("join", "south"), ("south", "bend")]
     parkings = []
 

@@ -169,8 +169,8 @@ def lines():
         add("stand lead line", [(COLUMNS[0][3], t), (a - half, t)], [(a + half, t), (b - half, t)], [(b + half, t), (COLUMNS[1][3], t)])
 
     # taxi lines
-    entry = [(139, 18.3), (150, 9.3), (160, .4), (178.3, -15.7)]
-    curve("taxi line", [(123.3, 147.5), (123.3, 35), (124.3, 32.3), (127, 28.8), (131, 25)] + entry)
+    entry = [(139.5, 18.9), (150.5, 9.9), (160.7, 1.2), (179.44, -14.42)]           # between the two plates, up to the last node of C9
+    curve("taxi line", [(123.3, 147.5), (123.3, 35), (124.3, 32.3), (127, 28.8), (131.4, 25.4)] + entry)
     curve("taxi line", [(LARGE + 2.3, 20.9), (127, 20.9), (134, 20.3)] + entry[:2])
     curve("taxi line", [(67, 162), (67, 35.3), (68.3, 30.7), (71.3, 26.3), (75.3, 23), (80, 21.4), (85, 20.9), (95, 20.9)])
     add("taxi line", [(67, 40), (67, 20.9)])

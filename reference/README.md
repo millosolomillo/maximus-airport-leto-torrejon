@@ -32,6 +32,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/runway.py` + `runway_marks.json` | Hand-painted marks of runway 04-22 (thresholds, numbers, 04D, centreline, touchdown zone, aiming points, arresting cables, erased marks); switches off those of the simulator and removes the blast pads. Run it last. |
 | `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber and joints, as see-through aprons, and the hard surface of the old runway. |
 | `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
+| `tools/c9_centre.py` | Move the centre line of C9 onto the painted one, from the SAER apron to its last bend (`--write`; it can be run again). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
 | `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |
@@ -61,6 +62,9 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 
 ## Pendiente / To do
 - **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); vistos en el simulador. Queda:
+  - Línea central de la C9: estaba 1,7 m a un lado en toda la recta (una sola recta de 563 m); ahora va sobre la pintada, medida en imagen, y entra entre las dos placas del SAER. Sin ver en el simulador.
+  - Repetir `saer_parkings.py` renumera sus puestos y deja huecos en los índices (los de `claex.py` van detrás): `validate.py` lo avisa. Para cambios pequeños, tocar solo esos nodos.
+  - Bache en la plataforma del SAER (lo ve el autor): el modelo del IGN (5 m, redondeado a metros) da una subida suave, de unos 608 m al sur a 611 m al norte. Se puede fijar con un `Rectangle` de terreno del SDK, que da la altura de cada extremo; antes hay que medir el suelo del simulador.
   - Números del SAER: los dedujo el autor mirando la imagen (helicópteros 1-8, aviones 9-11; las flechas dan el primer y el último puesto de cada lado). Están dibujados con aprons pequeños.
   - Helipuertos: el del SAER está en la posición del AIP (AD 2.16), pero en la imagen no hay nada pintado; funciona sin suelo ni letra (`NONE` y transparente). El de C9 coincide con la señal de la imagen (el polígono de ENAIRE para ese, 40.50084, -3.44679, está unos 60 m al oeste). Ninguno de los dos tiene punto de inicio (`Start`) en el archivo: según el SDK, sin él no se puede salir de ahí desde el mapa.
   - Puestos 9 a 11 del SAER: parking normal de avión (C-212 / CN-235, el que se ve en la imagen); no consta si también son para helicópteros.
