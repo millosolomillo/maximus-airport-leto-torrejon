@@ -11,7 +11,7 @@
 - PAPI: distance to the threshold in the AIP (369 and 465 m), which is where the official 2009 orthophoto shows them.
 - PAPI of 04D (only that of its lights, by decision of the author): 4 units, only on the left, where recent imagery shows them. The simulator
   has no runway 04D, so each unit is a light row of two lamps with its own light preset, white above its angle and red below;
-  they are always on. A preset light aims along X, which is taken to be the right of the row's direction, and Y is up.
+  they are always on. A preset light aims along X, which is the left of the row's direction (seen in the simulator), and Y is up.
 - ILS ITJA of runway 22 (localizer, glide slope and DME) defined here; that of the simulator is deleted (deleteAllILSs), so its
   navigation data for LETO is no longer updated by itself: check these numbers against each new AIP.
 It can be run again; run it after twy_lights.py, which rewrites all the light rows.
@@ -65,7 +65,7 @@ def papi_04d(s, nl):
     for i, (t, angle) in enumerate(UNITS.items()):
         name, tan = f"04D PAPI {angle:.2f}", math.tan(math.radians(angle))
         rows += [f'\t\t\t<EdgeLights displayName="{name}" parentGroupID="1" groupIndex="{FIRST_GROUP + i}" preset="{name}" snapToVertices="TRUE">']
-        rows += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon((PAPI_04D, t + d)) for d in (.35, -.35)] + ["\t\t\t</EdgeLights>"]
+        rows += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon((PAPI_04D, t + d)) for d in (-.35, .35)] + ["\t\t\t</EdgeLights>"]
         presets += [f'\t\t<LightPreset name="{name}" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">']
         presets += [f'\t\t\t<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="{-g * tan:.6f} {g:.6f} 0.000000" '
                     f'type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="{rgb}" intensity="50.000000" '
