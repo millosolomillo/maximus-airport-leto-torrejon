@@ -1,23 +1,32 @@
-"""Write the airport's own instrument approaches, from the AIP charts AD 2-LETO IAC (for now ILS Z and ILS Y RWY 22).
+"""Write the airport's own instrument approaches, from the AIP charts AD 2-LETO IAC.
+
+Done: ILS Z, ILS Y, LOC Z, LOC Y, VOR and TACAN RWY 22 (IAC 1 to 5 and 10). To do: LOC A and B, VOR A and B, and the HI ones.
 
 From the charts: points, courses, altitudes, missed approach, holding and the 185 kt limit of its turn. DUKKE is a designated point
 (ENR 4.4), but the simulator does not find it as an en-route waypoint, so it is written too; the other points have no published name.
+Every published bearing and distance (TABLE) is checked against the coordinates before writing.
 
 NOT published, worked out here:
-- the leg types (CF, FD, VI, HM...), read from the chart and the same MSFS uses for these two approaches;
+- the leg types (CF, FD, VI, HM...), read from the chart and the same the usual databases use for these approaches;
 - the names of the unnamed points: the usual ones in navigation databases (ARINC 424), so that any FMS or chart shows the same. D132J is
-  radial 132 and 10 NM (J is the tenth letter), D044S is radial 044 and 19 NM, D044R is 18 NM; CF is the point on the final course and
-  FF the one where the final starts;
-- the position of D132J and D044S, from their radial and distance;
-- CF22Y, on the ILS Y: the chart has no intermediate fix and databases add one on the final course; here, 2 NM before the FAP;
-- "2600 ft or 1.8 DME VTZ, whichever first" (ILS Z) can not be coded: the leg ends at 1.8 DME VTZ, at or above 2600 ft;
-- the holding at the initial fix of ILS Y is left out: coded as a leg, the FMS would always fly it.
+  radial 132 and 10 NM (J is the tenth letter), D044S is radial 044 and 19 NM, D044R is 18 NM; CF is the point on the final course,
+  FF, FD and FT the one where the final starts (ILS and LOC, VOR and TACAN), ML, MD and MT the missed approach point, and 21LOC, 47VOR
+  and 27TAC the step-down point, by its distance;
+- the position of D132J, D044S and the step-down points, from their radial and distance (the ILS DME reads from THR 22);
+- CF22Y, on ILS Y and LOC Y: the charts have no intermediate fix and databases add one on the final course; here, 2 NM before the FAP;
+- "2600 ft or 1.8 DME VTZ, whichever first" (ILS Z, LOC Z) can not be coded: the leg ends at 1.8 DME VTZ, at or above 2600 ft;
+- "turn left as soon as possible" (VOR): straight on to 2430 ft, 400 ft over the aerodrome, and then left. The minimum is 2460, so at once;
+- the altitude at the missed approach point: that of the descent path, which crosses THR 22 at 50 ft. It is not the minimum;
+- the angle of the TACAN: 3.24 and not the published 5.3 % (3.03), which would pass 39 ft below the 2700 ft of its step-down point;
+- the holding at the initial fix of ILS Y, LOC Y and TACAN is left out: coded as a leg, the FMS would always fly it.
+MSFS has no TACAN approach type: it is a VOR with suffix T, on TJZ. The VOR one is VORDME, because the chart requires DME.
 
 theta is the radial of the station: LETO's are set to 1 W and RBO to 0 (DUKKE is 131.83 true from it, published as R-132). It can be run again: its points and approaches are replaced.
 
     python reference/tools/approaches.py [--xml PATH] [--write]
 """
 import argparse
+import math
 import re
 
 from pyproj import Geod
@@ -65,6 +74,13 @@ POINTS = {
     "FF22Z": at("403358.6N", "0032134.9W"),        # IAC 1: FAP
     "D044R": at("404257.1N", "0031023.8W"),        # IAC 2: IAF
     "FF22Y": at("403358.5N", "0032134.8W"),        # IAC 2: FAP
+    "ML22": at("403106.3N", "0032508.5W"),         # IAC 3 and 4: MAPT
+    "FD22": at("403405.9N", "0032125.7W"),         # IAC 5: FAF
+    "MD22": at("403109.5N", "0032507.5W"),         # IAC 5: MAPT
+    "47VOR": from_aid("VTZ", 43.36, 4.7),          # IAC 5: SDF, 4.7 DME VTZ
+    "FT22": at("403402.2N", "0032135.9W"),         # IAC 10: FAF
+    "MT22": at("403109.1N", "0032512.4W"),         # IAC 10: MAPT
+    "27TAC": from_aid("TJZ", 43.63, 2.7),          # IAC 10: SDF, 2.7 DME TJZ
 }
 POINTS["CF22Y"] = from_aid("ITJA", 43.37, GEOD.inv(AIDS["ITJA"][1][1], AIDS["ITJA"][1][0], *POINTS["FF22Y"][::-1])[2] / NM + 2.0)
 # stations and thresholds
@@ -72,6 +88,24 @@ OTHERS = {
     "TJZ": AIDS["TJZ"],
     "RW22": ("RUNWAY", at("403031.3907N", "0032551.774W")),
 }
+
+
+def from_loc(nm):
+    """Point of the final course, by its DME ILS distance (it reads from THR 22)."""
+    (lat, lon), (tla, tlo) = AIDS["ITJA"][1], OTHERS["RW22"][1]
+    return from_aid("ITJA", 43.37, GEOD.inv(lon, lat, tlo, tla)[2] / NM + nm)
+
+
+POINTS["21LOC"] = from_loc(2.1)                    # IAC 3 and 4: SDF, 2.1 DME ILS
+
+# true bearing and distance printed in the tables of the charts: they must agree with the coordinates
+TABLE = [
+    ("DUKKE", "RBO", 131.83, 21.00), ("DUKKE", "VTZ", 71.41, 27.37), ("DUKKE", "TJZ", 73.51, 25.79),
+    ("CF22", "VTZ", 43.36, 14.00), ("CF22", "ITJA", 43.37, None), ("FF22Z", "ITJA", 43.37, None), ("FF22Y", "ITJA", 43.37, None),
+    ("ML22", "ITJA", 43.37, None), ("D044R", "TJZ", 43.63, 18.00),
+    ("FD22", "VTZ", 43.36, 7.65), ("MD22", "VTZ", 43.36, 3.55), ("FT22", "TJZ", 43.63, 5.67), ("MT22", "TJZ", 43.63, 1.68),
+]
+ILS_DME = {"CF22": 11.27, "FF22Z": 4.80, "FF22Y": 4.80, "ML22": 0.80}      # printed DME ILS distances
 
 
 def place(ident):
@@ -116,7 +150,7 @@ def leg(kind, ident=None, *, over=False, turn=None, by=None, course=None, nm=Non
     if speed:
         a.append(f'speedLimit="{speed}" speedLimitDescriptor="-"')
     if angle:
-        a.append(f'verticalAngle="{angle:.1f}"')
+        a.append(f'verticalAngle="{angle:.2f}"')
     a += [f'{f}="TRUE"' for f in flags]
     return " ".join(a) + "/>"
 
@@ -127,40 +161,113 @@ def between(a, b):
 
 THR22 = 2081                                       # 2026 ft + RDH 55 ft
 GLIDE = 357.0                                      # 3.0 degrees down
+SLOPE = 3.03                                       # 5.3 %: LOC and VOR
+SLOPE_TACAN = 3.24                                 # the least that keeps 2700 ft at its step-down point
+
+
+def path(ident, slope):
+    """Altitude of the descent path over a point: 50 ft over THR 22."""
+    return 2026 + 50 + between(ident, "RW22") * NM / 0.3048 * math.tan(math.radians(slope))
+
+
+def loc_final(cf, cf_alt, ff):
+    return [
+        leg("IF", cf, by="ITJA", alt=cf_alt, flags=("isIF",)),
+        leg("CF", ff, by="ITJA", course=224, nm=between(cf, ff), alt=3600, flags=("isFAF",)),
+        leg("CF", "21LOC", by="ITJA", course=224, nm=between(ff, "21LOC"), alt=2700, angle=360 - SLOPE, flags=("isStepdown",)),
+        leg("CF", "ML22", over=True, by="ITJA", course=224, nm=between("21LOC", "ML22"), alt=round(path("ML22", SLOPE)), how="A",
+            angle=360 - SLOPE, flags=("isMAP",))]
+
+
+def from_dukke(by):
+    return [
+        leg("IF", "DUKKE", alt=6000, flags=("isIAF",)),
+        leg("CF", "D132J", over=True, by="RBO", course=312, nm=between("DUKKE", "D132J"), alt=6000),
+        leg("CF", "D044S", by="VTZ", course=224, nm=between("D132J", "D044S"), alt=6000),
+        leg("CF", "CF22", by=by, course=224, nm=between("D044S", "CF22"), alt=5000)]
+
+
+def missed_vtz(*first):
+    return [
+        *first,
+        leg("VI", turn="L", course=42, speed=185),
+        leg("CF", "DUKKE", by="VTZ", course=72, nm=27.4, alt=6000, how="A"),
+        leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)]
+
+
+def missed_tjz(start):
+    return [
+        leg("CF", "TJZ", over=True, by="TJZ", course=224, nm=between(start, "TJZ"), alt=2600),
+        leg("VI", turn="L", course=44, speed=185),
+        leg("CF", "DUKKE", by="TJZ", course=74, nm=25.8, alt=6000, how="A"),
+        leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)]
+
+
+D044R = leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",))
+TO_CF22Y = leg("CF", "CF22Y", by="ITJA", course=224, nm=between("D044R", "CF22Y"), alt=3600)
 
 APPROACHES = [
-    dict(name="ILS Z RWY 22", type="ILS", suffix="Z", faf="FF22Z", faf_alt=3600, iaf="DUKKE", iaf_alt=6000,
-         transition=[
-             leg("IF", "DUKKE", alt=6000, flags=("isIAF",)),
-             leg("CF", "D132J", over=True, by="RBO", course=312, nm=between("DUKKE", "D132J"), alt=6000),
-             leg("CF", "D044S", by="VTZ", course=224, nm=between("D132J", "D044S"), alt=6000),
-             leg("CF", "CF22", by="ITJA", course=224, nm=between("D044S", "CF22"), alt=5000)],
+    dict(name="ILS Z RWY 22", type="ILS", suffix="Z", faf="FF22Z", iaf="DUKKE", iaf_alt=6000,
+         transition=from_dukke("ITJA"),
          final=[
              leg("IF", "CF22", by="ITJA", alt=5000, flags=("isIF",)),
              leg("CF", "FF22Z", by="ITJA", course=224, nm=between("CF22", "FF22Z"), alt=3600, angle=GLIDE, flags=("isFAF",)),
              leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FF22Z", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
-         missed=[
-             leg("FD", "RW22", by="VTZ", course=224, nm=1.8, alt=2600),
-             leg("VI", turn="L", course=42, speed=185),
-             leg("CF", "DUKKE", by="VTZ", course=72, nm=27.4, alt=6000, how="A"),
-             leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)]),
-    dict(name="ILS Y RWY 22", type="ILS", suffix="Y", faf="FF22Y", faf_alt=3600, iaf="D044R", iaf_alt=4600,
-         transition=[leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",)),
-                     leg("CF", "CF22Y", by="ITJA", course=224, nm=between("D044R", "CF22Y"), alt=3600)],
+         missed=missed_vtz(leg("FD", "RW22", by="VTZ", course=224, nm=1.8, alt=2600))),
+    dict(name="ILS Y RWY 22", type="ILS", suffix="Y", faf="FF22Y", iaf="D044R", iaf_alt=4600,
+         transition=[D044R, TO_CF22Y],
          final=[
              leg("IF", "CF22Y", by="ITJA", alt=3600, flags=("isIF",)),
              leg("CF", "FF22Y", by="ITJA", course=224, nm=between("CF22Y", "FF22Y"), alt=3600, angle=GLIDE, flags=("isFAF",)),
              leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FF22Y", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
-         missed=[
-             leg("CF", "TJZ", over=True, by="TJZ", course=224, nm=between("RW22", "TJZ"), alt=2600),
-             leg("VI", turn="L", course=44, speed=185),
-             leg("CF", "DUKKE", by="TJZ", course=74, nm=25.8, alt=6000, how="A"),
-             leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)]),
+         missed=missed_tjz("RW22")),
+    dict(name="LOC Z RWY 22", type="LOCALIZER", suffix="Z", faf="FF22Z", iaf="DUKKE", iaf_alt=6000,
+         transition=from_dukke("ITJA"), final=loc_final("CF22", 5000, "FF22Z"),
+         missed=missed_vtz(leg("FD", "ML22", by="VTZ", course=224, nm=1.8, alt=2600))),
+    dict(name="LOC Y RWY 22", type="LOCALIZER", suffix="Y", faf="FF22Y", iaf="D044R", iaf_alt=4600,
+         transition=[D044R, TO_CF22Y], final=loc_final("CF22Y", 3600, "FF22Y"), missed=missed_tjz("ML22")),
+    dict(name="VOR RWY 22", type="VORDME", suffix="", faf="FD22", iaf="DUKKE", iaf_alt=6000,
+         transition=from_dukke("VTZ"),
+         final=[
+             leg("IF", "CF22", by="VTZ", alt=5000, flags=("isIF",)),
+             leg("CF", "FD22", by="VTZ", course=224, nm=between("CF22", "FD22"), alt=3600, flags=("isFAF",)),
+             leg("CF", "47VOR", by="VTZ", course=224, nm=between("FD22", "47VOR"), alt=2700, angle=360 - SLOPE, flags=("isStepdown",)),
+             leg("CF", "MD22", over=True, by="VTZ", course=224, nm=between("47VOR", "MD22"), alt=round(path("MD22", SLOPE)), how="A",
+                 angle=360 - SLOPE, flags=("isMAP",))],
+         missed=missed_vtz(leg("CA", course=224, alt=2430))),
+    dict(name="TACAN RWY 22", type="VOR", suffix="T", faf="FT22", iaf="D044R", iaf_alt=4600,
+         transition=[D044R, leg("CF", "FT22", by="TJZ", course=224, nm=between("D044R", "FT22"), alt=3600)],
+         final=[
+             leg("IF", "FT22", by="TJZ", alt=3600, flags=("isIF", "isFAF")),
+             leg("CF", "27TAC", by="TJZ", course=224, nm=between("FT22", "27TAC"), alt=2700, angle=360 - SLOPE_TACAN, flags=("isStepdown",)),
+             leg("CF", "MT22", over=True, by="TJZ", course=224, nm=between("27TAC", "MT22"), alt=round(path("MT22", SLOPE_TACAN)), how="A",
+                 angle=360 - SLOPE_TACAN, flags=("isMAP",))],
+         missed=missed_tjz("MT22")),
 ]
 
 
+def check():
+    """The printed bearings and distances against the coordinates, and the descent path against the step-down altitudes."""
+    for ident, name, bearing, nm in TABLE:
+        p, q = AIDS[name][1], place(ident)
+        az, _, m = GEOD.inv(p[1], p[0], q[1], q[0])
+        print(f"{ident:6s} {name:5s} {az % 360:7.2f} ({bearing:.2f})  {m / NM:6.2f} ({nm if nm else '-'})")
+        # MD22: the AIP itself does not agree (IAC 5): its coordinates are 74 m off the printed radial and distance. The coordinates are
+        # kept, as databases do.
+        off, far = (0.45, 0.04) if ident == "MD22" else (0.03, 0.02)
+        assert abs(az % 360 - bearing) < off and (nm is None or abs(m / NM - nm) < far), ident
+    for ident, nm in ILS_DME.items():
+        d = between(ident, "RW22")
+        print(f"{ident:6s} DME ILS {d:5.2f} ({nm:.2f})")
+        assert abs(d - nm) < 0.06, ident
+    for ident, slope in (("21LOC", SLOPE), ("47VOR", SLOPE), ("27TAC", SLOPE), ("27TAC", SLOPE_TACAN)):
+        print(f"{ident:6s} path at {slope}: {path(ident, slope):.0f} ft (2700 or above)")
+    assert min(path("21LOC", SLOPE), path("47VOR", SLOPE), path("27TAC", SLOPE_TACAN)) >= 2700
+
+
 def approach(d):
-    out = [f'\t\t<Approach type="{d["type"]}" runway="22" suffix="{d["suffix"]}" {fix(d["faf"])} altitude="{d["faf_alt"]}F" heading="224.0" missedAltitude="6000F">']
+    suffix = f'suffix="{d["suffix"]}" ' if d["suffix"] else ""
+    out = [f'\t\t<Approach type="{d["type"]}" runway="22" {suffix}{fix(d["faf"])} altitude="3600F" heading="224.0" missedAltitude="6000F">']
     for tag, legs in (("ApproachLegs", d["final"]), ("MissedApproachLegs", d["missed"])):
         out += [f"\t\t\t<{tag}>"] + ["\t\t\t\t" + x for x in legs] + [f"\t\t\t</{tag}>"]
     out += [f'\t\t\t<Transition transitionType="FULL" {fix(d["iaf"])} altitude="{d["iaf_alt"]}F" name="{d["iaf"]}">', "\t\t\t\t<TransitionLegs>"]
@@ -173,6 +280,7 @@ def main():
     ap.add_argument("--xml", default=XML_PATH)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
+    check()
     lines = [f'\t\t<Waypoint lat="{p[0]:.8f}" lon="{p[1]:.8f}" magvar="{AIRPORT_MAGVAR}" waypointType="NAMED" waypointRegion="LE" waypointIdent="{n}"/>'
              for n, p in POINTS.items()]
     for d in APPROACHES:
