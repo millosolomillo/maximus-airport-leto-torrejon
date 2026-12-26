@@ -28,6 +28,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/taxiways.py` | Add the missing taxiway shoulders and taxi paths, and make the drawn paths transparent (`--write`, once; then run `twy_lights.py --write`). |
 | `tools/twy_edge_lines.py` | Paint the yellow taxiway edge lines of `twy_edge_lines.json`, measured on aerial imagery (`--write`; it can be run again). |
 | `tools/saer.py` | Paint the SAER apron (PE9): lighter concrete, stands, taxi and road lines, yellow plates (`--write`; it can be run again). |
+| `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
@@ -55,7 +56,8 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 ## Pendiente / To do
 - **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); sin comprobar aún en el simulador. Queda:
   - Números del SAER: los dedujo el autor mirando la imagen (helicópteros 1-8, aviones 9-11; las flechas dan el primer y el último puesto de cada lado). Están dibujados con aprons pequeños.
-  - Helipuertos: el del SAER está en la posición del AIP (AD 2.16), pero en la imagen no hay nada pintado; funciona sin suelo ni letra (`NONE` y transparente). El de C9 coincide con la señal de la imagen (el polígono de ENAIRE para ese, 40.50084, -3.44679, está unos 60 m al oeste).
+  - Helipuertos: el del SAER está en la posición del AIP (AD 2.16), pero en la imagen no hay nada pintado; funciona sin suelo ni letra (`NONE` y transparente). El de C9 coincide con la señal de la imagen (el polígono de ENAIRE para ese, 40.50084, -3.44679, está unos 60 m al oeste). Ninguno de los dos tiene punto de inicio (`Start`) en el archivo: según el SDK, sin él no se puede salir de ahí desde el mapa.
+  - Puestos 9 a 11 del SAER: parking normal de avión (C-212 / CN-235, el que se ve en la imagen); no consta si también son para helicópteros.
   - Ver si conviene añadir texturas de parches y juntas oscuras (SAER, PE7).
   - PE7: las líneas gastadas de los puestos, los tres círculos y el triángulo no están pintados.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
