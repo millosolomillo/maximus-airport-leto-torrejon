@@ -4,8 +4,9 @@
 
 - Runway lights: high intensity, last 900 m of the centreline coded in red.
 - Approach lights: barrettes of 4 lights every 30 m up to 900 m on both ends, as light rows. The ADC chart draws a Calvert, but
-  neither recent imagery nor the official 2009 orthophoto show its long bars. The crossbar at 300 m is assumed (usual with
-  barrettes; it cannot be made out on the pale concrete). Green threshold lights and threshold identification lights are the
+  neither recent imagery nor the official 2009 orthophoto show its long bars. The crossbar of 30 m at 300 m
+  is what the rules ask of every CAT I system (RD 862/2009, 5.3.4.10; it cannot be made out on the pale concrete); the extra
+  bars at 150, 450, 600 and 750 m belong only to the system with single, double and triple lights (5.3.4.19). Green threshold lights and threshold identification lights are the
   simulator's. Beyond the slab of runway 22 the ground falls 12-17 m (IGN terrain model): a light support keeps them level.
 - Runway 22 has a green wing bar (AIP).
 - PAPI: distance to the threshold in the AIP (369 and 465 m), which is where the official 2009 orthophoto shows them.
