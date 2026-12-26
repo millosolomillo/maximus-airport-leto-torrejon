@@ -8,7 +8,7 @@ The runway keeps its length, ends and other lights.
 The automatic blast pads are removed: beyond the thresholds the ground photo shows the old runway.
 
 Aprons normally go under a runway; the priorities above 1000000000 are what the editor writes for "Force Draw Above Runways".
-The wear (concrete, tones, rubber, joints, cracks) comes from runway_wear.py. It can be run again: what it wrote before is replaced.
+The wear (concrete, tones, rubber, joints) comes from runway_wear.py. It can be run again: what it wrote before is replaced.
 
     python reference/tools/runway.py [--xml PATH] [--write]
 """
@@ -34,6 +34,7 @@ LOOKS = {"slab": ("5F176ECE", 17.010002, (150, 146, 134), ABOVE + 9),
          "worn": ("27C94335", 18.01, (74, 72, 76), ABOVE + 10),
          "ghost": ("5F176ECE", 17.010002, (132, 129, 129), ABOVE + 10),
          "outline": ("27C94335", 18.01, (62, 58, 48), ABOVE + 11),
+         "faded": ("27C94335", 18.01, (98, 94, 80), ABOVE + 11),
          "erased": ("27C94335", 18.01, (28, 28, 32), ABOVE + 11),
          "white": ("5F176ECE", 17.010002, (218, 217, 210), ABOVE + 12),
          "pale": ("5F176ECE", 17.010002, (184, 182, 176), ABOVE + 12),
