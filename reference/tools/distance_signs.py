@@ -1,6 +1,6 @@
 """Place the 18 runway distance remaining signs of distance_signs.json as MSFS taxiway signs.
 
-MSFS has no white on black, so they use the "location" type (yellow on black), to be replaced by 3D models. With
+They use the "location" type (yellow on black), as the real ones. The white box and large number need a 3D model. With
 justification LEFT the face looks 90 degrees to the right of "heading" (seen in the simulator). A sign has a minimum width
 and aligns its text to the left, so the number goes between two spaces ("_") to be centred. It can be run again: its signs
 are replaced.
