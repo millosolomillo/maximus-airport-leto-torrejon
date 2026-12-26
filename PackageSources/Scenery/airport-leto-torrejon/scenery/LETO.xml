@@ -24,6 +24,15 @@
 	<SceneryObject displayName="Pilot_Male_Casual_IDLE" groupIndex="8" lat="40.48475115356926" lon="-3.45045075111370" alt="0.00000000000000" pitch="0.001462" bank="-0.001475" heading="-60.335733" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{19775524-A6DB-4C31-BE0A-A46767107B87}" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="Windsock - THR 22" groupIndex="9201" lat="40.50640311183208" lon="-3.43180003140191" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="0.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<Windsock lighted="TRUE" containerTitle="Windsock"/>
+	</SceneryObject>
+	<SceneryObject displayName="Windsock - THR 04" groupIndex="9202" lat="40.48623777493184" lon="-3.45725859916758" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="0.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<Windsock lighted="TRUE" containerTitle="Windsock"/>
+	</SceneryObject>
+	<SceneryObject displayName="Windsock - C8" groupIndex="9203" lat="40.48881520730603" lon="-3.45774876669897" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="0.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<Windsock lighted="TRUE" containerTitle="Windsock"/>
+	</SceneryObject>
 	<Polygon version="0.5.0" groupIndex="1" altitude="608.83782958984375">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{534C6724-903A-4C25-9CC0-A2D20A197E8C}"/>
 		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>

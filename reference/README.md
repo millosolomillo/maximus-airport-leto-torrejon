@@ -34,6 +34,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
+| `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
 
@@ -100,7 +101,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Posiciones contrastadas con la ortofoto oficial de 2009 (y con la PNOA actual donde no está difuminada, pasados unos 595 m de la 22): PAPI 04 a 369 m y PAPI 22 a 465 m, como el AIP (antes la 22 estaba a 460); luces de aproximación cada 30 m hasta 899 m; localizador a 2 m y senda a unos 3 m del punto del AIP. Tampoco en 2009 había barras largas en los tramos de 450 a 900 m, y el autor no las ve en la imagen reciente.
   - PAPI: las unidades reales están a 45, 54, 63 y 73 m del eje; comprobar en el simulador si `biasX` 60 las deja ahí (el SDK no dice a qué punto se mide). El de la 04D solo tiene unidades a la izquierda, aunque el plano ADC las dibuja a los dos lados.
   - Luces amarillas de los últimos 600 m: MSFS solo las da con las marcas `precision`, que duplican las pintadas. Alternativa: hacer las luces de borde con `EdgeLights` y `LightPreset` de dos direcciones.
-  - Mangas de viento: faltan. Las tres del AIP están en `enaire/wdi.geojson`: 40.486238, -3.457259 (THR 04), 40.488815, -3.457749 (C8) y 40.506403, -3.431800 (THR 22), sin iluminar. Los triángulos y círculos de la ficha ADC son otra cosa: visibilímetros (RVR) y anemómetros. Los carteles de distancia junto a la pista también faltan.
+  - Mangas de viento (`windsocks.py`): las tres del AIP, en las posiciones de `enaire/wdi.geojson` (THR 04, C8 y THR 22); en la foto de 2009 se ve el poste de C8 y el de la 22 a 2-3 m de ellas. ENAIRE las da sin iluminar; la luz (`lighted`) es decisión del autor. Es la manga de serie de MSFS, con su tamaño por defecto. Los triángulos y círculos de la ficha ADC son otra cosa: visibilímetros (RVR) y anemómetros. Los carteles de distancia junto a la pista faltan.
   - ILS ITJA 109,50 definido en el proyecto y borrado el de MSFS (`deleteAllILSs`), por decisión del autor. Según el SDK, así los datos de navegación de LETO dejan de actualizarse y algún procedimiento puede no cargar: comprobar que la aproximación ILS 22 sale en el FMS. Las aproximaciones, el TACAN y el VOR siguen siendo los de MSFS. No publicados y estimados: anchura del haz (2,7°) y alturas del localizador (597 m) y de la senda (613,3 m).
   - **Para más adelante** (decidido con el autor): el resto de la navegación de LETO como propia: aproximaciones, salidas y llegadas, TACAN TJZ y VOR VTZ. Hasta entonces, la de MSFS.
   - Líneas de borde de C3: se quedan a unos 4 y 6 m de la pista; sin comparar con imagen reciente.
