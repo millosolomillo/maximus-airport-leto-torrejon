@@ -1,8 +1,8 @@
 """Paint the yellow taxi lines in use on the CLAEX apron (PE7) in LETO.xml, and the plates beside them.
 
 Measured on recent aerial imagery, in metres along the runway bearing from NORTH_O and to the left of it. The imagery also shows
-pale lines about 2 m from these, circles, a wheel and a triangle: old markings that were removed, not painted here. The text
-of the three plates cannot be read, so they are left blank. The first path of the apron no longer paints its own centreline.
+pale lines about 2 m from these, circles, a wheel and a triangle: old markings that were removed, not painted here. The number 1
+on the plates is the author's reading; a third plate, right of the way in, was removed too. The first path of the apron no longer paints its own centreline.
 It can be run again: what it wrote before is replaced. Run it after saer.py.
 
     python reference/tools/claex.py [--xml PATH] [--write]
@@ -14,7 +14,7 @@ import re
 import numpy as np
 
 from letoxml import XML_PATH
-from saer import BLACK, TAXI, YELLOW, box, clean, grown, insert, smooth
+from saer import BLACK, TAXI, YELLOW, box, clean, grown, insert, smooth, text
 from taxiways import NORTH_B, NORTH_O
 from twy_lights import KX, KY, LAT0, LON0
 
@@ -41,7 +41,7 @@ COLUMNS = [(-1320.8, -1321.6), (-1298.4, -1298.9), (-1280.6, -1281.2), (-1262.8,
 UPPER = [(-1295.5, 615, -1287.9, -1288.6), (-1279, 614.5, -1270.3, -1270.8), (-1260.5, 614.1, -1252.1, -1253.3)]
 LAST = [(-1231, 613.4), (-1227.3, 612.2), (-1224.7, 609.3), (-1223.3, 605.3), (-1223.1, 600), (-1224.1, 571), (-1224.9, 535),
         (-1225.3, 526.5), (-1227, 522.4), (-1230, 519.2), (-1233.5, 517.4), (-1239, 516.9)]
-PLATES = [box(-1349.85, 505.2, 1.5, 3), box(-1347.35, 505.2, 1.5, 3), box(-1355.2, 553.7, 1.7, 3)]
+PLATES = [(-1349.85, 505.2, 1.5, 3), (-1355.2, 553.7, 1.7, 3)]                 # each with a 1, read when coming in
 
 
 def lines():
@@ -79,7 +79,8 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     s, n = re.subn(r'<TaxiwayPath [^>]*start="%s" end="%s"[^>]*>' % OLD_PATH, lambda m: m[0].replace('centerLine="TRUE"', 'centerLine="FALSE"'), s)
     assert n == 1
-    flat = [("plate border", BLACK, grown(p, .3)) for p in PLATES] + [("plate", YELLOW, p) for p in PLATES]
+    flat = [("plate border", BLACK, grown(box(*p), .3)) for p in PLATES] + [("plate", YELLOW, box(*p)) for p in PLATES]
+    flat += [("number", BLACK[:3] + (5,), q) for p in PLATES for q in text("1", p[:2], (0, 1), 1.9)]
     painted = lines()
     s = insert(clean(s, TAG), nl, TAG, FIRST_GROUP, NORTH_B, latlon, flat, painted)
     print(f"{len(flat)} aprons, {len(painted)} lines")
