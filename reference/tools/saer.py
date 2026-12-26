@@ -16,6 +16,7 @@ import argparse
 import math
 import re
 
+import numpy as np
 from shapely.geometry import LineString, Polygon
 from shapely.geometry import box as box_
 from shapely.ops import unary_union
@@ -110,12 +111,36 @@ def arrow(s, t, way):
     return [[(s - way * 1.3, t + 1), (s, t)], [(s - way * 1.3, t - 1), (s, t)]]
 
 
+def smooth(points, soft=1.6):
+    """The same line without corners: a point every metre in the curves and every 5 m where it is straight."""
+    line = LineString(points)
+    n = round(line.length / .25)
+    p = np.array([line.interpolate(k / n, normalized=True).coords[0] for k in range(n + 1)])
+    pad = 40
+    a = p[0] + (p[0] - p[1]) * np.arange(pad, 0, -1)[:, None]
+    b = p[-1] + (p[-1] - p[-2]) * np.arange(1, pad + 1)[:, None]
+    q = np.vstack([a, p, b])
+    x = np.arange(-pad, pad + 1) * line.length / n
+    w = np.exp(-(x / soft) ** 2 / 2)
+    q = np.stack([np.convolve(q[:, k], w / w.sum(), "valid") for k in (0, 1)], 1)
+    keep = [0]
+    for k in range(4, n, 4):
+        u, v = q[k] - q[k - 4], q[min(k + 4, n)] - q[k]
+        turn = abs(math.atan2(u[0] * v[1] - u[1] * v[0], u @ v))
+        if turn > .004 or k - keep[-1] >= 20:
+            keep.append(k)
+    return [tuple(q[k]) for k in keep if n - k > 2] + [tuple(q[n])]
+
+
 def lines():
     """[(name, type, points)]"""
     out = []
 
     def add(name, *paths):
         out.extend((name, TYPES[name], p) for p in paths)
+
+    def curve(name, *paths):
+        add(name, *map(smooth, paths))
 
     def straight(name, *corners):
         add(name, *([a, b] for a, b in zip(corners, corners[1:])))
@@ -126,9 +151,10 @@ def lines():
     straight("stands west", (12.9, 110.2), (50.2, 110.2))
     for up in PLANES:
         t = 20.9 + up
-        add("lead-in", [(66.9 if up else 110, t), (LARGE + 2.3, t)], [(LARGE - 2.3, t), (31.8, t)])
-        add("lead-in", [(s, q + up) for s, q in LOOP])
-        add("lead-in", [(40.5, 42.2 + up), (56, 42.3 + up)], *arrow(56, 42.3 + up, 1), *arrow(54.2, t, -1))
+        curve("lead-in", [(LARGE - 2.3, t)] + [(s, q + up) for s, q in LOOP] + [(56, 42.3 + up)])
+        add("lead-in", *arrow(56, 42.3 + up, 1), *arrow(54.2, t, -1))
+        if up:
+            add("lead-in", [(67, t), (LARGE + 2.3, t)])
 
     # helicopter stands
     for left, right, centre, bar in COLUMNS:
@@ -136,35 +162,34 @@ def lines():
         for t in ROW_LINES:
             straight("stands heli", (left, t), (right, t))
         for t in ROWS:
-            add("stand circle", [(centre + RADIUS * math.cos(a), t + RADIUS * math.sin(a)) for a in (math.radians(10 * k) for k in range(37))])
+            add("stand circle", [(centre + RADIUS * math.cos(a), t + RADIUS * math.sin(a)) for a in (math.radians(6 * k) for k in range(61))])
             add("stand bar", [(bar, t - BAR), (bar, t + BAR)])
     (a, b), half = SMALL, 1.5
     for t in ROWS:
         add("stand lead line", [(COLUMNS[0][3], t), (a - half, t)], [(a + half, t), (b - half, t)], [(b + half, t), (COLUMNS[1][3], t)])
 
     # taxi lines
-    add("taxi line", [(123.3, 147.5), (123.3, 35)])
-    add("taxi line", [(123.3, 35), (124.3, 32.3), (127, 28.8), (131, 25), (139, 18.3), (150, 9.7), (160, 1), (165, -3.6), (178.3, -15.7)])
-    add("taxi line", [(110, 20.9), (127, 20.9), (134, 20.3), (139, 18.3)])
-    add("taxi line", [(66.9, 162), (67.1, 35.3)])
-    add("taxi line", [(67.1, 35.3), (68.3, 30.7), (71.3, 26.3), (75.3, 23), (80, 21.4), (84, 20.9)])
-    add("taxi line", [(67.1, 35.3), (67.1, 20.9)])
+    entry = [(139, 18.3), (150, 9.3), (160, .4), (178.3, -15.7)]
+    curve("taxi line", [(123.3, 147.5), (123.3, 35), (124.3, 32.3), (127, 28.8), (131, 25)] + entry)
+    curve("taxi line", [(LARGE + 2.3, 20.9), (127, 20.9), (134, 20.3)] + entry[:2])
+    curve("taxi line", [(67, 162), (67, 35.3), (68.3, 30.7), (71.3, 26.3), (75.3, 23), (80, 21.4), (85, 20.9), (95, 20.9)])
+    add("taxi line", [(67, 35.3), (67, 20.9)])
 
     # edge of the apron, joining the edge lines of C9
-    add("edge", [(1.6, 174), (1.6, 4.6)], [(1.6, 4.6), (138, 4.4)])
-    add("edge", [(138, 4.4), (142, 4.1), (145.5, 3), (149, .9), (152.5, -2), (156, -5.2), (159.9, -8.4)])
-    add("edge", [(171.3, 3.9), (170, 6.8), (169.4, 10.5), (169.3, 15)], [(169.3, 15), (169.3, 72)])
-    add("edge", [(169.3, 72), (169.7, 74.2), (171, 75.8), (173.5, 76.3)], [(173.5, 76.3), (196, 76.3)], [(196, 76.3), (196.6, 174.3)])
-    add("edge", [(1.6, 174), (196.6, 174.3)])
+    add("edge", [(1.6, 174), (1.6, 4.6)])
+    curve("edge", [(1.6, 4.6), (138, 4.5), (142, 4.1), (145.5, 3), (149, .9), (152.5, -2), (156, -5.1), (159.9, -8.4)])
+    curve("edge", [(171.3, 3.9), (170, 6.8), (169.4, 10.5), (169.3, 15), (169.3, 72), (169.7, 74.2), (171, 75.8), (173.5, 76.3), (196, 76.3)])
+    add("edge", [(196, 76.3), (196.6, 174.3)], [(1.6, 174), (196.6, 174.3)])
 
     # service road
-    add("road", [(2.7, 163), (2.7, 9.5)], [(2.7, 9.5), (3.5, 7.4), (5.7, 6.5), (7.9, 7.4), (8.8, 9.5)], [(8.8, 9.5), (8.8, 160)])
-    add("road", [(8.8, 160), (9.5, 161.8), (11, 162.9), (13.5, 163.3)], [(13.5, 163.3), (50, 163.1), (66, 162.4), (83, 162), (177, 162.4)])
-    add("road", [(177, 162.4), (179.4, 161.6), (180.7, 159)], [(180.7, 159), (183.6, 112), (186.2, 80), (186.7, 73)])
-    add("road", [(8.6, 174), (9, 172), (10, 170.3), (12, 169.5)], [(12, 169.5), (55, 169.4), (75, 168.6), (110, 168.6), (175, 169)])
-    add("road", [(175, 169), (178, 170.1), (179.5, 172), (179.8, 174.2)], [(186.6, 162.4), (189, 126), (192.3, 90), (194.2, 73)])
-    add("road centre", [(5.8, 10), (5.6, 163)], [(12, 166.4), (50, 166.4), (75, 165.7), (90, 165.4), (130, 166), (177, 166)],
-        [(183.8, 160), (186.2, 120), (190.3, 73)])
+    curve("road", [(2.7, 163), (2.7, 9.5), (3.5, 7.4), (5.7, 6.5), (7.9, 7.4), (8.8, 9.5), (8.8, 160), (9.5, 161.8), (11, 162.9),
+                   (13.5, 163.3), (50, 163.1), (66, 162.4), (83, 162), (177, 162.4), (179.4, 161.6), (180.7, 159), (183.6, 112),
+                   (186.2, 80), (186.7, 73)])
+    curve("road", [(8.6, 174), (9, 172), (10, 170.3), (12, 169.5), (55, 169.4), (75, 168.6), (110, 168.6), (175, 169), (178, 170.1),
+                   (179.5, 172), (179.8, 174.2)])
+    curve("road", [(186.6, 162.4), (189, 126), (192.3, 90), (194.2, 73)])
+    add("road centre", [(5.8, 10), (5.6, 163)])
+    add("road centre", [(12, 166.4), (50, 166.4), (75, 165.7), (90, 165.4), (130, 166), (177, 166)], [(183.8, 160), (186.2, 120), (190.3, 73)])
     return out
 
 
