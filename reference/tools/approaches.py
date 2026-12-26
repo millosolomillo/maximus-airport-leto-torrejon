@@ -5,8 +5,10 @@ From the charts: points, courses, altitudes, missed approach, holding and the 18
 
 NOT published, worked out here:
 - the leg types (CF, FD, VI, HM...), read from the chart and the same MSFS uses for these two approaches;
-- the names of the unnamed points: IF22Z, FP22Z, FP22Y and IA22Y (what they are), RBO10 (10 DME RBO) and VTZ19 (19 DME VTZ);
-- the position of RBO10 and VTZ19, from their radial and distance;
+- the names of the unnamed points: the usual ones in navigation databases (ARINC 424), so that any FMS or chart shows the same. D132J is
+  radial 132 and 10 NM (J is the tenth letter), D044S is radial 044 and 19 NM, D044R is 18 NM; CF is the point on the final course and
+  FF the one where the final starts;
+- the position of D132J and D044S, from their radial and distance;
 - "2600 ft or 1.8 DME VTZ, whichever first" (ILS Z) can not be coded: the leg ends at 1.8 DME VTZ, at or above 2600 ft;
 - the holding at the initial fix of ILS Y is left out: coded as a leg, the FMS would always fly it.
 
@@ -56,12 +58,12 @@ def from_aid(aid, true_bearing, nm):
 # own points (they are written)
 POINTS = {
     "DUKKE": at("403711.2N", "0025415.0W"),        # IAC 1 and 2: IAF and missed approach
-    "RBO10": from_aid("RBO", 131.83, 10.0),        # IAC 1: R-132 RBO, 10.0 DME
-    "VTZ19": from_aid("VTZ", 43.36, 19.0),         # IAC 1: R-044 VTZ, 19.0 DME
-    "IF22Z": at("403842.6N", "0031541.6W"),        # IAC 1: IF
-    "FP22Z": at("403358.6N", "0032134.9W"),        # IAC 1: FAP
-    "IA22Y": at("404257.1N", "0031023.8W"),        # IAC 2: IAF
-    "FP22Y": at("403358.5N", "0032134.8W"),        # IAC 2: FAP
+    "D132J": from_aid("RBO", 131.83, 10.0),        # IAC 1: R-132 RBO, 10.0 DME
+    "D044S": from_aid("VTZ", 43.36, 19.0),         # IAC 1: R-044 VTZ, 19.0 DME
+    "CF22": at("403842.6N", "0031541.6W"),        # IAC 1: IF
+    "FF22Z": at("403358.6N", "0032134.9W"),        # IAC 1: FAP
+    "D044R": at("404257.1N", "0031023.8W"),        # IAC 2: IAF
+    "FF22Y": at("403358.5N", "0032134.8W"),        # IAC 2: FAP
 }
 # stations and thresholds
 OTHERS = {
@@ -125,27 +127,27 @@ THR22 = 2081                                       # 2026 ft + RDH 55 ft
 GLIDE = 357.0                                      # 3.0 degrees down
 
 APPROACHES = [
-    dict(name="ILS Z RWY 22", type="ILS", suffix="Z", faf="FP22Z", faf_alt=3600, iaf="DUKKE", iaf_alt=6000,
+    dict(name="ILS Z RWY 22", type="ILS", suffix="Z", faf="FF22Z", faf_alt=3600, iaf="DUKKE", iaf_alt=6000,
          transition=[
              leg("IF", "DUKKE", alt=6000, flags=("isIAF",)),
-             leg("CF", "RBO10", over=True, by="RBO", course=312, nm=between("DUKKE", "RBO10"), alt=6000),
-             leg("CF", "VTZ19", by="VTZ", course=224, nm=between("RBO10", "VTZ19"), alt=6000),
-             leg("CF", "IF22Z", by="ITJA", course=224, nm=between("VTZ19", "IF22Z"), alt=5000)],
+             leg("CF", "D132J", over=True, by="RBO", course=312, nm=between("DUKKE", "D132J"), alt=6000),
+             leg("CF", "D044S", by="VTZ", course=224, nm=between("D132J", "D044S"), alt=6000),
+             leg("CF", "CF22", by="ITJA", course=224, nm=between("D044S", "CF22"), alt=5000)],
          final=[
-             leg("IF", "IF22Z", by="ITJA", alt=5000, flags=("isIF",)),
-             leg("CF", "FP22Z", by="ITJA", course=224, nm=between("IF22Z", "FP22Z"), alt=3600, angle=GLIDE, flags=("isFAF",)),
-             leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FP22Z", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
+             leg("IF", "CF22", by="ITJA", alt=5000, flags=("isIF",)),
+             leg("CF", "FF22Z", by="ITJA", course=224, nm=between("CF22", "FF22Z"), alt=3600, angle=GLIDE, flags=("isFAF",)),
+             leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FF22Z", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
          missed=[
              leg("FD", "RW22", by="VTZ", course=224, nm=1.8, alt=2600),
              leg("VI", turn="L", course=42, speed=185),
              leg("CF", "DUKKE", by="VTZ", course=72, nm=27.4, alt=6000, how="A"),
              leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)]),
-    dict(name="ILS Y RWY 22", type="ILS", suffix="Y", faf="FP22Y", faf_alt=3600, iaf="IA22Y", iaf_alt=4600,
-         transition=[leg("IF", "IA22Y", by="TJZ", alt=4600, flags=("isIAF",))],
+    dict(name="ILS Y RWY 22", type="ILS", suffix="Y", faf="FF22Y", faf_alt=3600, iaf="D044R", iaf_alt=4600,
+         transition=[leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",))],
          final=[
-             leg("IF", "IA22Y", by="ITJA", alt=4600, flags=("isIF",)),
-             leg("CF", "FP22Y", by="ITJA", course=224, nm=between("IA22Y", "FP22Y"), alt=3600, angle=GLIDE, flags=("isFAF",)),
-             leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FP22Y", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
+             leg("IF", "D044R", by="ITJA", alt=4600, flags=("isIF",)),
+             leg("CF", "FF22Y", by="ITJA", course=224, nm=between("D044R", "FF22Y"), alt=3600, angle=GLIDE, flags=("isFAF",)),
+             leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FF22Y", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
          missed=[
              leg("CF", "TJZ", over=True, by="TJZ", course=224, nm=between("RW22", "TJZ"), alt=2600),
              leg("VI", turn="L", course=44, speed=185),
@@ -177,7 +179,7 @@ def main():
         with open(a.xml, encoding="utf-8", newline="") as fh:
             s = fh.read()
         nl = "\r\n" if "\r\n" in s else "\n"
-        s = re.sub(rf'\t\t<Waypoint [^>]*waypointIdent="(?:{"|".join(POINTS)})"/>\r?\n', "", s)
+        s = re.sub(r"\t\t<Waypoint [^>]*/>\r?\n", "", s)          # all the airport's points are written here
         s = re.sub(r"\t\t<Approach .*?</Approach>\r?\n", "", s, flags=re.S)
         assert s.count("\t\t<DeleteAirport ") == 1
         i = s.index("\t\t<DeleteAirport ")
