@@ -2443,7 +2443,7 @@
 			<Markings edges="TRUE" threshold="FALSE" alternateThreshold="FALSE" fixedDistance="FALSE" alternateFixedDistance="FALSE" touchdown="FALSE" alternateTouchdown="FALSE" dashes="FALSE" ident="FALSE" leadingZeroIdent="TRUE" precision="FALSE" alternatePrecision="FALSE" edgePavement="TRUE" singleEnd="FALSE" primaryClosed="FALSE" secondaryClosed="FALSE" primaryStol="FALSE" secondaryStol="FALSE" noThresholdEndArrows="FALSE"/>
 			<Lights center="HIGH" edge="HIGH" centerRed="TRUE"/>
 			<ApproachLights end="PRIMARY" system="NONE" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="TRUE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
-			<ApproachLights end="SECONDARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
+			<ApproachLights end="SECONDARY" system="ALSF1" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
 			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
@@ -20648,26 +20648,9 @@
 				<Vertex lat="40.48273134132176" lon="-3.46301315419765"/>
 				<Vertex lat="40.48271835233908" lon="-3.46299514927990"/>
 			</EdgeLights>
-			<EdgeLights displayName="THR 22 wing bar" parentGroupID="1" groupIndex="6507" preset="THR green" snapToVertices="TRUE">
-				<Vertex lat="40.50890287434100" lon="-3.43131268064562"/>
-				<Vertex lat="40.50891833741561" lon="-3.43133411507151"/>
-				<Vertex lat="40.50893380049024" lon="-3.43135554949739"/>
-				<Vertex lat="40.50894926356487" lon="-3.43137698392328"/>
-				<Vertex lat="40.50896472663948" lon="-3.43139841834917"/>
-			</EdgeLights>
-			<EdgeLights displayName="THR 22 wing bar" parentGroupID="1" groupIndex="6508" preset="THR green" snapToVertices="TRUE">
-				<Vertex lat="40.50853176055005" lon="-3.43079825442435"/>
-				<Vertex lat="40.50851629747543" lon="-3.43077681999847"/>
-				<Vertex lat="40.50850083440081" lon="-3.43075538557258"/>
-				<Vertex lat="40.50848537132618" lon="-3.43073395114669"/>
-				<Vertex lat="40.50846990825156" lon="-3.43071251672081"/>
-			</EdgeLights>
 		</ApronEdgeLights>
 		<LightPreset name="APP white" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
 			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 244 222" intensity="300.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
-		</LightPreset>
-		<LightPreset name="THR green" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.300000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="0 255 90" intensity="300.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="TRUE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
 	</Airport>

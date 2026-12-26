@@ -6,9 +6,10 @@
 - Approach lights of 04: barrettes of 4 lights every 30 m up to 900 m and one crossbar of 30 m at 300 m, as light rows, flush with the
   pavement. That is one of the two CAT I systems of the rules (RD 862/2009, 5.3.4.10-19). Recent imagery shows the barrettes and an old
   night video of an approach shows the crossbar and no other; the ADC chart draws the other system (Calvert).
-- Approach lights of 22: the simulator's Calvert for now, whose lights have posts. In reality they are barrettes too, on yellow lattice
-  masts (street level photo), and the ground falls 12-17 m beyond the slab: they need a mast model.
-- Runway 22 has a green wing bar (AIP): 5 lights from the runway edge to 10 m outside it (5.3.10.8).
+- Approach lights of 22: the simulator's ALSF1 without strobes, the closest to the CAT I of the AIP: barrettes (of 5 lights, really 4) and
+  one crossbar at 300 m; the few red lights next to the threshold are not real. A cockpit video about 14 years old shows the CAT II/III
+  layout (red side rows, bars at 150 and 300 m: ALSF2), which the AIP no longer publishes. Beyond the slab the lights stand on masts.
+- Green wing bar of 22 (AIP): the green row of ALSF1 goes on beyond the runway edges, so none is drawn by hand.
 - PAPI: distance to the threshold in the AIP (369 and 465 m), which is where the official 2009 orthophoto shows them.
 - ILS ITJA of runway 22 (localizer, glide slope and DME) defined here; that of the simulator is deleted (deleteAllILSs), so its
   navigation data for LETO is no longer updated by itself: check these numbers against each new AIP.
@@ -26,13 +27,13 @@ GP_ALT = THR22_ELEV + RDH - GP_BEHIND * 0.0524078      # height from which 3 deg
 PAPI = {True: 369, False: 465}                        # metres from the threshold: runway 04, runway 22
 
 
-FIRST_GROUP, LENGTH, EDGE = 6501, 3658.0, 30.0        # groupIndex of the first light row; runway length; centreline to edge
-WHITE, GREEN = "APP white", "THR green"
+FIRST_GROUP = 6501                                    # groupIndex of the first light row
+WHITE = "APP white"
 BARRETTE = (-2.25, -.75, .75, 2.25)
 CROSSBAR = (4.5, 6.6, 8.7, 10.8, 12.9, 15)
 # colour, intensity (cd) and height (m), both estimated by eye; 2000 cd at 1 m dazzled by day.
 # Written as the editor saves it: numbers apart by spaces (the SDK page says commas, and the compiler rejects them).
-PRESETS = {WHITE: ("255 244 222", 300, .1), GREEN: ("0 255 90", 300, .3)}
+PRESETS = {WHITE: ("255 244 222", 300, .1)}
 
 
 def dms(d, m, s):
@@ -59,8 +60,7 @@ def put(tag, **values):
 def rows():
     """Light rows as (name, preset, points); points in metres from THR 04 along the runway and to its left."""
     out = [("APP 04 barrettes", WHITE, [(-30 * k, t) for k in range(1, 31)]) for t in BARRETTE]
-    out += [("APP 04 crossbar", WHITE, [(-300, g * t) for t in CROSSBAR]) for g in (1, -1)]
-    return out + [("THR 22 wing bar", GREEN, [(LENGTH, g * (EDGE + 2.5 * k)) for k in range(5)]) for g in (1, -1)]
+    return out + [("APP 04 crossbar", WHITE, [(-300, g * t) for t in CROSSBAR]) for g in (1, -1)]
 
 
 def lights(s, nl):
@@ -87,7 +87,7 @@ def main():
     a = s.index("<Runway "); b = s.index("</Runway>", a)
     r, nl = s[a:b], "\r\n" if "\r\n" in s else "\n"
     r = re.sub(r"<Lights [^>]*/>", lambda m: put(m[0], center="HIGH", edge="HIGH", centerRed="TRUE"), r)
-    r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], system="NONE" if "PRIMARY" in m[0] else "CALVERT", reil="TRUE", endLights="TRUE", offset="30.000000", spacing="30.000000"), r)
+    r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], system="NONE" if "PRIMARY" in m[0] else "ALSF1", reil="TRUE", endLights="TRUE", offset="30.000000", spacing="30.000000"), r)
     r = re.sub(r"<Vasi [^>]*/>", lambda m: put(m[0], biasZ=f"{1829 - PAPI['PRIMARY' in m[0]]:.6f}"), r)
     r = re.sub(r"[ \t]*<Ils .*?</Ils>\r?\n", "", r, flags=re.S)
     i = r.index("<RunwayStart "); i = r.rindex("\n", 0, i) + 1
