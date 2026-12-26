@@ -20829,6 +20829,9 @@
 		<Waypoint lat="40.40138889" lon="-3.49172222" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="FD012"/>
 		<Waypoint lat="40.32577778" lon="-3.44050000" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="D155O"/>
 		<Waypoint lat="40.40108333" lon="-3.48636111" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="FD009"/>
+		<Waypoint lat="40.65783333" lon="-2.75716667" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="TJZ33"/>
+		<Waypoint lat="40.78803890" lon="-3.08212893" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="D044X"/>
+		<Waypoint lat="40.73992869" lon="-3.14290693" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="D044T"/>
 		<Waypoint lat="40.59047414" lon="-3.32959324" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="CF22Y"/>
 		<Waypoint lat="40.53416256" lon="-3.39950811" magvar="359.066667" waypointType="NAMED" waypointRegion="LE" waypointIdent="21LOC"/>
 		<Approach type="ILS" runway="22" suffix="Z" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FF22Z" altitude="3600F" heading="224.0" missedAltitude="6000F">
@@ -21001,6 +21004,68 @@
 				<TransitionLegs>
 					<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TOBEK" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="PDT" theta="226.0" rho="4.9N" altitudeDescriptor="+" altitude1="5000F" isIAF="TRUE"/>
 					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D155O" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="SSY" theta="154.9" rho="14.6N" magneticCourse="335.0" distance="7.8N" altitudeDescriptor="+" altitude1="4000F"/>
+				</TransitionLegs>
+			</Transition>
+		</Approach>
+		<Approach type="ILS" runway="22" suffix="H" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FF22Z" altitude="3600F" heading="224.0" missedAltitude="6000F">
+			<ApproachLegs>
+				<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044T" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="21.6N" altitudeDescriptor="+" altitude1="5500F" isIF="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FF22Z" flyOver="FALSE" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="7.2N" magneticCourse="224.0" distance="14.4N" altitudeDescriptor="+" altitude1="3600F" verticalAngle="357.00" isFAF="TRUE"/>
+				<Leg type="CF" fixType="RUNWAY" fixRegion="LE" fixIdent="RW22" flyOver="TRUE" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="2.5N" magneticCourse="224.0" distance="4.8N" altitudeDescriptor="A" altitude1="2081F" verticalAngle="357.00" isMAP="TRUE"/>
+			</ApproachLegs>
+			<MissedApproachLegs>
+				<Leg type="CA" magneticCourse="224.0" altitudeDescriptor="+" altitude1="2430F"/>
+				<Leg type="VI" turnDirection="L" magneticCourse="44.0" speedLimit="185" speedLimitDescriptor="-"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="DUKKE" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="74.5" rho="25.8N" magneticCourse="74.0" distance="25.8N" altitudeDescriptor="A" altitude1="6000F"/>
+				<Leg type="HM" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="DUKKE" turnDirection="R" magneticCourse="312.0" distance="5.0N" altitudeDescriptor="+" altitude1="6000F"/>
+			</MissedApproachLegs>
+			<Transition transitionType="FULL" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TJZ33" altitude="20000F" name="TJZ33">
+				<TransitionLegs>
+					<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TJZ33" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="73.9" rho="32.9N" altitudeDescriptor="+" altitude1="20000F" isIAF="TRUE"/>
+					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044X" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="RBO" theta="117.7" rho="8.5N" magneticCourse="298.0" distance="16.8N"/>
+					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044T" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="20.0N" magneticCourse="224.0" distance="4.0N" altitudeDescriptor="+" altitude1="5500F"/>
+				</TransitionLegs>
+			</Transition>
+		</Approach>
+		<Approach type="LOCALIZER" runway="22" suffix="H" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FF22Z" altitude="3600F" heading="224.0" missedAltitude="6000F">
+			<ApproachLegs>
+				<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044T" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="21.6N" altitudeDescriptor="+" altitude1="5500F" isIF="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FF22Z" flyOver="FALSE" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="7.2N" magneticCourse="224.0" distance="14.4N" altitudeDescriptor="+" altitude1="3600F" isFAF="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="21LOC" flyOver="FALSE" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="4.6N" magneticCourse="224.0" distance="2.7N" altitudeDescriptor="+" altitude1="2700F" verticalAngle="356.97" isStepdown="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="ML22" flyOver="TRUE" recommendedType="LOCALIZER" recommendedRegion="LE" recommendedIdent="ITJA" theta="44.4" rho="3.3N" magneticCourse="224.0" distance="1.3N" altitudeDescriptor="A" altitude1="2333F" verticalAngle="356.97" isMAP="TRUE"/>
+			</ApproachLegs>
+			<MissedApproachLegs>
+				<Leg type="CA" magneticCourse="224.0" altitudeDescriptor="+" altitude1="2430F"/>
+				<Leg type="VI" turnDirection="L" magneticCourse="44.0" speedLimit="185" speedLimitDescriptor="-"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="DUKKE" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="74.5" rho="25.8N" magneticCourse="74.0" distance="25.8N" altitudeDescriptor="A" altitude1="6000F"/>
+				<Leg type="HM" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="DUKKE" turnDirection="R" magneticCourse="312.0" distance="5.0N" altitudeDescriptor="+" altitude1="6000F"/>
+			</MissedApproachLegs>
+			<Transition transitionType="FULL" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TJZ33" altitude="20000F" name="TJZ33">
+				<TransitionLegs>
+					<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TJZ33" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="73.9" rho="32.9N" altitudeDescriptor="+" altitude1="20000F" isIAF="TRUE"/>
+					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044X" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="RBO" theta="117.7" rho="8.5N" magneticCourse="298.0" distance="16.8N"/>
+					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044T" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="20.0N" magneticCourse="224.0" distance="4.0N" altitudeDescriptor="+" altitude1="5500F"/>
+				</TransitionLegs>
+			</Transition>
+		</Approach>
+		<Approach type="VOR" runway="22" suffix="H" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FT22" altitude="3600F" heading="224.0" missedAltitude="6000F">
+			<ApproachLegs>
+				<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044T" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="20.0N" altitudeDescriptor="+" altitude1="5500F" isIF="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="FT22" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="5.7N" magneticCourse="224.0" distance="14.3N" altitudeDescriptor="+" altitude1="3600F" isFAF="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="27TAC" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="2.7N" magneticCourse="224.0" distance="3.0N" altitudeDescriptor="+" altitude1="2700F" verticalAngle="356.76" isStepdown="TRUE"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="MT22" flyOver="TRUE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="1.7N" magneticCourse="224.0" distance="1.0N" altitudeDescriptor="A" altitude1="2352F" verticalAngle="356.76" isMAP="TRUE"/>
+			</ApproachLegs>
+			<MissedApproachLegs>
+				<Leg type="CA" magneticCourse="224.0" altitudeDescriptor="+" altitude1="2430F"/>
+				<Leg type="VI" turnDirection="L" magneticCourse="44.0" speedLimit="185" speedLimitDescriptor="-"/>
+				<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="DUKKE" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="74.5" rho="25.8N" magneticCourse="74.0" distance="25.8N" altitudeDescriptor="A" altitude1="6000F"/>
+				<Leg type="HM" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="DUKKE" turnDirection="R" magneticCourse="312.0" distance="5.0N" altitudeDescriptor="+" altitude1="6000F"/>
+			</MissedApproachLegs>
+			<Transition transitionType="FULL" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TJZ33" altitude="20000F" name="TJZ33">
+				<TransitionLegs>
+					<Leg type="IF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="TJZ33" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="73.9" rho="32.9N" altitudeDescriptor="+" altitude1="20000F" isIAF="TRUE"/>
+					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044X" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="RBO" theta="117.7" rho="8.5N" magneticCourse="298.0" distance="16.8N"/>
+					<Leg type="CF" fixType="TERMINAL_WAYPOINT" fixRegion="LE" fixIdent="D044T" flyOver="FALSE" recommendedType="VOR" recommendedRegion="LE" recommendedIdent="TJZ" theta="44.6" rho="20.0N" magneticCourse="224.0" distance="4.0N" altitudeDescriptor="+" altitude1="5500F"/>
 				</TransitionLegs>
 			</Transition>
 		</Approach>

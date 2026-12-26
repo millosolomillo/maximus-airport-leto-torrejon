@@ -1,6 +1,7 @@
 """Write the airport's own instrument approaches, from the AIP charts AD 2-LETO IAC.
 
-Done: ILS Z, ILS Y, LOC Z, LOC Y, VOR and TACAN RWY 22 (IAC 1 to 5 and 10), VOR A and VOR B (IAC 8 and 9). To do: LOC A and B, and the HI ones.
+Done: ILS Z, ILS Y, LOC Z, LOC Y, VOR and TACAN RWY 22 (IAC 1 to 5 and 10), VOR A and VOR B (IAC 8 and 9), HI-ILS,
+HI-LOC and HI-TACAN RWY 22 (IAC 11 to 13). To do: LOC A and B, which use the localizers of Barajas.
 
 From the charts: points, courses, altitudes, missed approach, holding and the 185 kt limit of its turn. DUKKE is a designated point
 (ENR 4.4), but the simulator does not find it as an en-route waypoint, so it is written too; the other points have no published name.
@@ -24,6 +25,10 @@ NOT published, worked out here:
   gives none and the 5000 ft of its holding are kept;
 - VOR A and VOR B, altitude at VTZ (missed approach point): 3480 ft, the highest circling minimum (category D). The charts give no slope;
 - VOR A and VOR B, missed approach: the 185 kt are for the turn, but the only leg there is goes on to DUKKE.
+- HI-ILS, HI-LOC and HI-TACAN: TJZ33 (their IAF, 32.9 DME), D044X (24 DME) and D044T (20 DME) have no published name. The charts give no
+  IF either: D044T is used. FL200 is written as 20000 ft. Their missed approach, "turn left as soon as possible without passing 2.5 DME
+  TJZ", is coded like that of the VOR: straight on to 2430 ft, reached before that distance;
+MSFS has no HI approaches: they get suffix H, and the HI-TACAN is a VOR like the TACAN.
 MSFS has no TACAN approach type: it is a VOR with suffix T, on TJZ. The VOR one is VORDME, because the chart requires DME.
 
 theta is the radial of the station: LETO's are set to 1 W and RBO to 0 (DUKKE is 131.83 true from it, published as R-132). It can be run again: its points and approaches are replaced.
@@ -95,6 +100,9 @@ POINTS = {
     "FD012": at("402405.0N", "0032930.2W"),        # IAC 8: FAF
     "D155O": at("401932.8N", "0032625.8W"),        # IAC 9: IF
     "FD009": at("402403.9N", "0032910.9W"),        # IAC 9: FAF
+    "TJZ33": at("403928.2N", "0024525.8W"),        # IAC 11 to 13: IAF
+    "D044X": from_aid("TJZ", 43.63, 24.0),         # IAC 11 to 13: R-044 TJZ, 24.0 DME; it is on R-118 RBO too
+    "D044T": from_aid("TJZ", 43.63, 20.0),         # IAC 11 to 13: 20.0 DME TJZ
 }
 POINTS["CF22Y"] = from_aid("ITJA", 43.37, GEOD.inv(AIDS["ITJA"][1][1], AIDS["ITJA"][1][0], *POINTS["FF22Y"][::-1])[2] / NM + 2.0)
 # stations and thresholds
@@ -118,6 +126,7 @@ TABLE = [
     ("CF22", "VTZ", 43.36, 14.00), ("CF22", "ITJA", 43.37, None), ("FF22Z", "ITJA", 43.37, None), ("FF22Y", "ITJA", 43.37, None),
     ("ML22", "ITJA", 43.37, None), ("D044R", "TJZ", 43.63, 18.00),
     ("FD22", "VTZ", 43.36, 7.65), ("MD22", "VTZ", 43.36, 3.55), ("FT22", "TJZ", 43.63, 5.67), ("MT22", "TJZ", 43.63, 1.68),
+    ("TJZ33", "TJZ", 72.93, 32.88),
     ("ASBIN", "PDT", 89.00, 7.88), ("TOBEK", "PDT", 226.00, 4.89),
     ("D144J", "BRA", 143.38, 10.20), ("FD012", "BRA", 143.38, 5.06), ("FD012", "VTZ", 191.46, 4.54),
     ("D155O", "SSY", 154.95, 14.60), ("FD009", "SSY", 154.95, 9.62), ("FD009", "VTZ", 188.36, 4.52),
@@ -223,6 +232,23 @@ def missed_tjz(start):
 D044R = leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",))
 TO_CF22Y = leg("CF", "CF22Y", by="ITJA", course=224, nm=between("D044R", "CF22Y"), alt=3600)
 
+TACAN_FINAL = [
+    leg("CF", "27TAC", by="TJZ", course=224, nm=between("FT22", "27TAC"), alt=2700, angle=360 - SLOPE_TACAN, flags=("isStepdown",)),
+    leg("CF", "MT22", over=True, by="TJZ", course=224, nm=between("27TAC", "MT22"), alt=round(path("MT22", SLOPE_TACAN)), how="A",
+        angle=360 - SLOPE_TACAN, flags=("isMAP",))]
+HI = dict(
+    suffix="H", iaf="TJZ33", iaf_alt=20000,
+    transition=[
+        leg("IF", "TJZ33", by="TJZ", alt=20000, flags=("isIAF",)),
+        leg("CF", "D044X", by="RBO", course=298, nm=between("TJZ33", "D044X")),
+        leg("CF", "D044T", by="TJZ", course=224, nm=4.0, alt=5500)],
+    missed=[
+        leg("CA", course=224, alt=2430),
+        leg("VI", turn="L", course=44, speed=185),
+        leg("CF", "DUKKE", by="TJZ", course=74, nm=25.8, alt=6000, how="A"),
+        leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)])
+
+
 def vor_circling(by, inbound, start, faf, course):
     """Final and missed approach of VOR A and VOR B: they only change in the IF, the FAF and their courses."""
     return dict(
@@ -269,9 +295,7 @@ APPROACHES = [
          transition=[D044R, leg("CF", "FT22", by="TJZ", course=224, nm=between("D044R", "FT22"), alt=3600)],
          final=[
              leg("IF", "FT22", by="TJZ", alt=3600, flags=("isIF", "isFAF")),
-             leg("CF", "27TAC", by="TJZ", course=224, nm=between("FT22", "27TAC"), alt=2700, angle=360 - SLOPE_TACAN, flags=("isStepdown",)),
-             leg("CF", "MT22", over=True, by="TJZ", course=224, nm=between("27TAC", "MT22"), alt=round(path("MT22", SLOPE_TACAN)), how="A",
-                 angle=360 - SLOPE_TACAN, flags=("isMAP",))],
+             *TACAN_FINAL],
          missed=missed_tjz("MT22")),
     dict(name="VOR A", suffix="A", **vor_circling("BRA", 324, "D144J", "FD012", 12),
          transitions=[
@@ -293,6 +317,17 @@ APPROACHES = [
              ("TOBEK", 5000, [
                  leg("IF", "TOBEK", by="PDT", alt=5000, flags=("isIAF",)),
                  leg("CF", "D155O", by="SSY", course=335, nm=between("TOBEK", "D155O"), alt=4000)])]),
+    dict(name="HI-ILS RWY 22", type="ILS", faf="FF22Z", **HI,
+         final=[
+             leg("IF", "D044T", by="ITJA", alt=5500, flags=("isIF",)),
+             leg("CF", "FF22Z", by="ITJA", course=224, nm=between("D044T", "FF22Z"), alt=3600, angle=GLIDE, flags=("isFAF",)),
+             leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FF22Z", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))]),
+    dict(name="HI-LOC RWY 22", type="LOCALIZER", faf="FF22Z", **HI, final=loc_final("D044T", 5500, "FF22Z")),
+    dict(name="HI-TACAN RWY 22", type="VOR", faf="FT22", **HI,
+         final=[
+             leg("IF", "D044T", by="TJZ", alt=5500, flags=("isIF",)),
+             leg("CF", "FT22", by="TJZ", course=224, nm=between("D044T", "FT22"), alt=3600, flags=("isFAF",)),
+             *TACAN_FINAL]),
 ]
 
 
