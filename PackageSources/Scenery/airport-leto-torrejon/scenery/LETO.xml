@@ -398,7 +398,8 @@
 		<Vertex lat="40.46738920000000" lon="-3.48499930000000"/>
 		<Vertex lat="40.46918440000000" lon="-3.48500460000000"/>
 	</Polygon>
-	<Rectangle displayName="Ground - SAER" groupIndex="9161" width="204.000000" falloff="20.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50036001812838" longitude="-3.45063830184929" altitude="607.210000" latitude2="40.50156031814674" longitude2="-3.45210257211782" altitude2="609.188340"/>
+	<Rectangle displayName="Ground - SAER W" groupIndex="9161" width="110.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50050046356446" longitude="-3.45156790486537" altitude="607.770000" latitude2="40.50059938939015" longitude2="-3.45168858648091" altitude2="608.060000"/>
+	<Rectangle displayName="Ground - SAER E" groupIndex="9162" width="67.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50119651593904" longitude="-3.45058588994871" altitude="607.900000" latitude2="40.50129544176473" longitude2="-3.45070657156425" altitude2="608.110000"/>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>
