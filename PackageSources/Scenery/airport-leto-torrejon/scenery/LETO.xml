@@ -33,6 +33,12 @@
 	<SceneryObject displayName="Windsock - C8" groupIndex="9203" lat="40.48881520730603" lon="-3.45774876669897" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="0.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<Windsock lighted="TRUE" containerTitle="Windsock"/>
 	</SceneryObject>
+	<Vor lat="40.4756027802" lon="-3.4720333299" alt="660.0" type="HIGH" frequency="115.10" magvar="1.0" range="45N" region="LE" ident="VTZ" name="TORREJON" nav="TRUE" dmeOnly="FALSE" dme="TRUE" tacan="FALSE">
+		<Dme lat="40.4756027802" lon="-3.4720333299" alt="660.0" range="45N"/>
+	</Vor>
+	<Vor lat="40.4988942203" lon="-3.4454880800" alt="600.0" type="HIGH" frequency="112.50" magvar="1.0" range="70N" region="LE" ident="TJZ" name="TORREJON" nav="FALSE" dmeOnly="TRUE" dme="TRUE" tacan="TRUE">
+		<Dme lat="40.4988942203" lon="-3.4454880800" alt="600.0" range="70N"/>
+	</Vor>
 	<Polygon version="0.5.0" groupIndex="1" altitude="608.83782958984375">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{534C6724-903A-4C25-9CC0-A2D20A197E8C}"/>
 		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
