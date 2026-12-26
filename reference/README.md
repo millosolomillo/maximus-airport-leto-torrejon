@@ -30,6 +30,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/saer.py` | Paint the SAER apron (PE9): lighter concrete, stands, taxi and road lines, yellow plates (`--write`; it can be run again). |
 | `tools/claex.py` | Paint the yellow taxi lines in use and the plates of the CLAEX apron, PE7, and add its two parkings (`--write`; it can be run again, after `saer_parkings.py`). |
 | `tools/runway.py` + `runway_marks.json` | Hand-painted marks of runway 04-22 (thresholds, numbers, 04D, centreline, touchdown zone, aiming points, arresting cables, erased marks); switches off those of the simulator and removes the blast pads. Run it last. |
+| `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber, joints and cracks, as see-through aprons. |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
@@ -75,7 +76,8 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Visto en el simulador: lo pintado con prioridad 1000000000+ («Force Draw Above Runways») sale encima de la pista.
   - Hecho en `runway.py`: umbrales, números, 04D, eje, zona de toma, puntos de visada, los tres cables y las marcas borradas. De MSFS solo quedan las líneas de borde.
   - Con `precision` apagado (pinta marcas FAA por su cuenta) se pierden las luces de borde amarillas de los últimos 600 m, que el AIP sí da: buscar cómo ponerlas a mano.
-  - Después: hormigón en los 149 m de cada extremo, parches de asfalto (C4 y a unos 2040 m) y desgaste (goma, juntas, grietas).
+  - Desgaste hecho en `runway_wear.py` y sin ver en el simulador. Comprobar: que la opacidad y los bordes difuminados funcionan encima de la pista, el tono, que no se corten las líneas amarillas de las salidas y los fps (274 aprons más).
+  - El hormigón de la 22 (grupos 356 y 359, del autor) tapa las líneas de borde de MSFS: están repintadas a mano entre 3507 y 3655 m.
   - Umbral 04D: la imagen y las coordenadas del AIP lo sitúan a unos 925 m del 04; las distancias del AIP (2752 m) darían 906 m.
   - Alturas: la pista ya lleva las del AIP (599,5 / 602,3 / 607,5 / 617,7 m) en `RunwayDeformation`. Una malla de terreno (LiDAR del IGN) solo haría falta si el terreno de alrededor no casa en el simulador; dejarlo para el final.
   - Luces de aproximación: CALVERT en las dos cabeceras, pero con distinta separación (50 m en la 04, 30,48 m en la 22) y ajuste al terreno; sin luces de identificación de umbral, que el AIP sí da.

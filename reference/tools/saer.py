@@ -234,11 +234,12 @@ def insert(s, nl, tag, first, bearing, place, flat, painted):
     group = first
     vertices = lambda pts: ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % place(p) for p in pts]
     body, marks = [], []
-    for name, (surf, til, rgb, prio), pts in flat:
+    for name, (surf, til, rgb, prio, *soft), pts in flat:                   # soft: opacity (0-255) and width of the soft edge
+        opacity, falloff = soft or (255, 0)
         guid = re.search(r'surface="(\{%s[^"]*)"' % surf, s)[1]
         body.append(f'\t\t\t<Apron displayName="{tag} {name}" parentGroupID="1" groupIndex="{group}" surface="{guid}" '
                     f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
-                    f'tiling="{til:.6f}" heading="{math.radians(360 - bearing):.6f}" falloff="0.000000" opacity="255" '
+                    f'tiling="{til:.6f}" heading="{math.radians(360 - bearing):.6f}" falloff="{falloff:.6f}" opacity="{opacity}" '
                     'groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">')
         body.append('\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb)
         body += vertices(pts) + ["\t\t\t</Apron>"]
