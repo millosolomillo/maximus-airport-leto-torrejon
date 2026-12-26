@@ -1,0 +1,60 @@
+"""Lights and ILS of runway 04-22 according to the AIP (AD 2.14, 2.19 and the ADC chart, AMDT 404/26).
+
+    python3 reference/tools/runway_aids.py [--write]
+
+- Runway lights: high intensity, last 900 m of the centreline coded in red.
+- Approach lights: the chart draws a Calvert of 900 m, one light every 30 m, on both ends, with threshold identification lights.
+- ILS ITJA of runway 22 (localizer, glide slope and DME) defined here; that of the simulator is deleted (deleteAllILSs), so its
+  navigation data for LETO is no longer updated by itself: check these numbers against each new AIP.
+It can be run again.
+"""
+import re
+import sys
+
+import letoxml
+
+THR22_ELEV, GP_BEHIND, RDH = 617.7, 404, 16.8          # metres; reference datum height
+GP_ALT = THR22_ELEV + RDH - GP_BEHIND * 0.0524078      # height from which 3 degrees gives that RDH; the AIP does not publish it
+
+
+def dms(d, m, s):
+    return d + m / 60 + s / 3600
+
+
+GP = f'lat="{dms(40, 30, 24.3):.8f}" lon="{-dms(3, 26, 7.1):.8f}"'
+# course: that of the runway (223.38 true). The AIP gives the station variation, 1 W, and 224 magnetic.
+# width: 210 m at the threshold, 4595 m away (ICAO); not published. Localizer altitude: estimated.
+ILS = f'''<Ils lat="{dms(40, 28, 43.1):.8f}" lon="{-dms(3, 28, 5.8):.8f}" alt="597.0" heading="224.38" frequency="109.500" end="SECONDARY" range="25N" magvar="1.0" ident="ITJA" width="2.7" backCourse="FALSE" lsCategory="CAT1">
+	<GlideSlope {GP} alt="{GP_ALT:.1f}" pitch="3.0" range="10N"/>
+	<Dme {GP} alt="622.0" range="25N" bias="0.23"/>
+</Ils>'''
+
+
+def put(tag, **values):
+    for k, v in values.items():
+        tag, n = re.subn(rf'\b{k}="[^"]*"', f'{k}="{v}"', tag)
+        if not n:
+            tag = re.sub(r"\s*/>$", f' {k}="{v}"/>', tag)
+    return tag
+
+
+def main():
+    s = open(letoxml.XML_PATH, newline="", encoding="utf-8").read()
+    a = s.index("<Runway "); b = s.index("</Runway>", a)
+    r, nl = s[a:b], "\r\n" if "\r\n" in s else "\n"
+    r = re.sub(r"<Lights [^>]*/>", lambda m: put(m[0], center="HIGH", edge="HIGH", centerRed="TRUE"), r)
+    r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], reil="TRUE", offset="30.000000", spacing="30.000000"), r)
+    r = re.sub(r"[ \t]*<Ils .*?</Ils>\r?\n", "", r, flags=re.S)
+    i = r.index("<RunwayStart "); i = r.rindex("\n", 0, i) + 1
+    r = r[:i] + "".join("\t\t\t" + x + nl for x in ILS.split("\n")) + r[i:]
+    s = s[:a] + r + s[b:]
+    s, n = re.subn(r'deleteAllILSs="\w+"', 'deleteAllILSs="TRUE"', s)
+    assert n == 1
+    print(f"glide slope at {GP_ALT:.1f} m")
+    if "--write" in sys.argv:
+        open(letoxml.XML_PATH, "w", newline="", encoding="utf-8").write(s)
+        print("written")
+
+
+if __name__ == "__main__":
+    main()

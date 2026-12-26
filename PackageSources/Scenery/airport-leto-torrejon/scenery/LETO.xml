@@ -2439,13 +2439,17 @@
 			<RunwayDeformation alt="617.669983" ratio="1.000000"/>
 			<Coloration red="100" green="100" blue="100" alpha="255" override="TRUE"/>
 			<Markings edges="TRUE" threshold="FALSE" alternateThreshold="FALSE" fixedDistance="FALSE" alternateFixedDistance="FALSE" touchdown="FALSE" alternateTouchdown="FALSE" dashes="FALSE" ident="FALSE" leadingZeroIdent="TRUE" precision="FALSE" alternatePrecision="FALSE" edgePavement="TRUE" singleEnd="FALSE" primaryClosed="FALSE" secondaryClosed="FALSE" primaryStol="FALSE" secondaryStol="FALSE" noThresholdEndArrows="FALSE"/>
-			<Lights center="MEDIUM" edge="MEDIUM"/>
-			<ApproachLights end="PRIMARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="TRUE" reil="FALSE" offset="30.480000" spacing="50.000000" slope="0.000000"/>
-			<ApproachLights end="SECONDARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="FALSE" offset="30.480000" spacing="30.480000" slope="0.000000"/>
+			<Lights center="HIGH" edge="HIGH" centerRed="TRUE"/>
+			<ApproachLights end="PRIMARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="TRUE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
+			<ApproachLights end="SECONDARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
 			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1459.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1459.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1369.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1369.000000" spacing="9.000000" pitch="3.000000"/>
+			<Ils lat="40.47863889" lon="-3.46827778" alt="597.0" heading="224.38" frequency="109.500" end="SECONDARY" range="25N" magvar="1.0" ident="ITJA" width="2.7" backCourse="FALSE" lsCategory="CAT1">
+				<GlideSlope lat="40.50675000" lon="-3.43530556" alt="613.3" pitch="3.0" range="10N"/>
+				<Dme lat="40.50675000" lon="-3.43530556" alt="622.0" range="25N" bias="0.23"/>
+			</Ils>
 			<RunwayStart end="PRIMARY" lat="40.48513207620120" lon="-3.46025074478321" alt="617.72759866621345" heading="43.38000106811523"/>
 			<RunwayStart end="SECONDARY" lat="40.50839604670040" lon="-3.43145315697358" alt="617.64794086012989" heading="223.38000488281250"/>
 		</Runway>
@@ -20142,6 +20146,7 @@
 
 
 
+
 		</PaintedElements>
 		<ApronEdgeLights>
 			<EdgeLights displayName="TWY edge 1" parentGroupID="1" groupIndex="3001" snapToVertices="TRUE">
@@ -20516,7 +20521,7 @@
 				<Vertex lat="40.50621252628841" lon="-3.43049573956650"/>
 			</EdgeLights>
 		</ApronEdgeLights>
-		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="FALSE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
+		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="TRUE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
 	</Airport>
 </FSData>
 

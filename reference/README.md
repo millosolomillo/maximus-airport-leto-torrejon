@@ -31,6 +31,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/claex.py` | Paint the yellow taxi lines in use and the plates of the CLAEX apron, PE7, and add its two parkings (`--write`; it can be run again, after `saer_parkings.py`). |
 | `tools/runway.py` + `runway_marks.json` | Hand-painted marks of runway 04-22 (thresholds, numbers, 04D, centreline, touchdown zone, aiming points, arresting cables, erased marks); switches off those of the simulator and removes the blast pads. Run it last. |
 | `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber and joints, as see-through aprons, and the hard surface of the old runway. |
+| `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
@@ -84,7 +85,10 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Redes de frenado del AIP (LETO-01 y LETO-05) dibujadas tumbadas en el suelo, a unos 100 m de la 04 y 37 m de la 22: cable, cuerda y tiras.
   - Umbral 04D: la imagen y las coordenadas del AIP lo sitúan a unos 925 m del 04; las distancias del AIP (2752 m) darían 906 m.
   - Alturas: la pista ya lleva las del AIP (599,5 / 602,3 / 607,5 / 617,7 m) en `RunwayDeformation`. Una malla de terreno (LiDAR del IGN) solo haría falta si el terreno de alrededor no casa en el simulador; dejarlo para el final.
-  - Luces de aproximación: CALVERT en las dos cabeceras, pero con distinta separación (50 m en la 04, 30,48 m en la 22) y ajuste al terreno; sin luces de identificación de umbral, que el AIP sí da.
-  - 04D: faltan las luces simples de 420 m y el PAPI a 1190 m del umbral 04.
-  - El archivo no define ILS: comprobar en el simulador que ITJA 109,50 (pista 22) sale bien.
+  - Luces según el AIP y el plano ADC (`runway_aids.py`): Calvert de 900 m con luces cada 30 m, identificación de umbral, alta intensidad y rojo en los últimos 900 m del eje. Comprobar en el simulador el largo, la barra de ala verde de la 22 y si las de la 22 quedan flotando (`snapToGround` sigue en FALSE).
+  - PAPI de la 04 y la 22: a unos 2 m de donde se ven en la imagen. Las unidades reales están a 45, 54, 63 y 73 m del eje; comprobar en el simulador si `biasX` 60 las deja ahí (el SDK no dice a qué punto se mide).
+  - Luces amarillas de los últimos 600 m: MSFS solo las da con las marcas `precision`, que duplican las pintadas. Alternativa: hacer las luces de borde con `EdgeLights` y `LightPreset` de dos direcciones.
+  - Mangas de viento (AIP: junto a THR 04, THR 22 y C8) y carteles de distancia junto a la pista: faltan.
+  - 04D: sin sus luces simples de 420 m ni su PAPI (unidades visibles solo a la izquierda, a 1192 m del umbral 04). En el simulador quedarían siempre encendidas a la vez que las de la 04: decidir si se ponen.
+  - ILS ITJA 109,50 definido en el proyecto y borrado el de MSFS (`deleteAllILSs`), por decisión del autor. Según el SDK, así los datos de navegación de LETO dejan de actualizarse y algún procedimiento puede no cargar: comprobar que la aproximación ILS 22 sale en el FMS. Las aproximaciones, el TACAN y el VOR siguen siendo los de MSFS. No publicados y estimados: anchura del haz (2,7°) y alturas del localizador (597 m) y de la senda (613,3 m).
   - Líneas de borde de C3: se quedan a unos 4 y 6 m de la pista; sin comparar con imagen reciente.
