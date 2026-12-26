@@ -194,8 +194,8 @@ JUNCTION = {
 }
 
 # bearing of the joints in the aprons taken from ENAIRE; C9 and C81 are cut at their bend: (point, bearings each side)
-BEARING = {"C62 (ENAIRE)": 43.3, "C8 (ENAIRE)": 133.4, "C6 (ENAIRE)": 43.3,
-           "PE7 (ENAIRE)": 43.3, "PE8 (ENAIRE)": 43.3, "APN-S (ENAIRE)": 43.3, "C81-APN (ENAIRE)": 151}
+BEARING = {"C62 (ENAIRE)": 43.3, "C8 (ENAIRE)": 133.4,
+           "PE7 (ENAIRE)": 43.3, "C81-APN (ENAIRE)": 151}
 BENDS = {"C9 (ENAIRE)": ((40.50098, -3.44335), 87.2, 133), "C81 (ENAIRE)": ((40.48848, -3.46362), 105, 60)}
 
 # north-east stub, traced on imagery: ENAIRE's outline had a step at the neck of the round stand and a wrong plane stand.
@@ -396,9 +396,28 @@ C8_SIDES = ([(40.4881441, -3.4574499), (40.4881257, -3.4574726), (40.4881072, -3
               (40.4882237, -3.4571201), (40.4882137, -3.4570512), (40.4882152, -3.4569828), (40.4882253, -3.4569263),
               (40.4882606, -3.4568549), (40.4882494, -3.4568394), (40.4880924, -3.4570343)])
 # Surface 753613C7 looks like a see-through wear layer (seen in the simulator on C8): the author always lays it on top of
-# another apron. These ENAIRE aprons have it straight on the terrain, so they get the author's concrete below.
-WEAR = ("C8 (ENAIRE)", "PE8 (ENAIRE)", "APN-S (ENAIRE)")         # PE7 has the same problem: left for the north side
+# another apron. This ENAIRE apron has it straight on the terrain, so it gets the author's concrete below.
+WEAR = ("C8 (ENAIRE)",)                                         # PE7 has the same problem: left for the north side
 CONCRETE = ("5F176ECE", 25.01, (155, 155, 155), -24)            # as the author's south platform; under everything else
+# South end of C6, as on imagery. PE8 and C6 beside it are one pavement, so both take the author's C6 material and PE8 goes
+# out to the edge of its pavement. APN-S is concrete like the big platform, with the joints along each leg.
+C6_LOOK = ("A37F836F", 19.010002, (132, 132, 132), 43.0)
+SLABS = ("BAD86A97", 51.010002, (139, 139, 128))
+PE8_AREA = [(40.4764288, -3.4657328), (40.4766169, -3.4659938), (40.4766496, -3.4660443), (40.4766862, -3.4660899), (40.4767266, -3.4661340),
+    (40.4767710, -3.4661733), (40.4768187, -3.4662084), (40.4768690, -3.4662404), (40.4769219, -3.4662674), (40.4769769, -3.4662886),
+    (40.4770339, -3.4663058), (40.4770916, -3.4663187), (40.4771500, -3.4663259), (40.4772099, -3.4663281), (40.4772685, -3.4663252),
+    (40.4773273, -3.4663173), (40.4773856, -3.4663036), (40.4774420, -3.4662856), (40.4774966, -3.4662634), (40.4775488, -3.4662360),
+    (40.4775992, -3.4662045), (40.4776464, -3.4661686), (40.4776900, -3.4661276), (40.4777304, -3.4660839), (40.4785509, -3.4650676),
+    (40.4786161, -3.4649689), (40.4786731, -3.4648656), (40.4787200, -3.4647570), (40.4787568, -3.4646447), (40.4787834, -3.4645304),
+    (40.4787999, -3.4644140), (40.4788063, -3.4642955), (40.4788018, -3.4641775), (40.4787864, -3.4640600), (40.4787602, -3.4639445),
+    (40.4787244, -3.4638329), (40.4786783, -3.4637242), (40.4786182, -3.4636117), (40.4785257, -3.4635021), (40.4766197, -3.4658585),
+    (40.4764818, -3.4656671)]
+APN_S_SHORT = [(40.4782353, -3.4614021), (40.4789920, -3.4624520), (40.4792479, -3.4621346), (40.4791996, -3.4620676), (40.4791609, -3.4620929),
+    (40.4791153, -3.4621071), (40.4790677, -3.4621012), (40.4790249, -3.4620763), (40.4789869, -3.4620356), (40.4785785, -3.4614690),
+    (40.4785560, -3.4614189), (40.4785439, -3.4613574), (40.4785393, -3.4612737), (40.4785394, -3.4611793), (40.4785438, -3.4610958),
+    (40.4785540, -3.4610344), (40.4785819, -3.4609802), (40.4785788, -3.4609759)]
+APN_S_LONG = [(40.4782384, -3.4614064), (40.4801417, -3.4590500), (40.4799932, -3.4588456), (40.4780905, -3.4612012)]
+APN_S_PATCH = [(40.4789536, -3.4626135), (40.4790412, -3.4625048), (40.4789435, -3.4623691), (40.4788583, -3.4624813)]      # hole in the shoulder beside APN-S
 # holding bay 22, far end: corner and south-east edge of the slabs, end of the stop bar and of the hold line
 BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
              (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
@@ -449,16 +468,35 @@ def turn_textures(s, nl, runway):
         lead, tail = re.match(r"(.*?)(?:\t*<Vertex [^>]*/>\r?\n)+(.*)", block, re.S).groups()
         return lead + "".join('\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(v) + nl for v in g.exterior.coords[:-1]) + tail
 
-    def layer_of(block, name, look, g):
-        nonlocal group
-        surf, til, rgb, prio = look
+    def dress(block, surf, til, rgb, **attrs):
         guid = re.search(r'surface="(\{%s[^"]*)"' % surf, s)[1]
-        for k, v in dict(displayName=name, groupIndex=group, surface=guid, tiling="%.6f" % til, priority=prio).items():
+        for k, v in dict(attrs, surface=guid, tiling="%.6f" % til).items():
             block = re.sub(r'(\b%s=")[^"]*' % k, lambda m: m[1] + str(v), block, count=1)
         block = re.sub(r'\s*<Coloration [^>]*/>', "", block)
-        block = re.sub(r'(<Apron [^>]*>)', lambda m: m[1] + nl + '\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb, block, count=1)
+        colour = nl + '\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb if rgb else ""
+        return re.sub(r'(<Apron [^>]*>)', lambda m: m[1] + colour, block, count=1)
+
+    def layer_of(block, name, look, g):
+        nonlocal group
+        *look, prio = look
+        block = dress(block, *look, displayName=name, groupIndex=group, priority=prio)
         group += 1
         return shape(block, g)
+
+    def south(name, block):
+        area = lambda pts: Polygon([to_xy(*p) for p in pts])
+        if name == "C6 (ENAIRE)":
+            return head(dress(block, *C6_LOOK[:3]), C6_LOOK[3])
+        if name == "PE8 (ENAIRE)":
+            return shape(head(dress(block, *C6_LOOK[:3]), C6_LOOK[3]),
+                         Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', block)])
+                         .buffer(0).union(area(PE8_AREA).buffer(0)).buffer(.5).buffer(-.5))
+        block = dress(block, *SLABS)
+        if 'groupIndex="1555"' in block:                         # strip along the big platform
+            return head(block, 134)
+        return (shape(head(block, 133.4), area(APN_S_SHORT))
+                + layer_of(head(block, 43.4), name, (*SLABS, -3), area(APN_S_LONG))
+                + layer_of(head(block, 43.0), "TWY shoulder C6 S patch", ("145118E4", 20.01, None, -11), area(APN_S_PATCH)))
 
     def opaque(m):
         """Lay the author's concrete under the aprons that only have wear."""
@@ -485,6 +523,8 @@ def turn_textures(s, nl, runway):
             surf, _, pts = JUNCTION[name]
             q = max(polygons(Polygon([to_xy(*p) for p in pts]).difference(runway)), key=lambda g: g.area)
             return shape(re.sub(r'(heading=")[^"]*', lambda h: "%s%.6f" % (h[1], surf[2]), m[0], count=1), q)
+        if name in ("C6 (ENAIRE)", "PE8 (ENAIRE)", "APN-S (ENAIRE)"):
+            return south(name, m[0])
         if name == "C8 (ENAIRE)":
             g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', m[0])]).buffer(0)
             g = g.union(unary_union([Polygon([to_xy(*p) for p in q]) for q in C8_SIDES])).difference(runway)
