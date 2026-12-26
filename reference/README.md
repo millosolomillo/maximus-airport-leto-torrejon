@@ -114,5 +114,8 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
     - Declinación del aeropuerto: `magvar` 359,0667 = 0° 56' E, del Instituto Geográfico Nacional para el 26/12/2026 (40° 29' 47" N, 3° 26' 46" O), con variación de 9,5' E al año. Dato del autor.
     - Las 18 salidas de SID 1 y 2 y las 23 llegadas de STAR 1 y 2 están, con el nombre recortado. Además carga 22 salidas que no salen en esas dos cartas.
     - Aproximaciones: están ILS Z/Y, LOC Z/Y, VOR y TACAN de la 22, VOR A y VOR B. Faltan LOC A, LOC B, HI-ILS, HI-LOC y HI-TACAN. Sin cotejar aún tramo a tramo con las cartas.
+    - **Aproximaciones propias** (`tools/approaches.py`): ILS Z e ILS Y de la 22, de las cartas IAC 1 e IAC 2. **Sin probar.** Mientras se prueban conviven con las de MSFS, así que en el FMS saldrán dos veces; las nuestras se reconocen por los puntos IF22Z, FP22Z, IA22Y y FP22Y. Cuando estén todas, `deleteAllApproaches`.
+      - Deducido, no publicado: el tipo de cada tramo, los nombres de los puntos sin nombre y la posición de RBO10 y VTZ19 (por radial y distancia).
+      - «2600 ft o 1,8 DME VTZ, lo que sea antes» no se puede codificar tal cual: el tramo acaba en 1,8 DME VTZ, a 2600 ft o más. La espera del IAF de la ILS Y no va como tramo, porque el FMS la volaría siempre.
     - SDK: por defecto el aeropuerto suma datos a los que ya hay; solo sustituye lo marcado en `<DeleteAirport>` (aproximaciones, salidas, llegadas, frecuencias, ILS, puntos y NDB terminales). No hay marca para VOR ni TACAN: `<DeleteNavigation>` borra los de todo el mundo y es solo para depurar.
   - Líneas de borde de C3: se quedan a unos 4 y 6 m de la pista; sin comparar con imagen reciente.
