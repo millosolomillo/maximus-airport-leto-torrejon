@@ -4,6 +4,7 @@
 
 - Runway lights: high intensity, last 900 m of the centreline coded in red.
 - Approach lights: the chart draws a Calvert of 900 m, one light every 30 m, on both ends, with threshold identification lights.
+- PAPI: distance to the threshold in the AIP (369 and 465 m), which is where the official 2009 orthophoto shows them.
 - ILS ITJA of runway 22 (localizer, glide slope and DME) defined here; that of the simulator is deleted (deleteAllILSs), so its
   navigation data for LETO is no longer updated by itself: check these numbers against each new AIP.
 It can be run again.
@@ -15,6 +16,8 @@ import letoxml
 
 THR22_ELEV, GP_BEHIND, RDH = 617.7, 404, 16.8          # metres; reference datum height
 GP_ALT = THR22_ELEV + RDH - GP_BEHIND * 0.0524078      # height from which 3 degrees gives that RDH; the AIP does not publish it
+
+PAPI = {True: 369, False: 465}                        # metres from the threshold: runway 04, runway 22
 
 
 def dms(d, m, s):
@@ -44,6 +47,7 @@ def main():
     r, nl = s[a:b], "\r\n" if "\r\n" in s else "\n"
     r = re.sub(r"<Lights [^>]*/>", lambda m: put(m[0], center="HIGH", edge="HIGH", centerRed="TRUE"), r)
     r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], reil="TRUE", offset="30.000000", spacing="30.000000"), r)
+    r = re.sub(r"<Vasi [^>]*/>", lambda m: put(m[0], biasZ=f"{1829 - PAPI['PRIMARY' in m[0]]:.6f}"), r)
     r = re.sub(r"[ \t]*<Ils .*?</Ils>\r?\n", "", r, flags=re.S)
     i = r.index("<RunwayStart "); i = r.rindex("\n", 0, i) + 1
     r = r[:i] + "".join("\t\t\t" + x + nl for x in ILS.split("\n")) + r[i:]
