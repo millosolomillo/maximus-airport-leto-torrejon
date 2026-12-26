@@ -1,0 +1,178 @@
+"""Paint the SAER apron (PE9) in LETO.xml: lighter concrete, stands, taxi and road lines, and the yellow plates.
+
+Everything was measured on recent aerial imagery, in metres from the south-west corner of the apron: s along its south edge,
+t to the north. The numbers on the plates cannot be read there, so the plates are left blank.
+The lines are the simulator's thin white ones (EDGE_SERVICE_SOLID and SERVICE_DASHED). The simulator bends a line between its
+points, so a line with corners is painted as separate straight lines. The plates and dark squares are small aprons.
+It can be run again: what it wrote before is replaced.
+
+    python reference/tools/saer.py [--xml PATH] [--write]
+"""
+import argparse
+import math
+import re
+
+from letoxml import XML_PATH
+from twy_lights import KX, KY, LAT0, LON0
+
+TAG = "SAER"
+FIRST_GROUP = 5001
+ORIGIN, BEARING = (40.499759946234434, -3.4515196041116822), 47.080814
+
+# surface, tiling, colour, priority (the author's asphalt under it all has 0)
+CONCRETE = ("5F176ECE", 17.010002, (123, 123, 123), 1)          # as C9
+DARK = ("27C94335", 18.01, (70, 70, 72), 2)
+BLACK = ("5F176ECE", 17.010002, (12, 12, 12), 3)
+YELLOW = ("5F176ECE", 17.010002, (214, 186, 62), 4)
+
+CONCRETE_AREA = [(.3, .3), (174.2, .3), (174.9, 76.4), (48.7, 76.4), (48.4, 161.7), (13.4, 161.9), (13.6, 76), (.3, 76)]
+SQUARES = [[(37, 28.9), (41.9, 28.9), (41.8, 34.2), (37.1, 34.2)], [(31.7, 126.1), (42, 126.1), (41.8, 138.2), (31.5, 138.2)],
+           [(27.3, 143), (34.2, 145.2), (32.6, 152.2), (26.1, 151.2)]]
+
+COLUMNS = [(83.5, 111.2, 97.4, 92.3), (135.5, 163.1, 149.4, 154.5)]        # helicopter stands: sides, circle centre, T bar
+ROWS = [64.8, 92.3, 119.7, 147.5]
+ROW_LINES = [78.8, 106.2, 133.8]
+RADIUS, BAR = 8.7, 2.1
+SMALL = (114.5, 132.1)                                                    # plates beside each helicopter stand
+PLANES = [0, 52.5, 104.5]                                                 # aeroplane stands: the same loop three times
+LOOP = [(31.8, 20.9), (28.7, 23), (26.7, 26.3), (26, 29.3), (26.5, 33.3), (28, 36.3), (30.7, 38.3), (35.3, 39.9), (38, 41), (40.5, 42.2)]
+LARGE = 61.8
+
+# plates with one pointed side
+POINTED = [
+    [(82.6, 23.8), (92.6, 23.8), (92.6, 26.5), (88.2, 27.4), (82.6, 26.5)],
+    [(119.8, 36.2), (122.4, 36.2), (122.4, 46.4), (119.8, 46.4), (118.6, 41.2)],
+    [(124.6, 36.2), (127.2, 36.2), (128.6, 41.2), (127.2, 46.4), (124.6, 46.4)],
+    [(167.4, -2.6), (174.7, -8.8), (176.3, -7.2), (172.6, -2.9), (168.8, -1)],
+    [(164.3, -6.4), (166.8, -10.6), (171.4, -12.5), (172.9, -10.9), (165.9, -5)]]
+
+
+def arrow(s, t, way):
+    """Head of an arrow painted on a line, pointing to larger (+1) or smaller (-1) s."""
+    return [[(s - way * 1.3, t + 1), (s, t)], [(s - way * 1.3, t - 1), (s, t)]]
+
+
+def lines():
+    """[(name, dashed, points)]"""
+    out = []
+
+    def add(name, *paths, dashed=False):
+        out.extend((name, dashed, p) for p in paths)
+
+    def straight(name, *corners):
+        add(name, *([a, b] for a, b in zip(corners, corners[1:])))
+
+    # aeroplane stands
+    straight("stands west", (13.3, 5.4), (50.5, 5.4), (50, 162.4), (12.5, 162.5), (13.3, 5.4))
+    straight("stands west", (13.3, 57.7), (50.3, 57.7))
+    straight("stands west", (12.9, 110.2), (50.2, 110.2))
+    for up in PLANES:
+        t = 20.9 + up
+        add("lead-in", [(66.9 if up else 110, t), (LARGE + 2.3, t)], [(LARGE - 2.3, t), (31.8, t)])
+        add("lead-in", [(s, q + up) for s, q in LOOP])
+        add("lead-in", [(40.5, 42.2 + up), (56, 42.3 + up)], *arrow(56, 42.3 + up, 1), *arrow(54.2, t, -1))
+
+    # helicopter stands
+    for left, right, centre, bar in COLUMNS:
+        straight("stands heli", (left, 51), (right, 51), (right, 161.5), (left, 161.3), (left, 51))
+        for t in ROW_LINES:
+            straight("stands heli", (left, t), (right, t))
+        for t in ROWS:
+            add("stand circle", [(centre + RADIUS * math.cos(a), t + RADIUS * math.sin(a)) for a in (math.radians(10 * k) for k in range(37))])
+            add("stand bar", [(bar, t - BAR), (bar, t + BAR)])
+    (a, b), half = SMALL, 1.5
+    for t in ROWS:
+        add("stand lead line", [(COLUMNS[0][3], t), (a - half, t)], [(a + half, t), (b - half, t)], [(b + half, t), (COLUMNS[1][3], t)])
+
+    # taxi lines
+    add("taxi line", [(123.3, 147.5), (123.3, 35)])
+    add("taxi line", [(123.3, 35), (124.3, 32.3), (127, 28.8), (131, 25), (139, 18.3), (150, 9.7), (160, 1), (165, -3.6), (178.3, -15.7)])
+    add("taxi line", [(110, 20.9), (127, 20.9), (134, 20.3), (139, 18.3)])
+    add("taxi line", [(66.9, 162), (67.1, 35.3)])
+    add("taxi line", [(67.1, 35.3), (68.3, 30.7), (71.3, 26.3), (75.3, 23), (80, 21.4), (84, 20.9)])
+    add("taxi line", [(67.1, 35.3), (67.1, 20.9)])
+
+    # edge of the apron, joining the edge lines of C9
+    add("edge", [(1.6, 174), (1.6, 4.6)], [(1.6, 4.6), (138, 4.4)])
+    add("edge", [(138, 4.4), (142, 4.1), (145.5, 3), (149, .9), (152.5, -2), (156, -5.2), (159.9, -8.4)])
+    add("edge", [(171.3, 3.9), (170, 6.8), (169.4, 10.5), (169.3, 15)], [(169.3, 15), (169.3, 72)])
+    add("edge", [(169.3, 72), (169.7, 74.2), (171, 75.8), (173.5, 76.3)], [(173.5, 76.3), (196, 76.3)], [(196, 76.3), (196.6, 174.3)])
+    add("edge", [(1.6, 174), (196.6, 174.3)])
+
+    # service road
+    add("road", [(2.7, 163), (2.7, 9.5)], [(2.7, 9.5), (3.5, 7.4), (5.7, 6.5), (7.9, 7.4), (8.8, 9.5)], [(8.8, 9.5), (8.8, 160)])
+    add("road", [(8.8, 160), (9.5, 161.8), (11, 162.9), (13.5, 163.3)], [(13.5, 163.3), (50, 163.1), (66, 162.4), (83, 162), (177, 162.4)])
+    add("road", [(177, 162.4), (179.4, 161.6), (180.7, 159)], [(180.7, 159), (183.6, 112), (186.2, 80), (186.7, 73)])
+    add("road", [(8.6, 174), (9, 172), (10, 170.3), (12, 169.5)], [(12, 169.5), (55, 169.4), (75, 168.6), (110, 168.6), (175, 169)])
+    add("road", [(175, 169), (178, 170.1), (179.5, 172), (179.8, 174.2)], [(186.6, 162.4), (189, 126), (192.3, 90), (194.2, 73)])
+    add("road centre", [(5.8, 10), (5.6, 163)], [(12, 166.4), (50, 166.4), (75, 165.7), (90, 165.4), (130, 166), (177, 166)],
+        [(183.8, 160), (186.2, 120), (190.3, 73)], dashed=True)
+    return out
+
+
+def box(s, t, w, h):
+    return [(s - w / 2, t - h / 2), (s + w / 2, t - h / 2), (s + w / 2, t + h / 2), (s - w / 2, t + h / 2)]
+
+
+def grown(p, by):
+    from shapely.geometry import Polygon
+    return list(Polygon(p).buffer(by, join_style="mitre").exterior.coords)[:-1]
+
+
+def aprons():
+    """[(name, look, points)]"""
+    plates = [box(LARGE, 20.9 + up, 3.5, 5.3) for up in PLANES] + [box(s, t, 2.2, 2) for t in ROWS for s in SMALL] + POINTED
+    return ([("concrete", CONCRETE, CONCRETE_AREA)] + [("dark square", DARK, p) for p in SQUARES]
+            + [("plate border", BLACK, grown(p, .35)) for p in plates] + [("plate", YELLOW, p) for p in plates])
+
+
+def latlon(p):
+    a = math.radians(BEARING)
+    x = (ORIGIN[1] - LON0) * KX + p[0] * math.sin(a) - p[1] * math.cos(a)
+    y = (ORIGIN[0] - LAT0) * KY + p[0] * math.cos(a) + p[1] * math.sin(a)
+    return LAT0 + y / KY, LON0 + x / KX
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--xml", default=XML_PATH)
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args()
+    with open(a.xml, encoding="utf-8", newline="") as fh:
+        s = fh.read()
+    nl = "\r\n" if "\r\n" in s else "\n"
+    s = re.sub(r'\t*<(Apron|PaintedLine) displayName="%s .*?</\1\s*>\r?\n' % TAG, "", s, flags=re.S)
+    flat, painted = aprons(), lines()
+    used = {int(g) for g in re.findall(r'groupIndex="(\d+)"', s)}
+    if used & set(range(FIRST_GROUP, FIRST_GROUP + len(flat) + len(painted))):
+        raise SystemExit("group indices already in use")
+    group = FIRST_GROUP
+    vertices = lambda pts: ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(p) for p in pts]
+    body, marks = [], []
+    for name, (surf, til, rgb, prio), pts in flat:
+        guid = re.search(r'surface="(\{%s[^"]*)"' % surf, s)[1]
+        body.append(f'\t\t\t<Apron displayName="{TAG} {name}" parentGroupID="1" groupIndex="{group}" surface="{guid}" '
+                    f'drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="{prio}" '
+                    f'tiling="{til:.6f}" heading="{math.radians(360 - BEARING):.6f}" falloff="0.000000" opacity="255" '
+                    'groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">')
+        body.append('\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb)
+        body += vertices(pts) + ["\t\t\t</Apron>"]
+        group += 1
+    for name, dashed, pts in painted:
+        marks.append(f'\t\t\t<PaintedLine displayName="{TAG} {name}" parentGroupID="1" groupIndex="{group}" '
+                     f'type="{"SERVICE_DASHED" if dashed else "EDGE_SERVICE_SOLID"}" outlineType="NO_OUTLINE" trueAngle="NONE">')
+        marks += vertices(pts) + ["\t\t\t</PaintedLine>"]
+        group += 1
+    for close, new in (("</Aprons>", body), ("</PaintedElements>", marks)):
+        assert s.count(close) == 1
+        at = s.rindex("\n", 0, s.index(close)) + 1
+        s = s[:at] + nl.join(new) + nl + s[at:]
+    print(f"{len(flat)} aprons, {len(painted)} lines")
+    if a.write:
+        with open(a.xml, "w", encoding="utf-8", newline="") as fh:
+            fh.write(s)
+        print("written")
+
+
+if __name__ == "__main__":
+    main()

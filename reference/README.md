@@ -27,6 +27,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/twy_lights.py` | Write the blue taxiway edge lights of `LETO.xml` along the edge of the pavement drawn in the scenery (`--write`). |
 | `tools/taxiways.py` | Add the missing taxiway shoulders and taxi paths, and make the drawn paths transparent (`--write`, once; then run `twy_lights.py --write`). |
 | `tools/twy_edge_lines.py` | Paint the yellow taxiway edge lines of `twy_edge_lines.json`, measured on aerial imagery (`--write`; it can be run again). |
+| `tools/saer.py` | Paint the SAER apron (PE9): lighter concrete, stands, taxi and road lines, yellow plates (`--write`; it can be run again). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
@@ -52,11 +53,10 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | Navaids | ILS ITJA 109.50 RWY 22, TACAN TJZ CH72X, DVOR/DME VTZ 115.10 |
 
 ## Pendiente / To do
-- **Aprons al norte de la pista: zona INTA y zona SAER de la Guardia Civil** (después de las calles de rodaje). Ya visto en esa zona:
-  - C81: el apron sale del polígono de ENAIRE y mide unos 34 m de ancho; el asfalto real, unos 16 m. Las luces de C81 siguen ese borde y habrá que recolocarlas.
-  - Ramal de C81 al hangar del INTA: tiene ruta, pero no pavimento. El tramo 456-455 sigue dibujado por eso.
-  - PE7: el material parece una capa de desgaste semitransparente puesta sobre el terreno; seguramente necesite hormigón opaco debajo, como C8.
-  - C8 junto a la pista: en la realidad es asfalto (unos 30 m) y ahora es hormigón; se puede usar el asfalto de C2.
+- **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); sin comprobar aún en el simulador. Queda:
+  - Números de las placas amarillas del SAER: en la imagen no se leen; las placas están en blanco. Con los números se pueden pintar con `TextMarking`.
+  - La H del autor en el SAER (40.50071, -3.45072) cae sobre la línea de rodaje y las placas; en la imagen reciente no hay ninguna H ahí. Decide el autor.
+  - PE7: las líneas gastadas de los puestos, los tres círculos y el triángulo no están pintados.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
 - **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
 - **Pista**, comparada con el AIP:

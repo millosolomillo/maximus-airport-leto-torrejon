@@ -195,7 +195,7 @@ JUNCTION = {
 
 # bearing of the joints in the aprons taken from ENAIRE; C9 and C81 are cut at their bend: (point, bearings each side)
 BEARING = {"C62 (ENAIRE)": 43.3, "C8 (ENAIRE)": 133.4,
-           "PE7 (ENAIRE)": 43.3, "C81-APN (ENAIRE)": 151}
+           "PE7 (ENAIRE)": 43.3, "C81-APN (ENAIRE)": 148}
 BENDS = {"C9 (ENAIRE)": ((40.50098, -3.44335), 87.2, 133), "C81 (ENAIRE)": ((40.48848, -3.46362), 105, 60)}
 
 # north-east stub, traced on imagery: ENAIRE's outline had a step at the neck of the round stand and a wrong plane stand.
@@ -355,11 +355,10 @@ def routes(apt):
     node = {p.get("index"): to_xy(fl(p, "lat"), fl(p, "lon")) for p in apt.findall("TaxiwayPoint")}
     c6 = layer("taxiway_elements", lambda p: p["DESIGNATOR"] == "C6" and p["TYPE"] == "NORMAL")
     stub = unary_union(ap["STUB (ENAIRE)"])
-    # middle of the asphalt on imagery: the C81 apron, taken from ENAIRE, is wider than the real taxiway
-    west = [to_xy(*p) for p in ((40.488476, -3.463513), (40.488501, -3.463748), (40.488564, -3.464037),
+    west = centred([(40.488476, -3.463513), (40.488501, -3.463748), (40.488564, -3.464037),
                                  (40.488655, -3.464471), (40.488743, -3.464905), (40.488812, -3.465231),
                                  (40.488845, -3.465484), (40.488832, -3.465665), (40.488771, -3.465791),
-                                 (40.488688, -3.465853))]
+                                 (40.488688, -3.465853)], north(C81_AREA).buffer(0))
     south = centred([(40.47880, -3.46290), (40.47800, -3.46385), (40.47740, -3.46455)], c6)
     # the stub is straight from the apron to the round stand
     s = centred([(40.49752, -3.43490), (40.49790, -3.43440), (40.49835, -3.43380), (40.49862, -3.43340)], stub)
@@ -397,8 +396,6 @@ C8_SIDES = ([(40.4881441, -3.4574499), (40.4881257, -3.4574726), (40.4881072, -3
               (40.4882606, -3.4568549), (40.4882494, -3.4568394), (40.4880924, -3.4570343)])
 # Surface 753613C7 looks like a see-through wear layer (seen in the simulator on C8): the author always lays it on top of
 # another apron. This ENAIRE apron has it straight on the terrain, so it gets the author's concrete below.
-WEAR = ("C8 (ENAIRE)",)                                         # PE7 has the same problem: left for the north side
-CONCRETE = ("5F176ECE", 25.01, (155, 155, 155), -24)            # as the author's south platform; under everything else
 # South end of C6, as on imagery. PE8 and C6 beside it are one pavement, so both take the author's C6 material and PE8 goes
 # out to the edge of its pavement. APN-S is concrete like the big platform, with the joints along each leg.
 C6_LOOK = ("A37F836F", 19.010002, (132, 132, 132), 43.0)
@@ -419,6 +416,33 @@ APN_S_SHORT = [(40.4782353, -3.4614021), (40.4789920, -3.4624520), (40.4792479, 
 APN_S_LONG = [(40.4782384, -3.4614064), (40.4801417, -3.4590500), (40.4799932, -3.4588456), (40.4780905, -3.4612012)]
 APN_S_PATCH = [(40.4789536, -3.4626135), (40.4790412, -3.4625048), (40.4789435, -3.4623691), (40.4788583, -3.4624813)]      # hole in the shoulder beside APN-S
 # holding bay 22, far end: corner and south-east edge of the slabs, end of the stop bar and of the hold line
+# North side (INTA), measured on recent imagery: metres along the runway bearing from NORTH_O and to the left of it
+NORTH_O, NORTH_B = (40.4960, -3.4450), 43.4
+C81_AREA = [
+    (-1361.2, 442.9), (-1364.3, 450.7), (-1370, 457.9), (-1378.6, 463.6), (-1388.6, 466.9), (-1408.6, 471.4), (-1431.4, 477.1),
+    (-1452.9, 483.2), (-1474, 489), (-1495.7, 495.6), (-1520, 502.9), (-1543, 509.6), (-1560, 514.5), (-1580, 521), (-1600, 528),
+    (-1626, 535.7), (-1650.8, 541.5), (-1672.3, 547.7), (-1687.7, 554.6), (-1696.2, 561.5), (-1703.5, 573), (-1712.3, 589.5),
+    (-1721.5, 604.6), (-1727, 613.5), (-1732, 622.8), (-1737.7, 632), (-1743.8, 642), (-1750, 652.8), (-1762.2, 674.4),
+    (-1774.4, 694.4), (-1780, 704.4), (-1786.7, 714.5), (-1794.4, 720.4), (-1802.2, 722), (-1808.9, 720), (-1812, 716.5),
+    (-1814, 720), (-1808, 743.8), (-1806, 743.2), (-1793.3, 741.1), (-1783.3, 736.7), (-1773.3, 728.9), (-1766.7, 722.2),
+    (-1756.7, 706.7), (-1745.5, 686), (-1735.4, 667), (-1726, 650), (-1720, 639.2), (-1709.2, 619.8), (-1696.9, 596.2),
+    (-1689.2, 581.5), (-1681.5, 572.5), (-1669.2, 565.9), (-1653.8, 560.5), (-1632.3, 556.2), (-1623, 555.5), (-1550.8, 534),
+    (-1540, 531.2), (-1530, 528.3), (-1491.4, 516.4), (-1460, 507.1), (-1431.4, 499.6), (-1408.6, 493.6), (-1395.7, 489.7),
+    (-1385.7, 488.1), (-1377.1, 489.1), (-1368.6, 493.4), (-1361.2, 499.7)]
+C81_BRANCH = [                                                  # to the apron of the INTA hangar, which the author drew
+    (-1632.3, 555), (-1623, 555.5), (-1613.8, 557.4), (-1604.6, 563), (-1599.2, 569.2), (-1595.4, 576.2), (-1590, 597.7),
+    (-1585.4, 614.6), (-1578.5, 640.8), (-1570, 663.8), (-1568.6, 680), (-1568.3, 686.7), (-1572, 697.3), (-1579.5, 709.8),
+    (-1576, 716), (-1531, 704), (-1532.7, 690.6), (-1544.2, 680), (-1548, 666.5), (-1554.6, 645.4), (-1561.5, 622.3),
+    (-1570, 597.7), (-1576.6, 573), (-1577.2, 560.8), (-1575.4, 553), (-1569.2, 545.4), (-1560, 537.8), (-1550.8, 534),
+    (-1551, 531), (-1632, 552)]
+C81_STAND = [(-1852.5, 757), (-1806.1, 743.3), (-1811, 719), (-1813.3, 714.4), (-1820.6, 687.8), (-1823.9, 679.4), (-1870, 691.1)]
+PE7_AREA = [(-1375, 637.9), (-1193.6, 634), (-1192.9, 578.6), (-1195.7, 510), (-1311.4, 512.1), (-1320, 510), (-1327, 505.7),
+            (-1331.4, 501.4), (-1334.3, 495.7), (-1335.3, 489), (-1361.2, 489), (-1361.2, 499.7), (-1362, 503.6), (-1367.9, 511),
+            (-1374.3, 514.3), (-1377.1, 515), (-1377.1, 530), (-1376.4, 572.9)]
+C8_TOP = 489.5                                                  # C8 ends here, where it opens into PE7
+C8_ASPHALT = ("27C94335", 18.01, (91, 94, 96), -2)              # dark asphalt of C2, also at the runway end of C8
+C8_ASPHALT_TOP = 169.3
+C81_BRANCH_BEARING = 151
 BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
              (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
 BAY_BAR = [(40.5095955, -3.4284914), (40.5096104, -3.4285120)]
@@ -455,6 +479,11 @@ def holding_bay_22(s, nl):
     edit("Apron", 333, lambda v, line: [v[0], line(BAY_BAR[0]), line(BAY_BAR[1]), v[3]])
     edit("PaintedLine", 358, lambda v, line: [v[0], line(BAY_HOLD)])
     return s
+
+
+def north(points):
+    a, (x, y) = math.radians(NORTH_B), to_xy(*NORTH_O)
+    return Polygon([(x + s * math.sin(a) - t * math.cos(a), y + s * math.cos(a) + t * math.sin(a)) for s, t in points])
 
 
 def turn_textures(s, nl, runway):
@@ -498,16 +527,6 @@ def turn_textures(s, nl, runway):
                 + layer_of(head(block, 43.4), name, (*SLABS, -3), area(APN_S_LONG))
                 + layer_of(head(block, 43.0), "TWY shoulder C6 S patch", ("145118E4", 20.01, None, -11), area(APN_S_PATCH)))
 
-    def opaque(m):
-        """Lay the author's concrete under the aprons that only have wear."""
-        block = fix(m)
-        if m[1] not in WEAR:
-            return block
-        g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', block)]).buffer(0)
-        short = m[1].replace(" (ENAIRE)", "")
-        block += layer_of(block, short + " concrete", CONCRETE, max(polygons(g), key=lambda q: q.area))
-        return block
-
     def fix(m):
         nonlocal group
         name = m[1]
@@ -528,13 +547,20 @@ def turn_textures(s, nl, runway):
         if name == "C8 (ENAIRE)":
             g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', m[0])]).buffer(0)
             g = g.union(unary_union([Polygon([to_xy(*p) for p in q]) for q in C8_SIDES])).difference(runway)
-            return shape(head(m[0], BEARING[name]), max(polygons(g), key=lambda q: q.area))
+            g = max(polygons(g), key=lambda q: q.area).intersection(north([(-1500, 0), (-1200, 0), (-1200, C8_TOP), (-1500, C8_TOP)]))
+            end = g.intersection(north([(-1500, 0), (-1200, 0), (-1200, C8_ASPHALT_TOP), (-1500, C8_ASPHALT_TOP)]))
+            return (shape(head(dress(m[0], *SLABS), BEARING[name]), g)
+                    + layer_of(head(m[0], NORTH_B), "C8 asphalt", C8_ASPHALT, max(polygons(end), key=lambda q: q.area)))
+        if name in ("PE7 (ENAIRE)", "C81-APN (ENAIRE)"):
+            return shape(head(dress(m[0], *SLABS), BEARING[name]), north(PE7_AREA if name.startswith("PE7") else C81_STAND))
         if name in BEARING:
             return head(m[0], BEARING[name])
         if name not in BENDS:
             return m[0]
         at, west, east = BENDS[name]
         g = Polygon([to_xy(float(a), float(b)) for a, b in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', m[0])]).buffer(0)
+        if name == "C81 (ENAIRE)":
+            g = north(C81_AREA).buffer(0)
         x, y = to_xy(*at)
         a = math.radians((west + east) / 2)                      # the cut runs across the mean direction
         d, n = np.array([math.sin(a), math.cos(a)]), np.array([math.cos(a), -math.sin(a)])
@@ -550,9 +576,11 @@ def turn_textures(s, nl, runway):
                 if out:
                     b, group = re.sub(r'groupIndex="\d+"', f'groupIndex="{group}"', b, count=1), group + 1
                 out.append(shape(b, q))
+        if name == "C81 (ENAIRE)":
+            out.append(layer_of(head(m[0], C81_BRANCH_BEARING), "C81 INTA branch", (*C6_LOOK[:3], -4), north(C81_BRANCH)))
         return "".join(out)
 
-    return re.sub(r'\t\t\t<Apron displayName="([^"]*\(ENAIRE\))".*?</Apron>\r?\n', opaque, s, flags=re.S)
+    return re.sub(r'\t\t\t<Apron displayName="([^"]*\(ENAIRE\))".*?</Apron>\r?\n', fix, s, flags=re.S)
 
 
 def main():
@@ -638,11 +666,8 @@ def main():
                   + m[0].replace('start="800"', 'start="634"').replace(f'groupIndex="{g1}"', f'groupIndex="{group}"'))
     group += 1
 
-    # 456-455 stays drawn: the scenery has no pavement under it yet (north zone, still to be done)
     s, off = re.subn(r'<TaxiwayPath [^>]*drawSurface="TRUE"[^>]*/>',
-                     lambda m: m[0] if 'start="456" end="455"' in m[0] else
-                     m[0].replace('drawSurface="TRUE"', 'drawSurface="FALSE"'), s)
-    off -= 1
+                     lambda m: m[0].replace('drawSurface="TRUE"', 'drawSurface="FALSE"'), s)
     last = s.rindex("<TaxiwayPoint ")
     cut = s.index(nl, last) + len(nl)
     s = s[:cut] + nl.join(points) + nl + s[cut:]
