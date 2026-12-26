@@ -33,7 +33,8 @@ DARK = ("27C94335", 18.01, (70, 70, 72), 2)
 BLACK = ("5F176ECE", 17.010002, (12, 12, 12), 3)
 YELLOW = ("5F176ECE", 17.010002, (214, 186, 62), 4)
 
-CONCRETE_AREA = [(.3, .3), (174.2, .3), (174.9, 76.4), (48.7, 76.4), (48.4, 161.7), (13.4, 161.9), (13.6, 76), (.3, 76)]
+CONCRETE_AREA = [(-.1, -.2), (174.9, -.2), (175.7, 72.2), (175.2, 76.4), (48.7, 76.4), (48.4, 161.7), (13.4, 161.9), (13.6, 76), (-.1, 76)]
+CORNER = [(136, 1), (138, -.2), (143, -1.6), (149, -6), (155, -11), (161.2, -16.4), (170, -14), (166, 1)]      # south side of the way in from C9
 SQUARES = [[(37, 28.9), (41.9, 28.9), (41.8, 34.2), (37.1, 34.2)], [(31.7, 126.1), (42, 126.1), (41.8, 138.2), (31.5, 138.2)],
            [(27.3, 143), (34.2, 145.2), (32.6, 152.2), (26.1, 151.2)]]
 
@@ -188,7 +189,7 @@ def aprons():
         c = Polygon(p).centroid
         for label, along in ((first, 3.2), (way, 0), (last, -3.2)):
             marks += text(label, (c.x + a * along, c.y + b * along), (a, b), 1.9)
-    return ([("concrete", CONCRETE, CONCRETE_AREA)] + [("dark square", DARK, p) for p in SQUARES]
+    return ([("corner", CONCRETE[:3] + (-6,), CORNER), ("concrete", CONCRETE, CONCRETE_AREA)] + [("dark square", DARK, p) for p in SQUARES]
             + [("plate border", BLACK, grown(p, .35)) for p in plates] + [("plate", YELLOW, p) for p in plates]
             + [("number", BLACK[:3] + (5,), p) for p in marks])
 

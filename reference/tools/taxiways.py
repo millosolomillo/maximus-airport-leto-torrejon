@@ -3,7 +3,7 @@
 The pavement of the taxiways is drawn with <Apron> objects and the taxi paths are transparent. This script adds the
 shoulders that had no apron, 1 m under the existing pavement so there is no seam. Where recent aerial imagery shows a
 width other than ENAIRE's, the measured width is used: SHOULDERS gives it in metres from the ENAIRE taxiway edge.
-Run once, then run twy_lights.py, as the lights follow the new edge of the pavement, and twy_edge_lines.py.
+Run once, then run saer.py, twy_lights.py, as the lights follow the new edge of the pavement, and twy_edge_lines.py.
 
 The simulator turns an apron texture anticlockwise: joints along a street of bearing B need heading = 360 - B (measured
 on a screenshot of C62, C61, C4 and C5). The aprons first taken from ENAIRE had heading = B, so they are corrected here.
