@@ -31,9 +31,9 @@ FIRST_GROUP = 6501                                    # groupIndex of the first 
 WHITE = "APP white"
 BARRETTE = (-2.25, -.75, .75, 2.25)
 CROSSBAR = (4.5, 6.6, 8.7, 10.8, 12.9, 15)
-# colour, intensity (cd) and height (m), both estimated by eye; 2000 cd at 1 m dazzled by day.
+# colour, intensity (cd) and height (m), both estimated by eye; 2000 cd dazzled by day and 300 by night.
 # Written as the editor saves it: numbers apart by spaces (the SDK page says commas, and the compiler rejects them).
-PRESETS = {WHITE: ("255 244 222", 300, .1)}
+PRESETS = {WHITE: ("255 244 222", 50, .1)}
 
 
 def dms(d, m, s):

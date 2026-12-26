@@ -20650,7 +20650,7 @@
 			</EdgeLights>
 		</ApronEdgeLights>
 		<LightPreset name="APP white" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 244 222" intensity="300.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 244 222" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="TRUE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
 	</Airport>
