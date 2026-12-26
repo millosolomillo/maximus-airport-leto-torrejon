@@ -444,8 +444,10 @@ C8_TOP = 489.5                                                  # C8 ends here, 
 C8_ASPHALT = ("27C94335", 18.01, (91, 94, 96), -2)              # dark asphalt of C2, also at the runway end of C8
 C8_ASPHALT_TOP = 169.3
 C81_BRANCH_BEARING = 151
-# last curve of C81: an apron cannot bend its texture, so it is cut in wedges from this centre, each turned a little more
-C81_FAN = ((-1800.5, 705.5), 105, 58, 4)                        # centre, bearing before and after, wedges between both
+# last curve of C81: an apron cannot bend its texture and wedges showed their cuts, so it is one piece without streaks (the
+# author's surface of the hangar apron), from a cut across the end of the straight part up to the stand
+C81_CURVE = [(-1800.5, 705.5), (-1766, 724.2), (-1740, 760), (-1840, 760), (-1840, 700), (-1812, 700)]
+C81_CURVE_LOOK, C81_CURVE_BEARING = ("85D02B2B", 35, None, -3), 58
 HANGAR_APRON, HANGAR_BEARING = 331, 58.6                        # the author's apron of the INTA hangar: its texture was at 0
 BAY_SLABS = [(40.5091738, -3.4278926), (40.5081382, -3.4291659),
              (40.5072088, -3.4303011), (40.5069808, -3.4305693), (40.5096979, -3.4286196)]
@@ -488,22 +490,6 @@ def holding_bay_22(s, nl):
 def north(points):
     a, (x, y) = math.radians(NORTH_B), to_xy(*NORTH_O)
     return Polygon([(x + s * math.sin(a) - t * math.cos(a), y + s * math.cos(a) + t * math.sin(a)) for s, t in points])
-
-
-def fan(g):
-    """[(bearing, piece)] of the last curve of C81 and what is on each side of it."""
-    (cs, ct), first, last, wedges = C81_FAN
-    step = (first - last) / (wedges + 1)
-    # a street of bearing b crosses the line that leaves the centre at this angle, from the runway bearing to the left
-    cut = [NORTH_B + 90 - (first - step * (k + .5)) for k in range(wedges + 1)]
-    out = []
-    for k in range(wedges + 2):
-        a = cut[k - 1] if k else cut[0] - 150
-        b = cut[k] if k <= wedges else cut[-1] + 100
-        rays = [math.radians(a + (b - a) * i / 8) for i in range(9)]
-        piece = north([(cs, ct)] + [(cs + 400 * math.cos(q), ct + 400 * math.sin(q)) for q in rays])
-        out.append((first - step * k, g.intersection(piece.buffer(.15))))
-    return out
 
 
 def turn_textures(s, nl, runway):
@@ -588,7 +574,8 @@ def turn_textures(s, nl, runway):
         half = Polygon([c - n * far - d * .3, c + n * far - d * .3, c + n * far + d * far, c - n * far + d * far])
         sides = [(east, g.intersection(half)), (west, g.difference(half.buffer(-.6)))]
         if name == "C81 (ENAIRE)":
-            sides = sides[:1] + fan(sides[1][1])
+            curve = max(polygons(g.intersection(north(C81_CURVE))), key=lambda q: q.area)
+            sides[1] = (west, sides[1][1].difference(north(C81_CURVE).buffer(-.3)))
         out = []
         for i, (bearing, q) in enumerate(sides):
             for q in polygons(q):
@@ -600,6 +587,7 @@ def turn_textures(s, nl, runway):
                 out.append(shape(b, q))
         if name == "C81 (ENAIRE)":
             out.append(layer_of(head(m[0], C81_BRANCH_BEARING), "C81 INTA branch", (*C6_LOOK[:3], -4), north(C81_BRANCH)))
+            out.append(layer_of(head(m[0], C81_CURVE_BEARING), "C81 last curve", C81_CURVE_LOOK, curve))
             out.append(layer_of(head(m[0], 17), "C81 hangar pad", (*SLABS, -4), north(C81_PAD)))
         return "".join(out)
 

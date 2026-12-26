@@ -2652,9 +2652,8 @@
 				<Vertex lat="40.48864230846633" lon="-3.46509437109691"/>
 				<Vertex lat="40.48868623443202" lon="-3.46536509369912"/>
 				<Vertex lat="40.48871146909477" lon="-3.46549639611843"/>
-				<Vertex lat="40.48873012483651" lon="-3.46563748650712"/>
-				<Vertex lat="40.48872990224427" lon="-3.46563930165133"/>
-				<Vertex lat="40.48890777171081" lon="-3.46559689502343"/>
+				<Vertex lat="40.48872852336709" lon="-3.46562537485022"/>
+				<Vertex lat="40.48890830778765" lon="-3.46556243626499"/>
 				<Vertex lat="40.48890863769001" lon="-3.46554123030143"/>
 				<Vertex lat="40.48887816119768" lon="-3.46532699610356"/>
 				<Vertex lat="40.48882336044878" lon="-3.46505838225892"/>
@@ -2668,52 +2667,7 @@
 				<Vertex lat="40.48837693459520" lon="-3.46359862393391"/>
 				<Vertex lat="40.48839896606351" lon="-3.46374741093008"/>
 			</Apron>
-			<Apron displayName="C81 (ENAIRE)" parentGroupID="1" groupIndex="4022" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="19.010002" heading="4.614651" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48873012483651" lon="-3.46563748650712"/>
-				<Vertex lat="40.48872600258525" lon="-3.46567110169643"/>
-				<Vertex lat="40.48890516080064" lon="-3.46566740940371"/>
-				<Vertex lat="40.48890690942537" lon="-3.46565232231309"/>
-				<Vertex lat="40.48890782796339" lon="-3.46559327913478"/>
-				<Vertex lat="40.48872988892545" lon="-3.46563570234951"/>
-			</Apron>
-			<Apron displayName="C81 (ENAIRE)" parentGroupID="1" groupIndex="4023" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="19.010002" heading="4.778711" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48872231923936" lon="-3.46570113780078"/>
-				<Vertex lat="40.48889727581501" lon="-3.46573544086351"/>
-				<Vertex lat="40.48890557264101" lon="-3.46566385605528"/>
-				<Vertex lat="40.48872643839512" lon="-3.46566754785402"/>
-			</Apron>
-			<Apron displayName="C81 (ENAIRE)" parentGroupID="1" groupIndex="4024" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="19.010002" heading="4.942772" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48871864364921" lon="-3.46573111066044"/>
-				<Vertex lat="40.48888884885497" lon="-3.46580323258819"/>
-				<Vertex lat="40.48888974025997" lon="-3.46580045744473"/>
-				<Vertex lat="40.48889768195411" lon="-3.46573193670538"/>
-				<Vertex lat="40.48872274840283" lon="-3.46569763815695"/>
-			</Apron>
-			<Apron displayName="C81 (ENAIRE)" parentGroupID="1" groupIndex="4025" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="19.010002" heading="5.106833" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48871624867790" lon="-3.46575064062329"/>
-				<Vertex lat="40.48871112619794" lon="-3.46576023531574"/>
-				<Vertex lat="40.48886844348483" lon="-3.46586675907666"/>
-				<Vertex lat="40.48888974025997" lon="-3.46580045744473"/>
-				<Vertex lat="40.48888980343673" lon="-3.46579991235726"/>
-				<Vertex lat="40.48871907785158" lon="-3.46572756992648"/>
-			</Apron>
-			<Apron displayName="C81 (ENAIRE)" parentGroupID="1" groupIndex="4026" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="19.010002" heading="5.270894" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48867511086795" lon="-3.46582769405025"/>
-				<Vertex lat="40.48861889486185" lon="-3.46586491447771"/>
-				<Vertex lat="40.48857695332936" lon="-3.46586003451475"/>
-				<Vertex lat="40.48858552372693" lon="-3.46590631507205"/>
-				<Vertex lat="40.48877205228225" lon="-3.46606191469521"/>
-				<Vertex lat="40.48878142635318" lon="-3.46604052859143"/>
-				<Vertex lat="40.48885153275221" lon="-3.46591940597569"/>
-				<Vertex lat="40.48886949581362" lon="-3.46586348294139"/>
-				<Vertex lat="40.48871269027997" lon="-3.46575730570233"/>
-			</Apron>
-			<Apron displayName="C81 INTA branch" parentGroupID="1" groupIndex="4027" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" tiling="19.010002" heading="3.647738" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="C81 INTA branch" parentGroupID="1" groupIndex="4022" surface="{A37F836F-9B10-4127-838E-E73DEC12A08B}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" tiling="19.010002" heading="3.647738" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="132" green="132" blue="132" alpha="255" override="TRUE"/>
 				<Vertex lat="40.48875347382089" lon="-3.46301490886431"/>
 				<Vertex lat="40.48881742094080" lon="-3.46294370581002"/>
@@ -2747,7 +2701,22 @@
 				<Vertex lat="40.48913694302559" lon="-3.46214891162031"/>
 				<Vertex lat="40.48873687358555" lon="-3.46298672065228"/>
 			</Apron>
-			<Apron displayName="C81 hangar pad" parentGroupID="1" groupIndex="4028" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" tiling="51.010002" heading="5.986479" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="C81 last curve" parentGroupID="1" groupIndex="4023" surface="{85D02B2B-08A1-452E-AB07-6D5AE7F52884}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="35.000000" heading="5.270894" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Vertex lat="40.48873012483651" lon="-3.46563748650712"/>
+				<Vertex lat="40.48871624867790" lon="-3.46575064062329"/>
+				<Vertex lat="40.48867511086795" lon="-3.46582769405025"/>
+				<Vertex lat="40.48861889486185" lon="-3.46586491447771"/>
+				<Vertex lat="40.48857695332936" lon="-3.46586003451475"/>
+				<Vertex lat="40.48858552372693" lon="-3.46590631507205"/>
+				<Vertex lat="40.48877205228225" lon="-3.46606191469521"/>
+				<Vertex lat="40.48878142635318" lon="-3.46604052859143"/>
+				<Vertex lat="40.48885153275221" lon="-3.46591940597569"/>
+				<Vertex lat="40.48888974025997" lon="-3.46580045744473"/>
+				<Vertex lat="40.48890690942537" lon="-3.46565232231309"/>
+				<Vertex lat="40.48890836517040" lon="-3.46555874772923"/>
+				<Vertex lat="40.48872805976475" lon="-3.46562186869992"/>
+			</Apron>
+			<Apron displayName="C81 hangar pad" parentGroupID="1" groupIndex="4024" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" tiling="51.010002" heading="5.986479" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="139" green="139" blue="128" alpha="255" override="TRUE"/>
 				<Vertex lat="40.48880152552562" lon="-3.46503668825777"/>
 				<Vertex lat="40.48883370890651" lon="-3.46502115252666"/>
@@ -3076,14 +3045,14 @@
 				<Vertex lat="40.47858190000000" lon="-3.46098020000000"/>
 				<Vertex lat="40.47857880000000" lon="-3.46097590000000"/>
 			</Apron>
-			<Apron displayName="APN-S (ENAIRE)" parentGroupID="1" groupIndex="4029" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="51.010002" heading="5.525712" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="APN-S (ENAIRE)" parentGroupID="1" groupIndex="4025" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-3" tiling="51.010002" heading="5.525712" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="139" green="139" blue="128" alpha="255" override="TRUE"/>
 				<Vertex lat="40.47823840000000" lon="-3.46140640000000"/>
 				<Vertex lat="40.48014170000000" lon="-3.45905000000000"/>
 				<Vertex lat="40.47999320000000" lon="-3.45884560000000"/>
 				<Vertex lat="40.47809050000000" lon="-3.46120120000000"/>
 			</Apron>
-			<Apron displayName="TWY shoulder C6 S patch" parentGroupID="1" groupIndex="4030" surface="{145118E4-731D-42CB-BC8D-5762FBF287F7}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-11" tiling="20.010000" heading="5.532694" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="TWY shoulder C6 S patch" parentGroupID="1" groupIndex="4026" surface="{145118E4-731D-42CB-BC8D-5762FBF287F7}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-11" tiling="20.010000" heading="5.532694" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Vertex lat="40.47895360000000" lon="-3.46261350000000"/>
 				<Vertex lat="40.47904120000000" lon="-3.46250480000000"/>
 				<Vertex lat="40.47894350000000" lon="-3.46236910000000"/>
@@ -3163,7 +3132,7 @@
 				<Vertex lat="40.49011457708155" lon="-3.46026122154411"/>
 				<Vertex lat="40.49028942830662" lon="-3.46004429920521"/>
 			</Apron>
-			<Apron displayName="C8 asphalt" parentGroupID="1" groupIndex="4031" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-2" tiling="18.010000" heading="5.525712" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="C8 asphalt" parentGroupID="1" groupIndex="4027" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-2" tiling="18.010000" heading="5.525712" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="91" green="94" blue="96" alpha="255" override="TRUE"/>
 				<Vertex lat="40.48828640000000" lon="-3.45725700000000"/>
 				<Vertex lat="40.48824682922261" lon="-3.45718616000691"/>
@@ -3312,7 +3281,7 @@
 				<Vertex lat="40.49854685363582" lon="-3.43182915691221"/>
 				<Vertex lat="40.49853611564161" lon="-3.43182916146992"/>
 			</Apron>
-			<Apron displayName="STUB plane stand" parentGroupID="1" groupIndex="4032" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" tiling="51.010002" heading="5.525712" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+			<Apron displayName="STUB plane stand" parentGroupID="1" groupIndex="4028" surface="{BAD86A97-E757-4257-8327-8DACB05432E2}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="-4" tiling="51.010002" heading="5.525712" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="139" green="139" blue="128" alpha="255" override="TRUE"/>
 				<Vertex lat="40.49878700000000" lon="-3.43229500000000"/>
 				<Vertex lat="40.49884300000000" lon="-3.43231500000000"/>
@@ -8442,7 +8411,7 @@
 				<Vertex lat="40.48843478255365" lon="-3.46396361571907"/>
 				<Vertex lat="40.48855346159547" lon="-3.46466960099195"/>
 				<Vertex lat="40.48863356304207" lon="-3.46509721914148"/>
-				<Vertex lat="40.48872082312124" lon="-3.46563626541660"/>
+				<Vertex lat="40.48872082312124" lon="-3.46563626541659"/>
 				<Vertex lat="40.48862903244490" lon="-3.46584496830269"/>
 			</EdgeLights>
 			<EdgeLights displayName="TWY edge 5" parentGroupID="1" groupIndex="3005" snapToVertices="TRUE">
