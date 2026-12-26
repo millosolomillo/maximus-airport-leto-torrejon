@@ -1,10 +1,9 @@
 """Paint the yellow edge lines of the taxiways in LETO.xml.
 
-The lines come from reference/twy_edge_lines.json, measured on recent aerial imagery. C81 and the round stands
+The lines come from reference/twy_edge_lines.json, measured on recent aerial imagery. C81 (but at C8) and the round stands
 have none; between C3 and C4 no imagery was available and the line follows ENAIRE's pavement edge at the distance measured
 at both ends. On C5 and C61 the paint is worn to a dark trace: the lines follow it at the distance from the centreline where
 it can be seen. The edge lines that C9 and C63 had on their taxi paths are switched off, since these replace them.
-C8 keeps its own, except on the last path before the runway, where the real lines open in a curve.
 It can be run again: the lines it wrote before are replaced.
 
     python reference/tools/twy_edge_lines.py [--xml PATH] [--write]
@@ -17,7 +16,8 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "twy_edge_
 TAG = "TWY edge line"
 FIRST_GROUP = 3301
 REPLACED = ("C9", "C63")       # taxiways whose painted path edges are replaced
-REPLACED_PATHS = {("5", "7")}  # single taxi paths (start, end) whose painted edges are replaced: C8 at the runway
+# single taxi paths (start, end) whose painted edges are replaced: C8, up to C81 and PE7
+REPLACED_PATHS = {("5", "7"), ("4", "5"), ("433", "428"), ("434", "431"), ("433", "434")}
 
 
 def main():

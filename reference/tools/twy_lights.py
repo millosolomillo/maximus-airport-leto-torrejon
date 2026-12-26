@@ -193,6 +193,8 @@ def place(line, name, bases, pavement, c6=None):
 
     if not seen:
         return fill(0, line.length)
+    if depth > 0:                                                # they stand on the grass there, not on the pavement
+        seen = [(s, at(b, depth) if b.within(pavement) else b) for s, b in seen]
     pts = [p for p in fill(0, seen[0][0]) if p.distance(seen[0][1]) > step * .5]
     for (s, b), nxt in zip(seen, seen[1:] + [None]):
         out = b.distance(pavement)

@@ -364,6 +364,13 @@ def routes(apt):
     s = centred([(40.49752, -3.43490), (40.49790, -3.43440), (40.49835, -3.43380), (40.49862, -3.43340)], stub)
     s += [to_xy(40.49888, -3.43302), to_xy(40.49926, -3.43257)]
     moved = {"426": west[0], "427": to_xy(40.48846, -3.46607)}
+    # C81 between C8 and its bend: the centreline ran up to 2.7 m from the middle
+    middle = lambda points: centred([latlon(p) for p in LineString(north(points).exterior.coords[:-1]).coords], north(C81_AREA).buffer(0))
+    moved |= dict(zip(("429", "424", "425", "454"), middle([(-1390.7, 477), (-1393.2, 477.7), (-1549.6, 522), (-1603, 538)])))
+    # C8 ran askew, 1.5 m from the middle at PE7
+    moved |= dict(zip(("4", "434", "431", "0"), north([(-1348.7, 437.2), (-1348.7, 439.7), (-1348.7, 503.1), (-1348.7, 506.2)]).exterior.coords))
+    bend = middle([(-1603, 538), (-1628, 546), (-1652, 551), (-1671, 557), (-1684.3, 564)])[1:-1]
+    straight = middle([(-1393.2, 477.7), (-1430, 488.5), (-1470, 499.8), (-1510, 511.5), (-1549.6, 522)])[1:-1]
     # C7: its centreline ran 1 degree askew, up to 5 m from the middle; the old paint on imagery is midway between the lines
     moved |= {"22": to_xy(40.5056614, -3.4346974),
               "715": to_xy(40.5057013, -3.4329366),
@@ -383,7 +390,7 @@ def routes(apt):
     t = ((p[0] - a[0]) * v[1] - (p[1] - a[1]) * v[0]) / (u[0] * v[1] - u[1] * v[0])
     moved["634"] = tuple(a + u * t)
     join = [to_xy(40.49680, -3.43577), to_xy(40.49648, -3.43622), to_xy(40.49630, -3.43652)]
-    return dict(west=west[1:], south=south, stub=s, join=join, moved=moved)
+    return dict(west=west[1:], bend=bend, straight=straight, south=south, stub=s, join=join, moved=moved)
 
 
 
@@ -669,6 +676,10 @@ def main():
     s, k = re.subn(r'\t\t<TaxiwayPath [^>]*type="TAXI"[^>]*start="426" end="427"[^>]*/>\r?\n', "", s)
     assert k == 1
     chain("426", r["west"], "427", 12, 18)
+    for p, q, key, width in (("424", "425", "straight", 20), ("454", "426", "bend", 24)):
+        s, k = re.subn(rf'\t\t<TaxiwayPath [^>]*type="TAXI"[^>]*start="{p}" end="{q}"[^>]*/>\r?\n', "", s)
+        assert k == 1
+        chain(p, r[key], q, 12, width)
     chain("21", r["south"], None, 6, 24)
     n = chain("855", r["join"][::-1], None, 0, 20, painted=False)
     chain(n, r["stub"], None, 0, 20, painted=False)               # no line painted on imagery
