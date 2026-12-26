@@ -1,0 +1,203 @@
+{
+ "description": "Runway 04-22 marks measured on recent imagery (reference only, no imagery stored). Metres along the runway from THR 04; scale checked against the three arresting cables of the AIP (550, 1829, 3098 m).",
+ "concrete": [
+  [
+   0,
+   149
+  ],
+  [
+   3509,
+   3658
+  ]
+ ],
+ "white": {
+  "threshold bar": [
+   [
+    0.3,
+    3.2
+   ],
+   [
+    923.3,
+    925.2
+   ],
+   [
+    3652.2,
+    3654.9
+   ]
+  ],
+  "threshold stripes": {
+   "04": [
+    8.7,
+    39.0
+   ],
+   "04D (4 each side of the number)": [
+    930.7,
+    966.8
+   ],
+   "22": [
+    3617.0,
+    3646.4
+   ]
+  },
+  "numbers": {
+   "04": [
+    50.2,
+    65.6
+   ],
+   "04D: D": [
+    930.7,
+    945.5
+   ],
+   "04D: 04": [
+    951.6,
+    966.8
+   ],
+   "22": [
+    3591.0,
+    3605.6
+   ]
+  },
+  "touchdown 3 stripes": [
+   [
+    151.5,
+    173.7
+   ],
+   [
+    301.8,
+    324.0
+   ],
+   [
+    3331.8,
+    3354.0
+   ],
+   [
+    3483.4,
+    3505.8
+   ]
+  ],
+  "touchdown 2 stripes": [
+   [
+    599.1,
+    621.3
+   ],
+   [
+    3032.4,
+    3054.6
+   ]
+  ],
+  "touchdown 1 stripe": [
+   [
+    752.0,
+    774.2
+   ],
+   [
+    2883.8,
+    2906.0
+   ],
+   [
+    2736.6,
+    2758.8
+   ]
+  ],
+  "aiming point": {
+   "04": [
+    374.1,
+    418.5
+   ],
+   "22": [
+    3150.8,
+    3195.2
+   ]
+  },
+  "centreline": {
+   "first dash": [
+    77.1,
+    121.3
+   ],
+   "dash": 44.4,
+   "period": 67
+  }
+ },
+ "cables": {
+  "s": [
+   550,
+   1829,
+   3098
+  ],
+  "yellow discs": 6,
+  "disc spacing": 7.4,
+  "disc diameter": 3.2
+ },
+ "erased (dark)": {
+  "old 04D bar": [
+   758.9,
+   761.7
+  ],
+  "old 04D stripes": [
+   767.6,
+   797.2
+  ],
+  "old number": [
+   808.2,
+   824.7
+  ],
+  "old arrows": [
+   879.1,
+   906.6
+  ],
+  "old bar, faint": [
+   902.5,
+   904.6
+  ],
+  "single bars": [
+   [
+    865.1,
+    889.4
+   ],
+   [
+    899.4,
+    921.2
+   ],
+   [
+    1013.6,
+    1038.5
+   ],
+   [
+    1510.2,
+    1532.4
+   ],
+   [
+    1658.0,
+    1680.2
+   ]
+  ],
+  "three bars": [
+   [
+    1062.8,
+    1084.6
+   ],
+   [
+    1465.8,
+    1490.1
+   ],
+   [
+    1615.7,
+    1637.7
+   ]
+  ],
+  "large blocks": [
+   [
+    1147.0,
+    1191.2
+   ],
+   [
+    1336.7,
+    1386.1
+   ]
+  ],
+  "near mid cable": [
+   1754.6,
+   1784.6
+  ]
+ }
+}

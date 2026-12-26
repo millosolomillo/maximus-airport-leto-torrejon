@@ -67,9 +67,14 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - SAER: el amarillo de las placas es demasiado vivo; en la imagen está gastado.
   - INTA: C81 sale lila y las losas de C8, PE7 y el puesto oeste verdosas; en la imagen todo es del mismo beige. Igualar el tono.
   - CLAEX (PE7): añadir muy tenues las marcas borradas (líneas blanquecinas, círculos, rueda, triángulo y la placa a la derecha de la entrada), la línea clara paralela al hangar, la franja oscura central y los parches claros.
-- **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
+- **Continuación hacia el suroeste** (después de lo anterior o cuando lo diga el autor). La antigua extensión de la pista se queda como foto.
 - **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
 - **Pista**, comparada con el AIP:
+  - Decidido con el autor: dibujar solo la pista válida (3658 m). Los dos Blast Pad automáticos ya están quitados; fuera de los umbrales se ve la foto del suelo. Comprobar en el simulador cómo se rueda por esa zona.
+  - Apagar las marcas automáticas (siguen la FAA) y pintarlas a mano según `runway_marks.json` (medidas sobre imagen reciente): umbrales, números, 04D, zona de toma, puntos de visada, eje.
+  - Pintar los tres cables de retención (550, 1829 y 3098 m del umbral 04, AIP AD 2.23) con sus discos amarillos, y los parches oscuros de las marcas borradas.
+  - Umbral 04D: la imagen y las coordenadas del AIP lo sitúan a unos 925 m del 04; las distancias del AIP (2752 m) darían 906 m.
+  - Malla de terreno (LiDAR del IGN): solo si las alturas del AIP (599,5 / 602 / 617,7 m) no cuadran en el simulador; dejarlo para el final.
   - Luces de aproximación: CALVERT en las dos cabeceras, pero con distinta separación (50 m en la 04, 30,48 m en la 22) y ajuste al terreno; sin luces de identificación de umbral, que el AIP sí da.
   - 04D: falta todo (umbral, «04D», luces simples de 420 m y PAPI a 1190 m del umbral 04).
   - El archivo no define ILS: comprobar en el simulador que ITJA 109,50 (pista 22) sale bien.
