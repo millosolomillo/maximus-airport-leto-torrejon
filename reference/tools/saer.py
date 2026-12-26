@@ -1,7 +1,8 @@
 """Paint the SAER apron (PE9) in LETO.xml: lighter concrete, stands, taxi and road lines, and the yellow plates.
 
 Everything was measured on recent aerial imagery, in metres from the south-west corner of the apron: s along its south edge,
-t to the north. The numbers on the plates cannot be read there, so the plates are left blank.
+t to the north. The numbers are the author's reading of the imagery: helicopters 1 to 8, aeroplanes 9 to 11. Plates with a
+point give the first and last stand to that side, one above the other as seen by an arriving pilot, with an arrow between.
 The AIP (AD 2.16) gives yellow taxi lines up to the stands, and the author's H stands at its official position. No H can be
 seen on imagery, where a taxi line and two plates are: the lines stop at its square and the plates move PLATES_UP m north.
 Taxi lines are DEFAULT and the edge is EDGE_LINE_SOLID, as on C9 (both yellow); stands and road are EDGE_SERVICE_SOLID and
@@ -16,6 +17,8 @@ import math
 import re
 
 from shapely.geometry import LineString, Polygon
+from shapely.geometry import box as box_
+from shapely.ops import unary_union
 
 from letoxml import XML_PATH
 from twy_lights import KX, KY, LAT0, LON0
@@ -46,12 +49,54 @@ LARGE = 61.8
 H_SQUARE = [(108.7, 19.2), (133.1, 18.8), (133.5, 43.2), (109.1, 43.6)]      # the author's helipad, 24.5 x 24.5 m
 PLATES_UP = 8.5
 # plates with one pointed side; the two beside the H come first
+SIGNS = [("1", "<", "4", (0, 1)), ("5", ">", "8", (0, 1)), ("10", ">", "11", (-1, 0)),          # texts and direction of travel
+         ("1", ">", "8", (-.762, .647)), ("9", "<", "11", (-.762, .647))]
 POINTED = [
     [(119.8, 36.2), (122.4, 36.2), (122.4, 46.4), (119.8, 46.4), (118.6, 41.2)],
     [(124.6, 36.2), (127.2, 36.2), (128.6, 41.2), (127.2, 46.4), (124.6, 46.4)],
     [(82.6, 23.8), (92.6, 23.8), (92.6, 26.5), (88.2, 27.4), (82.6, 26.5)],
     [(167.4, -2.6), (174.7, -8.8), (176.3, -7.2), (172.6, -2.9), (168.8, -1)],
     [(164.3, -6.4), (166.8, -10.6), (171.4, -12.5), (172.9, -10.9), (165.9, -5)]]
+
+
+def arc(x, y, rx, ry, a, b):
+    n = max(2, round(abs(b - a) / 20))
+    return [(x + rx * math.cos(math.radians(a + (b - a) * k / n)), y + ry * math.sin(math.radians(a + (b - a) * k / n))) for k in range(n + 1)]
+
+
+# strokes of each character: 1 high, .56 wide, from the centre; STROKE is their width
+STROKE = .15
+GLYPHS = {
+    "0": [arc(0, .16, .21, .26, 0, 180) + arc(0, -.16, .21, .26, 180, 360) + [(.21, .16)]],
+    "1": [[(-.13, .28), (.02, .42), (.02, -.5)]],
+    "2": [arc(0, .2, .21, .22, 170, -30) + [(-.2, -.42), (.28, -.42)]],
+    "3": [arc(0, .21, .2, .21, 160, -90) + arc(0, -.21, .21, .21, 90, -160)],
+    "4": [[(.1, -.5), (.1, .42), (-.24, -.16), (.29, -.16)]],
+    "5": [[(.24, .42), (-.17, .42), (-.2, .04)] + arc(0, -.15, .21, .27, 125, -150)],
+    "6": [arc(0, .16, .21, .26, 40, 180) + [(-.21, -.18)], arc(0, -.18, .21, .24, 0, 360)],
+    "7": [[(-.27, .42), (.2, .42), (-.08, -.5)]],
+    "8": [arc(0, .21, .18, .21, 0, 360), arc(0, -.2, .21, .22, 0, 360)],
+    "9": [arc(0, .18, .21, .24, 0, 360), [(.21, .18)] + arc(0, -.16, .21, .26, 0, -140)],
+    ">": [[(-.42, 0), (.36, 0)], [(.1, .27), (.4, 0), (.1, -.27)]],
+    "<": [[(.42, 0), (-.36, 0)], [(-.1, .27), (-.4, 0), (-.1, -.27)]]}
+
+
+def text(label, centre, up, high):
+    """Polygons without holes of a label centred at a point, with its top towards `up`."""
+    size = math.hypot(*up)
+    ux, uy = up[0] / size, up[1] / size
+    out = []
+    for i, c in enumerate(label):
+        x0 = (i - (len(label) - 1) / 2) * (.5 if label == "11" else .68)
+        g = unary_union([LineString(q).buffer(STROKE / 2, cap_style="flat", join_style="mitre", mitre_limit=2) for q in GLYPHS[c]])
+        halves = [g] if not any(q.interiors for q in getattr(g, "geoms", [g])) else [
+            g.intersection(box_(-1, -1, .01, 1)), g.intersection(box_(-.01, -1, 1, 1))]
+        for h in halves:
+            for q in getattr(h, "geoms", [h]):
+                if q.area > .002:
+                    pts = [((x + x0) * high, y * high) for x, y in q.simplify(.004).exterior.coords[:-1]]
+                    out.append([(centre[0] + x * uy + y * ux, centre[1] - x * ux + y * uy) for x, y in pts])
+    return out
 
 
 TAXI = "DEFAULT"
@@ -137,9 +182,20 @@ def grown(p, by):
 def aprons():
     """[(name, look, points)]"""
     plates = [box(LARGE, 20.9 + up, 3.5, 5.3) for up in PLANES] + [box(s, t, 2.2, 2) for t in ROWS for s in SMALL]
-    plates += [[(s, t + (PLATES_UP if i < 2 else 0)) for s, t in p] for i, p in enumerate(POINTED)]
+    pointed = [[(s, t + (PLATES_UP if i < 2 else 0)) for s, t in p] for i, p in enumerate(POINTED)]
+    plates += pointed
+    marks = []
+    for i, up in enumerate(PLANES):
+        marks += text(str(9 + i), (LARGE, 20.9 + up), (-1, 0), 2.3)
+    for k, t in enumerate(ROWS):                                    # read when turning into the stand
+        marks += text(str(1 + k), (SMALL[0], t), (-1, 0), 1.35) + text(str(5 + k), (SMALL[1], t), (1, 0), 1.35)
+    for p, (first, way, last, (a, b)) in zip(pointed, SIGNS):
+        c = Polygon(p).centroid
+        for label, along in ((first, 3.2), (way, 0), (last, -3.2)):
+            marks += text(label, (c.x + a * along, c.y + b * along), (a, b), 1.9)
     return ([("concrete", CONCRETE, CONCRETE_AREA)] + [("dark square", DARK, p) for p in SQUARES]
-            + [("plate border", BLACK, grown(p, .35)) for p in plates] + [("plate", YELLOW, p) for p in plates])
+            + [("plate border", BLACK, grown(p, .35)) for p in plates] + [("plate", YELLOW, p) for p in plates]
+            + [("number", BLACK[:3] + (5,), p) for p in marks])
 
 
 def latlon(p):
