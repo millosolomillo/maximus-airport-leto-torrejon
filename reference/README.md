@@ -33,7 +33,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber and joints, as see-through aprons, and the hard surface of the old runway. |
 | `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
-| `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`, once). |
+| `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
 | `tools/aerial.py` | Build the MSFS aerial-image tiles of the ground photo (2025 + 2009 orthophotos). |
 | `tools/overlay.py` | Draw `LETO.xml` + ENAIRE data over satellite imagery (`--preset full|thr04|thr22|south|mid|north`). |
 
@@ -71,7 +71,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - INTA: C81 sale lila y las losas de C8, PE7 y el puesto oeste verdosas; en la imagen todo es del mismo beige. Igualar el tono.
   - CLAEX (PE7): añadir muy tenues las marcas borradas (líneas blanquecinas, círculos, rueda, triángulo y la placa a la derecha de la entrada), la línea clara paralela al hangar, la franja oscura central y los parches claros.
 - **Continuación hacia el suroeste** (después de lo anterior o cuando lo diga el autor). La antigua extensión de la pista se queda como foto.
-- **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
+- **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`), y también bajo las luces de aproximación de la 22; después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
 - **Pista**, comparada con el AIP:
   - Decidido con el autor: dibujar solo la pista válida (3658 m). Los dos Blast Pad automáticos ya están quitados; fuera de los umbrales se ve la foto del suelo. Comprobar en el simulador cómo se rueda por esa zona.
   - Visto en el simulador: lo pintado con prioridad 1000000000+ («Force Draw Above Runways») sale encima de la pista.
@@ -90,7 +90,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Aproximación de la 04 y la 22: `ALSF1` de MSFS sin destellos en las dos, por decisión del autor. Es lo más parecido al CAT I del AIP: barretas cada 30 m hasta 900 m y una barra a 300 m, como en las fotos y en un vídeo nocturno de la 04. Diferencias con la realidad: barretas de 5 luces (son 4) y unas rojas junto al umbral. La ficha ADC dibuja el otro sistema (Calvert).
   - En la 22 las barretas reales van sobre postes amarillos de celosía (foto a pie de calle). Un vídeo de hace unos 14 años enseña el sistema CAT II/III (`ALSF2`), que el AIP ya no publica. La fila verde de `ALSF1` sobresale de la pista y hace de barra de ala (AIP).
   - Después: luces de la 04D (AIP: aproximación sencilla de 420 m, umbral verde, identificación de umbral, PAPI de 3°).
-  - En la 22 el terreno cae 12-17 m tras la losa (modelo del IGN, 618 m a 601-606 m): comprobar en el simulador que los postes llegan al suelo.
+  - En la 22 el terreno cae 12-17 m tras la losa (modelo del IGN, 618 m a 601-606 m). Visto en el simulador: `ALSF1` trae postes amarillos parecidos a los reales. Según las capturas, las luces quedan a la altura del umbral (unos 620 m, ±2) y solo hay unas 24 filas, hasta unos 720 m, cuando el AIP da 900. El plano AOC no lista los postes: quedan por debajo de su pendiente del 1 %. `slope` inclina toda la hilera.
   - Norma de referencia: [RD 862/2009](https://www.boe.es/buscar/act.php?id=BOE-A-2009-9043) (recoge el Anexo 14 de OACI). Aproximación CAT I: 900 m, luces cada 30 m desde los 30 m, barra de 30 m a 300 m (5.3.4.10 a 12), barretas de 4 m o más con luces a 1,5 m como mucho (5.3.4.16), todo a la altura del umbral (5.3.4.13). Punto de visada: empieza donde el PAPI (5.2.5.4). Barra de ala: 5 luces o más, 10 m o más hacia fuera (5.3.10.8).
   - Formato de `LightPreset`: copiado de lo que guarda el editor. Los números van separados por espacios; con comas, como dice la documentación, no compila (`#C2031 Failed element parse <Light>`).
   - De día las luces de `ALSF1` se ven flojas y MSFS no da ajuste de brillo. Las barretas hechas a mano (commit d376586) se veían mejor, pero también desde detrás.

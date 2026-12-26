@@ -1,12 +1,13 @@
 """Add the polygons that keep the simulator's own trees off the airfield (reference/no_trees.json).
 
-Each one has vegetation scale and density 0 and a higher layer than the author's polygon. Run once, after the other tools.
+Each one has vegetation scale and density 0 and a higher layer than the author's polygon. It can be run again: its polygons are replaced.
 
     python reference/tools/no_trees.py [--xml PATH] [--write]
 """
 import argparse
 import json
 import os
+import re
 import uuid
 
 from letoxml import XML_PATH
@@ -38,8 +39,7 @@ def main():
         areas = json.load(fh)["areas"]
     with open(a.xml, encoding="utf-8", newline="") as fh:
         s = fh.read()
-    if f'displayName="{TAG}' in s:
-        raise SystemExit("already applied")
+    s = re.sub(rf'\t<Polygon [^>]*displayName="{TAG} - .*?</Polygon>\r?\n', "", s, flags=re.S)
     nl = "\r\n" if "\r\n" in s else "\n"
     body = "".join(polygon(n, p, FIRST_GROUP + i, nl) for i, (n, p) in enumerate(areas.items()))
     print(f"{len(areas)} polygons, {sum(map(len, areas.values()))} vertices")

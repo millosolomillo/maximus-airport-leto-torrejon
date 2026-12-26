@@ -144,6 +144,20 @@
 		<Vertex lat="40.50056330000000" lon="-3.44909530000000"/>
 		<Vertex lat="40.49918210000000" lon="-3.45113400000000"/>
 	</Polygon>
+	<Polygon version="0.5.0" displayName="No trees - approach 22" groupIndex="9004" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{2F3E3926-F112-567D-9245-8FC8F4863ED6}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50985360000000" lon="-3.42770130000000"/>
+		<Vertex lat="40.51088770000000" lon="-3.42642120000000"/>
+		<Vertex lat="40.51155570000000" lon="-3.42734710000000"/>
+		<Vertex lat="40.51467780000000" lon="-3.42348240000000"/>
+		<Vertex lat="40.51482630000000" lon="-3.42368820000000"/>
+		<Vertex lat="40.51184820000000" lon="-3.42737470000000"/>
+		<Vertex lat="40.51245430000000" lon="-3.42821490000000"/>
+		<Vertex lat="40.51127620000000" lon="-3.42967330000000"/>
+	</Polygon>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.100006" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>

@@ -1,5 +1,5 @@
 {
- "description": "Where the simulator's own trees must not appear: runway, taxiways, aprons and the grass and fields around them, traced on imagery leaving out the pine woods, the stream and the built-up areas. [lat, lon] SAER: also the pine woods around that apron, up to the perimeter track, by request of the author, who will place the trees by hand.",
+ "description": "Where the simulator's own trees must not appear: runway, taxiways, aprons and the grass and fields around them, traced on imagery leaving out the pine woods, the stream and the built-up areas. [lat, lon] SAER: also the pine woods around that apron, up to the perimeter track, by request of the author, who will place the trees by hand. Approach 22: the field between the slab and the stream, bare on imagery, and 12 m on each side of the light masts.",
  "areas": {
   "airfield": [
    [40.470488, -3.4763252],
@@ -96,6 +96,16 @@
    [40.501138, -3.4490328],
    [40.5005633, -3.4490953],
    [40.4991821, -3.451134]
+  ],
+  "approach 22": [
+   [40.5098536, -3.4277013],
+   [40.5108877, -3.4264212],
+   [40.5115557, -3.4273471],
+   [40.5146778, -3.4234824],
+   [40.5148263, -3.4236882],
+   [40.5118482, -3.4273747],
+   [40.5124543, -3.4282149],
+   [40.5112762, -3.4296733]
   ]
  }
 }
