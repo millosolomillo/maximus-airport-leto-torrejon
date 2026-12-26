@@ -1,5 +1,5 @@
 {
- "description": "Where the simulator's own trees must not appear: runway, taxiways, aprons and the grass and fields around them, traced on imagery leaving out the pine woods, the stream and the built-up areas. [lat, lon] SAER: also the pine woods around that apron, up to the perimeter track, by request of the author, who will place the trees by hand. Approach 22: the field between the slab and the stream, bare on imagery, and 12 m on each side of the light masts. 'cleared': also without the simulator's buildings, for the 3D models that will replace them: the hangar line with the tower, and the hangars of CLAEX, INTA and SAER, from ENAIRE's building outlines and the 2009 photo. 'no rocks': only without the rocks MSFS scatters on bare ground: the outline of 'photo2009' in aerial_area.json, simplified to 15 m.",
+ "description": "Where the simulator's own trees must not appear: runway, taxiways, aprons and the grass and fields around them, traced on imagery leaving out the pine woods, the stream and the built-up areas. [lat, lon] SAER: also the pine woods around that apron, up to the perimeter track, by request of the author; with a notch for the test plots of tools/scrub.py, who will place the trees by hand. Approach 22: the field between the slab and the stream, bare on imagery, and 12 m on each side of the light masts. 'cleared': also without the simulator's buildings, for the 3D models that will replace them: the hangar line with the tower, and the hangars of CLAEX, INTA and SAER, from ENAIRE's building outlines and the 2009 photo. 'no rocks': only without the rocks MSFS scatters on bare ground: the outline of 'photo2009' in aerial_area.json, simplified to 15 m.",
  "areas": {
   "airfield": [
    [40.470488, -3.4763252],
@@ -94,6 +94,14 @@
    [40.5047685, -3.4460735],
    [40.5042133, -3.4452174],
    [40.501138, -3.4490328],
+   [40.5009185, -3.4490609],
+   [40.5014824, -3.4497488],
+   [40.5015805, -3.4496104],
+   [40.5022202, -3.4503908],
+   [40.5019105, -3.4508277],
+   [40.5012708, -3.4500473],
+   [40.5014793, -3.4497531],
+   [40.5009121, -3.4490612],
    [40.5005633, -3.4490953],
    [40.4991821, -3.451134]
   ],

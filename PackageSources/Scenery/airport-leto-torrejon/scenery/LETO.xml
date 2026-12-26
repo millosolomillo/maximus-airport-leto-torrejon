@@ -51,6 +51,8 @@
 		<Vertex lat="40.49943771918943" lon="-3.43618444557096"/>
 		<Vertex lat="40.50034434650883" lon="-3.43620221470836"/>
 	</Polygon>
+	<Rectangle displayName="Ground - SAER W" groupIndex="9161" width="110.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50050046356446" longitude="-3.45156790486537" altitude="609.736959" latitude2="40.50059938939015" longitude2="-3.45168858648091" altitude2="610.058307"/>
+	<Rectangle displayName="Ground - SAER E" groupIndex="9162" width="67.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50119651593904" longitude="-3.45058588994871" altitude="609.992351" latitude2="40.50129544176473" longitude2="-3.45070657156425" altitude2="610.194514"/>
 	<Polygon version="0.5.0" displayName="No trees - airfield" groupIndex="9001" altitude="608.800000">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{06D36E6F-0676-56ED-A8E2-F5130458CA93}"/>
 		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
@@ -156,6 +158,14 @@
 		<Vertex lat="40.50476850000000" lon="-3.44607350000000"/>
 		<Vertex lat="40.50421330000000" lon="-3.44521740000000"/>
 		<Vertex lat="40.50113800000000" lon="-3.44903280000000"/>
+		<Vertex lat="40.50091850000000" lon="-3.44906090000000"/>
+		<Vertex lat="40.50148240000000" lon="-3.44974880000000"/>
+		<Vertex lat="40.50158050000000" lon="-3.44961040000000"/>
+		<Vertex lat="40.50222020000000" lon="-3.45039080000000"/>
+		<Vertex lat="40.50191050000000" lon="-3.45082770000000"/>
+		<Vertex lat="40.50127080000000" lon="-3.45004730000000"/>
+		<Vertex lat="40.50147930000000" lon="-3.44975310000000"/>
+		<Vertex lat="40.50091210000000" lon="-3.44906120000000"/>
 		<Vertex lat="40.50056330000000" lon="-3.44909530000000"/>
 		<Vertex lat="40.49918210000000" lon="-3.45113400000000"/>
 	</Polygon>
@@ -398,8 +408,94 @@
 		<Vertex lat="40.46738920000000" lon="-3.48499930000000"/>
 		<Vertex lat="40.46918440000000" lon="-3.48500460000000"/>
 	</Polygon>
-	<Rectangle displayName="Ground - SAER W" groupIndex="9161" width="110.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50050046356446" longitude="-3.45156790486537" altitude="609.736959" latitude2="40.50059938939015" longitude2="-3.45168858648091" altitude2="610.058307"/>
-	<Rectangle displayName="Ground - SAER E" groupIndex="9162" width="67.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50119651593904" longitude="-3.45058588994871" altitude="609.992351" latitude2="40.50129544176473" longitude2="-3.45070657156425" altitude2="610.194514"/>
+	<Polygon version="0.5.0" displayName="Scrub test - Steppe 24%" groupIndex="9401" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{75DBB8CA-D8FA-54E3-B211-A97A327F37DE}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="60"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Steppe"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50129320078462" lon="-3.45005043419586"/>
+		<Vertex lat="40.50142811842550" lon="-3.44986008769219"/>
+		<Vertex lat="40.50156661458147" lon="-3.45002904195394"/>
+		<Vertex lat="40.50143169694059" lon="-3.45021938845762"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Steppe 59%" groupIndex="9402" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{FC8371DF-344F-531B-8279-A3972E63DA42}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="150"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Steppe"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50144651628563" lon="-3.44983413135078"/>
+		<Vertex lat="40.50158143392651" lon="-3.44964378484711"/>
+		<Vertex lat="40.50171993008248" lon="-3.44981273910887"/>
+		<Vertex lat="40.50158501244159" lon="-3.45000308561254"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Semi-Desert 24%" groupIndex="9403" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{03B79C36-9A49-5619-A0AB-4138A3C00083}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="60"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Semi-Desert"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50145148210572" lon="-3.45024352478072"/>
+		<Vertex lat="40.50158639974661" lon="-3.45005317827705"/>
+		<Vertex lat="40.50172489590257" lon="-3.45022213253881"/>
+		<Vertex lat="40.50158997826168" lon="-3.45041247904248"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Semi-Desert 59%" groupIndex="9404" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{43DA336A-2EA5-51F9-AE49-E0C0BBEC8CA7}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="150"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Semi-Desert"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50160479760673" lon="-3.45002722193564"/>
+		<Vertex lat="40.50173971524762" lon="-3.44983687543197"/>
+		<Vertex lat="40.50187821140358" lon="-3.45000582969373"/>
+		<Vertex lat="40.50174329376269" lon="-3.45019617619740"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Chaparral_Evergreen 24%" groupIndex="9405" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{B63B1F29-CA62-5C33-BF5F-1E9CFE6E7E26}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="60"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Chaparral_Evergreen"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50160976342682" lon="-3.45043661536558"/>
+		<Vertex lat="40.50174468106771" lon="-3.45024626886191"/>
+		<Vertex lat="40.50188317722368" lon="-3.45041522312367"/>
+		<Vertex lat="40.50174825958279" lon="-3.45060556962734"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Chaparral_Evergreen 59%" groupIndex="9406" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{7EB71433-52AF-560D-804E-583AC1283E04}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="150"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Chaparral_Evergreen"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50176307892783" lon="-3.45022031252050"/>
+		<Vertex lat="40.50189799656872" lon="-3.45002996601683"/>
+		<Vertex lat="40.50203649272468" lon="-3.45019892027859"/>
+		<Vertex lat="40.50190157508379" lon="-3.45038926678226"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Moor 24%" groupIndex="9407" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{6AE3FDAE-333A-517D-835C-0822F3D11E0C}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="60"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Moor"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50176804474793" lon="-3.45062970595044"/>
+		<Vertex lat="40.50190296238881" lon="-3.45043935944678"/>
+		<Vertex lat="40.50204145854477" lon="-3.45060831370853"/>
+		<Vertex lat="40.50190654090389" lon="-3.45079866021220"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - Moor 59%" groupIndex="9408" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{DB730342-267F-596A-984B-5EA79DD21FE9}"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="150"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="31"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="Moor"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.50192136024894" lon="-3.45041340310537"/>
+		<Vertex lat="40.50205627788982" lon="-3.45022305660170"/>
+		<Vertex lat="40.50219477404578" lon="-3.45039201086345"/>
+		<Vertex lat="40.50205985640490" lon="-3.45058235736712"/>
+	</Polygon>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>
