@@ -9,19 +9,27 @@
   Barrettes made by hand for 04 (commit d376586) had 4 lights and more brightness by day, but were seen from behind too.
 - Green wing bar of 22 (AIP): the green row of ALSF1 goes on beyond the runway edges, so none is drawn by hand.
 - PAPI: distance to the threshold in the AIP (369 and 465 m), which is where the official 2009 orthophoto shows them.
+- PAPI of 04D (only that of its lights, by decision of the author): 4 units, only on the left, where recent imagery shows them. The simulator
+  has no runway 04D, so each unit is a light row of two lamps with its own light preset, white above its angle and red below;
+  they are always on. A preset light aims along X, which is taken to be the right of the row's direction, and Y is up.
 - ILS ITJA of runway 22 (localizer, glide slope and DME) defined here; that of the simulator is deleted (deleteAllILSs), so its
   navigation data for LETO is no longer updated by itself: check these numbers against each new AIP.
 It can be run again; run it after twy_lights.py, which rewrites all the light rows.
 """
+import math
 import re
 import sys
 
 import letoxml
+import runway
 
 THR22_ELEV, GP_BEHIND, RDH = 617.7, 404, 16.8          # metres; reference datum height
 GP_ALT = THR22_ELEV + RDH - GP_BEHIND * 0.0524078      # height from which 3 degrees gives that RDH; the AIP does not publish it
 
 PAPI = {True: 369, False: 465}                        # metres from the threshold: runway 04, runway 22
+FIRST_GROUP = 6501                                     # groupIndex of the light rows of the PAPI of 04D
+PAPI_04D = 1192                                        # metres from THR 04 (266 m from THR 04D)
+UNITS = {45: 3 + 30 / 60, 54: 3 + 10 / 60, 63: 2 + 50 / 60, 72: 2 + 30 / 60}      # metres to the left: angle, the highest next to the runway
 
 
 def dms(d, m, s):
@@ -47,9 +55,25 @@ def put(tag, **values):
 
 def no_hand_made(s):
     """Remove the light rows, presets and light support that earlier versions of this tool wrote."""
-    s = re.sub(r'[ \t]*<EdgeLights displayName="(?:APP|THR) .*?</EdgeLights>\r?\n', "", s, flags=re.S)
-    s = re.sub(r'[ \t]*<LightPreset name="(?:APP|THR) .*?</LightPreset>\r?\n', "", s, flags=re.S)
+    s = re.sub(r'[ \t]*<EdgeLights displayName="(?:APP|THR|04D) .*?</EdgeLights>\r?\n', "", s, flags=re.S)
+    s = re.sub(r'[ \t]*<LightPreset name="(?:APP|THR|04D) .*?</LightPreset>\r?\n', "", s, flags=re.S)
     return re.sub(r'[ \t]*<LightSupport displayName="APP [^>]*/>\r?\n', "", s)
+
+
+def papi_04d(s, nl):
+    rows, presets = [], []
+    for i, (t, angle) in enumerate(UNITS.items()):
+        name, tan = f"04D PAPI {angle:.2f}", math.tan(math.radians(angle))
+        rows += [f'\t\t\t<EdgeLights displayName="{name}" parentGroupID="1" groupIndex="{FIRST_GROUP + i}" preset="{name}" snapToVertices="TRUE">']
+        rows += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon((PAPI_04D, t + d)) for d in (.35, -.35)] + ["\t\t\t</EdgeLights>"]
+        presets += [f'\t\t<LightPreset name="{name}" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">']
+        presets += [f'\t\t\t<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="{-g * tan:.6f} {g:.6f} 0.000000" '
+                    f'type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="{rgb}" intensity="50.000000" '
+                    'duration="0.000000" period="0.000000" phase="0.000000"/>' for g, rgb in ((1, "255 255 255"), (-1, "255 0 0"))]
+        presets += ["\t\t</LightPreset>"]
+    end = "\t\t</ApronEdgeLights>"
+    assert s.count(end) == 1
+    return s.replace(end, nl.join(rows + [end] + presets))
 
 
 def main():
@@ -62,7 +86,7 @@ def main():
     r = re.sub(r"[ \t]*<Ils .*?</Ils>\r?\n", "", r, flags=re.S)
     i = r.index("<RunwayStart "); i = r.rindex("\n", 0, i) + 1
     r = r[:i] + "".join("\t\t\t" + x + nl for x in ILS.split("\n")) + r[i:]
-    s = no_hand_made(s[:a] + r + s[b:])
+    s = papi_04d(no_hand_made(s[:a] + r + s[b:]), nl)
     s, n = re.subn(r'deleteAllILSs="\w+"', 'deleteAllILSs="TRUE"', s)
     assert n == 1
     print(f"glide slope at {GP_ALT:.1f} m")
