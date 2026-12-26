@@ -2440,8 +2440,8 @@
 			<Coloration red="100" green="100" blue="100" alpha="255" override="TRUE"/>
 			<Markings edges="TRUE" threshold="FALSE" alternateThreshold="FALSE" fixedDistance="FALSE" alternateFixedDistance="FALSE" touchdown="FALSE" alternateTouchdown="FALSE" dashes="FALSE" ident="FALSE" leadingZeroIdent="TRUE" precision="FALSE" alternatePrecision="FALSE" edgePavement="TRUE" singleEnd="FALSE" primaryClosed="FALSE" secondaryClosed="FALSE" primaryStol="FALSE" secondaryStol="FALSE" noThresholdEndArrows="FALSE"/>
 			<Lights center="HIGH" edge="HIGH" centerRed="TRUE"/>
-			<ApproachLights end="PRIMARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="TRUE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
-			<ApproachLights end="SECONDARY" system="CALVERT" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
+			<ApproachLights end="PRIMARY" system="NONE" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="TRUE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
+			<ApproachLights end="SECONDARY" system="NONE" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
 			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
@@ -15582,31 +15582,31 @@
 			</Apron>
 			<Apron displayName="RWY aiming point" parentGroupID="1" groupIndex="6262" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000012" tiling="17.010002" heading="5.526061" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48726382325358" lon="-3.45775313932049"/>
-				<Vertex lat="40.48755914592716" lon="-3.45738757055644"/>
-				<Vertex lat="40.48762161674864" lon="-3.45747416563702"/>
-				<Vertex lat="40.48732629407506" lon="-3.45783973440107"/>
+				<Vertex lat="40.48724353291032" lon="-3.45777825596873"/>
+				<Vertex lat="40.48753885558391" lon="-3.45741268720468"/>
+				<Vertex lat="40.48760132640538" lon="-3.45749928228526"/>
+				<Vertex lat="40.48730600373180" lon="-3.45786485104931"/>
 			</Apron>
 			<Apron displayName="RWY aiming point" parentGroupID="1" groupIndex="6263" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000012" tiling="17.010002" heading="5.526061" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48709372943274" lon="-3.45751736063574"/>
-				<Vertex lat="40.48738905210632" lon="-3.45715179187170"/>
-				<Vertex lat="40.48745152292779" lon="-3.45723838695228"/>
-				<Vertex lat="40.48715620025421" lon="-3.45760395571632"/>
+				<Vertex lat="40.48707343908947" lon="-3.45754247728398"/>
+				<Vertex lat="40.48736876176305" lon="-3.45717690851993"/>
+				<Vertex lat="40.48743123258453" lon="-3.45726350360051"/>
+				<Vertex lat="40.48713590991095" lon="-3.45762907236456"/>
 			</Apron>
 			<Apron displayName="RWY aiming point" parentGroupID="1" groupIndex="6264" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000012" tiling="17.010002" heading="5.526061" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
-				<Vertex lat="40.50545673409927" lon="-3.43523282331622"/>
-				<Vertex lat="40.50575205677285" lon="-3.43486725455217"/>
-				<Vertex lat="40.50581452759432" lon="-3.43495384963275"/>
-				<Vertex lat="40.50551920492074" lon="-3.43531941839680"/>
+				<Vertex lat="40.50543382564720" lon="-3.43526118082230"/>
+				<Vertex lat="40.50572914832077" lon="-3.43489561205825"/>
+				<Vertex lat="40.50579161914225" lon="-3.43498220713883"/>
+				<Vertex lat="40.50549629646867" lon="-3.43534777590288"/>
 			</Apron>
 			<Apron displayName="RWY aiming point" parentGroupID="1" groupIndex="6265" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000012" tiling="17.010002" heading="5.526061" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
-				<Vertex lat="40.50528664027842" lon="-3.43499704463147"/>
-				<Vertex lat="40.50558196295200" lon="-3.43463147586742"/>
-				<Vertex lat="40.50564443377348" lon="-3.43471807094800"/>
-				<Vertex lat="40.50534911109990" lon="-3.43508363971205"/>
+				<Vertex lat="40.50526373182635" lon="-3.43502540213755"/>
+				<Vertex lat="40.50555905449993" lon="-3.43465983337350"/>
+				<Vertex lat="40.50562152532140" lon="-3.43474642845408"/>
+				<Vertex lat="40.50532620264782" lon="-3.43511199721813"/>
 			</Apron>
 			<Apron displayName="RWY centreline" parentGroupID="1" groupIndex="6266" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000012" tiling="17.010002" heading="5.526061" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
@@ -20147,6 +20147,7 @@
 
 
 
+
 		</PaintedElements>
 		<ApronEdgeLights>
 			<EdgeLights displayName="TWY edge 1" parentGroupID="1" groupIndex="3001" snapToVertices="TRUE">
@@ -20520,7 +20521,316 @@
 				<Vertex lat="40.50620430042529" lon="-3.43080230691274"/>
 				<Vertex lat="40.50621252628841" lon="-3.43049573956650"/>
 			</EdgeLights>
+			<EdgeLights displayName="APP 04 barrettes" parentGroupID="1" groupIndex="6501" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.48456443746529" lon="-3.46091688581173"/>
+				<Vertex lat="40.48436807930467" lon="-3.46115995014953"/>
+				<Vertex lat="40.48417172114404" lon="-3.46140301448733"/>
+				<Vertex lat="40.48397536298341" lon="-3.46164607882513"/>
+				<Vertex lat="40.48377900482279" lon="-3.46188914316293"/>
+				<Vertex lat="40.48358264666216" lon="-3.46213220750073"/>
+				<Vertex lat="40.48338628850153" lon="-3.46237527183853"/>
+				<Vertex lat="40.48318993034091" lon="-3.46261833617632"/>
+				<Vertex lat="40.48299357218028" lon="-3.46286140051412"/>
+				<Vertex lat="40.48279721401966" lon="-3.46310446485192"/>
+				<Vertex lat="40.48260085585903" lon="-3.46334752918972"/>
+				<Vertex lat="40.48240449769840" lon="-3.46359059352752"/>
+				<Vertex lat="40.48220813953778" lon="-3.46383365786532"/>
+				<Vertex lat="40.48201178137715" lon="-3.46407672220312"/>
+				<Vertex lat="40.48181542321652" lon="-3.46431978654092"/>
+				<Vertex lat="40.48161906505590" lon="-3.46456285087871"/>
+				<Vertex lat="40.48142270689527" lon="-3.46480591521651"/>
+				<Vertex lat="40.48122634873464" lon="-3.46504897955431"/>
+				<Vertex lat="40.48102999057401" lon="-3.46529204389211"/>
+				<Vertex lat="40.48083363241339" lon="-3.46553510822991"/>
+				<Vertex lat="40.48063727425276" lon="-3.46577817256771"/>
+				<Vertex lat="40.48044091609213" lon="-3.46602123690551"/>
+				<Vertex lat="40.48024455793151" lon="-3.46626430124330"/>
+				<Vertex lat="40.48004819977088" lon="-3.46650736558110"/>
+				<Vertex lat="40.47985184161025" lon="-3.46675042991890"/>
+				<Vertex lat="40.47965548344963" lon="-3.46699349425670"/>
+				<Vertex lat="40.47945912528900" lon="-3.46723655859450"/>
+				<Vertex lat="40.47926276712837" lon="-3.46747962293230"/>
+				<Vertex lat="40.47906640896774" lon="-3.46772268727010"/>
+				<Vertex lat="40.47887005080712" lon="-3.46796575160789"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 04 barrettes" parentGroupID="1" groupIndex="6502" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.48457371531007" lon="-3.46092974646727"/>
+				<Vertex lat="40.48437735714944" lon="-3.46117281080506"/>
+				<Vertex lat="40.48418099898882" lon="-3.46141587514286"/>
+				<Vertex lat="40.48398464082819" lon="-3.46165893948066"/>
+				<Vertex lat="40.48378828266756" lon="-3.46190200381846"/>
+				<Vertex lat="40.48359192450693" lon="-3.46214506815626"/>
+				<Vertex lat="40.48339556634631" lon="-3.46238813249406"/>
+				<Vertex lat="40.48319920818568" lon="-3.46263119683186"/>
+				<Vertex lat="40.48300285002505" lon="-3.46287426116966"/>
+				<Vertex lat="40.48280649186443" lon="-3.46311732550745"/>
+				<Vertex lat="40.48261013370380" lon="-3.46336038984525"/>
+				<Vertex lat="40.48241377554317" lon="-3.46360345418305"/>
+				<Vertex lat="40.48221741738254" lon="-3.46384651852085"/>
+				<Vertex lat="40.48202105922192" lon="-3.46408958285865"/>
+				<Vertex lat="40.48182470106129" lon="-3.46433264719645"/>
+				<Vertex lat="40.48162834290066" lon="-3.46457571153425"/>
+				<Vertex lat="40.48143198474004" lon="-3.46481877587204"/>
+				<Vertex lat="40.48123562657941" lon="-3.46506184020984"/>
+				<Vertex lat="40.48103926841878" lon="-3.46530490454764"/>
+				<Vertex lat="40.48084291025816" lon="-3.46554796888544"/>
+				<Vertex lat="40.48064655209753" lon="-3.46579103322324"/>
+				<Vertex lat="40.48045019393690" lon="-3.46603409756104"/>
+				<Vertex lat="40.48025383577627" lon="-3.46627716189884"/>
+				<Vertex lat="40.48005747761565" lon="-3.46652022623663"/>
+				<Vertex lat="40.47986111945502" lon="-3.46676329057443"/>
+				<Vertex lat="40.47966476129439" lon="-3.46700635491223"/>
+				<Vertex lat="40.47946840313377" lon="-3.46724941925003"/>
+				<Vertex lat="40.47927204497314" lon="-3.46749248358783"/>
+				<Vertex lat="40.47907568681251" lon="-3.46773554792563"/>
+				<Vertex lat="40.47887932865189" lon="-3.46797861226343"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 04 barrettes" parentGroupID="1" groupIndex="6503" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.48458299315485" lon="-3.46094260712280"/>
+				<Vertex lat="40.48438663499422" lon="-3.46118567146060"/>
+				<Vertex lat="40.48419027683359" lon="-3.46142873579839"/>
+				<Vertex lat="40.48399391867297" lon="-3.46167180013619"/>
+				<Vertex lat="40.48379756051234" lon="-3.46191486447399"/>
+				<Vertex lat="40.48360120235171" lon="-3.46215792881179"/>
+				<Vertex lat="40.48340484419108" lon="-3.46240099314959"/>
+				<Vertex lat="40.48320848603046" lon="-3.46264405748739"/>
+				<Vertex lat="40.48301212786983" lon="-3.46288712182519"/>
+				<Vertex lat="40.48281576970920" lon="-3.46313018616299"/>
+				<Vertex lat="40.48261941154858" lon="-3.46337325050078"/>
+				<Vertex lat="40.48242305338795" lon="-3.46361631483858"/>
+				<Vertex lat="40.48222669522732" lon="-3.46385937917638"/>
+				<Vertex lat="40.48203033706670" lon="-3.46410244351418"/>
+				<Vertex lat="40.48183397890607" lon="-3.46434550785198"/>
+				<Vertex lat="40.48163762074544" lon="-3.46458857218978"/>
+				<Vertex lat="40.48144126258481" lon="-3.46483163652758"/>
+				<Vertex lat="40.48124490442419" lon="-3.46507470086537"/>
+				<Vertex lat="40.48104854626356" lon="-3.46531776520317"/>
+				<Vertex lat="40.48085218810293" lon="-3.46556082954097"/>
+				<Vertex lat="40.48065582994231" lon="-3.46580389387877"/>
+				<Vertex lat="40.48045947178168" lon="-3.46604695821657"/>
+				<Vertex lat="40.48026311362105" lon="-3.46629002255437"/>
+				<Vertex lat="40.48006675546043" lon="-3.46653308689217"/>
+				<Vertex lat="40.47987039729980" lon="-3.46677615122996"/>
+				<Vertex lat="40.47967403913917" lon="-3.46701921556776"/>
+				<Vertex lat="40.47947768097854" lon="-3.46726227990556"/>
+				<Vertex lat="40.47928132281792" lon="-3.46750534424336"/>
+				<Vertex lat="40.47908496465729" lon="-3.46774840858116"/>
+				<Vertex lat="40.47888860649666" lon="-3.46799147291896"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 04 barrettes" parentGroupID="1" groupIndex="6504" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.48459227099961" lon="-3.46095546777833"/>
+				<Vertex lat="40.48439591283899" lon="-3.46119853211613"/>
+				<Vertex lat="40.48419955467836" lon="-3.46144159645393"/>
+				<Vertex lat="40.48400319651773" lon="-3.46168466079173"/>
+				<Vertex lat="40.48380683835711" lon="-3.46192772512952"/>
+				<Vertex lat="40.48361048019648" lon="-3.46217078946732"/>
+				<Vertex lat="40.48341412203585" lon="-3.46241385380512"/>
+				<Vertex lat="40.48321776387523" lon="-3.46265691814292"/>
+				<Vertex lat="40.48302140571460" lon="-3.46289998248072"/>
+				<Vertex lat="40.48282504755397" lon="-3.46314304681852"/>
+				<Vertex lat="40.48262868939334" lon="-3.46338611115632"/>
+				<Vertex lat="40.48243233123272" lon="-3.46362917549411"/>
+				<Vertex lat="40.48223597307209" lon="-3.46387223983191"/>
+				<Vertex lat="40.48203961491146" lon="-3.46411530416971"/>
+				<Vertex lat="40.48184325675084" lon="-3.46435836850751"/>
+				<Vertex lat="40.48164689859021" lon="-3.46460143284531"/>
+				<Vertex lat="40.48145054042958" lon="-3.46484449718311"/>
+				<Vertex lat="40.48125418226896" lon="-3.46508756152091"/>
+				<Vertex lat="40.48105782410833" lon="-3.46533062585870"/>
+				<Vertex lat="40.48086146594770" lon="-3.46557369019650"/>
+				<Vertex lat="40.48066510778708" lon="-3.46581675453430"/>
+				<Vertex lat="40.48046874962645" lon="-3.46605981887210"/>
+				<Vertex lat="40.48027239146582" lon="-3.46630288320990"/>
+				<Vertex lat="40.48007603330520" lon="-3.46654594754770"/>
+				<Vertex lat="40.47987967514457" lon="-3.46678901188550"/>
+				<Vertex lat="40.47968331698394" lon="-3.46703207622330"/>
+				<Vertex lat="40.47948695882332" lon="-3.46727514056109"/>
+				<Vertex lat="40.47929060066269" lon="-3.46751820489889"/>
+				<Vertex lat="40.47909424250206" lon="-3.46776126923669"/>
+				<Vertex lat="40.47889788434144" lon="-3.46800433357449"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 04 crossbar" parentGroupID="1" groupIndex="6505" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.48283896432113" lon="-3.46316233780181"/>
+				<Vertex lat="40.48285195330381" lon="-3.46318034271956"/>
+				<Vertex lat="40.48286494228650" lon="-3.46319834763730"/>
+				<Vertex lat="40.48287793126919" lon="-3.46321635255505"/>
+				<Vertex lat="40.48289092025187" lon="-3.46323435747279"/>
+				<Vertex lat="40.48290390923455" lon="-3.46325236239054"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 04 crossbar" parentGroupID="1" groupIndex="6506" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.48278329725250" lon="-3.46308517386862"/>
+				<Vertex lat="40.48277030826981" lon="-3.46306716895088"/>
+				<Vertex lat="40.48275731928712" lon="-3.46304916403314"/>
+				<Vertex lat="40.48274433030444" lon="-3.46303115911539"/>
+				<Vertex lat="40.48273134132176" lon="-3.46301315419765"/>
+				<Vertex lat="40.48271835233908" lon="-3.46299514927990"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 22 barrettes" parentGroupID="1" groupIndex="6507" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.50889975883899" lon="-3.43079311221389"/>
+				<Vertex lat="40.50909611699961" lon="-3.43055004787609"/>
+				<Vertex lat="40.50929247516024" lon="-3.43030698353829"/>
+				<Vertex lat="40.50948883332087" lon="-3.43006391920049"/>
+				<Vertex lat="40.50968519148149" lon="-3.42982085486270"/>
+				<Vertex lat="40.50988154964212" lon="-3.42957779052490"/>
+				<Vertex lat="40.51007790780275" lon="-3.42933472618710"/>
+				<Vertex lat="40.51027426596337" lon="-3.42909166184930"/>
+				<Vertex lat="40.51047062412400" lon="-3.42884859751150"/>
+				<Vertex lat="40.51066698228463" lon="-3.42860553317370"/>
+				<Vertex lat="40.51086334044526" lon="-3.42836246883590"/>
+				<Vertex lat="40.51105969860588" lon="-3.42811940449811"/>
+				<Vertex lat="40.51125605676651" lon="-3.42787634016031"/>
+				<Vertex lat="40.51145241492714" lon="-3.42763327582251"/>
+				<Vertex lat="40.51164877308776" lon="-3.42739021148471"/>
+				<Vertex lat="40.51184513124839" lon="-3.42714714714691"/>
+				<Vertex lat="40.51204148940902" lon="-3.42690408280911"/>
+				<Vertex lat="40.51223784756964" lon="-3.42666101847131"/>
+				<Vertex lat="40.51243420573027" lon="-3.42641795413352"/>
+				<Vertex lat="40.51263056389090" lon="-3.42617488979572"/>
+				<Vertex lat="40.51282692205153" lon="-3.42593182545792"/>
+				<Vertex lat="40.51302328021215" lon="-3.42568876112012"/>
+				<Vertex lat="40.51321963837278" lon="-3.42544569678232"/>
+				<Vertex lat="40.51341599653341" lon="-3.42520263244452"/>
+				<Vertex lat="40.51361235469403" lon="-3.42495956810672"/>
+				<Vertex lat="40.51380871285466" lon="-3.42471650376892"/>
+				<Vertex lat="40.51400507101529" lon="-3.42447343943113"/>
+				<Vertex lat="40.51420142917591" lon="-3.42423037509333"/>
+				<Vertex lat="40.51439778733654" lon="-3.42398731075553"/>
+				<Vertex lat="40.51459414549717" lon="-3.42374424641773"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 22 barrettes" parentGroupID="1" groupIndex="6508" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.50890903668376" lon="-3.43080597286942"/>
+				<Vertex lat="40.50910539484439" lon="-3.43056290853162"/>
+				<Vertex lat="40.50930175300502" lon="-3.43031984419383"/>
+				<Vertex lat="40.50949811116564" lon="-3.43007677985603"/>
+				<Vertex lat="40.50969446932627" lon="-3.42983371551823"/>
+				<Vertex lat="40.50989082748690" lon="-3.42959065118043"/>
+				<Vertex lat="40.51008718564753" lon="-3.42934758684263"/>
+				<Vertex lat="40.51028354380815" lon="-3.42910452250483"/>
+				<Vertex lat="40.51047990196878" lon="-3.42886145816703"/>
+				<Vertex lat="40.51067626012941" lon="-3.42861839382923"/>
+				<Vertex lat="40.51087261829003" lon="-3.42837532949144"/>
+				<Vertex lat="40.51106897645066" lon="-3.42813226515364"/>
+				<Vertex lat="40.51126533461129" lon="-3.42788920081584"/>
+				<Vertex lat="40.51146169277191" lon="-3.42764613647804"/>
+				<Vertex lat="40.51165805093254" lon="-3.42740307214024"/>
+				<Vertex lat="40.51185440909317" lon="-3.42716000780244"/>
+				<Vertex lat="40.51205076725380" lon="-3.42691694346464"/>
+				<Vertex lat="40.51224712541442" lon="-3.42667387912685"/>
+				<Vertex lat="40.51244348357505" lon="-3.42643081478905"/>
+				<Vertex lat="40.51263984173568" lon="-3.42618775045125"/>
+				<Vertex lat="40.51283619989630" lon="-3.42594468611345"/>
+				<Vertex lat="40.51303255805693" lon="-3.42570162177565"/>
+				<Vertex lat="40.51322891621756" lon="-3.42545855743785"/>
+				<Vertex lat="40.51342527437818" lon="-3.42521549310005"/>
+				<Vertex lat="40.51362163253881" lon="-3.42497242876226"/>
+				<Vertex lat="40.51381799069944" lon="-3.42472936442446"/>
+				<Vertex lat="40.51401434886007" lon="-3.42448630008666"/>
+				<Vertex lat="40.51421070702069" lon="-3.42424323574886"/>
+				<Vertex lat="40.51440706518132" lon="-3.42400017141106"/>
+				<Vertex lat="40.51460342334195" lon="-3.42375710707326"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 22 barrettes" parentGroupID="1" groupIndex="6509" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.50891831452854" lon="-3.43081883352495"/>
+				<Vertex lat="40.50911467268917" lon="-3.43057576918716"/>
+				<Vertex lat="40.50931103084979" lon="-3.43033270484936"/>
+				<Vertex lat="40.50950738901042" lon="-3.43008964051156"/>
+				<Vertex lat="40.50970374717105" lon="-3.42984657617376"/>
+				<Vertex lat="40.50990010533167" lon="-3.42960351183596"/>
+				<Vertex lat="40.51009646349230" lon="-3.42936044749816"/>
+				<Vertex lat="40.51029282165292" lon="-3.42911738316036"/>
+				<Vertex lat="40.51048917981355" lon="-3.42887431882257"/>
+				<Vertex lat="40.51068553797418" lon="-3.42863125448477"/>
+				<Vertex lat="40.51088189613480" lon="-3.42838819014697"/>
+				<Vertex lat="40.51107825429543" lon="-3.42814512580917"/>
+				<Vertex lat="40.51127461245606" lon="-3.42790206147137"/>
+				<Vertex lat="40.51147097061668" lon="-3.42765899713357"/>
+				<Vertex lat="40.51166732877731" lon="-3.42741593279577"/>
+				<Vertex lat="40.51186368693794" lon="-3.42717286845797"/>
+				<Vertex lat="40.51206004509856" lon="-3.42692980412018"/>
+				<Vertex lat="40.51225640325919" lon="-3.42668673978238"/>
+				<Vertex lat="40.51245276141982" lon="-3.42644367544458"/>
+				<Vertex lat="40.51264911958044" lon="-3.42620061110678"/>
+				<Vertex lat="40.51284547774107" lon="-3.42595754676898"/>
+				<Vertex lat="40.51304183590170" lon="-3.42571448243118"/>
+				<Vertex lat="40.51323819406233" lon="-3.42547141809338"/>
+				<Vertex lat="40.51343455222295" lon="-3.42522835375559"/>
+				<Vertex lat="40.51363091038358" lon="-3.42498528941779"/>
+				<Vertex lat="40.51382726854421" lon="-3.42474222507999"/>
+				<Vertex lat="40.51402362670483" lon="-3.42449916074219"/>
+				<Vertex lat="40.51421998486546" lon="-3.42425609640439"/>
+				<Vertex lat="40.51441634302609" lon="-3.42401303206659"/>
+				<Vertex lat="40.51461270118671" lon="-3.42376996772879"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 22 barrettes" parentGroupID="1" groupIndex="6510" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.50892759237331" lon="-3.43083169418049"/>
+				<Vertex lat="40.50912395053394" lon="-3.43058862984269"/>
+				<Vertex lat="40.50932030869456" lon="-3.43034556550489"/>
+				<Vertex lat="40.50951666685519" lon="-3.43010250116709"/>
+				<Vertex lat="40.50971302501582" lon="-3.42985943682929"/>
+				<Vertex lat="40.50990938317644" lon="-3.42961637249149"/>
+				<Vertex lat="40.51010574133707" lon="-3.42937330815369"/>
+				<Vertex lat="40.51030209949770" lon="-3.42913024381590"/>
+				<Vertex lat="40.51049845765832" lon="-3.42888717947810"/>
+				<Vertex lat="40.51069481581895" lon="-3.42864411514030"/>
+				<Vertex lat="40.51089117397958" lon="-3.42840105080250"/>
+				<Vertex lat="40.51108753214021" lon="-3.42815798646470"/>
+				<Vertex lat="40.51128389030083" lon="-3.42791492212690"/>
+				<Vertex lat="40.51148024846146" lon="-3.42767185778910"/>
+				<Vertex lat="40.51167660662209" lon="-3.42742879345131"/>
+				<Vertex lat="40.51187296478271" lon="-3.42718572911351"/>
+				<Vertex lat="40.51206932294334" lon="-3.42694266477571"/>
+				<Vertex lat="40.51226568110397" lon="-3.42669960043791"/>
+				<Vertex lat="40.51246203926460" lon="-3.42645653610011"/>
+				<Vertex lat="40.51265839742522" lon="-3.42621347176231"/>
+				<Vertex lat="40.51285475558585" lon="-3.42597040742451"/>
+				<Vertex lat="40.51305111374648" lon="-3.42572734308671"/>
+				<Vertex lat="40.51324747190710" lon="-3.42548427874892"/>
+				<Vertex lat="40.51344383006773" lon="-3.42524121441112"/>
+				<Vertex lat="40.51364018822836" lon="-3.42499815007332"/>
+				<Vertex lat="40.51383654638898" lon="-3.42475508573552"/>
+				<Vertex lat="40.51403290454961" lon="-3.42451202139772"/>
+				<Vertex lat="40.51422926271024" lon="-3.42426895705992"/>
+				<Vertex lat="40.51442562087087" lon="-3.42402589272212"/>
+				<Vertex lat="40.51462197903149" lon="-3.42378282838433"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 22 crossbar" parentGroupID="1" groupIndex="6511" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.51070873258611" lon="-3.42866340612360"/>
+				<Vertex lat="40.51072172156879" lon="-3.42868141104134"/>
+				<Vertex lat="40.51073471055148" lon="-3.42869941595908"/>
+				<Vertex lat="40.51074769953416" lon="-3.42871742087683"/>
+				<Vertex lat="40.51076068851685" lon="-3.42873542579457"/>
+				<Vertex lat="40.51077367749953" lon="-3.42875343071232"/>
+			</EdgeLights>
+			<EdgeLights displayName="APP 22 crossbar" parentGroupID="1" groupIndex="6512" preset="APP white" snapToVertices="TRUE">
+				<Vertex lat="40.51065306551747" lon="-3.42858624219041"/>
+				<Vertex lat="40.51064007653479" lon="-3.42856823727266"/>
+				<Vertex lat="40.51062708755210" lon="-3.42855023235492"/>
+				<Vertex lat="40.51061409856942" lon="-3.42853222743717"/>
+				<Vertex lat="40.51060110958674" lon="-3.42851422251943"/>
+				<Vertex lat="40.51058812060406" lon="-3.42849621760168"/>
+			</EdgeLights>
+			<EdgeLights displayName="THR 22 wing bar" parentGroupID="1" groupIndex="6513" preset="THR green" snapToVertices="TRUE">
+				<Vertex lat="40.50890905957085" lon="-3.43132125441598"/>
+				<Vertex lat="40.50892452264547" lon="-3.43134268884186"/>
+				<Vertex lat="40.50893998572009" lon="-3.43136412326775"/>
+				<Vertex lat="40.50895544879472" lon="-3.43138555769363"/>
+				<Vertex lat="40.50897091186933" lon="-3.43140699211952"/>
+			</EdgeLights>
+			<EdgeLights displayName="THR 22 wing bar" parentGroupID="1" groupIndex="6514" preset="THR green" snapToVertices="TRUE">
+				<Vertex lat="40.50852557532020" lon="-3.43078968065400"/>
+				<Vertex lat="40.50851011224558" lon="-3.43076824622811"/>
+				<Vertex lat="40.50849464917096" lon="-3.43074681180223"/>
+				<Vertex lat="40.50847918609633" lon="-3.43072537737634"/>
+				<Vertex lat="40.50846372302171" lon="-3.43070394295045"/>
+			</EdgeLights>
 		</ApronEdgeLights>
+		<LightPreset name="APP white" phase="0.0">
+			<Light type="OMNIDIRECTIONAL" fade="NO_FADE" radius="1.0" color="255,244,222" intensity="2000" boostDayLight="TRUE" duration="0.0" period="0.0" phase="0.0"/>
+		</LightPreset>
+		<LightPreset name="THR green" phase="0.0">
+			<Light type="OMNIDIRECTIONAL" fade="NO_FADE" radius="1.0" color="0,255,90" intensity="1000" boostDayLight="TRUE" duration="0.0" period="0.0" phase="0.0"/>
+		</LightPreset>
+		<LightSupport displayName="APP 22 masts" parentGroupID="1" groupIndex="6515" latitude="40.51278847664252" longitude="-3.42601593359796" altitude="618.0" altitude2="618.0" heading="43.38000106811523" width="44" length="590" excludeLights="FALSE" excludeLightObjects="FALSE"/>
 		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="TRUE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>
 	</Airport>
 </FSData>
