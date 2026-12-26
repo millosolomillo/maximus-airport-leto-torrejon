@@ -78,6 +78,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
   - Con `precision` apagado (pinta marcas FAA por su cuenta) se pierden las luces de borde amarillas de los últimos 600 m, que el AIP sí da: buscar cómo ponerlas a mano.
   - Desgaste hecho en `runway_wear.py` y visto en el simulador: tono bien y fps aceptables según el autor. MSFS hornea los aprons en la textura del terreno (documentación de 2024), pero no publica cuánto cuesta.
   - Pista vieja tras el umbral 04: sobre la foto se rueda como sobre tierra, y un apron casi transparente no lo cambia. Los primeros 449 m están dibujados (ahí cambia el pavimento) con las flechas de hoy. Más allá hay un apron sin dibujar (`drawSurface="FALSE"`) hasta 1450 m: probar si da suelo duro.
+  - Los primeros 449 m dibujados ya dan suelo duro (visto en el simulador). El hormigón de la 04 (0 a 151 m) es liso y va en bandas a lo largo, sin losas. MSFS muestra `5F176ECE` casi un 40 % más claro que su tinte, y `27C94335` más de un 50 %: tenerlo en cuenta al elegir colores.
   - Tras el umbral 22 se queda la losa del autor (grupo 357) con las flechas de hoy encima.
   - Redes de frenado del AIP (LETO-01 y LETO-05) dibujadas tumbadas en el suelo, a unos 100 m de la 04 y 37 m de la 22: cable, cuerda y tiras.
   - Umbral 04D: la imagen y las coordenadas del AIP lo sitúan a unos 925 m del 04; las distancias del AIP (2752 m) darían 906 m.
