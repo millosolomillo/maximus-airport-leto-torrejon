@@ -9,6 +9,7 @@ NOT published, worked out here:
   radial 132 and 10 NM (J is the tenth letter), D044S is radial 044 and 19 NM, D044R is 18 NM; CF is the point on the final course and
   FF the one where the final starts;
 - the position of D132J and D044S, from their radial and distance;
+- CF22Y, on the ILS Y: the chart has no intermediate fix and databases add one on the final course; here, 2 NM before the FAP;
 - "2600 ft or 1.8 DME VTZ, whichever first" (ILS Z) can not be coded: the leg ends at 1.8 DME VTZ, at or above 2600 ft;
 - the holding at the initial fix of ILS Y is left out: coded as a leg, the FMS would always fly it.
 
@@ -65,6 +66,7 @@ POINTS = {
     "D044R": at("404257.1N", "0031023.8W"),        # IAC 2: IAF
     "FF22Y": at("403358.5N", "0032134.8W"),        # IAC 2: FAP
 }
+POINTS["CF22Y"] = from_aid("ITJA", 43.37, GEOD.inv(AIDS["ITJA"][1][1], AIDS["ITJA"][1][0], *POINTS["FF22Y"][::-1])[2] / NM + 2.0)
 # stations and thresholds
 OTHERS = {
     "TJZ": AIDS["TJZ"],
@@ -143,10 +145,11 @@ APPROACHES = [
              leg("CF", "DUKKE", by="VTZ", course=72, nm=27.4, alt=6000, how="A"),
              leg("HM", "DUKKE", turn="R", course=312, nm=5.0, alt=6000)]),
     dict(name="ILS Y RWY 22", type="ILS", suffix="Y", faf="FF22Y", faf_alt=3600, iaf="D044R", iaf_alt=4600,
-         transition=[leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",))],
+         transition=[leg("IF", "D044R", by="TJZ", alt=4600, flags=("isIAF",)),
+                     leg("CF", "CF22Y", by="ITJA", course=224, nm=between("D044R", "CF22Y"), alt=3600)],
          final=[
-             leg("IF", "D044R", by="ITJA", alt=4600, flags=("isIF",)),
-             leg("CF", "FF22Y", by="ITJA", course=224, nm=between("D044R", "FF22Y"), alt=3600, angle=GLIDE, flags=("isFAF",)),
+             leg("IF", "CF22Y", by="ITJA", alt=3600, flags=("isIF",)),
+             leg("CF", "FF22Y", by="ITJA", course=224, nm=between("CF22Y", "FF22Y"), alt=3600, angle=GLIDE, flags=("isFAF",)),
              leg("CF", "RW22", over=True, by="ITJA", course=224, nm=between("FF22Y", "RW22"), alt=THR22, how="A", angle=GLIDE, flags=("isMAP",))],
          missed=[
              leg("CF", "TJZ", over=True, by="TJZ", course=224, nm=between("RW22", "TJZ"), alt=2600),
