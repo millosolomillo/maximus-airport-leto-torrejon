@@ -20824,11 +20824,11 @@
 				<Vertex lat="40.50846372302171" lon="-3.43070394295045"/>
 			</EdgeLights>
 		</ApronEdgeLights>
-		<LightPreset name="APP white" phase="0.0">
-			<Light type="OMNIDIRECTIONAL" fade="NO_FADE" radius="1.0" color="255,244,222" intensity="2000" boostDayLight="TRUE" duration="0.0" period="0.0" phase="0.0"/>
+		<LightPreset name="APP white" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
+			<Light relativePosition="0.000000 1.000000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 244 222" intensity="2000.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
-		<LightPreset name="THR green" phase="0.0">
-			<Light type="OMNIDIRECTIONAL" fade="NO_FADE" radius="1.0" color="0,255,90" intensity="1000" boostDayLight="TRUE" duration="0.0" period="0.0" phase="0.0"/>
+		<LightPreset name="THR green" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
+			<Light relativePosition="0.000000 1.000000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="0 255 90" intensity="1000.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<LightSupport displayName="APP 22 masts" parentGroupID="1" groupIndex="6515" latitude="40.51278847664252" longitude="-3.42601593359796" altitude="618.0" altitude2="618.0" heading="43.38000106811523" width="44" length="590" excludeLights="FALSE" excludeLightObjects="FALSE"/>
 		<DeleteAirport deleteAllApproaches="FALSE" deleteAllApronLights="FALSE" deleteAllAprons="FALSE" deleteAllFrequencies="FALSE" deleteAllHelipads="FALSE" deleteAllRunways="TRUE" deleteAllStarts="TRUE" deleteAllTaxiways="TRUE" deleteAllVectorPlacement="FALSE" deleteAllBoundaryFences="FALSE" deleteAllJetways="FALSE" deleteAllControlTowers="FALSE" deleteAllDepartures="FALSE" deleteAllArrivals="FALSE" deleteAllPaintedElements="FALSE" deleteAllLightSupports="FALSE" deleteAllTaxiwaySigns="FALSE" deleteAllILSs="TRUE" deleteAllTerminalWaypoints="FALSE" deleteAllTerminalNDBs="FALSE" deleteAllProjectedMeshes="FALSE" deleteAllGLSs="FALSE"/>

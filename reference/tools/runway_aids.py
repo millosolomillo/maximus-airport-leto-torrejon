@@ -28,7 +28,8 @@ PAPI = {True: 369, False: 465}                        # metres from the threshol
 FIRST_GROUP, LENGTH = 6501, 3658.0                     # groupIndex of the first light row; runway length
 WHITE, GREEN = "APP white", "THR green"
 # seen from every side: the SDK does not say which way direction 0 points. Intensity still to be adjusted in the simulator.
-PRESETS = {WHITE: ("255,244,222", 2000), GREEN: ("0,255,90", 1000)}
+# Written as the editor saves it: numbers apart by spaces (the SDK page says commas, and the compiler rejects them).
+PRESETS = {WHITE: ("255 244 222", 2000), GREEN: ("0 255 90", 1000)}
 BARRETTE = (-2.25, -.75, .75, 2.25)
 CROSSBAR = (4.5, 6.6, 8.7, 10.8, 12.9, 15)
 SUPPORT = (3985, 4575, 44, 618.0)                      # s from, s to, width, altitude (level with the slab)
@@ -74,8 +75,10 @@ def lights(s, nl):
         body += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon(p) for p in pts] + ["\t\t\t</EdgeLights>"]
     after = ["\t\t</ApronEdgeLights>"]
     for name, (rgb, cd) in PRESETS.items():
-        after += [f'\t\t<LightPreset name="{name}" phase="0.0">',
-                  f'\t\t\t<Light type="OMNIDIRECTIONAL" fade="NO_FADE" radius="1.0" color="{rgb}" intensity="{cd}" boostDayLight="TRUE" duration="0.0" period="0.0" phase="0.0"/>',
+        after += [f'\t\t<LightPreset name="{name}" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">',
+                  '\t\t\t<Light relativePosition="0.000000 1.000000 0.000000" direction="0.000000 0.000000 1.000000" direction2="0.000000 0.000000 1.000000" '
+                  f'type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="{rgb}" intensity="{cd:.6f}" '
+                  'duration="0.000000" period="0.000000" phase="0.000000"/>',
                   "\t\t</LightPreset>"]
     a, b, width, alt = SUPPORT
     lat, lon = runway.latlon(((a + b) / 2, 0))
