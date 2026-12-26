@@ -2,8 +2,11 @@
 
 Everything was measured on recent aerial imagery, in metres from the south-west corner of the apron: s along its south edge,
 t to the north. The numbers on the plates cannot be read there, so the plates are left blank.
-The lines are the simulator's thin white ones (EDGE_SERVICE_SOLID and SERVICE_DASHED). The simulator bends a line between its
-points, so a line with corners is painted as separate straight lines. The plates and dark squares are small aprons.
+The AIP (AD 2.16) gives yellow taxi lines up to the stands, and the author's H stands at its official position. No H can be
+seen on imagery, where a taxi line and two plates are: the lines stop at its square and the plates move PLATES_UP m north.
+Taxi lines are DEFAULT and the edge is EDGE_LINE_SOLID, as on C9 (both yellow); stands and road are EDGE_SERVICE_SOLID and
+SERVICE_DASHED (white). The simulator bends a line between its points, so a line with corners is painted as separate
+straight lines. The plates and dark squares are small aprons.
 It can be run again: what it wrote before is replaced.
 
     python reference/tools/saer.py [--xml PATH] [--write]
@@ -11,6 +14,8 @@ It can be run again: what it wrote before is replaced.
 import argparse
 import math
 import re
+
+from shapely.geometry import LineString, Polygon
 
 from letoxml import XML_PATH
 from twy_lights import KX, KY, LAT0, LON0
@@ -38,13 +43,21 @@ PLANES = [0, 52.5, 104.5]                                                 # aero
 LOOP = [(31.8, 20.9), (28.7, 23), (26.7, 26.3), (26, 29.3), (26.5, 33.3), (28, 36.3), (30.7, 38.3), (35.3, 39.9), (38, 41), (40.5, 42.2)]
 LARGE = 61.8
 
-# plates with one pointed side
+H_SQUARE = [(108.7, 19.2), (133.1, 18.8), (133.5, 43.2), (109.1, 43.6)]      # the author's helipad, 24.5 x 24.5 m
+PLATES_UP = 8.5
+# plates with one pointed side; the two beside the H come first
 POINTED = [
-    [(82.6, 23.8), (92.6, 23.8), (92.6, 26.5), (88.2, 27.4), (82.6, 26.5)],
     [(119.8, 36.2), (122.4, 36.2), (122.4, 46.4), (119.8, 46.4), (118.6, 41.2)],
     [(124.6, 36.2), (127.2, 36.2), (128.6, 41.2), (127.2, 46.4), (124.6, 46.4)],
+    [(82.6, 23.8), (92.6, 23.8), (92.6, 26.5), (88.2, 27.4), (82.6, 26.5)],
     [(167.4, -2.6), (174.7, -8.8), (176.3, -7.2), (172.6, -2.9), (168.8, -1)],
     [(164.3, -6.4), (166.8, -10.6), (171.4, -12.5), (172.9, -10.9), (165.9, -5)]]
+
+
+TAXI = "DEFAULT"
+TYPES = {"stands west": "EDGE_SERVICE_SOLID", "stands heli": "EDGE_SERVICE_SOLID", "stand circle": TAXI, "stand bar": TAXI,
+         "stand lead line": TAXI, "lead-in": TAXI, "taxi line": TAXI, "edge": "EDGE_LINE_SOLID", "road": "EDGE_SERVICE_SOLID",
+         "road centre": "SERVICE_DASHED"}
 
 
 def arrow(s, t, way):
@@ -53,11 +66,14 @@ def arrow(s, t, way):
 
 
 def lines():
-    """[(name, dashed, points)]"""
+    """[(name, type, points)]"""
     out = []
+    square = Polygon(H_SQUARE).buffer(.3, join_style="mitre")
 
-    def add(name, *paths, dashed=False):
-        out.extend((name, dashed, p) for p in paths)
+    def add(name, *paths):
+        for p in paths:
+            rest = LineString(p).difference(square) if TYPES[name] == TAXI else LineString(p)
+            out.extend((name, TYPES[name], list(q.coords)) for q in getattr(rest, "geoms", [rest]) if q.length > .5)
 
     def straight(name, *corners):
         add(name, *([a, b] for a, b in zip(corners, corners[1:])))
@@ -106,7 +122,7 @@ def lines():
     add("road", [(8.6, 174), (9, 172), (10, 170.3), (12, 169.5)], [(12, 169.5), (55, 169.4), (75, 168.6), (110, 168.6), (175, 169)])
     add("road", [(175, 169), (178, 170.1), (179.5, 172), (179.8, 174.2)], [(186.6, 162.4), (189, 126), (192.3, 90), (194.2, 73)])
     add("road centre", [(5.8, 10), (5.6, 163)], [(12, 166.4), (50, 166.4), (75, 165.7), (90, 165.4), (130, 166), (177, 166)],
-        [(183.8, 160), (186.2, 120), (190.3, 73)], dashed=True)
+        [(183.8, 160), (186.2, 120), (190.3, 73)])
     return out
 
 
@@ -115,13 +131,13 @@ def box(s, t, w, h):
 
 
 def grown(p, by):
-    from shapely.geometry import Polygon
     return list(Polygon(p).buffer(by, join_style="mitre").exterior.coords)[:-1]
 
 
 def aprons():
     """[(name, look, points)]"""
-    plates = [box(LARGE, 20.9 + up, 3.5, 5.3) for up in PLANES] + [box(s, t, 2.2, 2) for t in ROWS for s in SMALL] + POINTED
+    plates = [box(LARGE, 20.9 + up, 3.5, 5.3) for up in PLANES] + [box(s, t, 2.2, 2) for t in ROWS for s in SMALL]
+    plates += [[(s, t + (PLATES_UP if i < 2 else 0)) for s, t in p] for i, p in enumerate(POINTED)]
     return ([("concrete", CONCRETE, CONCRETE_AREA)] + [("dark square", DARK, p) for p in SQUARES]
             + [("plate border", BLACK, grown(p, .35)) for p in plates] + [("plate", YELLOW, p) for p in plates])
 
@@ -158,9 +174,9 @@ def main():
         body.append('\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % rgb)
         body += vertices(pts) + ["\t\t\t</Apron>"]
         group += 1
-    for name, dashed, pts in painted:
+    for name, kind, pts in painted:
         marks.append(f'\t\t\t<PaintedLine displayName="{TAG} {name}" parentGroupID="1" groupIndex="{group}" '
-                     f'type="{"SERVICE_DASHED" if dashed else "EDGE_SERVICE_SOLID"}" outlineType="NO_OUTLINE" trueAngle="NONE">')
+                     f'type="{kind}" outlineType="NO_OUTLINE" trueAngle="NONE">')
         marks += vertices(pts) + ["\t\t\t</PaintedLine>"]
         group += 1
     for close, new in (("</Aprons>", body), ("</PaintedElements>", marks)):

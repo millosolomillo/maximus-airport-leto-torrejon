@@ -71,7 +71,7 @@ def scenery_pavement(apt, points):
     xy = lambda lat, lon: ((lon - LON0) * KX, (lat - LAT0) * KY)
     parts = [Polygon([xy(fl(v, "lat"), fl(v, "lon")) for v in a.findall("Vertex")]).buffer(0)
              for a in apt.iter("Apron") if a.get("drawSurface") != "FALSE" and len(a.findall("Vertex")) > 2
-             and not (a.get("displayName") or "").startswith("Old platform")]     # abandoned: the lights stay along the taxiways
+             and not (a.get("displayName") or "").startswith(("Old platform", "C81 hangar pad"))]     # the lights stay along the taxiways
     for t in apt.findall("TaxiwayPath"):
         a, b = points.get(t.get("start")), points.get(t.get("end"))
         if t.get("type") == "TAXI" and t.get("drawSurface") == "TRUE" and a and b and a != b:

@@ -55,7 +55,8 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 ## Pendiente / To do
 - **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); sin comprobar aún en el simulador. Queda:
   - Números de las placas amarillas del SAER: en la imagen no se leen; las placas están en blanco. Con los números se pueden pintar con `TextMarking`.
-  - La H del autor en el SAER (40.50071, -3.45072) cae sobre la línea de rodaje y las placas; en la imagen reciente no hay ninguna H ahí. Decide el autor.
+  - Las dos H del autor son correctas: la del SAER está en la posición del AIP (AD 2.16) y la de C9 coincide con la señal que se ve en la imagen (el polígono de ENAIRE para esa, 40.50084, -3.44679, está unos 60 m al oeste). En el SAER las líneas se cortan en el cuadrado de la H y dos placas van 8,5 m más al norte que en la realidad.
+  - Ver si conviene añadir texturas de parches y juntas oscuras (SAER, PE7).
   - PE7: las líneas gastadas de los puestos, los tres círculos y el triángulo no están pintados.
 - **Continuación hacia el suroeste y antigua extensión de la pista** (después de lo anterior o cuando lo diga el autor).
 - **Árboles reales**: primero se quitan los del simulador en el aeródromo (`no_trees.json`); después se añaden los que existen. Zona: todo el resto del recinto (lo que en Bing sale difuminado). Recomendado: colocarlos según imagen reciente, no según la foto de 2009.
