@@ -33,6 +33,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber and joints, as see-through aprons, and the hard surface of the old runway. |
 | `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
 | `tools/c9_centre.py` | Move the centre line of C9 onto the painted one, from the SAER apron to its last bend (`--write`; it can be run again). |
+| `tools/hold_lines.py` | Holding position lines of C8 and C3 on a black ground, like the ones at both runway ends (`--write`; it can be run again). |
 | `tools/saer_ground.py` | Fill the trench of the simulator's ground across the SAER apron with two narrow terrain `Rectangle`s (`--write`; it can be run again). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
@@ -62,10 +63,11 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | Navaids | ILS ITJA 109.50 RWY 22, TACAN TJZ CH72X, DVOR/DME VTZ 115.10 |
 
 ## Pendiente / To do
-- **Para que sea volable** (lo siguiente, por decisión del autor). Revisado en el archivo: los 70 puestos están conectados con la pista y el simulador tiene las frecuencias de MSFS. Queda:
-  - Puntos de espera de ENAIRE que faltan en la red de rodaje: C62, el intermedio de C3 (a 224 m del eje) y el segundo de C63 (a 166 m). C5 y C7 tienen el punto, pero no la línea pintada.
-  - `RunwayStart` de la 04 (posición de despegue) a 617,7 m, cuando el umbral está a 599,5 m (AIP). Sin comprobar qué hace el simulador con esa altura.
-  - 668 de 1053 tramos de rodaje sin nombre: ver cuáles son calle de verdad y cuáles plataforma.
+- **Para que sea volable** (lo siguiente, por decisión del autor). Revisado en el archivo: los 70 puestos están conectados con la pista, no se llega a ella desde ninguno sin pasar por un punto de espera, todas las calles publicadas tienen nombre (los tramos sin nombre son de plataforma y del ramal corto junto a la C5) y el simulador tiene las frecuencias de MSFS (sin comparar con el AIP). Queda:
+  - Líneas de espera sobre fondo negro (`hold_lines.py`): C8 (entrada a INTA y CLAEX) y C3, medidas en imagen reciente, hechas como las del autor en la 04 y la 22. Sin ver en el simulador.
+  - C5: en la imagen reciente hay una raya blanca de lado a lado, no el dibujo normal de espera; falta decidir con una imagen mejor. C7 y C9: no se distingue ninguna línea. En C9 MSFS dibuja la suya.
+  - ENAIRE publica además esperas en C62, C3 (a 224 m del eje) y C63 (a 166 m): no hay nada pintado en 2009 ni ahora, y no hacen falta para proteger la pista. No se ponen.
+  - `RunwayStart` lleva la altura del aeropuerto en los dos extremos (617,7 m), también en la 04, que está a 599,5 m. El ejemplo `AirportKALO` hace lo mismo con la suya, así que se deja; comprobar al empezar un vuelo en la 04.
   - No hay carteles de calle de rodaje ni punto de inicio en los dos helipuertos.
 - **Aprons al norte de la pista (INTA y SAER)**: hechos según imagen reciente (C81, su ramal, puesto oeste, PE7, C8 y PE9); vistos en el simulador. Queda:
   - Línea central de la C9: estaba 1,7 m a un lado en toda la recta (una sola recta de 563 m); ahora va sobre la pintada, medida en imagen, y entra entre las dos placas del SAER. El autor da el SAER por terminado.

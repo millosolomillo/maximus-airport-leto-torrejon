@@ -409,7 +409,7 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="701" index="2" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.48384999999773" lon="-3.46036000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1246" index="3" type="HOLD_SHORT" orientation="FORWARD" lat="40.48727999999911" lon="-3.45610000000000"/>
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="1068" index="4" type="NORMAL" orientation="FORWARD" lat="40.48988025397141" lon="-3.45970148123784"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="1197" index="5" type="HOLD_SHORT" orientation="FORWARD" lat="40.48840999999459" lon="-3.45765000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="1197" index="5" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.48840999999459" lon="-3.45765000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="699" index="6" type="NORMAL" orientation="FORWARD" lat="40.48405999999774" lon="-3.46051000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1243" index="7" type="NORMAL" orientation="FORWARD" lat="40.48808383276236" lon="-3.45719430342017"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="863" index="8" type="NORMAL" orientation="FORWARD" lat="40.48590394249064" lon="-3.45400015989261"/>
@@ -491,7 +491,7 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="1221" index="96" type="NORMAL" orientation="FORWARD" lat="40.48176763238271" lon="-3.45539762564016"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="806" index="97" type="NORMAL" orientation="FORWARD" lat="40.48428999999775" lon="-3.45966000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="1219" index="98" type="NORMAL" orientation="FORWARD" lat="40.48150798740110" lon="-3.45504641929883"/>
-		<TaxiwayPoint parentGroupID="1" groupIndex="795" index="100" type="HOLD_SHORT" orientation="FORWARD" lat="40.49056999999909" lon="-3.45188000000000"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="795" index="100" type="HOLD_SHORT_NO_DRAW" orientation="FORWARD" lat="40.49056999999909" lon="-3.45188000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="807" index="101" type="NORMAL" orientation="FORWARD" lat="40.48661425765340" lon="-3.45311971127049"/>
 		<TaxiwayPoint displayName="Reference" parentGroupID="1" groupIndex="845" index="103" type="HOLD_SHORT_NO_DRAW" orientation="REVERSE" lat="40.50800999999770" lon="-3.43046000000000"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="820" index="116" type="NORMAL" orientation="FORWARD" lat="40.48285043076135" lon="-3.45668680685473"/>
@@ -16814,6 +16814,20 @@
 				<Vertex lat="40.50525705948964" lon="-3.43587438760724"/>
 				<Vertex lat="40.50525509590804" lon="-3.43587681825062"/>
 			</Apron>
+			<Apron displayName="Hold line C8 ground" parentGroupID="1" groupIndex="9401" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48849761279530" lon="-3.45757335153544"/>
+				<Vertex lat="40.48835099316507" lon="-3.45775512231126"/>
+				<Vertex lat="40.48833645732599" lon="-3.45773494256217"/>
+				<Vertex lat="40.48848307695622" lon="-3.45755317178634"/>
+			</Apron>
+			<Apron displayName="Hold line C3 ground" parentGroupID="1" groupIndex="9402" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
+				<Vertex lat="40.49059147578248" lon="-3.45201553110500"/>
+				<Vertex lat="40.49054479398384" lon="-3.45175806430086"/>
+				<Vertex lat="40.49056538308028" lon="-3.45175163932910"/>
+				<Vertex lat="40.49061206487892" lon="-3.45200910613323"/>
+			</Apron>
 		</Aprons>
 		<PaintedElements>
 			<PaintedLine parentGroupID="1" groupIndex="707" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
@@ -20382,6 +20396,14 @@
 				<Vertex lat="40.49019950000000" lon="-3.46035700000000"/>
 				<Vertex lat="40.49019500000000" lon="-3.46034690000000"/>
 				<Vertex lat="40.49019150000000" lon="-3.46033930000000"/>
+			</PaintedLine>
+			<PaintedLine displayName="Hold line C8" parentGroupID="1" groupIndex="9411" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48849034487576" lon="-3.45756326166089"/>
+				<Vertex lat="40.48834372524554" lon="-3.45774503243671"/>
+			</PaintedLine>
+			<PaintedLine displayName="Hold line C3" parentGroupID="1" groupIndex="9412" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49060177033070" lon="-3.45201231861912"/>
+				<Vertex lat="40.49055508853206" lon="-3.45175485181498"/>
 			</PaintedLine>
 		</PaintedElements>
 		<ApronEdgeLights>
