@@ -1,5 +1,17 @@
 <?xml version="1.0"?>
 <FSData version="9.0">
+	<SceneryObject displayName="04D PAPI 3.50 box" groupIndex="6511" lat="40.49284351852930" lon="-3.45142241889630" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6ECA826B-2FFC-4561-9572-68BFF41C3479}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="04D PAPI 3.17 box" groupIndex="6512" lat="40.49289980412092" lon="-3.45150044020652" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6ECA826B-2FFC-4561-9572-68BFF41C3479}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="04D PAPI 2.83 box" groupIndex="6513" lat="40.49295547118957" lon="-3.45157760413971" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6ECA826B-2FFC-4561-9572-68BFF41C3479}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="04D PAPI 2.50 box" groupIndex="6514" lat="40.49301113825821" lon="-3.45165476807290" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6ECA826B-2FFC-4561-9572-68BFF41C3479}" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="ChairPlastic01" groupIndex="7" lat="40.48473099679268" lon="-3.45046307675900" alt="0.00000000000000" pitch="0.001544" bank="-0.001544" heading="-55.428952" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{E5F581E3-3E2B-477C-B016-E782392EF6B4}" scale="1.000000"/>
 	</SceneryObject>
@@ -2716,10 +2728,10 @@
 			<Lights center="MEDIUM" edge="MEDIUM" centerRed="TRUE"/>
 			<ApproachLights end="PRIMARY" system="ALSF1" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="TRUE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
 			<ApproachLights end="SECONDARY" system="ALSF1" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
-			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
-			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
-			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="60.000000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
-			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="60.000000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="42.200000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="44.700000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="43.700000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="45.600000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
 			<Ils lat="40.47863889" lon="-3.46827778" alt="597.0" heading="224.38" frequency="109.500" end="SECONDARY" range="25N" magvar="1.0" ident="ITJA" width="2.7" backCourse="FALSE" lsCategory="CAT1">
 				<GlideSlope lat="40.50675000" lon="-3.43530556" alt="613.3" pitch="3.0" range="10N"/>
 				<Dme lat="40.50675000" lon="-3.43530556" alt="622.0" range="25N" bias="0.23"/>
@@ -30700,22 +30712,6 @@
 				<Vertex lat="40.50620430042529" lon="-3.43080230691274"/>
 				<Vertex lat="40.50621252628841" lon="-3.43049573956650"/>
 			</EdgeLights>
-			<EdgeLights displayName="04D PAPI 3.50" parentGroupID="1" groupIndex="6501" preset="04D PAPI 3.50" snapToVertices="TRUE">
-				<Vertex lat="40.49285284715475" lon="-3.45141817494836"/>
-				<Vertex lat="40.49285717681565" lon="-3.45142417658761"/>
-			</EdgeLights>
-			<EdgeLights displayName="04D PAPI 3.17" parentGroupID="1" groupIndex="6502" preset="04D PAPI 3.17" snapToVertices="TRUE">
-				<Vertex lat="40.49290851422339" lon="-3.45149533888155"/>
-				<Vertex lat="40.49291284388429" lon="-3.45150134052080"/>
-			</EdgeLights>
-			<EdgeLights displayName="04D PAPI 2.83" parentGroupID="1" groupIndex="6503" preset="04D PAPI 2.83" snapToVertices="TRUE">
-				<Vertex lat="40.49296418129204" lon="-3.45157250281474"/>
-				<Vertex lat="40.49296851095293" lon="-3.45157850445399"/>
-			</EdgeLights>
-			<EdgeLights displayName="04D PAPI 2.50" parentGroupID="1" groupIndex="6504" preset="04D PAPI 2.50" snapToVertices="TRUE">
-				<Vertex lat="40.49301984836068" lon="-3.45164966674793"/>
-				<Vertex lat="40.49302417802157" lon="-3.45165566838718"/>
-			</EdgeLights>
 			<EdgeLights displayName="Helipad C9 lights" parentGroupID="1" groupIndex="9561" preset="Helipad C9 green" snapToVertices="TRUE">
 				<Vertex lat="40.50085351655798" lon="-3.44599642734398"/>
 				<Vertex lat="40.50085173336990" lon="-3.44604441698705"/>
@@ -30729,6 +30725,22 @@
 				<Vertex lat="40.50096325656309" lon="-3.44600344548688"/>
 				<Vertex lat="40.50092667656139" lon="-3.44600110610591"/>
 				<Vertex lat="40.50089009655969" lon="-3.44599876672495"/>
+			</EdgeLights>
+			<EdgeLights displayName="04D PAPI 3.50" parentGroupID="1" groupIndex="6501" preset="04D PAPI 3.50" snapToVertices="TRUE">
+				<Vertex lat="40.49283808106284" lon="-3.45142346914897"/>
+				<Vertex lat="40.49284241072374" lon="-3.45142947078822"/>
+			</EdgeLights>
+			<EdgeLights displayName="04D PAPI 3.17" parentGroupID="1" groupIndex="6502" preset="04D PAPI 3.17" snapToVertices="TRUE">
+				<Vertex lat="40.49289436665447" lon="-3.45150149045919"/>
+				<Vertex lat="40.49289869631536" lon="-3.45150749209844"/>
+			</EdgeLights>
+			<EdgeLights displayName="04D PAPI 2.83" parentGroupID="1" groupIndex="6503" preset="04D PAPI 2.83" snapToVertices="TRUE">
+				<Vertex lat="40.49295003372311" lon="-3.45157865439238"/>
+				<Vertex lat="40.49295436338401" lon="-3.45158465603163"/>
+			</EdgeLights>
+			<EdgeLights displayName="04D PAPI 2.50" parentGroupID="1" groupIndex="6504" preset="04D PAPI 2.50" snapToVertices="TRUE">
+				<Vertex lat="40.49300570079176" lon="-3.45165581832557"/>
+				<Vertex lat="40.49301003045264" lon="-3.45166181996482"/>
 			</EdgeLights>
 		</ApronEdgeLights>
 		<LightPreset name="04D PAPI 3.50" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
