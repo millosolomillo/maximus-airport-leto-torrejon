@@ -16816,17 +16816,17 @@
 			</Apron>
 			<Apron displayName="Hold line C8 ground" parentGroupID="1" groupIndex="9401" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48849761279530" lon="-3.45757335153544"/>
-				<Vertex lat="40.48835099316507" lon="-3.45775512231126"/>
-				<Vertex lat="40.48833645732599" lon="-3.45773494256217"/>
-				<Vertex lat="40.48848307695622" lon="-3.45755317178634"/>
+				<Vertex lat="40.48850131101365" lon="-3.45756876669221"/>
+				<Vertex lat="40.48834323672482" lon="-3.45776473830990"/>
+				<Vertex lat="40.48832870088574" lon="-3.45774455856080"/>
+				<Vertex lat="40.48848677517457" lon="-3.45754858694311"/>
 			</Apron>
 			<Apron displayName="Hold line C3 ground" parentGroupID="1" groupIndex="9402" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
-				<Vertex lat="40.49059147578248" lon="-3.45201553110500"/>
-				<Vertex lat="40.49054479398384" lon="-3.45175806430086"/>
-				<Vertex lat="40.49056538308028" lon="-3.45175163932910"/>
-				<Vertex lat="40.49061206487892" lon="-3.45200910613323"/>
+				<Vertex lat="40.49059114576684" lon="-3.45201361080358"/>
+				<Vertex lat="40.49054467236910" lon="-3.45175729340482"/>
+				<Vertex lat="40.49056526146553" lon="-3.45175086843305"/>
+				<Vertex lat="40.49061173486328" lon="-3.45200718583181"/>
 			</Apron>
 			<Apron displayName="Hold line C5 stop bar" parentGroupID="1" groupIndex="9404" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
@@ -20405,12 +20405,12 @@
 				<Vertex lat="40.49019150000000" lon="-3.46033930000000"/>
 			</PaintedLine>
 			<PaintedLine displayName="Hold line C8" parentGroupID="1" groupIndex="9411" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
-				<Vertex lat="40.48849034487576" lon="-3.45756326166089"/>
-				<Vertex lat="40.48834372524554" lon="-3.45774503243671"/>
+				<Vertex lat="40.48849967224063" lon="-3.45755169811823"/>
+				<Vertex lat="40.48833033965876" lon="-3.45776162713478"/>
 			</PaintedLine>
 			<PaintedLine displayName="Hold line C3" parentGroupID="1" groupIndex="9412" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
-				<Vertex lat="40.49060177033070" lon="-3.45201231861912"/>
-				<Vertex lat="40.49055508853206" lon="-3.45175485181498"/>
+				<Vertex lat="40.49060323256269" lon="-3.45202028320392"/>
+				<Vertex lat="40.49055317466969" lon="-3.45174419603271"/>
 			</PaintedLine>
 		</PaintedElements>
 		<ApronEdgeLights>

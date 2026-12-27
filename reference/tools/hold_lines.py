@@ -15,10 +15,11 @@ from twy_lights import KX, KY
 RUNWAY, BEARING = (40.4967460149193, -3.44587428999611), 43.38000106811523   # centre of the runway
 # name, node, middle in metres from the centre of the runway (to the north-east, to the north-west), direction that leaves the runway on the
 # left, length, group
-LINES = [("C8", "5", (-1357.0, 89.45), 180.0, 22.4, 9401),
-         ("C3", "100", (-847.1, -100.7), -60.0, 22.4, 9402)]
+LINES = [("C8", "5", (-1357.31, 89.45), 180.0, 24.15, 9401),
+         ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402)]
 BAR = ("C5", (609.1, -146.1), 43.8, 24.8, 0.9, 9404)              # name, middle, direction, length, width, group
 WIDTH = 2.35
+TRIM = 0.86          # the simulator draws the line this much shorter at each end (measured in it); the author's own lines are longer too
 
 
 def latlon(along, across):
@@ -52,7 +53,7 @@ def main():
         at, h, w = frame(*middle, direction), length / 2, WIDTH / 2
         aprons += apron(f"{name} ground", group, (4, 4, 4), 1000000003, "{D624D61F-0A37-4CDC-9602-6711E326D4D4}", [at(-h, -w), at(h, -w), at(h, w), at(-h, w)])
         lines += nl.join([f'\t\t\t<PaintedLine displayName="Hold line {name}" parentGroupID="1" groupIndex="{group + 10}" type="HOLD_SHORT_BACKWARD" '
-                          'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h, 0), at(h, 0), "\t\t\t</PaintedLine>", ""])
+                          'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - TRIM, 0), at(h + TRIM, 0), "\t\t\t</PaintedLine>", ""])
         s, k = re.subn(rf'(<TaxiwayPoint [^>]*\bindex="{node}" type=")HOLD_SHORT(?:_NO_DRAW)?"', r'\g<1>HOLD_SHORT_NO_DRAW"', s)
         assert k == 1, node
     name, middle, direction, length, width, group = BAR
