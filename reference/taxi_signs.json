@@ -1,0 +1,16 @@
+{
+  "source": "Places and facing: measured on recent aerial imagery (Esri), in metres from the centre of the runway, to the north-east (a) and to the north-west (x). They are boxes 3.5-4 m long beside the holding lines. 'faces' is the direction the front looks at, in the same axes, towards the aircraft that approach the runway. Texts are NOT visible from above: deduced from RD 862/2009 5.4.2.6, 5.4.2.14 and 5.4.3.21 (runway designation in white on red, both designators as seen from there or only the near one at a runway end, and the taxiway in yellow on black on the outer side).",
+  "signs": [
+    {"name": "C1 west",  "a": -1918.8, "x": -92.0,  "faces": [0, -1],        "label": "l[C1]m[04]"},
+    {"name": "C1 east",  "a": -1771.2, "x": -92.1,  "faces": [0, -1],        "label": "m[04]l[C1]"},
+    {"name": "C2 west",  "a": -1399.4, "x": -91.0,  "faces": [0.27, -0.96],  "label": "l[C2]m[04-22]"},
+    {"name": "C2 east",  "a": -1312.4, "x": -91.1,  "faces": [-0.29, -0.96], "label": "m[04-22]l[C2]"},
+    {"name": "C3 south", "a": -828.0,  "x": -133.0, "faces": [-0.71, -0.71], "label": "m[04-22]l[C3]"},
+    {"name": "C8 west",  "a": -1384.3, "x": 89.3,   "faces": [0.27, 0.96],   "label": "m[22-04]l[C8]"},
+    {"name": "C8 east",  "a": -1331.7, "x": 87.4,   "faces": [-0.27, 0.96],  "label": "l[C8]m[22-04]"},
+    {"name": "C9 west",  "a": 474.6,   "x": 92.5,   "faces": [0, 1],         "label": "m[22-04]l[C9]"},
+    {"name": "C9 east",  "a": 538.8,   "x": 92.5,   "faces": [0, 1],         "label": "l[C9]m[22-04]"},
+    {"name": "C63 west", "a": 1764.2,  "x": -88.3,  "faces": [-0.25, -0.97], "label": "l[C63]m[22]"},
+    {"name": "C63 east", "a": 2072.6,  "x": -88.6,  "faces": [-0.18, -0.98], "label": "m[22]l[C63]"}
+  ]
+}

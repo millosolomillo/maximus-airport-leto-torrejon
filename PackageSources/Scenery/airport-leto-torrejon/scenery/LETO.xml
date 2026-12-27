@@ -20818,6 +20818,17 @@
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.043661 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.043661 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
+		<TaxiwaySign displayName="Hold sign C1 west" parentGroupID="1" groupIndex="9331" lat="40.48361741002974" lon="-3.46065488878039" heading="43.380001" label="l[C1]m[04]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C1 east" parentGroupID="1" groupIndex="9332" lat="40.48458291011827" lon="-3.45945629049122" heading="43.380001" label="m[04]l[C1]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C2 west" parentGroupID="1" groupIndex="9333" lat="40.48702333816901" lon="-3.45644866604315" heading="27.671363" label="l[C2]m[04-22]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C2 east" parentGroupID="1" groupIndex="9334" lat="40.48759217979362" lon="-3.45574182262073" heading="60.188693" label="m[04-22]l[C2]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C3 south" parentGroupID="1" groupIndex="9335" lat="40.49050365837919" lon="-3.45145122896056" heading="88.380001" label="m[04-22]l[C3]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C8 west" parentGroupID="1" groupIndex="9336" lat="40.48823741456680" lon="-3.45787439211275" heading="239.088639" label="m[22-04]l[C8]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C8 east" parentGroupID="1" groupIndex="9337" lat="40.48856995649652" lon="-3.45743123983840" heading="207.671363" label="l[C8]m[22-04]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C9 west" parentGroupID="1" groupIndex="9338" lat="40.50042467370264" lon="-3.44281733095633" heading="223.380001" label="m[22-04]l[C9]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C9 east" parentGroupID="1" groupIndex="9339" lat="40.50084489603569" lon="-3.44229636292918" heading="223.380001" label="l[C9]m[22-04]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C63 west" parentGroupID="1" groupIndex="9340" lat="40.50774744348178" lon="-3.43079997510777" heading="57.832429" label="l[C63]m[22]" justification="LEFT" size="SIZE3"/>
+		<TaxiwaySign displayName="Hold sign C63 east" parentGroupID="1" groupIndex="9341" lat="40.50976422596601" lon="-3.42829480489524" heading="53.787712" label="m[22]l[C63]" justification="LEFT" size="SIZE3"/>
 		<TaxiwaySign displayName="Distance 04 - 9" parentGroupID="1" groupIndex="9301" lat="40.49102200000000" lon="-3.45364800000000" heading="133.400000" label="l_9_" justification="LEFT" size="SIZE5"/>
 		<TaxiwaySign displayName="Distance 04 - 8" parentGroupID="1" groupIndex="9302" lat="40.49301700000000" lon="-3.45117850000000" heading="133.400000" label="l_8_" justification="LEFT" size="SIZE5"/>
 		<TaxiwaySign displayName="Distance 04 - 7" parentGroupID="1" groupIndex="9303" lat="40.49501200000000" lon="-3.44870900000000" heading="133.400000" label="l_7_" justification="LEFT" size="SIZE5"/>
