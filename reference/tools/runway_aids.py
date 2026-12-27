@@ -28,10 +28,11 @@ THR22_ELEV, GP_BEHIND, RDH = 617.7, 404, 16.8          # metres; reference datum
 GP_ALT = THR22_ELEV + RDH - GP_BEHIND * 0.0524078      # height from which 3 degrees gives that RDH; the AIP does not publish it
 
 PAPI = {True: 369, False: 465}                        # metres from the threshold: runway 04, runway 22
-# first box to the centreline (m), by end and side seen from the approach; runway 04 measured on a capture of the simulator over its 2009 photo,
+# first box to the centreline (m), by end and side seen from the approach; 04 measured on a capture of the simulator over its 2009 photo,
+# 22 on a recent image, both with the aiming points as ruler;
 # biasX sets it some 1.3 m further out (measured in the simulator, with the
 # taxiway edge lights as reference: 61.3 m for 60)
-PAPI_SIDE = {("PRIMARY", "LEFT"): 45.0, ("PRIMARY", "RIGHT"): 44.6, ("SECONDARY", "LEFT"): 45.0, ("SECONDARY", "RIGHT"): 46.9}
+PAPI_SIDE = {("PRIMARY", "LEFT"): 45.0, ("PRIMARY", "RIGHT"): 44.6, ("SECONDARY", "LEFT"): 44.8, ("SECONDARY", "RIGHT"): 45.3}
 BIAS = 1.3
 BOX, BEHIND = "{6ECA826B-2FFC-4561-9572-68BFF41C3479}", .5      # model, and metres from the lamps to its middle; faces the approach: both a guess
 FIRST_GROUP = 6501                                     # groupIndex of the light rows of the PAPI of 04D

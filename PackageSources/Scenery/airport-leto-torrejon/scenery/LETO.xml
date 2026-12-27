@@ -2730,8 +2730,8 @@
 			<ApproachLights end="SECONDARY" system="ALSF1" strobes="0" endLights="TRUE" touchdown="FALSE" snapToGround="FALSE" reil="TRUE" offset="30.000000" spacing="30.000000" slope="0.000000"/>
 			<Vasi end="PRIMARY" side="LEFT" type="PAPI4" biasX="43.700000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
 			<Vasi end="PRIMARY" side="RIGHT" type="PAPI4" biasX="43.300000" biasZ="1460.000000" spacing="9.000000" pitch="3.000000"/>
-			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="43.700000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
-			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="45.600000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="SECONDARY" side="LEFT" type="PAPI4" biasX="43.500000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
+			<Vasi end="SECONDARY" side="RIGHT" type="PAPI4" biasX="44.000000" biasZ="1364.000000" spacing="9.000000" pitch="3.000000"/>
 			<Ils lat="40.47863889" lon="-3.46827778" alt="597.0" heading="224.38" frequency="109.500" end="SECONDARY" range="25N" magvar="1.0" ident="ITJA" width="2.7" backCourse="FALSE" lsCategory="CAT1">
 				<GlideSlope lat="40.50675000" lon="-3.43530556" alt="613.3" pitch="3.0" range="10N"/>
 				<Dme lat="40.50675000" lon="-3.43530556" alt="622.0" range="25N" bias="0.23"/>
