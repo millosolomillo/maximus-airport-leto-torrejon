@@ -2,7 +2,7 @@
 
     python3 reference/tools/runway_aids.py [--write]
 
-- Runway lights: high intensity, last 900 m of the centreline coded in red.
+- Runway lights: MEDIUM as the author had them (HIGH was too bright; the real ones are adjustable), last 900 m of the centreline coded in red.
 - Approach lights of both ends: the simulator's ALSF1 without strobes, the closest to the CAT I of the AIP (RD 862/2009, 5.3.4.10-19):
   barrettes every 30 m up to 900 m and one crossbar at 300 m, as imagery and an old night video of 04 show. Its barrettes have 5 lights,
   really 4, and the few red lights next to the threshold are not real. The ADC chart draws the other CAT I system (Calvert).
@@ -80,7 +80,7 @@ def main():
     s = open(letoxml.XML_PATH, newline="", encoding="utf-8").read()
     a = s.index("<Runway "); b = s.index("</Runway>", a)
     r, nl = s[a:b], "\r\n" if "\r\n" in s else "\n"
-    r = re.sub(r"<Lights [^>]*/>", lambda m: put(m[0], center="HIGH", edge="HIGH", centerRed="TRUE"), r)
+    r = re.sub(r"<Lights [^>]*/>", lambda m: put(m[0], center="MEDIUM", edge="MEDIUM", centerRed="TRUE"), r)
     r = re.sub(r"<ApproachLights [^>]*/>", lambda m: put(m[0], system="ALSF1", reil="TRUE", endLights="TRUE", offset="30.000000", spacing="30.000000"), r)
     r = re.sub(r"<Vasi [^>]*/>", lambda m: put(m[0], biasZ=f"{1829 - PAPI['PRIMARY' in m[0]]:.6f}"), r)
     r = re.sub(r"[ \t]*<Ils .*?</Ils>\r?\n", "", r, flags=re.S)
