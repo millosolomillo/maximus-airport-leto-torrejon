@@ -33,10 +33,10 @@ WHITE, BLACK = (STONE, (176, 172, 165), 250), (DARK, (30, 27, 24), 205)
 TAG, FIRST_GROUP = "Helipad C9", 9511
 LIGHTS, LIGHTS_GROUP = 12.2, 9561                      # side of the square of lights; four to a side
 # No model: the simulator's inset green lamp ({E8514371-1DD3-4F63-BDAD-5E047FC14587}) was tried and the author took it out, it did not match.
-# 30 cd was too bright by night (author); 8 looks right to the author
+# 30 cd was too bright by night (author); 8 still a little; now 5
 MODEL = "{00000000-0000-0000-0000-000000000000}"
 LIGHT = ('<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" '
-         'fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 90" intensity="8.000000" duration="0.000000" period="0.000000" phase="0.000000"/>')
+         'fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 90" intensity="5.000000" duration="0.000000" period="0.000000" phase="0.000000"/>')
 
 
 def apart(shapes):

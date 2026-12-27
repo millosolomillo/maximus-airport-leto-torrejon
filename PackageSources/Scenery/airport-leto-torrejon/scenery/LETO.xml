@@ -30748,7 +30748,7 @@
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.043661 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<LightPreset name="Helipad C9 green" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 90" intensity="8.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 90" intensity="5.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<TaxiwaySign displayName="Hold sign C1 west" parentGroupID="1" groupIndex="9331" lat="40.48361741002974" lon="-3.46065488878039" heading="43.380001" label="l[C1]m[04]" justification="LEFT" size="SIZE3"/>
 		<TaxiwaySign displayName="Hold sign C1 east" parentGroupID="1" groupIndex="9332" lat="40.48458291011827" lon="-3.45945629049122" heading="43.380001" label="m[04]l[C1]" justification="LEFT" size="SIZE3"/>
