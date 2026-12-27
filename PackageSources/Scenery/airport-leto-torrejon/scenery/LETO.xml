@@ -16828,6 +16828,13 @@
 				<Vertex lat="40.49056538308028" lon="-3.45175163932910"/>
 				<Vertex lat="40.49061206487892" lon="-3.45200910613323"/>
 			</Apron>
+			<Apron displayName="Hold line C5 stop bar" parentGroupID="1" groupIndex="9404" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
+				<Vertex lat="40.49971755569699" lon="-3.43967061585466"/>
+				<Vertex lat="40.49994089263592" lon="-3.43967276367371"/>
+				<Vertex lat="40.49994083322247" lon="-3.43968339665835"/>
+				<Vertex lat="40.49971749628355" lon="-3.43968124883930"/>
+			</Apron>
 		</Aprons>
 		<PaintedElements>
 			<PaintedLine parentGroupID="1" groupIndex="707" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
