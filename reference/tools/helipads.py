@@ -32,6 +32,9 @@ OLD = [[(-3.8, -3.8), (4.1, -3.7), (.0, 3.5), (-3.8, -3.8)], [(-3.3, .1), (3.8, 
 WHITE, BLACK = (STONE, (176, 172, 165), 250), (DARK, (30, 27, 24), 205)
 TAG, FIRST_GROUP = "Helipad C9", 9511
 LIGHTS, LIGHTS_GROUP = 12.2, 9561                      # side of the square of lights; four to a side
+# the simulator's own inset green light, for both directions (there is none for all around): model only, the light itself is LIGHT. From the table in
+# https://devsupport.flightsimulator.com/t/how-are-orb-lights-created/5387 (MSFS 2020; it is also in Asobo_DefaultLibraryObjects.spb of MSFS 2024)
+MODEL = "{E8514371-1DD3-4F63-BDAD-5E047FC14587}"
 LIGHT = ('<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" '
          'fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 60" intensity="30.000000" duration="0.000000" period="0.000000" phase="0.000000"/>')
 
@@ -121,7 +124,7 @@ def main():
         row += '\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(x0 + x * u[0] - y * u[1], y0 + x * u[1] + y * u[0]) + nl
     assert s.count("\t\t</ApronEdgeLights>") == 1
     s = s.replace("\t\t</ApronEdgeLights>", row + "\t\t\t</EdgeLights>" + nl + "\t\t</ApronEdgeLights>")
-    preset = f'\t\t<LightPreset name="{TAG} green" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">{nl}\t\t\t{LIGHT}{nl}\t\t</LightPreset>{nl}'
+    preset = f'\t\t<LightPreset name="{TAG} green" phase="0.000000" mesh="{MODEL}">{nl}\t\t\t{LIGHT}{nl}\t\t</LightPreset>{nl}'
     end = "\t\t</LightPreset>" + nl
     at = s.rindex(end) + len(end)
     s = s[:at] + preset + s[at:]
