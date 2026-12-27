@@ -1,8 +1,11 @@
-"""Test plots of dry grass and low scrub in the field east of the SAER apron, to choose one before using it on the rest of the airfield, in LETO.xml.
+"""Test plots of dry grass and low scrub along the main taxiway, between it and the runway, to choose one before using it on the rest of the
+airfield, in LETO.xml.
 
-Each plot only sets a biome of our own, defined in PackageSources/vegetation/BiomeRules. Three stand in the notch that the "SAER" area of
-no_trees.json leaves for them; the fourth, south of the first and with its same biome, is inside that no-tree area, to see whether the notch
-is needed at all. It can be run again: its polygons are replaced. Without --write it changes nothing; --remove takes them away.
+Each plot sets a biome of our own, defined in PackageSources/vegetation/BiomeRules. The last two also lay a ground material, opaque and
+transparent: MSFS plants grass where it detects the right kind of ground, and according to Asobo a material of grass forces it
+(devsupport.flightsimulator.com/t/12279). The material is the green one of the SDK sample AirportKALO; that it is grass is a guess.
+The "airfield" area of no_trees.json leaves the plots out. It can be run again: its polygons are replaced. Without --write it changes
+nothing; --remove takes them away.
 
     python reference/tools/scrub.py [--xml PATH] [--write] [--remove]
 """
@@ -12,19 +15,23 @@ import re
 
 from letoxml import XML_PATH
 from no_trees import polygon
-from saer import BEARING, ORIGIN
 from twy_lights import KX, KY
 
 TAG, FIRST_GROUP = "Scrub test", 9401
-PLOTS = [("LETO_pasto", "1", 207, 254, 40, 61),                   # biome, name, then metres along the south edge of the apron, to the
-         ("LETO_matas", "2", 207, 254, 64, 85),                   # north-east, and metres from that edge, to the north-west
-         ("LETO_seco", "3", 207, 254, 88, 109),
-         ("LETO_pasto", "4 in no-tree area", 210, 254, 17, 36)]
+RUNWAY, BEARING = (40.4967460149193, -3.44587428999611), 43.38000106811523   # centre of the runway
+ACROSS = (-285, -255)                                             # metres from the centre line; the taxiway is beyond -290
+MATERIAL = "{43E7E61A-16BF-49B5-AA3F-BE7AD969B1FC}"
+PLOTS = [("1", "LETO_pasto", 200, None),                          # name, biome, start in metres from the centre of the runway to the north-east,
+         ("2", "LETO_matas", 245, None),                          # opacity of the material (0-255)
+         ("3", "LETO_seco", 290, None),
+         ("4 material", "LETO_pasto", 335, 255),
+         ("5 clear material", "LETO_pasto", 380, 0)]
+LENGTH = 40
 
 
-def latlon(s, t):
+def latlon(along, across):
     b = math.radians(BEARING)
-    return (ORIGIN[0] + (s * math.cos(b) + t * math.sin(b)) / KY, ORIGIN[1] + (s * math.sin(b) - t * math.cos(b)) / KX)
+    return (RUNWAY[0] + (along * math.cos(b) + across * math.sin(b)) / KY, RUNWAY[1] + (along * math.sin(b) - across * math.cos(b)) / KX)
 
 
 def main():
@@ -38,9 +45,12 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     s = re.sub(rf'\t<Polygon [^>]*displayName="{TAG} - .*?</Polygon>\r?\n', "", s, flags=re.S)
     body = ""
-    for k, (biome, name, s0, s1, t0, t1) in enumerate(PLOTS):
+    for k, (name, biome, start, opacity) in enumerate(PLOTS):
         extra = [("BiomeName", "E5FA1B20-BB2F-40D5-913B-480C547CC9B8", "STRING", biome)]
-        points = [latlon(*p) for p in ((s0, t0), (s1, t0), (s1, t1), (s0, t1))]
+        if opacity is not None:
+            extra += [("MaterialGUID", "CD28EFD0-D3F0-43B6-9F88-4E4707344A04", "GUID", MATERIAL),
+                      ("MaterialOpacity", "591218A9-7B17-40CC-B38C-57A201A20C1D", "UINT8", opacity)]
+        points = [latlon(a, x) for a, x in ((start, ACROSS[0]), (start + LENGTH, ACROSS[0]), (start + LENGTH, ACROSS[1]), (start, ACROSS[1]))]
         body += polygon(f"{name} {biome}", points, FIRST_GROUP + k, nl, TAG, extra)
     if not a.remove:
         assert s.count("\t<Airport ") == 1

@@ -116,6 +116,14 @@
 		<Vertex lat="40.49861770000000" lon="-3.43126420000000"/>
 		<Vertex lat="40.49757080000000" lon="-3.43256300000000"/>
 		<Vertex lat="40.49819660000000" lon="-3.43368920000000"/>
+		<Vertex lat="40.49555520000000" lon="-3.43696620000000"/>
+		<Vertex lat="40.49772520000000" lon="-3.43997880000000"/>
+		<Vertex lat="40.49772680000000" lon="-3.43997680000000"/>
+		<Vertex lat="40.49794950000000" lon="-3.44028590000000"/>
+		<Vertex lat="40.49648330000000" lon="-3.44210360000000"/>
+		<Vertex lat="40.49626060000000" lon="-3.44179450000000"/>
+		<Vertex lat="40.49772190000000" lon="-3.43998290000000"/>
+		<Vertex lat="40.49555190000000" lon="-3.43697030000000"/>
 		<Vertex lat="40.47977700000000" lon="-3.45654070000000"/>
 		<Vertex lat="40.47937030000000" lon="-3.45709410000000"/>
 		<Vertex lat="40.48027990000000" lon="-3.45835600000000"/>
@@ -158,14 +166,6 @@
 		<Vertex lat="40.50476850000000" lon="-3.44607350000000"/>
 		<Vertex lat="40.50421330000000" lon="-3.44521740000000"/>
 		<Vertex lat="40.50113800000000" lon="-3.44903280000000"/>
-		<Vertex lat="40.50091850000000" lon="-3.44906090000000"/>
-		<Vertex lat="40.50148240000000" lon="-3.44974880000000"/>
-		<Vertex lat="40.50158050000000" lon="-3.44961040000000"/>
-		<Vertex lat="40.50222020000000" lon="-3.45039080000000"/>
-		<Vertex lat="40.50191050000000" lon="-3.45082770000000"/>
-		<Vertex lat="40.50127080000000" lon="-3.45004730000000"/>
-		<Vertex lat="40.50147930000000" lon="-3.44975310000000"/>
-		<Vertex lat="40.50091210000000" lon="-3.44906120000000"/>
 		<Vertex lat="40.50056330000000" lon="-3.44909530000000"/>
 		<Vertex lat="40.49918210000000" lon="-3.45113400000000"/>
 	</Polygon>
@@ -412,37 +412,50 @@
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{FD37A4AA-957C-5791-BEDA-30B571D9F7F1}"/>
 		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="LETO_pasto"/>
 		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
-		<Vertex lat="40.50129320078462" lon="-3.45005043419586"/>
-		<Vertex lat="40.50158143392651" lon="-3.44964378484711"/>
-		<Vertex lat="40.50171993008248" lon="-3.44981273910887"/>
-		<Vertex lat="40.50143169694059" lon="-3.45021938845762"/>
+		<Vertex lat="40.49629226168092" lon="-3.44180400536670"/>
+		<Vertex lat="40.49655408244918" lon="-3.44147941469558"/>
+		<Vertex lat="40.49673964635230" lon="-3.44173702851387"/>
+		<Vertex lat="40.49647782558404" lon="-3.44206161918499"/>
 	</Polygon>
 	<Polygon version="0.5.0" displayName="Scrub test - 2 LETO_matas" groupIndex="9402" altitude="608.800000">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{CF1E4B4E-E5A6-595A-AB32-A9529225E279}"/>
 		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="LETO_matas"/>
 		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
-		<Vertex lat="40.50145148210572" lon="-3.45024352478072"/>
-		<Vertex lat="40.50173971524762" lon="-3.44983687543197"/>
-		<Vertex lat="40.50187821140358" lon="-3.45000582969373"/>
-		<Vertex lat="40.50158997826168" lon="-3.45041247904248"/>
+		<Vertex lat="40.49658681004521" lon="-3.44143884086169"/>
+		<Vertex lat="40.49684863081347" lon="-3.44111425019056"/>
+		<Vertex lat="40.49703419471659" lon="-3.44137186400886"/>
+		<Vertex lat="40.49677237394833" lon="-3.44169645467998"/>
 	</Polygon>
 	<Polygon version="0.5.0" displayName="Scrub test - 3 LETO_seco" groupIndex="9403" altitude="608.800000">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{D740E87E-13C0-50D5-BBEF-E4C931572CBC}"/>
 		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="LETO_seco"/>
 		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
-		<Vertex lat="40.50160976342682" lon="-3.45043661536558"/>
-		<Vertex lat="40.50189799656872" lon="-3.45002996601683"/>
-		<Vertex lat="40.50203649272468" lon="-3.45019892027859"/>
-		<Vertex lat="40.50174825958279" lon="-3.45060556962734"/>
+		<Vertex lat="40.49688135840950" lon="-3.44107367635667"/>
+		<Vertex lat="40.49714317917775" lon="-3.44074908568555"/>
+		<Vertex lat="40.49732874308088" lon="-3.44100669950385"/>
+		<Vertex lat="40.49706692231262" lon="-3.44133129017497"/>
 	</Polygon>
-	<Polygon version="0.5.0" displayName="Scrub test - 4 in no-tree area LETO_pasto" groupIndex="9404" altitude="608.800000">
-		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{599AA821-0482-5245-8F3D-60FF770EB99C}"/>
+	<Polygon version="0.5.0" displayName="Scrub test - 4 material LETO_pasto" groupIndex="9404" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{036F0C13-E705-57FB-80DC-B48889539BE5}"/>
 		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="LETO_pasto"/>
+		<Attribute name="MaterialGUID" guid="{CD28EFD0-D3F0-43B6-9F88-4E4707344A04}" type="GUID" value="{43E7E61A-16BF-49B5-AA3F-BE7AD969B1FC}"/>
+		<Attribute name="MaterialOpacity" guid="{591218A9-7B17-40CC-B38C-57A201A20C1D}" type="UINT8" value="255"/>
 		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
-		<Vertex lat="40.50115991237868" lon="-3.44983943271063"/>
-		<Vertex lat="40.50142974766045" lon="-3.44945873970329"/>
-		<Vertex lat="40.50155505370633" lon="-3.44961160308297"/>
-		<Vertex lat="40.50128521842456" lon="-3.44999229609031"/>
+		<Vertex lat="40.49717590677379" lon="-3.44070851185166"/>
+		<Vertex lat="40.49743772754204" lon="-3.44038392118054"/>
+		<Vertex lat="40.49762329144517" lon="-3.44064153499884"/>
+		<Vertex lat="40.49736147067691" lon="-3.44096612566996"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="Scrub test - 5 clear material LETO_pasto" groupIndex="9405" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{7D83E4D8-81DD-5AAC-BCF1-9AC08310229F}"/>
+		<Attribute name="BiomeName" guid="{E5FA1B20-BB2F-40D5-913B-480C547CC9B8}" type="STRING" value="LETO_pasto"/>
+		<Attribute name="MaterialGUID" guid="{CD28EFD0-D3F0-43B6-9F88-4E4707344A04}" type="GUID" value="{43E7E61A-16BF-49B5-AA3F-BE7AD969B1FC}"/>
+		<Attribute name="MaterialOpacity" guid="{591218A9-7B17-40CC-B38C-57A201A20C1D}" type="UINT8" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.49747045513808" lon="-3.44034334734665"/>
+		<Vertex lat="40.49773227590634" lon="-3.44001875667553"/>
+		<Vertex lat="40.49791783980946" lon="-3.44027637049382"/>
+		<Vertex lat="40.49765601904120" lon="-3.44060096116495"/>
 	</Polygon>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
