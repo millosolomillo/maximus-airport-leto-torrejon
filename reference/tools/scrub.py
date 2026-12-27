@@ -1,7 +1,7 @@
 """Test plots of dry grass and low scrub in the field east of the SAER apron, to choose one before using it on the rest of the airfield, in LETO.xml.
 
 Each plot only sets a biome of our own, defined in PackageSources/vegetation/BiomeRules. Three stand in the notch that the "SAER" area of
-no_trees.json leaves for them; the fourth, next to the first and with its same biome, is inside that no-tree area, to see whether the notch
+no_trees.json leaves for them; the fourth, south of the first and with its same biome, is inside that no-tree area, to see whether the notch
 is needed at all. It can be run again: its polygons are replaced. Without --write it changes nothing; --remove takes them away.
 
     python reference/tools/scrub.py [--xml PATH] [--write] [--remove]
@@ -19,7 +19,7 @@ TAG, FIRST_GROUP = "Scrub test", 9401
 PLOTS = [("LETO_pasto", "1", 207, 254, 40, 61),                   # biome, name, then metres along the south edge of the apron, to the
          ("LETO_matas", "2", 207, 254, 64, 85),                   # north-east, and metres from that edge, to the north-west
          ("LETO_seco", "3", 207, 254, 88, 109),
-         ("LETO_pasto", "4 in no-tree area", 259, 306, 40, 61)]
+         ("LETO_pasto", "4 in no-tree area", 210, 254, 17, 36)]
 
 
 def latlon(s, t):
