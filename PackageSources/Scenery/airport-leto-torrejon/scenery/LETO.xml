@@ -2728,9 +2728,9 @@
 			<RunwayStart end="SECONDARY" lat="40.50839604670040" lon="-3.43145315697358" alt="617.64794086012989" heading="223.38000488281250"/>
 		</Runway>
 		<Helipad parentGroupID="1" groupIndex="1552" type="NONE" lat="40.50070833333334" lon="-3.45072222222222" alt="610.00000000000000" heading="226.100006" length="24.500000" width="24.500000" surface="CONCRETE" closed="FALSE" transparent="TRUE" excludeVegetationAround="0" excludeBuildings="FALSE"/>
+		<Start type="HELIPAD" number="1" designator="NONE" lat="40.50070833333334" lon="-3.45072222222222" alt="610.00000000000000" heading="226.100006"/>
 		<Helipad parentGroupID="1" groupIndex="330" type="NONE" lat="40.50090571177841" lon="-3.44607192088003" alt="607.38002568762749" heading="224.561935" length="13.700000" width="13.700000" surface="CONCRETE" closed="FALSE" transparent="TRUE" excludeVegetationAround="0" excludeBuildings="FALSE"/>
-		<Start type="HELIPAD" lat="40.50070833333334" lon="-3.45072222222222" alt="610.00000000000000" heading="226.100006"/>
-		<Start type="HELIPAD" lat="40.50090571177841" lon="-3.44607192088003" alt="607.38002568762749" heading="224.561935"/>
+		<Start type="HELIPAD" number="2" designator="NONE" lat="40.50090571177841" lon="-3.44607192088003" alt="607.38002568762749" heading="224.561935"/>
 		<Aprons>
 			<Apron parentGroupID="1" groupIndex="1089" surface="{0D7DFD04-B3A3-47A9-A710-074276B6DB26}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="0" tiling="18.010002" offsetU="152" offsetV="103" heading="1.588250" falloff="0.000000" opacity="255" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="139" green="139" blue="128" alpha="255" override="TRUE"/>

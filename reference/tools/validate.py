@@ -82,6 +82,9 @@ def main():
         report("OK" if d <= TOL_HOLD else "WARN", f"hold {f['properties']['DESIGNATOR']:5}: nearest XML hold #{i} at {d:.1f} m")
 
     # ---------- helipads
+    needed = ("number", "designator", "lat", "lon", "alt", "heading")                          # the compiler asks for all of them
+    bad = [k for e in apt.findall("Start") for k in needed if e.get(k) is None]
+    report("ERROR" if bad else "OK", f"helipad starts without: {bad}")
     for f in load_enaire("tlof_helipads.geojson")["features"]:
         ring = f["geometry"]["coordinates"][0]
         c = (sum(p[1] for p in ring) / len(ring), sum(p[0] for p in ring) / len(ring))

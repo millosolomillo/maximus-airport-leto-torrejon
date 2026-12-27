@@ -1,6 +1,7 @@
 """Start points of both helipads and the marking of the one on C9, in LETO.xml.
 
-The SDK asks for a <Start type="HELIPAD"> at each helipad to begin a flight there. The marking was measured on recent aerial imagery (north up, given
+The SDK asks for a <Start type="HELIPAD"> at each helipad to begin a flight there. Written like the scenery editor does, right after its helipad: the
+compiler refuses it without number and designator, although the documentation calls them optional. The marking was measured on recent aerial imagery (north up, given
 by the author): a broken white square, a white triangle that points to the north-east with the H, and the older triangles under it, covered in black.
 They are small aprons, and the helipad gets no letter of its own (NONE). The centre line of C9 stops at the square, as in the real one. It can be run again.
 
@@ -106,17 +107,16 @@ def main():
 
     pads = list(re.finditer(r'\t*<Helipad [^>]*/>\r?\n', s))
     assert len(pads) == 2
-    new, starts = [], ""
-    for m in pads:
+    new = ""
+    for i, m in enumerate(pads, 1):
         t = m.group(0)
         if 'groupIndex="330"' in t:                                         # the author's, on C9
             lat, lon = latlon(x0, y0)
             for key, value in (("type", "NONE"), ("lat", f"{lat:.14f}"), ("lon", f"{lon:.14f}"), ("length", f"{SIDE:.6f}"), ("width", f"{SIDE:.6f}")):
                 t = re.sub(rf'\b{key}="[^"]*"', f'{key}="{value}"', t)
-        new.append(t)
         v = {k: re.search(rf'\b{k}="([^"]*)"', t).group(1) for k in ("lat", "lon", "alt", "heading")}
-        starts += f'\t\t<Start type="HELIPAD" lat="{v["lat"]}" lon="{v["lon"]}" alt="{v["alt"]}" heading="{v["heading"]}"/>{nl}'
-    s = s[:pads[0].start()] + "".join(new) + starts + s[pads[-1].end():]
+        new += f'{t}\t\t<Start type="HELIPAD" number="{i}" designator="NONE" lat="{v["lat"]}" lon="{v["lon"]}" alt="{v["alt"]}" heading="{v["heading"]}"/>{nl}'
+    s = s[:pads[0].start()] + new + s[pads[-1].end():]
     print(f"{len(shapes)} aprons, {len(pads)} start points")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
