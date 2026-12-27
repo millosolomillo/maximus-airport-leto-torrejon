@@ -48,7 +48,8 @@ def dms(d, m, s):
 GP = f'lat="{dms(40, 30, 24.3):.8f}" lon="{-dms(3, 26, 7.1):.8f}"'
 # course: that of the runway (223.38 true). The AIP gives the station variation, 1 W, and 224 magnetic.
 # width: 210 m at the threshold, 4595 m away (ICAO); not published. Localizer altitude: estimated.
-ILS = f'''<Ils lat="{dms(40, 28, 43.1):.8f}" lon="{-dms(3, 28, 5.8):.8f}" alt="597.0" heading="224.38" frequency="109.500" end="SECONDARY" range="25N" magvar="1.0" ident="ITJA" width="2.7" backCourse="FALSE" lsCategory="CAT1">
+# heading: with 224.38 the needle was centred on 223.434 true and the runway, seen from the antenna, is at 223.363 (flight recorded in the simulator)
+ILS = f'''<Ils lat="{dms(40, 28, 43.1):.8f}" lon="{-dms(3, 28, 5.8):.8f}" alt="597.0" heading="224.31" frequency="109.500" end="SECONDARY" range="25N" magvar="1.0" ident="ITJA" width="2.7" backCourse="FALSE" lsCategory="CAT1">
 	<GlideSlope {GP} alt="{GP_ALT:.1f}" pitch="3.0" range="10N"/>
 	<Dme {GP} alt="622.0" range="25N" bias="0.23"/>
 </Ils>'''
