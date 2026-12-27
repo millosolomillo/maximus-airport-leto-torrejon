@@ -29,7 +29,7 @@
 			<OutputDir>Scenery\airport-leto-torrejon\scenery\</OutputDir>
 		</AssetGroup>
 		<AssetGroup Name="vegetation">
-			<Type Version="0">Biome</Type>
+			<Type Version="0">BiomeLib</Type>
 			<Flags>
 				<FSXCompatibility>false</FSXCompatibility>
 			</Flags>
