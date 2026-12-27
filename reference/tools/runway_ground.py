@@ -1,4 +1,4 @@
-"""Test: a terrain rectangle under runway 04-22 with the profile the runway already has (AIP AD 2.12.1).
+"""Tried and dropped (it left a high step along the runway edges; the file is kept without it): a terrain rectangle under runway 04-22 with the profile the runway already has (AIP AD 2.12.1).
 
 The simulator does not follow the profile of the runway itself: measured on a recorded roll, up to 1.8 m above the AIP. Other authors
 get it with a rectangle of priority 11 over the runway and the falloff of the runway at 1 m
