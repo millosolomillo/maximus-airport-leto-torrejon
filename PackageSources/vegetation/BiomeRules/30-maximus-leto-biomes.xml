@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Biomes for the ground of LETO, used only through the BiomeName of polygons: no eco-region or PNV on purpose, or they would replace the vegetation
+     of every place with that eco-region. No trees (0 per hectare; the simulator needs one species listed): the trees are placed by hand.
+     Names: the ones Biome Debug shows in the fields around the base; GRASS_MEADOW_DESERT is from the SDK sample SimpleBiomes. -->
+<BiomeRules>
+	<BiomeRule name="LETO_pasto" speciesInstancesPerHectar="0">
+		<TreeSpecies spawnPerHectare="0" artificialSurfacesScaleFactor="1.0">
+			<TreeSpecie name="AcerRubrum"/>
+		</TreeSpecies>
+		<GrassTypes>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_LOW_VEGETATION" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_HIGH_VEGETATION" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_DUST_AND_GRAVEL" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_DIRT_AND_MUD" useColorMask="true"/>
+		</GrassTypes>
+		<PlantTypes>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_LOW_VEGETATION"/>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_HIGH_VEGETATION"/>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_DUST_AND_GRAVEL"/>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_DIRT_AND_MUD"/>
+		</PlantTypes>
+	</BiomeRule>
+	<BiomeRule name="LETO_matas" speciesInstancesPerHectar="0">
+		<TreeSpecies spawnPerHectare="0" artificialSurfacesScaleFactor="1.0">
+			<TreeSpecie name="AcerRubrum"/>
+		</TreeSpecies>
+		<GrassTypes>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_LOW_VEGETATION" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_HIGH_VEGETATION" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_DUST_AND_GRAVEL" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_Temperate" surfaceType="ML_DIRT_AND_MUD" useColorMask="true"/>
+		</GrassTypes>
+		<PlantTypes>
+			<PlantType name="PLANTS_FOREST_Mixed" surfaceType="ML_LOW_VEGETATION"/>
+			<PlantType name="PLANTS_FOREST_Mixed" surfaceType="ML_HIGH_VEGETATION"/>
+			<PlantType name="PLANTS_FOREST_Mixed" surfaceType="ML_DUST_AND_GRAVEL"/>
+			<PlantType name="PLANTS_FOREST_Mixed" surfaceType="ML_DIRT_AND_MUD"/>
+		</PlantTypes>
+	</BiomeRule>
+	<BiomeRule name="LETO_seco" speciesInstancesPerHectar="0">
+		<TreeSpecies spawnPerHectare="0" artificialSurfacesScaleFactor="1.0">
+			<TreeSpecie name="AcerRubrum"/>
+		</TreeSpecies>
+		<GrassTypes>
+			<GrassType name="GRASS_MEADOW_DESERT" surfaceType="ML_LOW_VEGETATION" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_DESERT" surfaceType="ML_HIGH_VEGETATION" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_DESERT" surfaceType="ML_DUST_AND_GRAVEL" useColorMask="true"/>
+			<GrassType name="GRASS_MEADOW_DESERT" surfaceType="ML_DIRT_AND_MUD" useColorMask="true"/>
+		</GrassTypes>
+		<PlantTypes>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_LOW_VEGETATION"/>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_HIGH_VEGETATION"/>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_DUST_AND_GRAVEL"/>
+			<PlantType name="PLANTS_MEADOW_Mixed" surfaceType="ML_DIRT_AND_MUD"/>
+		</PlantTypes>
+	</BiomeRule>
+</BiomeRules>
