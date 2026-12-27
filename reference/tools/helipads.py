@@ -1,9 +1,12 @@
-"""Start points of both helipads and the marking of the one on C9, in LETO.xml.
+"""Start points of both helipads, and the marking and lights of the one on C9, in LETO.xml.
 
 The SDK asks for a <Start type="HELIPAD"> at each helipad to begin a flight there. Written like the scenery editor does, right after its helipad: the
 compiler refuses it without number and designator, although the documentation calls them optional. The marking was measured on recent aerial imagery (north up, given
 by the author): a broken white square, a white triangle that points to the north-east with the H, and the older triangles under it, covered in black.
-They are small aprons, and the helipad gets no letter of its own (NONE). The centre line of C9 stops at the square, as in the real one. It can be run again.
+They are small aprons, and the helipad gets no letter of its own (NONE). The centre line of C9 stops at the square, as in the real one.
+
+Lights: twelve dark spots just inside the broken line, four to a side, on the same imagery. Fixed, green and seen from all around by RD 862/2009
+(5.3.8.6 and 5.3.8.13): the colour is not seen on the imagery. Without boostDayLight they show at night only. It can be run again.
 
     python reference/tools/helipads.py [--xml PATH] [--write]
 """
@@ -28,6 +31,9 @@ OLD = [[(-3.8, -3.8), (4.1, -3.7), (.0, 3.5), (-3.8, -3.8)], [(-3.3, .1), (3.8, 
        [(-1.0, -.1), (-1.0, -1.9)], [(1.2, -.4), (1.2, -3.4)], [(.4, 1.15), (2.3, 1.15)]]
 WHITE, BLACK = (STONE, (176, 172, 165), 250), (DARK, (30, 27, 24), 205)
 TAG, FIRST_GROUP = "Helipad C9", 9511
+LIGHTS, LIGHTS_GROUP = 12.2, 9561                      # side of the square of lights; four to a side
+LIGHT = ('<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" '
+         'fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 60" intensity="30.000000" duration="0.000000" period="0.000000" phase="0.000000"/>')
 
 
 def apart(shapes):
@@ -105,6 +111,21 @@ def main():
     s = s.replace("\t\t</Aprons>", body + "\t\t</Aprons>")
     s = cut_line(s, nl, TAG, (x0, y0), PATH, SIDE / 2)
 
+    s = re.sub(rf'\t*<EdgeLights displayName="{TAG} .*?</EdgeLights>\r?\n', "", s, flags=re.S)
+    s = re.sub(rf'\t*<LightPreset name="{TAG} .*?</LightPreset>\r?\n', "", s, flags=re.S)
+    h, third = LIGHTS / 2, LIGHTS / 3
+    spots = [(-h + k * third, h) for k in range(3)] + [(h, h - k * third) for k in range(3)]
+    spots += [(-x, -y) for x, y in spots]
+    row = f'\t\t\t<EdgeLights displayName="{TAG} lights" parentGroupID="1" groupIndex="{LIGHTS_GROUP}" preset="{TAG} green" snapToVertices="TRUE">{nl}'
+    for x, y in spots:                                                      # x along the taxiway, y to its left
+        row += '\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(x0 + x * u[0] - y * u[1], y0 + x * u[1] + y * u[0]) + nl
+    assert s.count("\t\t</ApronEdgeLights>") == 1
+    s = s.replace("\t\t</ApronEdgeLights>", row + "\t\t\t</EdgeLights>" + nl + "\t\t</ApronEdgeLights>")
+    preset = f'\t\t<LightPreset name="{TAG} green" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">{nl}\t\t\t{LIGHT}{nl}\t\t</LightPreset>{nl}'
+    end = "\t\t</LightPreset>" + nl
+    at = s.rindex(end) + len(end)
+    s = s[:at] + preset + s[at:]
+
     pads = list(re.finditer(r'\t*<Helipad [^>]*/>\r?\n', s))
     assert len(pads) == 2
     new = ""
@@ -117,7 +138,7 @@ def main():
         v = {k: re.search(rf'\b{k}="([^"]*)"', t).group(1) for k in ("lat", "lon", "alt", "heading")}
         new += f'{t}\t\t<Start type="HELIPAD" number="{i}" designator="NONE" lat="{v["lat"]}" lon="{v["lon"]}" alt="{v["alt"]}" heading="{v["heading"]}"/>{nl}'
     s = s[:pads[0].start()] + new + s[pads[-1].end():]
-    print(f"{len(shapes)} aprons, {len(pads)} start points")
+    print(f"{len(shapes)} aprons, {len(pads)} start points, {len(spots)} lights")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
             fh.write(s)

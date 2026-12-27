@@ -30716,6 +30716,20 @@
 				<Vertex lat="40.49301984836068" lon="-3.45164966674793"/>
 				<Vertex lat="40.49302417802157" lon="-3.45165566838718"/>
 			</EdgeLights>
+			<EdgeLights displayName="Helipad C9 lights" parentGroupID="1" groupIndex="9561" preset="Helipad C9 green" snapToVertices="TRUE">
+				<Vertex lat="40.50085351655798" lon="-3.44599642734398"/>
+				<Vertex lat="40.50085173336990" lon="-3.44604441698705"/>
+				<Vertex lat="40.50084995018182" lon="-3.44609240663011"/>
+				<Vertex lat="40.50084816699373" lon="-3.44614039627318"/>
+				<Vertex lat="40.50088474699543" lon="-3.44614273565414"/>
+				<Vertex lat="40.50092132699714" lon="-3.44614507503511"/>
+				<Vertex lat="40.50095790699883" lon="-3.44614741441607"/>
+				<Vertex lat="40.50095969018692" lon="-3.44609942477301"/>
+				<Vertex lat="40.50096147337501" lon="-3.44605143512994"/>
+				<Vertex lat="40.50096325656309" lon="-3.44600344548688"/>
+				<Vertex lat="40.50092667656139" lon="-3.44600110610591"/>
+				<Vertex lat="40.50089009655969" lon="-3.44599876672495"/>
+			</EdgeLights>
 		</ApronEdgeLights>
 		<LightPreset name="04D PAPI 3.50" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.061163 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
@@ -30732,6 +30746,9 @@
 		<LightPreset name="04D PAPI 2.50" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.043661 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.043661 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+		</LightPreset>
+		<LightPreset name="Helipad C9 green" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
+			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 60" intensity="30.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<TaxiwaySign displayName="Hold sign C1 west" parentGroupID="1" groupIndex="9331" lat="40.48361741002974" lon="-3.46065488878039" heading="43.380001" label="l[C1]m[04]" justification="LEFT" size="SIZE3"/>
 		<TaxiwaySign displayName="Hold sign C1 east" parentGroupID="1" groupIndex="9332" lat="40.48458291011827" lon="-3.45945629049122" heading="43.380001" label="m[04]l[C1]" justification="LEFT" size="SIZE3"/>
