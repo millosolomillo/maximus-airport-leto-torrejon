@@ -34,9 +34,12 @@ PAPI = {True: 369, False: 465}                        # metres from the threshol
 # taxiway edge lights as reference: 61.3 m for 60)
 PAPI_SIDE = {("PRIMARY", "LEFT"): 45.0, ("PRIMARY", "RIGHT"): 44.6, ("SECONDARY", "LEFT"): 44.8, ("SECONDARY", "RIGHT"): 45.3}
 BIAS = 1.3
-BOX, BEHIND = "{6ECA826B-2FFC-4561-9572-68BFF41C3479}", .5      # model, and metres from the lamps to its middle; faces the approach: both a guess
+BOX, BEHIND = "{6ECA826B-2FFC-4561-9572-68BFF41C3479}", .5      # model, and metres from PAPI_04D to its origin
+# lamps in front of the two glasses of the box (m): to each side of its middle, height, and behind PAPI_04D; measured on a capture of the
+# simulator (the glasses are some .4 to .6 behind it; the lamps go a little before them so that the box does not hide them)
+GLASS, GLASS_HEIGHT, LAMP_BEHIND = .162, .755, .3
 FIRST_GROUP = 6501                                     # groupIndex of the light rows of the PAPI of 04D
-PAPI_04D = 1190.5                                      # lamps, metres from THR 04 (264.5 m from THR 04D): its boxes on both photos
+PAPI_04D = 1190.5                                      # metres from THR 04 (264.5 m from THR 04D): its boxes on both photos
 HEADING_22 = 223.38
 UNITS = {44.2: 3 + 30 / 60, 53.3: 3 + 10 / 60, 62.3: 2 + 50 / 60, 71.3: 2 + 30 / 60}      # metres to the left: angle, the highest next to the runway
 
@@ -76,9 +79,9 @@ def papi_04d(s, nl):
     for i, (t, angle) in enumerate(UNITS.items()):
         name, tan = f"04D PAPI {angle:.2f}", math.tan(math.radians(angle))
         rows += [f'\t\t\t<EdgeLights displayName="{name}" parentGroupID="1" groupIndex="{FIRST_GROUP + i}" preset="{name}" snapToVertices="TRUE">']
-        rows += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon((PAPI_04D, t + d)) for d in (-.35, .35)] + ["\t\t\t</EdgeLights>"]
+        rows += ['\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % runway.latlon((PAPI_04D + LAMP_BEHIND, t + d)) for d in (-GLASS, GLASS)] + ["\t\t\t</EdgeLights>"]
         presets += [f'\t\t<LightPreset name="{name}" phase="0.000000" mesh="{{00000000-0000-0000-0000-000000000000}}">']
-        presets += [f'\t\t\t<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="{-g * tan:.6f} {g:.6f} 0.000000" '
+        presets += [f'\t\t\t<Light relativePosition="0.000000 {GLASS_HEIGHT:.6f} 0.000000" direction="1.000000 0.000000 0.000000" direction2="{-g * tan:.6f} {g:.6f} 0.000000" '
                     f'type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="{rgb}" intensity="50.000000" '
                     'duration="0.000000" period="0.000000" phase="0.000000"/>' for g, rgb in ((1, "255 255 255"), (-1, "255 0 0"))]
         presets += ["\t\t</LightPreset>"]

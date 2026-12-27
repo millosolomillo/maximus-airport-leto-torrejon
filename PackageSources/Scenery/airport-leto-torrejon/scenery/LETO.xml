@@ -30727,37 +30727,37 @@
 				<Vertex lat="40.50089009655969" lon="-3.44599876672495"/>
 			</EdgeLights>
 			<EdgeLights displayName="04D PAPI 3.50" parentGroupID="1" groupIndex="6501" preset="04D PAPI 3.50" snapToVertices="TRUE">
-				<Vertex lat="40.49283808106284" lon="-3.45142346914897"/>
-				<Vertex lat="40.49284241072374" lon="-3.45142947078822"/>
+				<Vertex lat="40.49284120746766" lon="-3.45142265037442"/>
+				<Vertex lat="40.49284321148213" lon="-3.45142542827601"/>
 			</EdgeLights>
 			<EdgeLights displayName="04D PAPI 3.17" parentGroupID="1" groupIndex="6502" preset="04D PAPI 3.17" snapToVertices="TRUE">
-				<Vertex lat="40.49289436665447" lon="-3.45150149045919"/>
-				<Vertex lat="40.49289869631536" lon="-3.45150749209844"/>
+				<Vertex lat="40.49289749305929" lon="-3.45150067168464"/>
+				<Vertex lat="40.49289949707376" lon="-3.45150344958624"/>
 			</EdgeLights>
 			<EdgeLights displayName="04D PAPI 2.83" parentGroupID="1" groupIndex="6503" preset="04D PAPI 2.83" snapToVertices="TRUE">
-				<Vertex lat="40.49295003372311" lon="-3.45157865439238"/>
-				<Vertex lat="40.49295436338401" lon="-3.45158465603163"/>
+				<Vertex lat="40.49295316012793" lon="-3.45157783561783"/>
+				<Vertex lat="40.49295516414240" lon="-3.45158061351943"/>
 			</EdgeLights>
 			<EdgeLights displayName="04D PAPI 2.50" parentGroupID="1" groupIndex="6504" preset="04D PAPI 2.50" snapToVertices="TRUE">
-				<Vertex lat="40.49300570079176" lon="-3.45165581832557"/>
-				<Vertex lat="40.49301003045264" lon="-3.45166181996482"/>
+				<Vertex lat="40.49300882719657" lon="-3.45165499955102"/>
+				<Vertex lat="40.49301083121104" lon="-3.45165777745262"/>
 			</EdgeLights>
 		</ApronEdgeLights>
 		<LightPreset name="04D PAPI 3.50" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.061163 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.061163 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.061163 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.061163 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<LightPreset name="04D PAPI 3.17" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.055325 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.055325 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.055325 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.055325 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<LightPreset name="04D PAPI 2.83" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.049491 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.049491 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.049491 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.049491 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<LightPreset name="04D PAPI 2.50" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.043661 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
-			<Light relativePosition="0.000000 0.600000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.043661 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="-0.043661 1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 255 255" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
+			<Light relativePosition="0.000000 0.755000 0.000000" direction="1.000000 0.000000 0.000000" direction2="0.043661 -1.000000 0.000000" type="ANGLEDIRECTIONAL" fade="NO_FADE" boostDayLight="TRUE" radius="1.000000" color="255 0 0" intensity="50.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
 		</LightPreset>
 		<LightPreset name="Helipad C9 green" phase="0.000000" mesh="{00000000-0000-0000-0000-000000000000}">
 			<Light relativePosition="0.000000 0.100000 0.000000" direction="0.000000 1.000000 0.000000" direction2="0.000000 1.000000 0.000000" type="OMNIDIRECTIONAL" fade="NO_FADE" boostDayLight="FALSE" radius="0.500000" color="0 255 90" intensity="5.000000" duration="0.000000" period="0.000000" phase="0.000000"/>
