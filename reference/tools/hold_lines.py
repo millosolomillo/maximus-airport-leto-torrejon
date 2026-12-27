@@ -17,7 +17,10 @@ RUNWAY, BEARING = (40.4967460149193, -3.44587428999611), 43.38000106811523   # c
 # left, length, group
 LINES = [("C8", "5", (-1357.31, 89.45), 180.0, 24.15, 9401),
          ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402)]
-BAR = ("C5", (609.1, -146.1), 43.8, 24.8, 0.9, 9404)              # name, middle, direction, length, width, group
+# name, middle, direction (square to our taxiway), ends (at our edge lines), width, group. The side of the apron has points in the real one,
+# more or less where the lights are: place from 0 to 1 along the bar and length in metres, measured on imagery
+BAR = ("C5", (609.1, -146.1), 45.1, (-11.28, 10.35), 1.0, 9404)
+POINTS = [(.167, .9), (.333, .9), (.446, .8), (.608, .9), (.771, .9), (.908, .5)]
 WIDTH = 2.35
 TRIM = 0.86          # the simulator draws the line this much shorter at each end (measured in it); the author's own lines are longer too
 
@@ -56,9 +59,14 @@ def main():
                           'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - TRIM, 0), at(h + TRIM, 0), "\t\t\t</PaintedLine>", ""])
         s, k = re.subn(rf'(<TaxiwayPoint [^>]*\bindex="{node}" type=")HOLD_SHORT(?:_NO_DRAW)?"', r'\g<1>HOLD_SHORT_NO_DRAW"', s)
         assert k == 1, node
-    name, middle, direction, length, width, group = BAR
-    at, h, w = frame(*middle, direction), length / 2, width / 2
-    aprons += apron(f"{name} stop bar", group, (218, 217, 210), 10, "{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}", [at(-h, -w), at(h, -w), at(h, w), at(-h, w)])
+    name, middle, direction, (left, right), width, group = BAR
+    at, w = frame(*middle, direction), width / 2
+    side = [(left, 0)]
+    for place, long in POINTS:
+        t = left + place * (right - left)
+        side += [(t + d, long * (1 - max(0, abs(d) - .15) / .85) ** 2) for d in (-1, -.8, -.6, -.4, -.15, .15, .4, .6, .8, 1)]
+    side = [q for k, q in enumerate(side) if not k or q[0] > side[k - 1][0]] + [(right, 0)]
+    aprons += apron(f"{name} stop bar", group, (218, 217, 210), 10, "{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}", [at(left, w), at(right, w), *(at(t, -w - y) for t, y in reversed(side))])
     assert s.count("\t\t</Aprons>") == s.count("\t\t</PaintedElements>") == 1
     s = s.replace("\t\t</Aprons>", aprons + "\t\t</Aprons>").replace("\t\t</PaintedElements>", lines + "\t\t</PaintedElements>")
     print(f"{len(LINES)} hold lines and a stop bar")
