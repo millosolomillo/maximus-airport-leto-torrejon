@@ -1420,6 +1420,8 @@
 		<TaxiwayPoint parentGroupID="1" groupIndex="5749" index="1083" type="NORMAL" orientation="FORWARD" lat="40.50571919899749" lon="-3.43214508348132"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="5752" index="1084" type="NORMAL" orientation="FORWARD" lat="40.50573047145084" lon="-3.43164659971861"/>
 		<TaxiwayPoint parentGroupID="1" groupIndex="5753" index="1085" type="NORMAL" orientation="FORWARD" lat="40.50573169990032" lon="-3.43159227579294"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="5756" index="1086" type="NORMAL" orientation="FORWARD" lat="40.50090871542719" lon="-3.44599108586651"/>
+		<TaxiwayPoint parentGroupID="1" groupIndex="5757" index="1087" type="NORMAL" orientation="FORWARD" lat="40.50090270812963" lon="-3.44615275589355"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1198" index="55" type="RAMP_MIL_CARGO" lat="40.48008999302319" lon="-3.45681996377672" heading="223.000000" radius="15.000000" name="PARKING" number="0" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1203" index="56" type="RAMP_MIL_CARGO" lat="40.48031999999775" lon="-3.45716000000000" heading="223.000000" radius="15.000000" name="PARKING" number="1" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="1238" index="57" type="RAMP_MIL_CARGO" lat="40.48054999999911" lon="-3.45748000000000" heading="223.000000" radius="15.000000" name="PARKING" number="3" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
@@ -2297,7 +2299,9 @@
 		<TaxiwayPath parentGroupID="1" groupIndex="354" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="430" end="432" width="24.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1084" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="425" end="454" width="24.000000" weightLimit="0" name="12" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1317" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="448" end="27" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
-		<TaxiwayPath parentGroupID="1" groupIndex="1403" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="27" end="28" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="1403" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="27" end="1086" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="5758" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="FALSE" start="1086" end="1087" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
+		<TaxiwayPath parentGroupID="1" groupIndex="5759" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="1087" end="28" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="665" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="26" end="332" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="669" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="332" end="333" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
 		<TaxiwayPath parentGroupID="1" groupIndex="1316" type="TAXI" surface="{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}" centerLine="TRUE" start="451" end="448" width="24.000000" weightLimit="0" name="13" drawSurface="FALSE" drawDetail="TRUE" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE"/>
@@ -2724,7 +2728,9 @@
 			<RunwayStart end="SECONDARY" lat="40.50839604670040" lon="-3.43145315697358" alt="617.64794086012989" heading="223.38000488281250"/>
 		</Runway>
 		<Helipad parentGroupID="1" groupIndex="1552" type="NONE" lat="40.50070833333334" lon="-3.45072222222222" alt="610.00000000000000" heading="226.100006" length="24.500000" width="24.500000" surface="CONCRETE" closed="FALSE" transparent="TRUE" excludeVegetationAround="0" excludeBuildings="FALSE"/>
-		<Helipad parentGroupID="1" groupIndex="330" type="H" lat="40.50089312039847" lon="-3.44606999312996" alt="607.38002568762749" heading="224.561935" length="35.000000" width="35.000000" surface="CONCRETE" closed="FALSE" transparent="TRUE" excludeVegetationAround="0" excludeBuildings="FALSE"/>
+		<Helipad parentGroupID="1" groupIndex="330" type="NONE" lat="40.50090571177841" lon="-3.44607192088003" alt="607.38002568762749" heading="224.561935" length="13.700000" width="13.700000" surface="CONCRETE" closed="FALSE" transparent="TRUE" excludeVegetationAround="0" excludeBuildings="FALSE"/>
+		<Start type="HELIPAD" lat="40.50070833333334" lon="-3.45072222222222" alt="610.00000000000000" heading="226.100006"/>
+		<Start type="HELIPAD" lat="40.50090571177841" lon="-3.44607192088003" alt="607.38002568762749" heading="224.561935"/>
 		<Aprons>
 			<Apron parentGroupID="1" groupIndex="1089" surface="{0D7DFD04-B3A3-47A9-A710-074276B6DB26}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="0" tiling="18.010002" offsetU="152" offsetV="103" heading="1.588250" falloff="0.000000" opacity="255" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="139" green="139" blue="128" alpha="255" override="TRUE"/>
@@ -26457,6 +26463,292 @@
 				<Vertex lat="40.50573010752644" lon="-3.43160921444708"/>
 				<Vertex lat="40.50572998972170" lon="-3.43160535132864"/>
 				<Vertex lat="40.50572963921866" lon="-3.43161048239833"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9511" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50087371263999" lon="-3.44611980774531"/>
+				<Vertex lat="40.50087467021030" lon="-3.44602056436219"/>
+				<Vertex lat="40.50087016768916" lon="-3.44602048959131"/>
+				<Vertex lat="40.50086921011886" lon="-3.44611973297443"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9512" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50093807431955" lon="-3.44607594918671"/>
+				<Vertex lat="40.50094030251938" lon="-3.44607081576935"/>
+				<Vertex lat="40.50087467640554" lon="-3.44602178916141"/>
+				<Vertex lat="40.50087461128290" lon="-3.44602853852601"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9513" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50087380690736" lon="-3.44611190467634"/>
+				<Vertex lat="40.50087374222255" lon="-3.44611860866324"/>
+				<Vertex lat="40.50093716461209" lon="-3.44607529677322"/>
+				<Vertex lat="40.50093250730620" lon="-3.44607181748888"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9514" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50092547895431" lon="-3.44605971449304"/>
+				<Vertex lat="40.50092939235144" lon="-3.44606263803331"/>
+				<Vertex lat="40.50094479211255" lon="-3.44602585805032"/>
+				<Vertex lat="40.50094084544280" lon="-3.44602301397664"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9515" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50090355507540" lon="-3.44611207633733"/>
+				<Vertex lat="40.50090750174515" lon="-3.44611492041102"/>
+				<Vertex lat="40.50091884188394" lon="-3.44608783621736"/>
+				<Vertex lat="40.50091164718810" lon="-3.44609274955913"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9516" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50092720686195" lon="-3.44606785774196"/>
+				<Vertex lat="40.50092329346482" lon="-3.44606493420169"/>
+				<Vertex lat="40.50091558347860" lon="-3.44608334832901"/>
+				<Vertex lat="40.50092277817446" lon="-3.44607843498725"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9517" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50086743728274" lon="-3.44602407116358"/>
+				<Vertex lat="40.50086743728274" lon="-3.44602997853598"/>
+				<Vertex lat="40.50087005812015" lon="-3.44602997853598"/>
+				<Vertex lat="40.50087011511865" lon="-3.44602407116358"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9518" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50093790883524" lon="-3.44602997853598"/>
+				<Vertex lat="40.50094038224921" lon="-3.44602407116358"/>
+				<Vertex lat="40.50087776745039" lon="-3.44602407116358"/>
+				<Vertex lat="40.50088567495021" lon="-3.44602997853598"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9519" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50087650245492" lon="-3.44602997853598"/>
+				<Vertex lat="40.50087461102241" lon="-3.44602856552347"/>
+				<Vertex lat="40.50087459738867" lon="-3.44602997853598"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9520" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50089963102154" lon="-3.44610095553951"/>
+				<Vertex lat="40.50090401790705" lon="-3.44611092185408"/>
+				<Vertex lat="40.50090655277930" lon="-3.44610486769795"/>
+				<Vertex lat="40.50090362898056" lon="-3.44609822528664"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9521" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50089735905908" lon="-3.44609579399780"/>
+				<Vertex lat="40.50090135701810" lon="-3.44609306374493"/>
+				<Vertex lat="40.50087457575258" lon="-3.44603222091782"/>
+				<Vertex lat="40.50087446421742" lon="-3.44604378051502"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9522" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50086839938356" lon="-3.44603000216547"/>
+				<Vertex lat="40.50087002231690" lon="-3.44603368921499"/>
+				<Vertex lat="40.50087005789215" lon="-3.44603000216547"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9523" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50089597171857" lon="-3.44608078193863"/>
+				<Vertex lat="40.50089857197428" lon="-3.44608668931103"/>
+				<Vertex lat="40.50090706264297" lon="-3.44608668931103"/>
+				<Vertex lat="40.50090706264297" lon="-3.44608078193863"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9524" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50088634938648" lon="-3.44608078193863"/>
+				<Vertex lat="40.50088634938648" lon="-3.44608668931103"/>
+				<Vertex lat="40.50089333063843" lon="-3.44608668931103"/>
+				<Vertex lat="40.50089073038272" lon="-3.44608078193863"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9525" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50088713084914" lon="-3.44606069687247"/>
+				<Vertex lat="40.50090436091386" lon="-3.44606069687247"/>
+				<Vertex lat="40.50090436091386" lon="-3.44605478950007"/>
+				<Vertex lat="40.50088453059343" lon="-3.44605478950007"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9526" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50088188951329" lon="-3.44606069687247"/>
+				<Vertex lat="40.50087928925758" lon="-3.44605478950007"/>
+				<Vertex lat="40.50087435799495" lon="-3.44605478950007"/>
+				<Vertex lat="40.50087430099644" lon="-3.44606069687247"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9527" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50091831984758" lon="-3.44604179328078"/>
+				<Vertex lat="40.50091381696573" lon="-3.44604179328078"/>
+				<Vertex lat="40.50091381696573" lon="-3.44605100229437"/>
+				<Vertex lat="40.50091831984758" lon="-3.44605436621477"/>
+			</Apron>
+			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9528" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50091381696573" lon="-3.44605785469358"/>
+				<Vertex lat="40.50091381696573" lon="-3.44607014866831"/>
+				<Vertex lat="40.50091831984758" lon="-3.44607014866831"/>
+				<Vertex lat="40.50091831984758" lon="-3.44606121861397"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9529" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50084109181529" lon="-3.44614881537889"/>
+				<Vertex lat="40.50084183724637" lon="-3.44612875413466"/>
+				<Vertex lat="40.50084588503344" lon="-3.44612901300059"/>
+				<Vertex lat="40.50084533692235" lon="-3.44614376391546"/>
+				<Vertex lat="40.50085658077533" lon="-3.44614448298748"/>
+				<Vertex lat="40.50085638345534" lon="-3.44614979331684"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9530" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50096432444397" lon="-3.44615669640821"/>
+				<Vertex lat="40.50096506987506" lon="-3.44613663516398"/>
+				<Vertex lat="40.50096102208798" lon="-3.44613637629805"/>
+				<Vertex lat="40.50096047397689" lon="-3.44615112721293"/>
+				<Vertex lat="40.50094923012391" lon="-3.44615040814091"/>
+				<Vertex lat="40.50094903280392" lon="-3.44615571847026"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9531" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50084709911285" lon="-3.44598714535185"/>
+				<Vertex lat="40.50084635368177" lon="-3.44600720659608"/>
+				<Vertex lat="40.50085040146884" lon="-3.44600746546201"/>
+				<Vertex lat="40.50085094957993" lon="-3.44599271454713"/>
+				<Vertex lat="40.50086219343292" lon="-3.44599343361915"/>
+				<Vertex lat="40.50086239075291" lon="-3.44598812328979"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9532" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50097033174153" lon="-3.44599502638116"/>
+				<Vertex lat="40.50096958631045" lon="-3.44601508762540"/>
+				<Vertex lat="40.50096553852337" lon="-3.44601482875947"/>
+				<Vertex lat="40.50096608663447" lon="-3.44600007784459"/>
+				<Vertex lat="40.50095484278149" lon="-3.44599935877258"/>
+				<Vertex lat="40.50095504010148" lon="-3.44599404844322"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9533" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50096827084383" lon="-3.44605048982110"/>
+				<Vertex lat="40.50096422305676" lon="-3.44605023095517"/>
+				<Vertex lat="40.50096496848784" lon="-3.44603016971094"/>
+				<Vertex lat="40.50096901627492" lon="-3.44603042857687"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9534" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50094314917438" lon="-3.44599861093768"/>
+				<Vertex lat="40.50092785753433" lon="-3.44599763299973"/>
+				<Vertex lat="40.50092805485432" lon="-3.44599232267038"/>
+				<Vertex lat="40.50094334649437" lon="-3.44599330060832"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9535" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50084908600222" lon="-3.44604286765771"/>
+				<Vertex lat="40.50084503821515" lon="-3.44604260879178"/>
+				<Vertex lat="40.50084578364623" lon="-3.44602254754755"/>
+				<Vertex lat="40.50084983143331" lon="-3.44602280641348"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9536" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50093733919682" lon="-3.44615497063537"/>
+				<Vertex lat="40.50092204755676" lon="-3.44615399269742"/>
+				<Vertex lat="40.50092224487675" lon="-3.44614868236807"/>
+				<Vertex lat="40.50093753651681" lon="-3.44614966030601"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9537" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50096695537721" lon="-3.44608589201680"/>
+				<Vertex lat="40.50096290759014" lon="-3.44608563315088"/>
+				<Vertex lat="40.50096365302122" lon="-3.44606557190664"/>
+				<Vertex lat="40.50096770080830" lon="-3.44606583077257"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9538" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50091616392723" lon="-3.44599688516483"/>
+				<Vertex lat="40.50090087228717" lon="-3.44599590722689"/>
+				<Vertex lat="40.50090106960717" lon="-3.44599059689753"/>
+				<Vertex lat="40.50091636124722" lon="-3.44599157483548"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9539" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50084777053560" lon="-3.44607826985341"/>
+				<Vertex lat="40.50084372274853" lon="-3.44607801098749"/>
+				<Vertex lat="40.50084446817961" lon="-3.44605794974325"/>
+				<Vertex lat="40.50084851596669" lon="-3.44605820860918"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9540" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50091035394966" lon="-3.44615324486252"/>
+				<Vertex lat="40.50089506230960" lon="-3.44615226692458"/>
+				<Vertex lat="40.50089525962959" lon="-3.44614695659522"/>
+				<Vertex lat="40.50091055126965" lon="-3.44614793453317"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9541" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50096563991059" lon="-3.44612129421251"/>
+				<Vertex lat="40.50096159212352" lon="-3.44612103534658"/>
+				<Vertex lat="40.50096233755460" lon="-3.44610097410235"/>
+				<Vertex lat="40.50096638534168" lon="-3.44610123296827"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9542" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50088917868007" lon="-3.44599515939199"/>
+				<Vertex lat="40.50087388704002" lon="-3.44599418145405"/>
+				<Vertex lat="40.50087408436001" lon="-3.44598887112469"/>
+				<Vertex lat="40.50088937600006" lon="-3.44598984906263"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9543" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50084645506898" lon="-3.44611367204912"/>
+				<Vertex lat="40.50084240728191" lon="-3.44611341318319"/>
+				<Vertex lat="40.50084315271299" lon="-3.44609335193896"/>
+				<Vertex lat="40.50084720050007" lon="-3.44609361080488"/>
+			</Apron>
+			<Apron displayName="Helipad C9 square" parentGroupID="1" groupIndex="9544" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50088336870250" lon="-3.44615151908968"/>
+				<Vertex lat="40.50086807706244" lon="-3.44615054115174"/>
+				<Vertex lat="40.50086827438244" lon="-3.44614523082238"/>
+				<Vertex lat="40.50088356602249" lon="-3.44614620876032"/>
+			</Apron>
+			<Apron displayName="Helipad C9 H" parentGroupID="1" groupIndex="9545" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50094386426345" lon="-3.44602623130910"/>
+				<Vertex lat="40.50091939364860" lon="-3.44613378230833"/>
+				<Vertex lat="40.50091668443707" lon="-3.44611884003845"/>
+				<Vertex lat="40.50093535508849" lon="-3.44603678050591"/>
+			</Apron>
+			<Apron displayName="Helipad C9 H" parentGroupID="1" groupIndex="9546" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50087185013244" lon="-3.44605659767228"/>
+				<Vertex lat="40.50086063174594" lon="-3.44605220459921"/>
+				<Vertex lat="40.50091936890675" lon="-3.44613374795982"/>
+				<Vertex lat="40.50091667015236" lon="-3.44611882020733"/>
+			</Apron>
+			<Apron displayName="Helipad C9 H" parentGroupID="1" groupIndex="9547" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50093533485509" lon="-3.44603678681989"/>
+				<Vertex lat="40.50094382921818" lon="-3.44602624224523"/>
+				<Vertex lat="40.50086066679122" lon="-3.44605219366309"/>
+				<Vertex lat="40.50087187036584" lon="-3.44605659135831"/>
+			</Apron>
+			<Apron displayName="Helipad C9 H" parentGroupID="1" groupIndex="9548" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50091064236613" lon="-3.44604693599833"/>
+				<Vertex lat="40.50088648669186" lon="-3.44607688284546"/>
+				<Vertex lat="40.50089032167919" lon="-3.44608220686437"/>
+				<Vertex lat="40.50091447735346" lon="-3.44605226001725"/>
+			</Apron>
+			<Apron displayName="Helipad C9 H" parentGroupID="1" groupIndex="9549" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50089823907240" lon="-3.44609319838729"/>
+				<Vertex lat="40.50090207405972" lon="-3.44609852240620"/>
+				<Vertex lat="40.50092622973399" lon="-3.44606857555907"/>
+				<Vertex lat="40.50092239474667" lon="-3.44606325154016"/>
+			</Apron>
+			<Apron displayName="Helipad C9 H" parentGroupID="1" groupIndex="9550" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="11" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="250" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="176" green="172" blue="165" alpha="255" override="TRUE"/>
+				<Vertex lat="40.50089969685099" lon="-3.44607061656442"/>
+				<Vertex lat="40.50090758950233" lon="-3.44608157373882"/>
+				<Vertex lat="40.50091164772424" lon="-3.44607654258342"/>
+				<Vertex lat="40.50090375507289" lon="-3.44606558540902"/>
 			</Apron>
 		</Aprons>
 		<PaintedElements>

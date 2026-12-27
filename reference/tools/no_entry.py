@@ -127,8 +127,8 @@ def node(s, index):
     return n * math.cos(b) + e * math.sin(b), n * math.sin(b) - e * math.cos(b)
 
 
-def cut_line(s, nl, name, middle, path):
-    """Two nodes at the edges of the sign, and the path between them without centre line."""
+def cut_line(s, nl, name, middle, path, half=DEEP / 2 + .3):
+    """Two nodes at the edges of the sign (half its size from the middle), and the path between them without centre line."""
     old = re.search(rf'\t*<TaxiwayPath (?=[^>]*\bstart="{path[0]}")(?=[^>]*\bend="{path[1]}")[^>]*/>\r?\n', s)
     if not old:                                                             # already cut
         return s
@@ -139,7 +139,7 @@ def cut_line(s, nl, name, middle, path):
     first = 1 + max(int(i) for i in re.findall(r'<Taxiway(?:Point|Parking) [^>]*\bindex="(\d+)"', s))         # points and stands share the numbers
     group = 1 + max(int(i) for i in re.findall(r'<Taxiway(?:Point|Path|Parking) [^>]*groupIndex="(\d+)"', s))
     points = ""
-    for k, d in enumerate((along - DEEP / 2 - .3, along + DEEP / 2 + .3)):
+    for k, d in enumerate((along - half, along + half)):
         lat, lon = latlon(p[0] + u[0] * d, p[1] + u[1] * d)
         points += f'\t\t<TaxiwayPoint parentGroupID="1" groupIndex="{group + k}" index="{first + k}" type="NORMAL" orientation="FORWARD" lat="{lat:.14f}" lon="{lon:.14f}"/>{nl}'
     pieces = ""
