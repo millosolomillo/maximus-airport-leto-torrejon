@@ -2,7 +2,8 @@
 
 C9 was a single straight line 1.7 m to one side: 6.1 m from one edge line and 9.5 m from the other. The painted line was fitted on
 recent aerial imagery every 30 m and round the bend, and corrected by the 0.3 m between that imagery and our edge lines, which are
-where they should be. The simulator draws the line on the taxi paths, so only the nodes move. It can be run again.
+where they should be. The simulator draws the line on the taxi paths, so only the nodes move. Node 26 is the holding point,
+on the painted line. It can be run again.
 
     python reference/tools/c9_centre.py [--xml PATH] [--write]
 """
@@ -20,7 +21,7 @@ NODES = {                                          # index: latitude, longitude;
     "452": (40.50098047, -3.44304214),
     "450": (40.50095542, -3.44300372),
     "449": (40.50094846, -3.44299389),
-    "26": (40.50084750, -3.44285223),
+    "26": (40.50062870, -3.44254651),
     "332": (40.50032698, -3.44212485),
 }
 
