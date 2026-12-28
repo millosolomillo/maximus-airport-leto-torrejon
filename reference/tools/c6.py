@@ -14,12 +14,15 @@ import math
 import random
 import re
 
-from shapely.geometry import MultiPolygon, Polygon, box
+import numpy as np
+from contourpy import contour_generator
+from scipy.ndimage import gaussian_filter, map_coordinates
+from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 from letoxml import XML_PATH
 from main_apron import SLAB, whole
-from old_area import DARK, STONE, fray, look, one
+from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 
@@ -27,7 +30,7 @@ TAG, FIRST_GROUP = "TWY C6", 10801
 CONCRETE = 12                                                       # group index of the apron with the shape of C6
 SHOULDERS = {1547: 2, 1088: 2, 1: 2, 3104: -5, 3105: -5, 3106: -5, 3107: -5, 3109: -5, 4026: -5}        # its asphalt, and the priority to be above it
 CORNER = 3127                                                       # asphalt of the corner with C4: darker
-LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (82, 76, 84), (40, 34, 34), (166, 163, 155)
+LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (80, 74, 80), (40, 34, 34), (166, 163, 155)
 FADED = (106, 102, 105)
 PAD = [(-2397.5, -328.3), (-2359.5, -328.3), (-2359.5, -341.5), (-2397.5, -341.5)]                      # old concrete, warmer
 TRENCH = [(-1281.7, -313.3), (-1277.7, -313.3), (-1277.7, -339.5), (-1281.7, -339.5)]
@@ -37,13 +40,15 @@ SEALS = [(-297, -2464, -1951), (-301.3, -2497, -1951), (-332, -2346, -1805), (-3
          (-301.4, -1112, 408), (-305.2, -1112, 408), (-308.7, -1100, 408), (-299.2, 419, 448), (-304, 419, 455), (-308, 419, 455)]
 # repairs: from a, to a, from x, to x. Dark ones, and those that the sun has bleached
 DARK_REPAIRS = [(-1822, -1815, -303, -293), (-1766, -1760, -311, -293), (-1438, -1422.5, -307.5, -298), (-1324, -1303, -301, -293.5), (-1261, -1226, -313.5, -306.5),
-                (-1130, -1114, -313, -293), (-612, -592, -312, -302), (-610, -595, -303, -297.5), (-398, -375, -312, -305.3), (-273, -256, -303.5, -297.7), (-268, -257, -312, -302),
-                (-208, -100, -305, -301.6), (-13, 0, -312, -297.6), (287, 394, -311.8, -308.7), (391, 409, -312, -305.4), (408, 418, -312.4, -297.6), (-873, -853, -312, -297),
+                (-1130, -1114, -313, -293), (-606.2, -595.2, -301.1, -298.1), (-602.2, -592.7, -305.6, -301.1), (-609.7, -589.7, -309.1, -305.8), (-609.2, -591.7, -312.8, -309.1), (-594.2, -588.2, -305.6, -302.6), (-590.2, -586.2, -309.1, -303.1),
+                (-398, -375, -312, -305.3), (-273, -256, -303.5, -297.7), (-268, -257, -312, -302),
+                (-208, -100, -305, -301.6), (-13, 0, -312, -297.6), (287, 394, -311.8, -308.7), (391, 409, -312, -305.4), (408, 418, -312.4, -297.6), (-866.2, -853.7, -301.6, -298.1), (-863.7, -853.2, -309.1, -301.6), (-873.2, -852.7, -311.1, -309.1), (-863.2, -855.7, -312.9, -310.6),
                 (-1962, -1952.5, -341, -328.5), (-2272, -2259, -335.5, -332), (-2350, -2347.6, -335, -328.3)]
 OLD_REPAIRS = [(-1848, -1843.5, -297, -292), (-1778, -1774, -302, -295), (-1641, -1633, -312, -302), (-1608, -1596, -310.5, -304), (-1512, -1490, -308, -303), (-1273, -1259, -312, -298),
                (-1252, -1237, -303, -297.5), (-1114, -1093, -312, -297.6), (-1029, -1025, -312.4, -297.4), (-1024, -981, -301.5, -297.4), (-960, -950, -311, -303), (-935, -905, -305, -301.6),
                (-925, -895, -309.5, -307), (-840, -832, -307.5, -304.5), (-809, -793, -307, -304.6), (-790, -786, -305, -302), (-776, -772, -300.7, -298), (-772, -750, -305, -301.6),
-               (-757, -749, -301, -298), (-634, -623, -305, -301.5), (-590, -577, -308.5, -306), (-562, -525, -308.4, -305), (-558, -551, -305, -302), (-528, -517, -311.5, -307.6),
+               (-757, -749, -301, -298), (-630.7, -621.2, -305.6, -302.1), (-615.7, -611.7, -309.6, -306.1), (-586.2, -577.2, -309.1, -307.1), (-562.2, -525.2, -309.1, -305.9), (-556.7, -550.2, -305.6, -302.6), (-882.2, -864.2, -309.1, -305.6), (-875.2, -870.2, -305.1, -302.6), (-853.2, -840.2, -309.1, -305.6), (-848.2, -844.2, -305.1, -303.6),
+               (-528, -517, -311.5, -307.6),
                (-460, -452, -308.5, -304.6), (-322, -308, -310, -305.5), (-256, -243, -303.5, -301.6), (-216, -206, -309, -305.5), (-137, -126, -309, -305.5), (-44, -28, -304.6, -303),
                (-29, -26, -303, -298), (-18, -10, -310, -304), (0, 5, -309, -303), (10, 20, -304.6, -302), (20, 48, -305, -302), (32, 52, -308.5, -306), (71, 82, -305, -302),
                (112, 127, -305, -301.6), (169, 182, -305, -301.6), (186, 191, -308.6, -307), (231, 250, -305, -301.8), (292, 298, -309, -302), (304, 311, -305, -301.6),
@@ -85,9 +90,44 @@ def groups(name, style, parts, inside, count):
     out = []
     for k in range(count):
         g = unary_union(parts[len(parts) * k // count:len(parts) * (k + 1) // count])
-        if "repair" in name:                                        # no holes
-            g = unary_union([Polygon(q.exterior) for q in getattr(g, "geoms", [g])])
+        if "repairs" in name:                                       # a slit 8 mm wide opens every bare spot, since an apron cannot have holes
+            tops = [max(r.coords, key=lambda c: c[1]) for q in getattr(g, "geoms", [g]) for r in q.interiors]
+            g = g.difference(unary_union([box(a - .004, x - .03, a + .004, x + 14) for a, x in tops]))
         out.append((name, style, whole(g, .05)))
+    return out
+
+
+def stained(seed):
+    """The repairs, as the ground where the tar passes each of three thicknesses. It was spread by hand and has worn off unevenly."""
+    rng, cell = np.random.default_rng(seed), .16
+    out = [[], [], []]
+    boxes = [(b, .95) for b in DARK_REPAIRS] + [(b, .6) for b in OLD_REPAIRS]
+    near = unary_union([box(b[0] - 2, b[2] - 1.5, b[1] + 2, b[3] + 1.5) for b, _ in boxes])
+    for part in near.geoms:                                         # each group of repairs on its own
+        a0, x0, a1, x1 = part.bounds
+        n, m = int((a1 - a0) / cell) + 1, int((x1 - x0) / cell) + 1
+        a, x = a0 + cell * np.arange(n), x0 + cell * np.arange(m)
+        noise = lambda size: (lambda g: g / g.std())(gaussian_filter(rng.standard_normal((m, n)), size / cell, mode="nearest"))
+        thick = np.zeros((m, n))
+        for (b0, b1, y0, y1), strength in sorted(boxes, key=lambda b: b[1]):
+            thick[np.ix_((x > y0) & (x < y1), (a > b0) & (a < b1))] = strength
+        # the corners are round and the edges soft, and they wander
+        thick = gaussian_filter(np.maximum(thick, 0), .5 / cell)
+        rows, cols = np.mgrid[0:m, 0:n]
+        thick = map_coordinates(thick, [rows + (noise(1.2) * .34 + noise(.4) * .16) / cell, cols + (noise(1.4) * .8 + noise(.4) * .25) / cell], order=1)
+        seam = np.zeros(m)
+        for y, s0, s1 in SEALS:                                     # more of it by the joints
+            if s0 < a1 and s1 > a0:
+                seam = np.maximum(seam, np.exp(-((x - y) / .45) ** 2))
+        thick = thick * (1 + .22 * seam[:, None] + .24 * noise(.9) + .18 * noise(.34))
+        thick[[0, -1], :] = thick[:, [0, -1]] = 0
+        for level, limit in enumerate((.24, .5, .82)):
+            rings = [Polygon([(a0 + cell * q[0], x0 + cell * q[1]) for q in line]) for line in contour_generator(z=thick).lines(limit) if len(line) > 5]
+            solid = None
+            for g in sorted((r.simplify(.07).buffer(0) for r in rings if r.area > .35), key=lambda g: -g.area):
+                solid = g if solid is None else solid.symmetric_difference(g)              # a ring in another is a bare spot
+            if solid is not None:
+                out[level] += [g for g in getattr(solid, "geoms", [solid]) if g.geom_type == "Polygon" and g.area > .35]
     return out
 
 
@@ -105,19 +145,6 @@ def aprons(s):
         black[level].append(Polygon(p))
     out.append(("corner", look(DARK, FADED, 1), outline(s, CORNER)))
 
-    def rough(b):
-        """A repair: patches of tar side by side and one on another, in the given limits."""
-        a0, a1, x0, x1 = b
-        wide, parts = x1 - x0, []
-        n = max(2, round((a1 - a0) / max(1.6, min(wide * .9, 7))))
-        step = (a1 - a0) / n
-        for k in range(n):
-            a = a0 + step * (k + .5 + rnd.uniform(-.2, .2))
-            low, high = x0 + wide * rnd.choice((0, 0, .08, .22)), x1 - wide * rnd.choice((0, 0, .08, .22))
-            corners = [(a - step * .7, low), (a + step * .7, low), (a + step * .7, high), (a - step * .7, high)]
-            parts.append(Polygon(fray(corners, rnd, min(.7, wide * .13))).buffer(0))
-        return unary_union(parts).buffer(-.12).buffer(.12).simplify(.09).intersection(box(a0 - .4, x0 - .4, a1 + .4, x1 + .4))
-
     def wavy(x, a0, a1):
         """A sealed joint: it is poured by hand, so neither its line nor its width is exact."""
         n = max(2, round((a1 - a0) / 9))
@@ -128,14 +155,16 @@ def aprons(s):
     lights = edge_lights(s)
     lamps = [min(lights, key=lambda q: abs(q[0] - a) + abs(q[1] - x)) for a, x in LAMPS]
     lamps = [q if abs(q[0] - a) < 5 and abs(q[1] - x) < 2.5 else (a, x) for q, (a, x) in zip(lamps, LAMPS)]           # with its light in the middle
-    old, new, seals = [rough(b) for b in OLD_REPAIRS], [rough(b) for b in DARK_REPAIRS], [wavy(*q) for q in SEALS]
+    seals = [wavy(*q) for q in SEALS]
     seals.append(lane.buffer(.27).intersection(box(-1734, -315, 466, -311)).difference(lane))                  # where the asphalt meets the concrete
+    stains = stained(6)
     for level, parts in black.items():
         zone = unary_union(parts).difference(lane).intersection(box(-2496, -400, 600, -200))              # further west they go under PE8
         n = 5 if level > 0 else 2
-        out += groups("old repairs", look(DARK, FADED, level + 1), old, zone, n) + groups("repairs", look(DARK, REPAIR, level + 2), new, zone, 3 if level > 0 else 1)
-        out += groups("tar", look(DARK, TAR, level + 3 if level > 0 else -2, 245), seals, zone, 3)
-        out += groups("lamp bases", look(STONE, LAMP, level + 4 if level > 0 else -1), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps], zone, 2)
+        for k, (part, opacity) in enumerate(zip(stains, (70, 105, 120))):              # one over another: they are not equally dark, nor is their edge sharp
+            out += groups("repairs %d" % (k + 1), look(DARK, REPAIR, level + 1 + k, opacity), part, zone, (9, 7, 6)[k] if level > 0 else 2)
+        out += groups("tar", look(DARK, TAR, level + 4 if level > 0 else -1, 245), seals, zone, 3)
+        out += groups("lamp bases", look(STONE, LAMP, level + 5 if level > 0 else 0), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps], zone, 2)
     out += groups("patches", look(DARK, (100, 96, 102), 4), [box(a, x, b, y) for a, b, x, y in PATCHES], lane, 1)
     # joints of the concrete, as dark as they are in the imagery, and a slab every 7.62 m at the north-east end
     for name, opacity, lines in (("joints along", 175, [(x, -412, 505) for x in (-319.3, -320.3, -324.1, -328, -328.9)]),
