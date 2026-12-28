@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{9BDEDFC9-9384-548E-BA6A-1D089BCD6ECA}">
+	<LODS>
+		<LOD MinSize="0" ModelFile="LETO_Cartel_Pista.gltf"/>
+	</LODS>
+	<Behaviors>
+		<Include ModelBehaviorFile="Asobo\Misc\SimObjects.xml"/>
+		<!-- The model holds only the 04 faces; the tower itself shows 22. 43.4 = true bearing of RWY 04: with any
+		     headwind on it the sign reads 04, with tailwind or calm 22. No state is kept: Update did not run in the
+		     simulator and variables written inside Visibility are lost. -->
+		<Component ID="LETO_PISTA_04" Node="PISTA_04">
+			<Visibility>
+				<Parameter>
+					<Code>
+						(A:AMBIENT WIND DIRECTION, Degrees) 43.4 - dgrd cos (A:AMBIENT WIND VELOCITY, KNOTS) * 0.3 &gt; if{ 1 } els{ 0 }
+					</Code>
+				</Parameter>
+			</Visibility>
+		</Component>
+	</Behaviors>
+</ModelInfo>

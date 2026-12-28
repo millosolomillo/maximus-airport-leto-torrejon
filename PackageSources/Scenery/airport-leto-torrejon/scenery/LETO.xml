@@ -1,5 +1,14 @@
 <?xml version="1.0"?>
 <FSData version="9.0">
+	<SceneryObject displayName="LETO_TWR" lat="40.48890500000000" lon="-3.44433800000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{F1D21895-879A-5A9C-B5D6-92AC32F90285}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="LETO_TWR_EDIF" lat="40.48890500000000" lon="-3.44433800000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{CC5B793E-83B4-5F5D-AFA1-A170024C3197}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="LETO_Cartel_Pista" lat="40.48890500000000" lon="-3.44433800000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="LETO_Cartel_Pista" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
 	</SceneryObject>
@@ -53,6 +62,20 @@
 		<Vertex lat="40.49942023157276" lon="-3.43672988904955"/>
 		<Vertex lat="40.49943771918943" lon="-3.43618444557096"/>
 		<Vertex lat="40.50034434650883" lon="-3.43620221470836"/>
+	</Polygon>
+	<Polygon version="0.5.0" displayName="No buildings/trees - TWR" groupIndex="9300" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{6A7D49CA-E9D8-5FAB-B6F8-ED0DA468D770}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="11"/>
+		<Vertex lat="40.48820146025664" lon="-3.44449602164503"/>
+		<Vertex lat="40.48899908929111" lon="-3.44350591640464"/>
+		<Vertex lat="40.48956789081537" lon="-3.44429546261847"/>
+		<Vertex lat="40.48877026178090" lon="-3.44528556785886"/>
 	</Polygon>
 	<Polygon version="0.5.0" displayName="No trees - airfield" groupIndex="9001" altitude="608.800000">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{06D36E6F-0676-56ED-A8E2-F5130458CA93}"/>

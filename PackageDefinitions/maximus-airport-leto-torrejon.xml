@@ -36,6 +36,14 @@
 			<AssetDir>PackageSources\Scenery\airport-leto-torrejon\scenery\</AssetDir>
 			<OutputDir>Scenery\airport-leto-torrejon\scenery\</OutputDir>
 		</AssetGroup>
+		<AssetGroup Name="simobjectCartelPista">
+			<Type Version="0">SimObject</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\SimObjects\Misc\LETO_Cartel_Pista\</AssetDir>
+			<OutputDir>SimObjects\Misc\LETO_Cartel_Pista\</OutputDir>
+		</AssetGroup>
 	</AssetGroups>
 </AssetPackage>
 
