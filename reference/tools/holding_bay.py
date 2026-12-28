@@ -195,9 +195,12 @@ def aprons(s):
     out.append(("dark streaks", look(DARK, SHADE, 7, 40), whole(streaks([(-151, .7), (-84.5, .7), (-86.3, .4)], 1700, 2046, rnd, put, (14, -152, -84)).intersection(bay), .05)))
     out.append(("light streaks", look(STONE, LIGHT, 7, 34), whole(streaks([(-156.6, .8), (-145, .6)], 1706, 2040, rnd, put, (6, -150, -98)).intersection(bay), .05)))
     marks = [g for q in WHEELS[:8] for off in (-1.1, 1.1) for g in tyre(rnd, list(LineString(curve(moved(q))).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .4, 9, .9)]
-    turn = [g for q in WHEELS[8:] for g in tyre(rnd, curve(moved(q)), .6, 9, .85)]
-    for n, part in enumerate(shared(marks) + shared(turn)):
-        out.append(("wheel marks", look(STONE, (196, 186, 168), 8 + n % 2, 84), threads(part, bay)))
+    for q in WHEELS[8:]:                                            # thrown as before and not used, so that the marks that come next stay where they were
+        tyre(rnd, curve(moved(q)), .6, 9, .85)
+    soft = random.Random(8)
+    turn = [taper(soft, curve(moved(q)), .55) for q in WHEELS[8:]]  # those by the corner, seen from the cockpit, looked like white splinters when made of threads
+    out += [("wheel marks", look(STONE, (196, 186, 168), 8, 84), threads(part, bay)) for part in shared(marks)]
+    out += [("soft wheel marks", look(STONE, LIGHT, 13, 60), threads(part, bay)) for part in shared(turn)]
     # small marks all over: middle, how far from it, how many, radius of the turns, strength
     for n, (middle, spread, count, size, strong) in enumerate(SMALL):
         out += [("small wheel marks", look(STONE, (190, 180, 162), 9 + n % 3, strong), threads(part, bay)) for part in shared([g for q in scuffs(rnd, count, middle, spread, size) for g in tyre(rnd, q, .3, 4, .7)])]
