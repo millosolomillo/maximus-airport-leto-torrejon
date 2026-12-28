@@ -20,12 +20,11 @@ from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 from taxiways_c2_c4 import LIGHT, SHADE, curve, streaks
-from taxiways_east import WEATHERED, scuffs, threads, tyre
+from taxiways_east import CONCRETE, WEATHERED, scuffs, threads, tyre
 
 TAG, FIRST_GROUP = "TWY bay 22", 11201
 FLOOR = 1000000003                          # the aprons underneath are at 1000000001 and 1000000002
 BLACK_GROUND = 333                          # of the hold line: it goes above all this
-ASPHALT = 129, 125, 121                     # of the shoulders: smooth, without slabs, greyer than the concrete; measured against it on the imagery
 SHIFT = -2.5, .7                            # from the imagery to the file, in this part
 # tone of the slabs, 0 to 6 from pale to dark: strips of 8 m along the bay from its south-east edge up, in stretches of 10 m from a = 1742
 TONES = ["3333333344444434444554554545455", "2122222222222122233334454455444", "0000111121211122333344455444555", "0000001112211122233334455554555",
@@ -79,7 +78,7 @@ def aprons(s):
     bay = Polygon(outline(s, 356)).buffer(0).intersection(bay_side)
     side = Polygon(outline(s, 359)).buffer(0).union(bay).intersection(bay_side).difference(bay.buffer(-.02))
     biggest = lambda g: max(getattr(g, "geoms", [g]), key=lambda p: p.area)
-    out = [("shoulder", look(STONE, ASPHALT, 0), one(biggest(side))), ("concrete", look(STONE, (146, 140, 130), 1), one(biggest(bay)))]
+    out = [("shoulder", look(STONE, CONCRETE, 0), one(biggest(side))), ("concrete", look(STONE, (146, 140, 130), 1), one(biggest(bay)))]
     for level, least in enumerate((2, 3, 4, 5)):
         cells = [box(1742 + 10 * k, -162.8 + 8 * r, 1752 + 10 * k, -154.8 + 8 * r) for r, row in enumerate(TONES) for k, t in enumerate(row) if t != " " and int(t) >= least]
         out.append((f"slabs {least}", look(DARK, SHADE, 2 + level, 17), whole(unary_union(cells).intersection(bay), 1)))

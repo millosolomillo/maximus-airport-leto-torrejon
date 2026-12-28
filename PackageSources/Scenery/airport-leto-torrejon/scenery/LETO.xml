@@ -176438,7 +176438,7 @@
 				<Vertex lat="40.50604520069746" lon="-3.43146764469907"/>
 			</Apron>
 			<Apron displayName="TWY bay 22 shoulder" parentGroupID="1" groupIndex="11201" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="17.010002" heading="5.526061" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="129" green="125" blue="121" alpha="255" override="TRUE"/>
+				<Coloration red="134" green="126" blue="118" alpha="255" override="TRUE"/>
 				<Vertex lat="40.50706356128808" lon="-3.43093692577910"/>
 				<Vertex lat="40.50717759741191" lon="-3.43085466463762"/>
 				<Vertex lat="40.50720000061174" lon="-3.43088999277539"/>
