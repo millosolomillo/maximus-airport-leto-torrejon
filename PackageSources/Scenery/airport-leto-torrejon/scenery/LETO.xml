@@ -1,5 +1,8 @@
 <?xml version="1.0"?>
 <FSData version="9.0">
+	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="ChairPlastic01" groupIndex="7" lat="40.48473099679268" lon="-3.45046307675900" alt="0.00000000000000" pitch="0.001544" bank="-0.001544" heading="-55.428952" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{E5F581E3-3E2B-477C-B016-E782392EF6B4}" scale="1.000000"/>
 	</SceneryObject>

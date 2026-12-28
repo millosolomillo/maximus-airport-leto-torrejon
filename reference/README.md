@@ -17,6 +17,10 @@ Official data used to validate the scenery. / Datos oficiales usados para valida
   It is the second package of the project (`maximus-leto-foto2009`). Its tiles are not in git: generate them once with
   `python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles` (needs `pillow`) before building.
 
+## 3D modelling standard / Estándar de modelado 3D
+[`estandar-modelado-3d.md`](estandar-modelado-3d.md): what every 3D object must meet; `LETO_QRA` and `LETO_Caseta_Caza_*` are the reference. /
+Lo que debe cumplir todo objeto 3D; la referencia son el QRA y las carpas.
+
 ## Tools / Herramientas
 Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 

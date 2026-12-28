@@ -20,6 +20,14 @@
 			<AssetDir>PackageDefinitions\maximus-airport-leto-torrejon\ContentInfo\</AssetDir>
 			<OutputDir>ContentInfo\maximus-airport-leto-torrejon\</OutputDir>
 		</AssetGroup>
+		<AssetGroup Name="modelLib">
+			<Type Version="0">ModelLib</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\ModelLib\</AssetDir>
+			<OutputDir>Scenery\airport-leto-torrejon\modelLib\</OutputDir>
+		</AssetGroup>
 		<AssetGroup Name="scenery">
 			<Type Version="0">BGL</Type>
 			<Flags>

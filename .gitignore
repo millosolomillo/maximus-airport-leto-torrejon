@@ -4,3 +4,4 @@
 *.xml.user
 # ground photo tiles: python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles
 /PackageSources/CGL/aerial_*
+*.blend1
