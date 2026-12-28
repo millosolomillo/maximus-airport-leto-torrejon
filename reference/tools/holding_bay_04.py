@@ -3,7 +3,7 @@ against the greyer shoulders, the joints, the repairs and the tyre marks that sw
 
 Read on recent aerial imagery, used only as a reference: the outline of the concrete, the tone of each lane, the joints and the tyre marks are where they
 are seen there, like the small marks across the diagonals, where the fighters stop according to the author; only how wide and how strong each mark is, is chosen. The author's first aprons (13, 14, 15 and the dirt 5 to 8) stay below as they
-were, and so does the outline of the shoulders (1546). None of the lines there is touched. CORNER is the
+were, and so does the outline of the shoulders (1546), but for the BEND towards the south-west. None of the lines there is touched. CORNER is the
 corner with C6 to the north-east, over what `c6.py` draws.
 
 Metres: a along the runway from its centre (positive to the north-east), x across (positive to the north-west). It can be run again, after `c6.py`:
@@ -29,6 +29,7 @@ from old_area import DARK, STONE, look, one
 from pe8 import RIM, rounded
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
+from taxiways_c2_c4 import curve
 
 TAG, FIRST_GROUP, FLOOR = "TWY bay 04", 11501, 3                    # the author's aprons there are at 0, 1 and 2
 SHOULDERS, C6, C6_ASPHALT, FIRST = 1546, 12, 10804, (5, 6, 7, 8, 13, 14, 15)                         # group indices
@@ -340,9 +341,11 @@ JOINT = 62, 55, 48
 CORNER = [(-1848.6, -305.7), (-1848.6, -302.3), (-1847.6, -301.8), (-1847.5, -291), (-1845, -289.7), (-1842.6, -291.2), (-1837.6, -292.3), (-1829.7, -293.9), (-1822, -295.4), (-1815.4, -296.2),
           (-1815.3, -292.2), (-1761.6, -292.2), (-1761.6, -294), (-1809, -294), (-1809, -307.5), (-1848.6, -307.5)]
 TIP = [(-1849, -294), (-1847, -294), (-1845, -289.7), (-1845.5, -288.6), (-1845.9, -287), (-1846.1, -285.3), (-1845.7, -283.8), (-1844.2, -282.4), (-1846, -281), (-1851, -286)]
-# the same on the other side of C1, where the shoulder goes round towards the south-west
-BEND = [(-1907.8, -229), (-1908.5, -233), (-1909.5, -238), (-1910.9, -247), (-1912.5, -256), (-1913.4, -263), (-1914.6, -271), (-1916.1, -279), (-1917.7, -285.4), (-1919.2, -288.6), (-1921, -290.6), (-1923.5, -291.9),
-        (-1923.5, -296), (-1910, -290), (-1905, -260), (-1905, -229)]
+# the outline of the shoulders where C1 turns towards the south-west: one curve, as in the imagery and in the ground photo. The author's had two straight
+# sides and a corner there, up to 4 m short on one and 2 m over the grass on the other
+BEND = [(-1907.8, -229), (-1908.5, -235), (-1909.6, -241), (-1911, -248.5), (-1912.4, -256), (-1913.6, -263.5), (-1914.8, -271), (-1916.3, -278.5), (-1918, -284.3), (-1920.2, -288.4), (-1923.2, -291), (-1927, -292.6),
+        (-1931.5, -293.7), (-1936.5, -294.8), (-1942, -295.6), (-1949.6, -296.2)]
+C6_WEST, WEST_END = (3109, 10811), -1949.7                          # the asphalt of C6 beyond it, that had a hook round the corner, and where it ends
 LANE_EDGE = [(-1849, -305.7), (-1779, -305.75), (-1776, -306), (-1771.6, -306.6), (-1764.2, -307.95), (-1747.8, -310.6), (-1740.5, -312.1), (-1734, -312.5), (-1734, -315), (-1849, -315)]      # its concrete reaches the edge line
 CORNER_REPAIRS = [(-1847.6, -1843.9, -302, -290.4), (-1848.8, -1845.4, -306, -302), (-1822.5, -1812.4, -302, -297.2), (-1815.2, -1812.6, -306, -292), (-1820, -1815, -304.8, -301), (-1764.8, -1761.4, -296, -291.8)]
 CORNER_JOINTS = [[(-1844.2, -296.6), (-1839, -297), (-1834, -297.8), (-1828.4, -298)], [(-1844.2, -302.1), (-1828, -302.1), (-1809, -301.8)], [(-1813.5, -297.4), (-1809, -297.6)]]
@@ -406,6 +409,36 @@ def corner(s, c6):
     return out + groups("corner tar", look(DARK, TAR, 10, 245), tar, ground, 1)
 
 
+def round_bend(s):
+    """The author's outline 1546 with that curve, and the asphalt of C6 cut where it meets it."""
+    def rewrite(group, change):
+        nonlocal s
+        old = re.search(r'(<Apron [^>]*groupIndex="%d".*?</Coloration\s*>\s*?\n|<Apron [^>]*groupIndex="%d".*?(?=[ \t]*<Vertex ))(.*?)([ \t]*</Apron\s*>)' % (group, group), s, re.S)
+        lines = re.findall(r"[^\n]*<Vertex [^\n]*\n", old[2])
+        assert "".join(lines) == old[2], group
+        s = s[:old.start(2)] + "".join(change(lines, outline(s, group))) + s[old.end(2):]
+
+    def at(line, p):
+        return re.sub(r'lat="[^"]*" lon="[^"]*"', 'lat="%.14f" lon="%.14f"' % latlon((HALF + p[0], p[1])), line)
+
+    def bend(lines, corners):
+        first, last = (min(range(len(lines)), key=lambda k: math.dist(corners[k], p)) for p in ((-1907.7, -224.7), (-1949.6, -308.6)))
+        assert first < last
+        like = next(t for t in lines if "spline" not in t)
+        return lines[:first + 1] + [at(like, p) for p in curve(BEND, 4)] + lines[last:]
+
+    def cut(lines, corners):
+        if max(a for a, _ in corners) < WEST_END + .02:
+            return lines
+        like = next(t for t in lines if "spline" not in t)
+        return [at(like, p) for p in one(Polygon(corners).buffer(0).intersection(box(-3000, -400, WEST_END, -200)))]
+
+    rewrite(SHOULDERS, bend)
+    for group in C6_WEST:
+        rewrite(group, cut)
+    return s
+
+
 def stops(s):
     """The marks, each square on its diagonal of the file."""
     (la0, lo0), h, out = latlon((HALF, 0)), math.radians(HEADING), []
@@ -426,7 +459,7 @@ def stops(s):
 def aprons(s):
     rnd = random.Random(4)
     c6 = unary_union([Polygon(outline(s, C6)).buffer(0), Polygon(outline(s, C6_ASPHALT)).buffer(0)])
-    ground = Polygon(outline(s, SHOULDERS)).buffer(0).difference(c6).union(Polygon(TIP).difference(c6)).union(Polygon(BEND)).union(box(-1951.3, -307.6, -1949, -302.4).difference(c6)).buffer(.02).buffer(-.02)
+    ground = Polygon(outline(s, SHOULDERS)).buffer(0).difference(c6).union(Polygon(TIP).difference(c6)).union(box(-1951.3, -307.6, -1949, -302.4).difference(c6)).buffer(.02).buffer(-.02)
     under = unary_union([Polygon(outline(s, k)).buffer(0) for k in FIRST]).difference(c6).intersection(box(-1905, -300, -1740, -34))
     ground = ground.union(under.buffer(.1)).buffer(.02).buffer(-.02).difference(c6)          # a white edge of one of them was seen beside the shoulder
     ground = max(getattr(ground, "geoms", [ground]), key=lambda g: g.area)
@@ -482,7 +515,7 @@ def main():
     with open(a.xml, encoding="utf-8", newline="") as fh:
         s = fh.read()
     nl = "\r\n" if "\r\n" in s else "\n"
-    s = clean(s, TAG)
+    s = round_bend(clean(s, TAG))
     flat = aprons(s)
     s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, stops(s))
     # the grain of the surface goes along the lanes: in the middle part they are square to the runway
