@@ -226,11 +226,12 @@ def bands(name, style, parts, inside, long=230):
 
 
 def joints(inside):
-    """All the joints of a stretch as one shape: those along the apron joined by those across it."""
+    """All the joints of a stretch as one shape: those along the apron joined by those across it.
+    No darker than those of C5: from far the simulator keeps the ground on a grid of 3.6 m, and there strong joints turn into slanted streaks."""
     out = []
     edges = [-2109, -1788, -1400, -1000, -600, -200, 180, 521.5, 852.5]
     for a0, a1 in zip(edges, edges[1:]):
-        for level, wide, opacity, odd in ((JOINT, .11, 130, 0), (JOINT, .16, 145, 1)):
+        for level, wide, opacity, odd in ((JOINT, .11, 72, 0), (JOINT, .16, 80, 1)):
             along = [box(a0, X0 - SLAB * r - wide / 2, a1, X0 - SLAB * r + wide / 2) for r in range(39) if (r * 7 % 5 in (1, 3)) == bool(odd)]
             k0, k1 = math.ceil((a0 - A0) / SLAB), math.floor((a1 - A0) / SLAB)
             across = [box(A0 + SLAB * k - wide / 2, EDGE, A0 + SLAB * k + wide / 2, -339.6) for k in range(k0, k1 + 1) if (k * 5 % 7 in (0, 3)) == bool(odd)]
