@@ -2,7 +2,8 @@
 grey shoulders and the marks of the tyres all over it. The lines are not touched, and nothing that looks
 like another line goes beside them.
 
-The outlines are those of the aprons already in the file (356 and 359), which stay underneath. Tones and the larger tyre marks are read on
+The outlines are those of the aprons already in the file (356 and 359), which stay underneath; the edge of 359 along the grass island is
+made round, as in the imagery. Tones and the larger tyre marks are read on
 recent aerial imagery; the small ones, with more of them where the imagery has more, and the shape of the streaks are at random.
 It can be run again, after taxiways_east.py: what it wrote before is replaced.
 
@@ -30,6 +31,9 @@ SHIFT = -2.5, .7                            # from the imagery to the file, in t
 TONES = ["3333333344444434444554554545455", "2122222222222122233334454455444", "0000111121211122333344455444555", "0000001112211122233334455554555",
          "1111001111212222333334456665545", " 222100111211232333445556655555", "    110112322222333455566555555", "    110123222222333445666655555",
          "    110122111111333455565555555", "    110111111122444556666666665", "    111111234444444444444444444"]
+# edge of the grass island between C63 and the runway, as seen in the imagery and brought to the file: from the runway side round to C63
+ISLAND = [(1743, -34.3), (1748.5, -34.9), (1754.5, -36.1), (1760.5, -38.8), (1765.5, -41.8), (1769.5, -45.1), (1773, -48.8), (1776, -53.3), (1778, -58.3), (1779.5, -65.3), (1780.2, -72.3),
+          (1780.2, -79.3), (1779.5, -87.3), (1778, -94.3), (1775.5, -100.8), (1772, -105.8), (1767.5, -109.3), (1761.5, -111.8), (1753, -114.5)]
 # the larger tyre marks, as seen in the imagery
 WHEELS = [[(1987, -84), (1994, -90), (1997, -98), (1996, -103), (1990, -106)], [(1970, -129), (1979, -132), (1985, -139), (1984, -147), (1976, -156)], [(1941, -146), (1950, -143.5), (1957, -146), (1962, -154), (1960, -163)],
           [(2025, -84), (2036, -94), (2042, -109), (2038, -125), (2025, -140), (2005, -151), (1980, -156.5)], [(1941, -102), (1955, -103), (1965, -109), (1969, -117), (1966, -125)], [(2037, -141), (2043, -148), (2046, -156), (2042, -163)],
@@ -39,6 +43,17 @@ SMALL = [((1905, -118), 26, 30, (8, 30), 62), ((1945, -120), 28, 32, (8, 30), 74
          ((1865, -120), 28, 24, (10, 32), 50), ((1822, -110), 26, 22, (12, 34), 50), ((1800, -70), 16, 16, (14, 36), 50), ((1775, -140), 18, 16, (16, 40), 44)]
 VEIL = [((1760, -142), 20, 9), ((1800, -80), 22, 9), ((1810, -120), 28, 12), ((1860, -120), 32, 15), ((1905, -120), 32, 20), ((1945, -120), 32, 22), ((1985, -120), 32, 22), ((2022, -120), 28, 22)]
 DIRTY = [((1930, -122), 32, 20, (10, 34)), ((2000, -122), 34, 22, (8, 30)), ((1850, -122), 32, 14, (12, 36)), ((1795, -110), 24, 12, (18, 44))]
+
+
+def round_island(s):
+    """The author's apron 359 with that edge, instead of the straight pieces it had between the corner with C63 and the one by the runway."""
+    old = re.search(r'(<Apron [^>]*groupIndex="359".*?>\s*?\n)(.*?)([ \t]*</Apron\s*>)', s, re.S)
+    lines = re.findall(r"[^\n]*<Vertex [^\n]*\n", old[2])
+    first, last = (min(range(len(lines)), key=lambda k: math.dist(outline(s, 359)[k], p)) for p in ((1716.2, -125.9), (1680.5, -31.5)))
+    assert "".join(lines) == old[2] and first < last
+    like = next(t for t in lines if "spline" not in t)
+    fresh = [re.sub(r'lat="[^"]*" lon="[^"]*"', 'lat="%.14f" lon="%.14f"' % latlon((HALF + a, x)), like) for a, x in curve(ISLAND, 3)[::-1]]
+    return s[:old.start(2)] + "".join(lines[:first + 1] + fresh + lines[last:]) + s[old.end(2):]
 
 
 def shared(shapes, most=1750):
@@ -118,6 +133,7 @@ def main():
     s = clean(s, TAG)
     s, found = re.subn(r'(<Apron [^>]*groupIndex="%d"[^>]*priority=")\d+' % BLACK_GROUND, r"\g<1>%d" % (FLOOR + 14), s)
     assert found == 1
+    s = round_island(s)
     marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
     flat = aprons(s)
     s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, [])
