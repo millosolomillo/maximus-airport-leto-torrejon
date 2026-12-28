@@ -33,6 +33,11 @@ from taxiways_c2_c4 import curve
 TAG, FIRST_GROUP = "PE8", 11301
 PLATFORM, C6 = 1553, 12                                             # group indices of the aprons with its shape and with the one of C6
 INNER, RIM = (133, 123, 113), (127, 118, 112)
+# the old pavement to the south-west (`old_area.py`) looks yellower, and in the imagery there is no cut between them: the tone turns into it step by step
+# in its first stretch, which has no marks. Factors of that tone, and how far it has turned west of each place
+WEST = (.962, .992, .925)
+TURN = [(-2735, .12), (-2755, .26), (-2775, .4), (-2796, .54), (-2809, .67), (-2821, .8), (-2833, .93)]
+OLD, OLD_END = 9904, -2844.9                                        # its apron, and the trench where that stretch ends
 # where the lanes begin, inside the greyer rim
 EDGE = [(-2786.5, -302.6), (-2786.5, -289), (-2782.5, -273.5), (-2777, -256.5), (-2770.5, -245.5), (-2757.5, -233.5), (-2746.5, -224.5), (-2731.5, -219.5), (-2712, -215),
         (-2600, -214.5), (-2576.5, -215.5), (-2561.5, -218.5), (-2550.5, -221.5), (-2536.5, -230.5), (-2521.5, -242.5), (-2511.5, -257.5), (-2507.5, -266.5), (-2504.5, -279.5), (-2502.5, -296.5), (-2502.5, -302.6)]
@@ -155,8 +160,84 @@ TONE = [
         "5555555555555555455555555",
         "5565565555555665455555777",
 ]
-# dark seams between lanes: from a, to a, x
-SEAMS = [(-2656, -2572, -258.6), (-2672, -2575, -267.4), (-2688, -2668, -278.9), (-2598, -2575, -282.9), (-2720, -2622, -299), (-2590, -2575, -290.9), (-2700, -2683, -258.8)]
+# the same for that stretch of the old pavement: x from -299 to -340, a from -2850
+OLD_TONE = [
+            "66600",
+            "55551",
+            "44556",
+            "55555",
+            "55523",
+            "55523",
+            "00023",
+            "22223",
+            "22223",
+            "22333",
+            "33334",
+            "33334",
+            "44444",
+            "33333",
+            "44445",
+            "44444",
+            "44444",
+            "55554",
+            "55455",
+            "44456",
+            "44455",
+            "55666",
+            "55656",
+            "44455",
+            "55555",
+            "44445",
+            "55676",
+            "55566",
+            "55565",
+            "33444",
+            "55557",
+            "77699",
+            "66689",
+            "66689",
+            "66679",
+            "66788",
+            "77899",
+            "44666",
+            "55677",
+            "66677",
+            "66777",
+]
+# dark seams between lanes: from a, to a, x, and how dark in the imagery
+SEAMS = [
+          (-2648, -2634, -214.5, 3.8), (-2678, -2656, -214.6, 3.7), (-2598, -2584, -215.1, 4.5), (-2714, -2694, -215.8, 8.2), (-2694, -2666, -216.0, 5.8),
+          (-2628, -2616, -217.0, 3.1), (-2786, -2771, -217.3, 6.5), (-2611, -2576, -217.9, 5.6), (-2646, -2628, -218.2, 3.7), (-2654, -2638, -220.5, 2.9),
+          (-2794, -2778, -221.3, 5), (-2748, -2736, -222.4, 4.6), (-2648, -2554, -222.7, 6.6), (-2708, -2691, -222.9, 5.6), (-2691, -2676, -223.2, 5.3),
+          (-2611, -2564, -225.6, 5.5), (-2698, -2616, -225.9, 5.3), (-2701, -2681, -230.7, 3.9), (-2656, -2584, -230.8, 6.1), (-2584, -2536, -230.9, 5.2),
+          (-2661, -2646, -232.5, 3.5), (-2591, -2578, -233.7, 3.2), (-2701, -2686, -233.8, 3), (-2641, -2628, -234.8, 4.3), (-2751, -2738, -235.8, 4.5),
+          (-2648, -2618, -237.6, 4.2), (-2664, -2648, -237.8, 4.4), (-2551, -2534, -239.0, 3.3), (-2678, -2661, -239.1, 4.1), (-2766, -2751, -239.2, 4.1),
+          (-2656, -2644, -239.5, 3.2), (-2698, -2686, -239.6, 2.9), (-2548, -2521, -243.0, 3.5), (-2591, -2574, -243.1, 3), (-2678, -2651, -245.5, 3.7),
+          (-2748, -2731, -245.8, 3.3), (-2731, -2714, -245.9, 3.4), (-2614, -2591, -250.6, 4.6), (-2761, -2746, -250.7, 4.6), (-2666, -2644, -250.9, 5),
+          (-2568, -2554, -250.9, 4.5), (-2588, -2574, -251.0, 3.8), (-2611, -2524, -258.6, 5.7), (-2658, -2624, -258.7, 5.8), (-2726, -2714, -259.0, 2.8),
+          (-2661, -2644, -260.0, 3.2), (-2668, -2651, -261.9, 3.4), (-2701, -2681, -262.0, 4.4), (-2621, -2608, -262.0, 2.8), (-2581, -2568, -262.0, 3.1),
+          (-2568, -2548, -262.0, 3.5), (-2756, -2744, -262.2, 3.7), (-2696, -2681, -266.6, 5.7), (-2591, -2574, -266.8, 3.8), (-2566, -2548, -266.8, 3.7),
+          (-2618, -2598, -266.9, 3.9), (-2684, -2661, -267.7, 3.9), (-2636, -2618, -267.7, 5.1), (-2721, -2708, -268.5, 3.3), (-2614, -2594, -268.7, 3.6),
+          (-2594, -2581, -269.4, 4.4), (-2684, -2666, -273.8, 3.7), (-2604, -2576, -275.0, 5), (-2688, -2674, -278.9, 7.1), (-2634, -2616, -278.9, 3.5),
+          (-2668, -2651, -279.0, 3.9), (-2606, -2561, -279.0, 3.4), (-2696, -2668, -282.8, 4.7), (-2656, -2631, -282.8, 4.1), (-2596, -2558, -282.9, 6.8),
+          (-2726, -2708, -283.1, 2.9), (-2678, -2658, -285.8, 3.5), (-2594, -2566, -286.8, 5.6), (-2624, -2608, -286.9, 4.6), (-2656, -2644, -287.0, 4.4),
+          (-2541, -2521, -290.5, 2.8), (-2786, -2768, -290.6, 5.2), (-2728, -2701, -290.6, 2.9), (-2696, -2681, -290.6, 3.5), (-2604, -2586, -290.6, 5.3),
+          (-2641, -2611, -290.7, 3.9), (-2556, -2541, -290.7, 5.5), (-2761, -2738, -290.8, 3.4), (-2578, -2561, -290.9, 4.2), (-2636, -2624, -292.1, 5.1),
+          (-2616, -2601, -293.5, 3), (-2771, -2751, -293.9, 4.2), (-2704, -2681, -294.0, 5), (-2514, -2501, -294.0, 3.5), (-2614, -2601, -295.1, 4.5),
+          (-2744, -2716, -295.4, 3.6), (-2621, -2598, -297.6, 4), (-2574, -2561, -297.7, 3.1), (-2781, -2744, -298.8, 4.9), (-2651, -2626, -298.8, 5.1),
+          (-2604, -2586, -298.8, 3.3), (-2548, -2501, -298.9, 5), (-2714, -2701, -299.3, 3.1), (-2698, -2681, -301.8, 4.3), (-2666, -2654, -302.0, 4.9),
+          (-2536, -2508, -302.5, 5.9), (-2606, -2588, -302.7, 3.5), (-2788, -2736, -302.8, 3.7), (-2561, -2541, -302.9, 3.3), (-2676, -2658, -305.0, 3),
+          (-2626, -2611, -305.0, 2.8), (-2556, -2541, -305.0, 5.6), (-2536, -2518, -305.1, 4.6), (-2791, -2776, -305.2, 5.3), (-2726, -2706, -305.2, 3.2),
+          (-2788, -2776, -307.2, 3.7), (-2566, -2501, -307.2, 7), (-2666, -2654, -307.3, 2.9), (-2756, -2736, -312.1, 3.4), (-2531, -2518, -312.1, 3.5),
+          (-2731, -2718, -312.2, 3), (-2796, -2781, -312.3, 3.2), (-2714, -2661, -312.3, 3.3), (-2628, -2576, -312.3, 4.1), (-2564, -2551, -312.4, 4.5),
+          (-2551, -2534, -312.4, 3.2), (-2676, -2638, -314.9, 3.2), (-2534, -2508, -314.9, 4.3), (-2561, -2546, -315.1, 3), (-2524, -2501, -315.6, 4.4),
+          (-2526, -2514, -316.5, 5.2), (-2738, -2716, -317.1, 4), (-2676, -2648, -317.1, 5.4), (-2641, -2616, -317.1, 3.4), (-2606, -2566, -317.2, 4.1),
+          (-2561, -2501, -317.2, 6.2), (-2741, -2728, -318.4, 3), (-2518, -2506, -318.5, 3.9), (-2704, -2671, -321.5, 2.9), (-2516, -2501, -321.5, 3.7),
+          (-2796, -2781, -321.6, 2.7), (-2776, -2758, -321.6, 2.7), (-2754, -2728, -321.6, 3.1), (-2651, -2521, -321.7, 5.2), (-2518, -2501, -324.6, 3.7),
+          (-2516, -2501, -327.0, 5.5),]
+OLD_SEAMS = [(-2841, -2796, -324.4, 6.5), (-2846, -2816, -328.7, 9.7), (-2838, -2796, -322.0, 5.9), (-2838, -2811, -305.8, 8.4), (-2838, -2804, -312.3, 5.8), (-2816, -2796, -328.6, 9.8), (-2808, -2796, -336.5, 13.2), (-2846, -2834, -331.3, 12.9), (-2831, -2818, -301.3, 9.6), (-2824, -2801, -329.7, 5.1), (-2846, -2834, -325.9, 8.0), (-2836, -2808, -310.5, 3.4), (-2824, -2808, -336.7, 5.7), (-2828, -2814, -307.3, 5.6), (-2836, -2816, -315.9, 3.5), (-2846, -2836, -339.1, 6.0), (-2808, -2796, -334.7, 4.1), (-2808, -2796, -338.7, 2.7)]
+# an older one across the taxiway, from the pavement to the south-west
+SLANT = [(-2847, -326.4), (-2830, -325), (-2815, -323), (-2804, -321.2), (-2790, -319.3), (-2775, -318), (-2764, -317.5)]
 TURNS = [
     [(-2675, -243.8), (-2684.5, -247), (-2690, -250.5), (-2695, -255), (-2699, -260), (-2701.5, -265), (-2702.5, -271)], [(-2687, -257), (-2692, -260), (-2697, -263.5), (-2700, -268)],
     [(-2664, -242), (-2672, -242.3), (-2677, -244)], [(-2638, -260), (-2642, -255.5), (-2646, -250.8), (-2651, -248), (-2656, -246.3), (-2661, -246), (-2666, -247.5), (-2670, -250)],
@@ -184,12 +265,25 @@ def shade(rgb, by):
     return tuple(min(255, round(c * by)) for c in rgb)
 
 
-def lanes():
+def toned(shape):
+    """The shape cut where the tone turns, with how far the turn has gone in each piece."""
+    ends = [-2400] + [a for a, _ in TURN] + [-2900]
+    for (east, west), turn in zip(zip(ends, ends[1:]), [0] + [t for _, t in TURN]):
+        piece = shape.intersection(box(west, -400, east, -100))
+        if piece.area > 5:
+            yield piece, tuple(1 - (1 - w) * turn for w in WEST)
+
+
+def tinted(rgb, by, turn):
+    return tuple(min(255, round(c * by * t)) for c, t in zip(rgb, turn))
+
+
+def lanes(table, west, top):
     """Where the platform is at least as pale as each step: the measured tones, smooth along the lanes and nearly sharp across them."""
     rng = np.random.default_rng(8)
-    tone = np.array([[int(c) for c in row] for row in TONE], float)
-    a, x = np.arange(-2790, -2490, 1.5), np.arange(-328, -213.9, .25)
-    along, down = np.clip((a + 2784) / 12, 0, tone.shape[1] - 1.001), np.clip(np.round(-214.5 - x), 0, len(tone) - 1).astype(int)
+    tone = np.array([[int(c) for c in row] for row in table], float)
+    a, x = np.arange(west - 9, west + 12 * tone.shape[1] + 9, 1.5), np.arange(top - len(tone) - 3, top + 3, .25)          # a little beyond, so that it does not close inside
+    along, down = np.clip((a - west - 6) / 12, 0, tone.shape[1] - 1.001), np.clip(np.round(top - .5 - x), 0, len(tone) - 1).astype(int)
     k = along.astype(int)
     z = tone[down][:, k] * (1 - along + k) + tone[down][:, k + 1] * (along - k)
     waves = gaussian_filter(rng.standard_normal(z.shape), (1.6, 7))
@@ -203,7 +297,7 @@ def lanes():
         yield solid
 
 
-STEPS = (1.8, 2.7, 3.6, 4.5, 5.4, 6.3)                              # each a 2 % paler than the one below
+STEPS = (1.9, 3, 4.1, 5.2, 6.3)                              # each a 2.5 % paler than the one below
 
 
 def rubbed(paths, wide, rgb, opacity, name, area):
@@ -259,28 +353,37 @@ def straighten(s):
 
 def aprons(s):
     rnd = random.Random(8)
-    lane = box(-2787, SOUTH, -2497.2, -302.6).difference(Polygon(outline(s, C6)).buffer(0))
+    lane = box(-2796, SOUTH, -2497.2, -302.6).difference(Polygon(outline(s, C6)).buffer(0))
     shape = unary_union([Polygon(outline(s, PLATFORM)).buffer(0), lane]).difference(Polygon(outline(s, C6)).buffer(0)).buffer(.02).buffer(-.02)
     inner = Polygon(curve(EDGE)).buffer(0).intersection(shape)
     lane = one(lane.intersection(shape))
     lane = Polygon(lane) if isinstance(lane, list) else lane
     out = [("rim", look(STONE, RIM, -1), one(shape))]
-    parts = (("lanes", inner, INNER), ("C6", lane, LANE))
-    for name, zone, rgb in parts:
-        out.append((name, look(STONE, shade(rgb, .93), 0), one(zone)))
-    for k, solid in enumerate(lanes()):
-        for name, zone, rgb in parts:
-            pieces = sorted((g for g in getattr(solid.intersection(zone), "geoms", [solid.intersection(zone)]) if g.geom_type == "Polygon" and g.area > 5), key=lambda g: g.centroid.x)
-            half = [[]]
-            for g in pieces:                                        # shared out, so that no apron has too many points
-                if sum(len(q.exterior.coords) + sum(len(r.coords) for r in q.interiors) for q in half[-1]) > 1200:
-                    half.append([])
-                half[-1].append(g)
-            out += [(name, look(STONE, shade(rgb, .95 + .02 * k), 1 + k), one(unary_union(group))) for group in half if group]
-    out.append(("seams", look(DARK, (70, 62, 55), 7, 22), one(unary_union([box(a, x - .17, b, x + .17) for a, b, x in SEAMS]))))
+    stretch = Polygon(outline(s, OLD)).buffer(0).intersection(box(OLD_END, -345, -2795.9, -295)).difference(shape.buffer(.01))
+    stretch = max(getattr(stretch, "geoms", [stretch]), key=lambda g: g.area)
+    parts = (("lanes", inner, INNER, 0), ("C6", lane, LANE, 0), ("old stretch", stretch, LANE, 1))
+    for name, zone, rgb, _ in parts:
+        out += [(name, look(STONE, tinted(rgb, .93, turn), 0), one(piece)) for piece, turn in toned(zone)]
+    for k, solids in enumerate(zip(lanes(TONE, -2790, -214), lanes(OLD_TONE, -2850, -299))):
+        for name, zone, rgb, which in parts:
+            for part, turn in toned(solids[which].intersection(zone)):
+                pieces = [g for g in getattr(part, "geoms", [part]) if g.geom_type == "Polygon" and g.area > 5]
+                if pieces:
+                    out.append((name, look(STONE, tinted(rgb, .952 + .025 * k, turn), 1 + k), one(unary_union(pieces))))
+    field = unary_union([inner, lane, stretch])
+    for least, most, opacity in ((0, 4.5, 42), (4.5, 99, 78)):
+        thin = []
+        for a, b, x, dark in SEAMS + OLD_SEAMS:
+            if least <= dark < most:                                # neither their line nor their width is exact
+                n = max(2, round((b - a) / 6))
+                at = [a + (b - a) * k / n for k in range(n + 1)]
+                middle, half = [x + rnd.uniform(-.06, .06) for _ in at], [rnd.uniform(.07, .16) for _ in at]
+                thin.append(Polygon([(q, m - h) for q, m, h in zip(at, middle, half)] + [(q, m + h) for q, m, h in zip(at, middle, half)][::-1]))
+        out.append(("seams", look(DARK, (62, 55, 48), 7, opacity), one(unary_union(thin).intersection(field))))
+    out.append(("old seam", look(DARK, (62, 55, 48), 8, 70), one(LineString(curve(SLANT)).buffer(.12, cap_style="flat"))))
+    out.append(("pale joint", look(STONE, shade(LANE, 1.14), 8, 110), one(box(-2787.1, SOUTH, -2786.9, -302.6))))
     out.append(("pale square", look(STONE, shade(INNER, 1.09), 7, 200), one(box(SQUARE[0], SQUARE[2], SQUARE[1], SQUARE[3]))))
     pale = shade(INNER, 1.24)
-    field = inner.union(lane)
     seen = [rounded(q) for q in TURNS]
     ways = filling(rnd, seen)
     out += rubbed(ways, [rnd.uniform(.3, .55) for _ in ways], pale, 11, "faint wheel marks", field)
@@ -293,7 +396,7 @@ def aprons(s):
     # C6 as far as C1: it was 3 to 4 m short on one side and 1.3 on the other, and its edge lines were off the concrete
     for strip in (box(-2497.2, SOUTH, -1812, -322), box(-2496.5, -309, -1951, -305.6)):
         out.append(("C6 edge", look(STONE, LANE, 2), one(strip.difference(Polygon(outline(s, C6)).buffer(0)))))
-    out.append(("asphalt corner", look(DARK, GREY, -4), [(-2796, -341.5), (-2780, -341.5), (-2780, -334), (-2796, -334)]))      # it was rounded
+    out.append(("asphalt corner", look(DARK, GREY, -4), [(-2796, -341.5), (-2780, -341.5), (-2780, -333), (-2796, -333)]))      # it was rounded
     out += [("tar", look(DARK, TAR, -1, 245), one(wavy(x))) for x in SEALS]
     out.append(("lamp bases", look(STONE, LAMP, 0), one(unary_union([box(a - .97, x - .97, a + .97, x + .97) for a, x in LAMPS]))))
     for name, style, p in out:
