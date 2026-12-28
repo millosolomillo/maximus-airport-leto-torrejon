@@ -27,7 +27,7 @@ TAG, FIRST_GROUP = "TWY C6", 10801
 CONCRETE = 12                                                       # group index of the apron with the shape of C6
 SHOULDERS = {1547: 2, 1088: 2, 1: 2, 3104: -5, 3105: -5, 3106: -5, 3107: -5, 3109: -5, 4026: -5}        # its asphalt, and the priority to be above it
 CORNER = 3127                                                       # asphalt of the corner with C4: darker
-LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (82, 76, 84), (70, 65, 71), (166, 163, 155)
+LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (82, 76, 84), (40, 34, 34), (166, 163, 155)
 FADED = (106, 102, 105)
 PAD = [(-2397.5, -328.3), (-2359.5, -328.3), (-2359.5, -341.5), (-2397.5, -341.5)]                      # old concrete, warmer
 TRENCH = [(-1281.7, -313.3), (-1277.7, -313.3), (-1277.7, -339.5), (-1281.7, -339.5)]
@@ -69,6 +69,17 @@ def outline(s, group):
     return out
 
 
+def edge_lights(s):
+    """Places of the edge lights of the file, in metres."""
+    (la0, lo0), h = latlon((HALF, 0)), math.radians(HEADING)
+    out = []
+    for block in re.findall(r"<ApronEdgeLights.*?</ApronEdgeLights\s*>", s, re.S):
+        for la, lo in re.findall(r'<Vertex lat="([-\d.]+)" lon="([-\d.]+)"', block):
+            e, n = (float(lo) - lo0) * 84771.9, (float(la) - la0) * 111044.2
+            out.append((e * math.sin(h) + n * math.cos(h), n * math.sin(h) - e * math.cos(h)))
+    return out
+
+
 def groups(name, style, parts, inside, count):
     parts = sorted((q for p in parts for g in [p.intersection(inside)] for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > .1), key=lambda p: p.bounds[0])
     out = []
@@ -88,7 +99,8 @@ def aprons(s):
     for group, level in SHOULDERS.items():
         p = outline(s, group)
         if level > 0:                                               # the concrete goes over the edge of the asphalt
-            p = one(Polygon(p).difference(lane))
+            p = Polygon(p).buffer(0)
+            p = one(p.union(p.buffer(.4).intersection(lane.buffer(.4))).difference(lane))        # and no slit is left between them
         out.append(("asphalt", look(DARK, GREY, level), p))
         black[level].append(Polygon(p))
     out.append(("corner", look(DARK, FADED, 1), outline(s, CORNER)))
@@ -106,19 +118,31 @@ def aprons(s):
             parts.append(Polygon(fray(corners, rnd, min(.7, wide * .13))).buffer(0))
         return unary_union(parts).buffer(-.12).buffer(.12).simplify(.09).intersection(box(a0 - .4, x0 - .4, a1 + .4, x1 + .4))
 
-    old, new, seals = [rough(b) for b in OLD_REPAIRS], [rough(b) for b in DARK_REPAIRS], [box(a, x - .19, b, x + .19) for x, a, b in SEALS]
+    def wavy(x, a0, a1):
+        """A sealed joint: it is poured by hand, so neither its line nor its width is exact."""
+        n = max(2, round((a1 - a0) / 9))
+        at = [a0 + (a1 - a0) * k / n for k in range(n + 1)]
+        middle, half = [x + rnd.uniform(-.05, .05) for _ in at], [rnd.uniform(.14, .2) for _ in at]
+        return Polygon([(a, m - h) for a, m, h in zip(at, middle, half)] + [(a, m + h) for a, m, h in zip(at, middle, half)][::-1])
+
+    lights = edge_lights(s)
+    lamps = [min(lights, key=lambda q: abs(q[0] - a) + abs(q[1] - x)) for a, x in LAMPS]
+    lamps = [q if abs(q[0] - a) < 5 and abs(q[1] - x) < 2.5 else (a, x) for q, (a, x) in zip(lamps, LAMPS)]           # with its light in the middle
+    old, new, seals = [rough(b) for b in OLD_REPAIRS], [rough(b) for b in DARK_REPAIRS], [wavy(*q) for q in SEALS]
+    seals.append(lane.buffer(.27).intersection(box(-1734, -315, 466, -311)).difference(lane))                  # where the asphalt meets the concrete
     for level, parts in black.items():
         zone = unary_union(parts).difference(lane).intersection(box(-2496, -400, 600, -200))              # further west they go under PE8
         n = 5 if level > 0 else 2
         out += groups("old repairs", look(DARK, FADED, level + 1), old, zone, n) + groups("repairs", look(DARK, REPAIR, level + 2), new, zone, 3 if level > 0 else 1)
-        out += groups("tar", look(DARK, TAR, level + 3 if level > 0 else -2, 190), seals, zone, 3)
-        out += groups("lamp bases", look(STONE, LAMP, level + 4 if level > 0 else -1), [box(a - .85, x - .85, a + .85, x + .85) for a, x in LAMPS], zone, 2)
+        out += groups("tar", look(DARK, TAR, level + 3 if level > 0 else -2, 245), seals, zone, 3)
+        out += groups("lamp bases", look(STONE, LAMP, level + 4 if level > 0 else -1), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps], zone, 2)
     out += groups("patches", look(DARK, (100, 96, 102), 4), [box(a, x, b, y) for a, b, x, y in PATCHES], lane, 1)
-    # joints of the concrete: two along it, and a slab every 7.62 m at the north-east end
-    along = [box(a, x - .07, b, x + .07) for x, a, b in ((-319.3, -412, 505), (-328.3, -412, 505), (-323.7, -412, 505), (-325.8, -1600, -412), (-331.5, -1130, -412), (-319.2, -1130, -412))]
-    out += groups("joints along", look(DARK, (62, 53, 43), 4, 75), along, lane, 1)
-    across = [box(3 + SLAB * k - .06, -329.3, 3 + SLAB * k + .06, -319.3) for k in range(-54, 66)]
-    out += groups("joints across", look(DARK, (62, 53, 43), 5, 75), across, lane, 1)
+    # joints of the concrete, as dark as they are in the imagery, and a slab every 7.62 m at the north-east end
+    for name, opacity, lines in (("joints along", 175, [(x, -412, 505) for x in (-319.3, -320.3, -324.1, -328, -328.9)]),
+                                 ("faint joints", 105, [(-325.9, -1600, 505), (-335.6, -1560, 505), (-331.8, -412, 505)])):
+        out += groups(name, look(DARK, (36, 31, 26), 4, opacity), [box(a, x - .065, b, x + .065) for x, a, b in lines], lane, 1)
+    across = [box(3 + SLAB * k - .05, -331.8, 3 + SLAB * k + .05, -319.3) for k in range(-54, 66)]
+    out += groups("joints across", look(DARK, (36, 31, 26), 5, 145), across, lane, 1)
     for name, style, p in out:
         assert Polygon(p).is_valid, name
     return out

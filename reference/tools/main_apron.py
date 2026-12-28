@@ -230,7 +230,7 @@ def joints(inside):
     out = []
     edges = [-2109, -1788, -1400, -1000, -600, -200, 180, 521.5, 852.5]
     for a0, a1 in zip(edges, edges[1:]):
-        for level, wide, opacity, odd in ((JOINT, .11, 74, 0), (JOINT, .16, 88, 1)):
+        for level, wide, opacity, odd in ((JOINT, .11, 130, 0), (JOINT, .16, 145, 1)):
             along = [box(a0, X0 - SLAB * r - wide / 2, a1, X0 - SLAB * r + wide / 2) for r in range(39) if (r * 7 % 5 in (1, 3)) == bool(odd)]
             k0, k1 = math.ceil((a0 - A0) / SLAB), math.floor((a1 - A0) / SLAB)
             across = [box(A0 + SLAB * k - wide / 2, EDGE, A0 + SLAB * k + wide / 2, -339.6) for k in range(k0, k1 + 1) if (k * 5 % 7 in (0, 3)) == bool(odd)]
@@ -280,9 +280,9 @@ def aprons():
         for name, g in (("asphalt", p.difference(across)), ("asphalt" + TURNED, across)):
             style = look(DARK, (115, 112, 112), ASPHALT) if name.endswith(TURNED) and p is not black[len(BLACK) - 1] else asphalt       # it looks lighter when turned
             out += [(name, style, one(q)) for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > .5]
-    middle = unary_union(black).buffer(-1.5).intersection(box(-2100, -643.15, 852, -642.95))
+    middle = unary_union(black).buffer(-1.5).intersection(box(-2100, -643.18, 852, -642.92))
     parts = [p for p in getattr(middle, "geoms", [middle]) if p.area > 1]
-    out += [("asphalt joint", look(DARK, (72, 67, 71), TONE, 190), one(p)) for p in parts]
+    out += [("asphalt joint", look(DARK, (40, 34, 34), TONE, 245), one(p)) for p in parts]
     # each tone lies on the milder one of its side, so that no gap can be seen between them
     tone = tones()
     for level, limit, down in ((TONE, 2, 1), (DARKER, 1, 1), (DARKEST, 0, 1), (TONE, 4, 0), (DARKER, 5, 0), (DARKER, 6, 0)):
