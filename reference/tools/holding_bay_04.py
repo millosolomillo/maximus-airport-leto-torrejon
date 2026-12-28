@@ -19,7 +19,7 @@ import re
 import numpy as np
 from contourpy import contour_generator
 from scipy.ndimage import gaussian_filter
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import substring, unary_union
 
 from c6 import GREY, LANE, REPAIR, TAR, groups, outline, stained
@@ -31,7 +31,7 @@ from runway import HALF, HEADING, latlon
 from saer import clean, insert
 
 TAG, FIRST_GROUP, FLOOR = "TWY bay 04", 11501, 3                    # the author's aprons there are at 0, 1 and 2
-SHOULDERS, C6, C6_ASPHALT = 1546, 12, 10804                         # group indices
+SHOULDERS, C6, C6_ASPHALT, FIRST = 1546, 12, 10804, (5, 6, 7, 8, 13, 14, 15)                         # group indices
 BAY = 146, 137, 126                                                 # the concrete where it is clean: as in the bay of 22
 CONCRETE = [
     (-1839, -33.4), (-1839, -35.4), (-1849.5, -35.4), (-1849.5, -39.6), (-1864, -39.6), (-1864, -43.2), (-1874, -43.2), (-1874, -47.2), (-1879,
@@ -337,9 +337,12 @@ REPAIRS = [((-1901.4, -212.2, -1895.4, -210.2), 130), ((-1901.4, -216.3, -1895.4
            ((-1810, -212, -1807.8, -206.8), 55), ((-1805, -213.6, -1801.6, -209), 40)]
 JOINT = 62, 55, 48
 # the corner with C6, that ended short of the grass and let a pale strip of the ground photo be seen: up to where its asphalt really goes, and round the tip
-CORNER = [(-1848.6, -305.7), (-1848.6, -302.3), (-1847.6, -301.8), (-1847.5, -291), (-1845.4, -290.5), (-1843, -292.1), (-1838, -293.3), (-1830, -294.8), (-1822, -296.2), (-1815.4, -296.6),
+CORNER = [(-1848.6, -305.7), (-1848.6, -302.3), (-1847.6, -301.8), (-1847.5, -291), (-1845, -289.7), (-1842.6, -291.2), (-1837.6, -292.3), (-1829.7, -293.9), (-1822, -295.4), (-1815.4, -296.2),
           (-1815.3, -292.2), (-1761.6, -292.2), (-1761.6, -294), (-1809, -294), (-1809, -307.5), (-1848.6, -307.5)]
-TIP = [(-1849, -294), (-1847, -294), (-1845.4, -290.4), (-1846.3, -289), (-1846.7, -287), (-1846.5, -285.3), (-1845.8, -283.8), (-1844.2, -282.4), (-1846, -281), (-1851, -286)]
+TIP = [(-1849, -294), (-1847, -294), (-1845, -289.7), (-1845.5, -288.6), (-1845.9, -287), (-1846.1, -285.3), (-1845.7, -283.8), (-1844.2, -282.4), (-1846, -281), (-1851, -286)]
+# the same on the other side of C1, where the shoulder goes round towards the south-west
+BEND = [(-1907.8, -229), (-1908.5, -233), (-1909.5, -238), (-1910.9, -247), (-1912.5, -256), (-1913.4, -263), (-1914.6, -271), (-1916.1, -279), (-1917.7, -285.4), (-1919.2, -288.6), (-1921, -290.6), (-1923.5, -291.9),
+        (-1923.5, -296), (-1910, -290), (-1905, -260), (-1905, -229)]
 LANE_EDGE = [(-1849, -305.7), (-1779, -305.75), (-1776, -306), (-1771.6, -306.6), (-1764.2, -307.95), (-1747.8, -310.6), (-1740.5, -312.1), (-1734, -312.5), (-1734, -315), (-1849, -315)]      # its concrete reaches the edge line
 CORNER_REPAIRS = [(-1847.6, -1843.9, -302, -290.4), (-1848.8, -1845.4, -306, -302), (-1822.5, -1812.4, -302, -297.2), (-1815.2, -1812.6, -306, -292), (-1820, -1815, -304.8, -301), (-1764.8, -1761.4, -296, -291.8)]
 CORNER_JOINTS = [[(-1844.2, -296.6), (-1839, -297), (-1834, -297.8), (-1828.4, -298)], [(-1844.2, -302.1), (-1828, -302.1), (-1809, -301.8)], [(-1813.5, -297.4), (-1809, -297.6)]]
@@ -399,7 +402,7 @@ def corner(s, c6):
     out = [("corner asphalt", look(DARK, GREY, 6), one(ground)), ("corner concrete", look(STONE, LANE, 7), one(concrete))]
     for k, (part, opacity) in enumerate(zip(stained(9, CORNER_REPAIRS, []), (70, 105, 120))):
         out += groups(f"corner repairs {k + 1}", look(DARK, REPAIR, 7 + k, opacity), part, ground, 1)
-    tar = [LineString(q).buffer(.17, cap_style="flat") for q in CORNER_JOINTS] + [box(-1828.9, -298.5, -1827.8, -297.5).buffer(.15)]
+    tar = [LineString(q).buffer(.17, cap_style="flat") for q in CORNER_JOINTS] + [Point(-1828.4, -298).buffer(.62, quad_segs=5)]
     return out + groups("corner tar", look(DARK, TAR, 10, 245), tar, ground, 1)
 
 
@@ -423,13 +426,16 @@ def stops(s):
 def aprons(s):
     rnd = random.Random(4)
     c6 = unary_union([Polygon(outline(s, C6)).buffer(0), Polygon(outline(s, C6_ASPHALT)).buffer(0)])
-    ground = Polygon(outline(s, SHOULDERS)).buffer(0).difference(c6).union(Polygon(TIP).difference(c6)).buffer(.02).buffer(-.02)
+    ground = Polygon(outline(s, SHOULDERS)).buffer(0).difference(c6).union(Polygon(TIP).difference(c6)).union(Polygon(BEND)).union(box(-1951.3, -307.6, -1949, -302.4).difference(c6)).buffer(.02).buffer(-.02)
+    under = unary_union([Polygon(outline(s, k)).buffer(0) for k in FIRST]).difference(c6).intersection(box(-1905, -300, -1740, -34))
+    ground = ground.union(under.buffer(.1)).buffer(.02).buffer(-.02).difference(c6)          # a white edge of one of them was seen beside the shoulder
     ground = max(getattr(ground, "geoms", [ground]), key=lambda g: g.area)
     bay = Polygon(CONCRETE).buffer(0).intersection(ground)
     bay = max(getattr(bay, "geoms", [bay]), key=lambda g: g.area)
-    out = [("shoulders", look(STONE, RIM, 0), one(ground)), ("concrete", look(STONE, tint(BAY, .8), 1), one(bay))]
-    strip = box(-1949.6, -308, -1848.6, -302.4).intersection(ground)
+    out = [("shoulders", look(STONE, RIM, 0), one(ground)), ("concrete", look(STONE, tint(BAY, .8), 1), one(bay.difference(box(-1930, -249.4, -1770, -99.6)).buffer(.01)))]
+    strip = box(-1951.4, -308, -1848.6, -302.4).intersection(ground)
     out.append(("strip by C6", look(STONE, tint(LANE, 1.02), 1), one(max(getattr(strip, "geoms", [strip]), key=lambda g: g.area))))
+    out.append(("concrete across", look(STONE, tint(BAY, .8), 1), one(bay.intersection(box(-1930, -249.4, -1770, -99.6)))))
     for zone in ZONES:
         _, west, top, bottom, _ = zone
         part = box(-1930, bottom, -1770, top).intersection(bay)
@@ -437,7 +443,7 @@ def aprons(s):
             shape = solid.intersection(part)
             pieces = [g for g in getattr(shape, "geoms", [shape]) if g.geom_type == "Polygon" and g.area > 3]
             if pieces:
-                out.append((f"lanes {k + 1}", look(STONE, tint(BAY, .8 + .025 * (k + 1)), 2 + k), one([Polygon(g.exterior, [r for r in g.interiors if Polygon(r).area > 2]) for g in pieces])))
+                out.append((f"lanes across {k + 1}" if zone[0] == "x" else f"lanes {k + 1}", look(STONE, tint(BAY, .8 + .025 * (k + 1)), 2 + k), one([Polygon(g.exterior, [r for r in g.interiors if Polygon(r).area > 2]) for g in pieces])))
     out += corner(s, c6)
     joints = [(d, at, a, b, dark) for d, at, a, b, dark in SEAMS] + [("a", -302.4, -1922, -1850, 1), ("a", -305.8, -1949, -1850, 0), ("a", -99.6, -1899, -1796, 1), ("a", -249.4, -1899, -1797, 0)]
     for strong, opacity in ((0, 46), (1, 84)):
@@ -479,6 +485,9 @@ def main():
     s = clean(s, TAG)
     flat = aprons(s)
     s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, stops(s))
+    # the grain of the surface goes along the lanes: in the middle part they are square to the runway
+    turned = "%.6f" % (math.radians(360 - HEADING) - math.pi / 2)
+    s = re.sub(r'(<Apron displayName="%s [^"]*across[^>]* heading=")[^"]*' % TAG, lambda m: m[1] + turned, s)
     print(f"{len(flat)} aprons, {sum(len(p) for _, _, p in flat)} points, at most {max(len(p) for _, _, p in flat)}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
