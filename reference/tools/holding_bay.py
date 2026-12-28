@@ -12,7 +12,7 @@ It can be run again, after taxiways_east.py: what it wrote before is replaced.
 import argparse, math, random, re
 
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 
 from c6 import outline
 from letoxml import XML_PATH
@@ -64,10 +64,14 @@ DIRT = ["333334343776765454432332221001", "223333333667764444211221001000", "999
         "444444655777544221100000000000", "438767867865443221000000000000", "367677765655432211100100000000", "454676555444322111100100010000", "544444443322211000000000100000",
         "644554443331110000000002011001", "544443322100000000000000000000", "445432211000000000001000001111", "211100000000000000110000000000", "111110000000002220000000011111"]
 STAINS = [((1773.6, -38.4, 1778.6, -34.6), .7), ((1783.9, -53.9, 1788.6, -50.4), .67), ((1787.4, -82, 1791, -78.8), .67), ((1763.9, -34.1, 1772, -29.6), .81)]     # patches
-TURNS = [[(1790.5, -54), (1789.8, -60), (1791, -65), (1795.5, -67.5)], [(1794, -55.5), (1791.8, -60), (1792.5, -64.5), (1797, -67.5)], [(1788.5, -66), (1791.5, -71), (1793, -79)],
-         [(1799.5, -72.5), (1794.5, -78), (1792, -84), (1791.3, -90)], [(1799, -77.5), (1795.5, -82), (1794.3, -89)], [(1798.5, -78), (1799, -84), (1798.3, -90)],
-         [(1772.5, -32.5), (1775.5, -37), (1778, -39.5), (1783, -41.5), (1786, -46)], [(1776, -31), (1782, -35), (1786, -40), (1790, -45.5)],
-         [(1788, -36), (1794, -43), (1798, -52), (1800, -62)], [(1784, -45.5), (1790, -47), (1797, -46.5)]]                                      # tyre marks seen there
+# tyre marks seen there, one by one
+TURNS = [[(1794.2, -55.2), (1792.3, -56.6), (1791, -58.6), (1790.5, -60.6), (1790.6, -62.5), (1791.3, -64), (1792.6, -65.6), (1794.3, -66.9), (1796.4, -67.7)],
+         [(1796, -55.3), (1793.8, -56.4), (1792.3, -58.2), (1791.8, -60.3), (1792.2, -62.5), (1793.3, -64.4), (1794.8, -65.7)], [(1791.8, -55), (1790.3, -57.3), (1789.8, -60), (1790, -63), (1790.8, -66)],
+         [(1788.6, -66.4), (1789.8, -68), (1791, -70.5), (1791.7, -73.5), (1791.9, -77), (1791.8, -80)], [(1792.4, -74.5), (1793, -77), (1793.3, -79.2)],
+         [(1799.6, -73.7), (1797.2, -74.9), (1795.2, -76.7), (1793.5, -79.5), (1792.5, -82.3), (1791.9, -85.5), (1791.7, -90)], [(1797, -78.3), (1795.8, -80.5), (1794.9, -83), (1794.4, -86), (1794, -90)],
+         [(1799.7, -80), (1799.5, -83.5), (1798.9, -86.5), (1798.4, -90)], [(1792.5, -96), (1791.8, -99), (1790.5, -102), (1788.8, -105)], [(1773.2, -35.5), (1774.8, -37), (1776.8, -38.6)],
+         [(1777, -35.6), (1779, -36.8), (1781.2, -38.2), (1783.2, -39.4)], [(1777.5, -40), (1780, -40.7), (1782.2, -41.7), (1783.8, -43)], [(1791.5, -42), (1793.5, -44.5), (1795, -47), (1796.2, -50), (1797, -53)],
+         [(1795.4, -43), (1796.5, -46.5), (1798, -50), (1799.3, -54), (1800, -58.5)]]
 SWEEP = [(1766, -31), (1778, -34), (1787, -41), (1792, -50), (1794, -62), (1794, -76), (1792, -90), (1788, -102), (1780, -112), (1768, -119)]          # the way most of them go
 
 
@@ -100,33 +104,47 @@ def dirt(bay):
     size, out = .5, []
     square = lambda i, j: box(1745 + size * i, -30 - size * (j + 1), 1745 + size * (i + 1), -30 - size * j)
     spots = {(i, j): amount(1745 + size * (i + .5), -30 - size * (j + .5)) for i in range(120) for j in range(220)}
-    for level in range(9):
-        least = .7 + .8 * level
+    for level in range(8):
+        least = .7 + .9 * level
         shape = unary_union([square(*k) for k, v in spots.items() if v >= least]).buffer(1.2).buffer(-2.4).buffer(1.2).simplify(.08).buffer(0).intersection(bay)
         out.append((f"dirt {level + 1}", look(STONE, shade(BAY, 1 - .035 * (least + .3)), 2 + level), one([g for g in getattr(shape, "geoms", [shape]) if g.area > 14])))
     for corners, light in STAINS:
-        out.append(("dirt patch", look(STONE, shade(BAY, light), 11), one(box(*corners).intersection(bay))))
-    near = unary_union([square(*k) for k, v in spots.items() if v >= 1.4]).buffer(.6).intersection(bay)
+        out.append(("dirt patch", look(STONE, shade(BAY, light), 10), one(box(*corners).intersection(bay))))
     way = LineString(curve(SWEEP))
 
-    def along(count, spread, wide):
-        """Tyre marks side by side with the sweep, each on its own piece of it."""
-        marks = []
-        for _ in range(count):
-            long, off, drift = rnd.uniform(12, 44), rnd.gauss(0, spread), rnd.uniform(-2.2, 2.2)
-            first, path = rnd.uniform(0, max(1, way.length - long)), []
-            for k in range(13):
-                p, q = way.interpolate(first + long * k / 12 - .1), way.interpolate(first + long * k / 12 + .1)
-                gap, side = p.distance(q) or 1, off + drift * k / 12
-                path.append((p.x - (q.y - p.y) / gap * side, p.y + (q.x - p.x) / gap * side))
-            marks.append(taper(rnd, path, rnd.uniform(*wide)))
-        return marks
+    def beside(p, q, side):
+        gap = p.distance(q) or 1
+        return p.x - (q.y - p.y) / gap * side, p.y + (q.x - p.x) / gap * side
 
-    for n in range(4):
-        out += [("dirt dark wheel marks", look(DARK, SHADE, 12 + n % 2, 27), threads(part, near)) for part in shared(along(20, 3.8, (.35, 1.1)))]
-    out += [("dirt pale wheel marks", look(STONE, LIGHT, 13, 42), threads(part, near)) for part in shared(along(16, 4.2, (.25, .6)))]
-    seen = [taper(rnd, list(LineString(curve(q)).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .42) for q in TURNS for off in (-.9, .9)]
-    return out + [("dirt pale wheel marks", look(STONE, LIGHT, 13, 74), threads(part, bay)) for part in shared(seen)]
+    def along(count, spread):
+        """Ways of tyres side by side with the sweep, each on its own piece of it."""
+        ways = []
+        for _ in range(count):
+            long, off, drift = rnd.uniform(16, 48), rnd.gauss(0, spread), rnd.uniform(-3, 3)
+            first = rnd.uniform(0, max(1, way.length - long))
+            ways.append(curve([beside(way.interpolate(first + long * k / 8 - .1), way.interpolate(first + long * k / 8 + .1), off + drift * k / 8) for k in range(9)]))
+        return ways
+
+    def turning(count):
+        """Ways of tyres that leave the sweep in a tighter turn, to one side or the other."""
+        ways = []
+        for _ in range(count):
+            at = rnd.uniform(4, way.length - 4)
+            p, q = way.interpolate(at), way.interpolate(at + .2)
+            (x, y), head = beside(p, q, rnd.gauss(0, 3)), math.atan2(q.y - p.y, q.x - p.x) + rnd.uniform(-.35, .35) + math.pi * (rnd.random() < .5)
+            radius, side, path = rnd.uniform(5, 15), rnd.choice((-1, 1)), []
+            for _ in range(round(radius * rnd.uniform(1, 2.2))):
+                path.append((x, y))
+                x, y, head = x + math.cos(head), y + math.sin(head), head + side / radius
+            ways.append(path)
+        return ways
+
+    for n in range(2):
+        ways = along(22, 3.3) + turning(10)
+        out += rubbed(ways, [rnd.uniform(.3, .8) for _ in ways], SHADE, 17, "dirt dark wheel marks", bay)
+    ways = along(9, 3.6) + turning(12)
+    out += rubbed(ways, [rnd.uniform(.25, .45) for _ in ways], LIGHT, 17, "dirt pale wheel marks", bay)
+    return out + rubbed([curve(q) for q in TURNS], [.4] * len(TURNS), LIGHT, 32, "dirt pale wheel marks", bay)
 
 
 def round_island(s):
@@ -154,17 +172,32 @@ def shared(shapes, most=1750):
 
 
 def taper(rnd, path, wide):
-    """A wide soft mark along the path that ends in a point."""
+    """A soft mark along the path, evenly wide, with round ends."""
     way = LineString(path)
-    n = max(5, round(way.length / 2.2))
+    waves = [rnd.uniform(.8, 1.15) for _ in range(max(5, round(way.length / 2.2)) + 1)]
+    n = max(8, round(way.length / 1.1))
     left, right = [], []
     for k in range(n + 1):
-        a, b = way.interpolate(way.length * k / n - .1), way.interpolate(way.length * k / n + .1)
-        long = math.dist(a.coords[0], b.coords[0]) or 1
-        ux, uy, half = (b.x - a.x) / long, (b.y - a.y) / long, wide / 2 * max(0, math.sin(math.pi * k / n)) ** .6 * rnd.uniform(.75, 1.2) + .01
+        at = way.length * k / n
+        a, b = way.interpolate(at - .1), way.interpolate(at + .1)
+        long, f = math.dist(a.coords[0], b.coords[0]) or 1, k / n * (len(waves) - 1)
+        i = min(int(f), len(waves) - 2)
+        end = max(0, min(1, at / wide, (way.length - at) / wide))
+        half = wide / 2 * (waves[i] * (1 - f + i) + waves[i + 1] * (f - i)) * math.sqrt(1 - (1 - end) ** 2) + .02
+        ux, uy = (b.x - a.x) / long, (b.y - a.y) / long
         left.append((a.x - uy * half, a.y + ux * half))
         right.append((a.x + uy * half, a.y - ux * half))
     return Polygon(left + right[::-1]).buffer(0)
+
+
+def rubbed(paths, wide, rgb, opacity, name, area):
+    """Tyre marks that die away at both ends: the same mark three times, each shorter and narrower than the last. `wide` says how wide each one is."""
+    out = []
+    for n, (cut, part) in enumerate(((0, 1), (.09, .86), (.2, .7))):
+        shapes = [substring(LineString(q), cut, 1 - cut, normalized=True).buffer(w * part / 2, quad_segs=3) for q, w in zip(paths, wide)]
+        style = look(DARK if rgb == SHADE else STONE, rgb, 11 + n, opacity)
+        out += [(name, style, threads(group, area)) for group in shared(shapes)]
+    return out
 
 
 def smears(rnd, count, middle, spread, size):
@@ -197,10 +230,9 @@ def aprons(s):
     marks = [g for q in WHEELS[:8] for off in (-1.1, 1.1) for g in tyre(rnd, list(LineString(curve(moved(q))).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .4, 9, .9)]
     for q in WHEELS[8:]:                                            # thrown as before and not used, so that the marks that come next stay where they were
         tyre(rnd, curve(moved(q)), .6, 9, .85)
-    soft = random.Random(8)
-    turn = [taper(soft, curve(moved(q)), .55) for q in WHEELS[8:]]  # those by the corner, seen from the cockpit, looked like white splinters when made of threads
     out += [("wheel marks", look(STONE, (196, 186, 168), 8, 84), threads(part, bay)) for part in shared(marks)]
-    out += [("soft wheel marks", look(STONE, LIGHT, 13, 60), threads(part, bay)) for part in shared(turn)]
+    # those by the corner, seen from the cockpit, looked like white splinters when made of threads
+    out += rubbed([curve(moved(q)) for q in WHEELS[8:]], [.5] * 3, LIGHT, 24, "soft wheel marks", bay)
     # small marks all over: middle, how far from it, how many, radius of the turns, strength
     for n, (middle, spread, count, size, strong) in enumerate(SMALL):
         out += [("small wheel marks", look(STONE, (190, 180, 162), 9 + n % 3, strong), threads(part, bay)) for part in shared([g for q in scuffs(rnd, count, middle, spread, size) for g in tyre(rnd, q, .3, 4, .7)])]
