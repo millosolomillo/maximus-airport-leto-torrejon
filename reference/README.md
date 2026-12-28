@@ -33,6 +33,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber and joints, as see-through aprons, and the hard surface of the old runway. |
 | `tools/old_area.py` | Disused pavement south-west of THR 04: the old runway from 449 m on and the old parking of the business jets, with its numbers and wear. |
 | `tools/apron_road.py` | Paint the road for vehicles along the south edge of the main apron: lines, give way and stop marks, chequers (`--write`; it can be run again). |
+| `tools/main_apron.py` | Draw the pavement of the main apron: concrete up to its real edge, tone of each slab, joints, asphalt shoulder and exits (`--write`; it can be run again). Reads `main_apron_tone.txt` and `main_apron_joints.txt`, measured on the 2009 orthophoto (CC BY 4.0). |
 | `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
 | `tools/c9_centre.py` | Move the centre line of C9 onto the painted one, from the SAER apron to its last bend (`--write`; it can be run again). |
 | `tools/hold_lines.py` | Holding position lines of C8 and C3 on a black ground, like the ones at both runway ends, and the white stop bar of C5 (`--write`; it can be run again). |
@@ -133,8 +134,12 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
     - Una vez el simulador no enseñó LETO tras compilar bien; al volver a compilar, sin cambios en el archivo, apareció.
     - Para los matorrales: en el extremo oeste crecen malas hierbas en las juntas de las losas (`SLAB_JOINTS` y `SLAB_CROSS`, en metros). Ahí solo está pintada la junta. Los aprons excluyen la vegetación automática de dentro: comprobar que dejan poner plantas a mano.
   - **Plataforma principal** (en curso; medida en imágenes de Google Maps, solo como referencia, enderezadas con la pista):
-    - Hecho en el archivo, sin ver aún en el simulador: pintura de la **calle de coches** (`apron_road.py`), de 2,9 km. Lo que no se lee en la imagen (el número de los discos amarillos) no está dibujado.
-    - Falta: hormigón y parches por tramos, marcas viejas, arcén de asfalto y salidas entre edificios, y caminos `VEHICLE` del SDK para que circulen los vehículos del simulador (los prefieren si enlazan bien).
+    - Hecho: pintura de la **calle de coches** (`apron_road.py`), de 2,9 km. Lo que no se lee en la imagen (el número de los discos amarillos) no está dibujado.
+    - Visto en el simulador: la pintura de la calle de coches está bien, pero el hormigón de debajo se quedaba corto por el sur.
+    - Hecho en el archivo, sin ver aún en el simulador: **hormigón** (`main_apron.py`) hasta el borde real (x = −639,5), con salidas a los hangares, arcén de asfalto y calles que llegan de la base. Tapa el gris anterior, que sigue debajo. Prioridades 1 a 7; la calle usa 11 a 13.
+    - Losas de 7,62 m (25 pies) en una sola cuadrícula, medida en la imagen de Google y en la foto de 2009. El tono de cada losa y las juntas rotas salen de la foto de 2009, sin los aviones de aquel día (ahí el tono es el de las losas vecinas). Lo cambiado desde entonces (`RECENT`, `NOW`, `GONE`) está leído a ojo en Google. El contraste entre losas está rebajado a la mitad, a ojo.
+    - En las salidas solo hay juntas donde se pudieron medir (5 de 29); el resto va liso. Donde Google enseña un aparcamiento de coches nuevo (a = −2033 a −1932) hay solo el suelo.
+    - Falta: marcas viejas (línea blanca en x = −367, líneas de rodaje tapadas, placas, marcas en T, puestos en espiga) y caminos `VEHICLE` del SDK para que circulen los vehículos del simulador (los prefieren si enlazan bien).
     - La imagen de Google coincide con la foto del suelo a unos 0,4 m, salvo al este de a = 280 m, donde se desplaza de 1,5 a 3 m: `apron_road.py` ya lleva las medidas corregidas.
     - Para el 3D: hay barreras rojas y blancas junto a los ajedrezados y torres de iluminación en el borde sur de la calle.
     - Pendiente: modelo 3D del DVOR VTZ, sobre la pista vieja a 1400 m del umbral 04 (la imagen y las coordenadas del AIP coinciden en 2 m): anillo de antenas blancas de unos 14 m de diámetro sobre una malla de unos 30 m. Los ejemplos del SDK no traen ninguno; otro escenario dice usar uno de serie del simulador, sin confirmar cuál.
