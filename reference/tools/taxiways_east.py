@@ -25,7 +25,7 @@ from main_apron import whole
 from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
-from taxiways_c2_c4 import LIGHT, SHADE, TAR, curve, rounded, streaks, worn
+from taxiways_c2_c4 import LIGHT, SHADE, TAR, curve, streaks, worn
 
 TAG, FIRST_GROUP = "TWY east", 11001
 BASE, OVER, BAND, PALE, STREAK, MARK, LINE = 1, 2, 3, 4, 5, 6, 8
@@ -71,8 +71,6 @@ FRONT_TONES = ["...dd.lllllk", "...d-kkk-lkk", "d--kc-kc--k-", "cddddc----kk", "
 # and those behind the hangars, in SLABS; one stretch is paler
 BEHIND = [10.7, *[round(16.8 + 6.1 * k, 1) for k in range(22)], 154.9, 161, 167, 173, 179.1, 185.3, 209.5, 215.7, 221.8, 227.8]
 STAINS = [((-88.5, -6.4, -81, -3.6), 1), ((-76.5, -6.2, -69.5, -3.4), .9), ((-99.5, -4.5, -96, -.5), .9), ((-81.5, .2, -78.5, 1.6), .9), ((-74, 7.6, -71, 8.6), 1), ((-41, -5, -37.5, .5), .8), ((-24, -4, -17, -1), .8), ((120, -5, 131, -1.5), 1)]
-# the paint of the four ways to the hangars, taken off
-FAN = [[(46, 5.9), (139, 6.3)], [(137, 6.3), (207.5, 35.4), (213.5, 35.8)], [(137, 6.3), (207.5, 22.3), (214.5, 22.5)], [(137, 6.3), (208, -7), (214.5, -7.1)], [(137, 6.3), (208, -20), (215, -20.2)]]
 C62_DARK = [(-183.5, .35), (-187.4, .5), (-190, .4), (-179, .5), (-166, .4), (-203.8, .4)]
 C62_LIGHT = [(-184.6, .7), (-181, .9), (-199, 1), (-202.4, .7), (-168.5, .8)]
 C61_DARK = [(-5.5, .4), (6.1, .55), (-2.7, 1.3), (22.3, .6), (.6, .5), (-19, .5)]
@@ -149,18 +147,15 @@ def aprons(s):
                 ("C61 stain", look(DARK, SHADE, MARK, 70), one(C61.shape(LineString([(-36.5, 13), (-34.6, 11), (-33, 9), (-32.2, 7.7)]).buffer(.5)).intersection(c61)))]
     # the slabs behind the hangars of C5
     joints = [[(4.5, v), (190.8, v)] for v in (6, 2.3, -5.2, -9.1)] + [[(204, v), (231, v)] for v in (13, 9.4, 5.6, 1.8, -5.8, -9.5)] + [[(156, v), (190.8, v)] for v in (13.4, 9.6)] + [[(u, -12.7), (u, 9 if u < 156 else 18.4)] for u in BEHIND]
-    old = [[(65.5, 9.2), (65.5, -.5)], [(138.7, 9.2), (138.7, -12.7)], [(159.4, 17.3), (191, 17.3)]]
-    taken = [[(4.5, -1.4), (191, -1.6)], [(203.6, -1.9), (219, -2)], [(150.3, -12.4), (150.3, 9.4)]]
-    taken += [rounded([(u, 18.4), (u, v), (u - 12, v + .1)], reach)[:-1] for u, v, reach in ((168.3, -1.5, 5), (181.5, -1.6, 6), (211.4, -1.9, 5), (224.4, -2, 5.5))]
+    old = [[(65.5, 9.2), (65.5, -.5)], [(138.7, 9.2), (138.7, -12.7)], [(159.4, 17.3), (191, 17.3)], [(150.3, -12.4), (150.3, 9.4)]]
     inside = [[(191.4, v), (203.2, v)] for v in (13, 9.5, 1.9, -1.7, -5.8)]
     diagonal += [("C5 slabs", look(STONE, NEW, OVER), solid(slabs.difference(strip.buffer(-.01)).union(strip))),
                  ("C5 slabs old strip", look(STONE, (136, 128, 118), BAND), solid(strip)),
                  ("C5 slabs foot", look(STONE, (131, 122, 112), BASE), solid(foot)),
                  ("C5 slabs paler", look(STONE, (170, 170, 168), BAND, 90), whole(SLABS.box(59.4, -12.6, 90, 6).intersection(slabs), .05)),
-                 ("C5 slabs joints", look(DARK, SHADE, MARK, 66), whole(apart([SLABS.line(q, .11) for q in joints]).intersection(slabs.difference(strip)), .01)),
+                 ("C5 slabs joints", look(DARK, SHADE, MARK, 34), whole(apart([SLABS.line(q, .1) for q in joints]).intersection(slabs.difference(strip)), .01)),
                  ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 120), whole(apart([SLABS.line(q, .2) for q in old] + [SLABS.line(q, .14) for q in inside]).intersection(slabs), .01)),
-                 ("C5 slabs strip line", look(STONE, LIGHT, PALE, 90), one(SLABS.box(197.3, -12.7, 197.7, 18).intersection(strip))),
-                 ("C5 slabs taken off paint", look(DARK, BROWN, LINE, 105), whole(apart([SLABS.line(q, .38) for q in taken]).intersection(slabs), .05))]
+                 ("C5 slabs strip line", look(STONE, LIGHT, PALE, 90), one(SLABS.box(197.3, -12.7, 197.7, 18).intersection(strip)))]
     # C5
     black = apart([C5.line(q, w) for q, w in (([(-119, -7.1), (-88, -6.9), (-50, -7.2)], .55), ([(-34, -6.6), (-10, -6)], .55), ([(-8, -5.6), (3, -5.6)], .25), ([(43, -5.4), (90, -5.2), (117, -4.7), (133, -6.4), (146, -8.6)], .5),
                                               ([(-151, 15.3), (-124, 15.4)], .3), ([(-116, 15.5), (-72, 16.1)], .3), ([(-59, 16.9), (-12, 17)], .3))])
@@ -180,7 +175,6 @@ def aprons(s):
               ("C5 joints", look(DARK, SHADE, MARK + 1, 135), whole(apart([C5.line(q, .14) for q in along if q[0][0] == FRONT[0][0]]).intersection(c5), .01)),
               ("C5 joints of the taxiway", look(DARK, SHADE, MARK + 1, 85), whole(apart([C5.line(q, .12) for q in along if q[0][0] != FRONT[0][0]]).intersection(c5), .01)),
               ("C5 cross joints", look(DARK, SHADE, MARK + 1, 72), whole(apart([C5.line(q, .11) for q in along + crossing]).difference(unary_union([C5.line(q, .3) for q in along])).intersection(c5), .01)),
-              ("C5 taken off paint", look(DARK, BROWN, LINE, 125), whole(apart([C5.line(q, .28) for q in FAN]).intersection(c5), .05)),
               ("C5 overgrown edge", look(DARK, (52, 46, 36), LINE, 150), whole(black.intersection(c5), .05))]
     # C7 and the platform of its hangar
     bends = [[(1585, -222), (1594, -223.6), (1605, -224.4), (1611, -227.4), (1617, -233), (1626.4, -242.7)], [(1583, -222.6), (1585.6, -229), (1586.2, -242), (1590, -249), (1598, -257.4), (1605, -264)],
@@ -201,12 +195,10 @@ def aprons(s):
                ("C7 sealed joint", look(DARK, TAR, LINE, 190), one(LineString([(1556.4, -221.4), (1577.2, -199.7)]).buffer(.22, cap_style="flat").intersection(c7)))]
     # C63: up to the holding bay
     beside = unary_union([Polygon([(1615, -152.6), (1652, -146.2), (1706, -136.6), (1706, -130), (1615, -140)]), Polygon([(1615, -173.6), (1655, -170), (1706, -161.6), (1706, -168), (1615, -180)])]).intersection(c63_new)
-    lines = [[(1621.7, -163.4), (1652, -158.9), (1680, -154.6), (1719, -147)], [(1651, -158.6), (1719, -158.3)], [(1676, -155), (1719, -154.4)]]
     last = [("C63 concrete", look(STONE, CONCRETE, BASE), solid(c63)),
             ("C63 pale concrete", look(STONE, (146, 140, 130), OVER), solid(c63_new)),
             ("C63 weathered sides", look(STONE, WEATHERED, BAND, 140), whole(beside, .05)),
-            ("C63 dark streaks", look(DARK, SHADE, STREAK, 36), whole(C63.streaks([(-9, .5), (4.6, .5), (8, .6), (-4, .4)], -80, 96, rnd, (12, -13, 9)).intersection(unary_union([c63, c63_new])).difference(beside.buffer(.2)), .05)),
-            ("C63 taken off paint", look(DARK, BROWN, LINE, 100), whole(apart([LineString(q).buffer(.17, cap_style="flat") for q in lines]).intersection(c63.union(c63_new)), .05))]
+            ("C63 dark streaks", look(DARK, SHADE, STREAK, 36), whole(C63.streaks([(-9, .5), (4.6, .5), (8, .6), (-4, .4)], -80, 96, rnd, (12, -13, 9)).intersection(unary_union([c63, c63_new])).difference(beside.buffer(.2)), .05))]
     out = [(C62.bearing, straight), (C61.bearing, diagonal), (C5.bearing, across), (C63.bearing, last)]
     for name, _, p in [q for _, part in out for q in part]:
         assert Polygon(p).is_valid, name

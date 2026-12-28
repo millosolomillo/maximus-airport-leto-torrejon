@@ -76,15 +76,6 @@ def curve(points, steps=6):
     return out + [points[-1]]
 
 
-def rounded(points, reach, steps=8):
-    """The line with each corner turned into a bend that starts that far before it."""
-    out = [points[0]]
-    for a, b, c in zip(points, points[1:], points[2:]):
-        p, q = (tuple(b[i] + (o[i] - b[i]) * min(.5, reach / math.dist(o, b)) for i in (0, 1)) for o in (a, c))
-        out += [tuple((1 - t) ** 2 * p[i] + 2 * t * (1 - t) * b[i] + t * t * q[i] for i in (0, 1)) for t in (k / steps for k in range(steps + 1))]
-    return out + [points[-1]]
-
-
 def edge_line(s, name):
     """A painted line of the file, in metres."""
     (la0, lo0), h = latlon((HALF, 0)), math.radians(HEADING)
