@@ -107,11 +107,11 @@ def groups(name, style, parts, inside, count):
     return out
 
 
-def stained(seed):
+def stained(seed, dark=DARK_REPAIRS, old=OLD_REPAIRS):
     """The repairs, as the ground where the tar passes each of three thicknesses. It was spread by hand and has worn off unevenly."""
     rng, cell = np.random.default_rng(seed), .16
     out = [[], [], []]
-    boxes = [(b, .95) for b in DARK_REPAIRS] + [(b, .6) for b in OLD_REPAIRS]
+    boxes = [(b, .95) for b in dark] + [(b, .6) for b in old]
     near = unary_union([box(b[0] - 2, b[2] - 1.5, b[1] + 2, b[3] + 1.5) for b, _ in boxes])
     for part in near.geoms:                                         # each group of repairs on its own
         a0, x0, a1, x1 = part.bounds

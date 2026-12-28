@@ -2,8 +2,9 @@
 against the greyer shoulders, the joints, the repairs and the tyre marks that sweep towards the runway.
 
 Read on recent aerial imagery, used only as a reference: the outline of the concrete, the tone of each lane, the joints and the tyre marks are where they
-are seen there; only how wide and how strong each mark is, is chosen. The author's first aprons (13, 14, 15 and the dirt 5 to 8) stay below as they
-were, and so does the outline of the shoulders (1546). No line is touched.
+are seen there, like the small boxes across the diagonals, where the fighters stop according to the author; only how wide and how strong each mark is, is chosen. The author's first aprons (13, 14, 15 and the dirt 5 to 8) stay below as they
+were, and so does the outline of the shoulders (1546). None of the lines there is touched. CORNER is the
+corner with C6 to the north-east, over what `c6.py` draws.
 
 Metres: a along the runway from its centre (positive to the north-east), x across (positive to the north-west). It can be run again, after `c6.py`:
 what it wrote before is replaced.
@@ -11,7 +12,9 @@ what it wrote before is replaced.
     python reference/tools/holding_bay_04.py [--xml PATH] [--write]
 """
 import argparse
+import math
 import random
+import re
 
 import numpy as np
 from contourpy import contour_generator
@@ -19,7 +22,7 @@ from scipy.ndimage import gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import substring, unary_union
 
-from c6 import LANE, outline
+from c6 import GREY, LANE, REPAIR, TAR, groups, outline, stained
 from holding_bay import SHADE, shared
 from letoxml import XML_PATH
 from old_area import DARK, STONE, look, one
@@ -333,6 +336,16 @@ REPAIRS = [((-1901.4, -212.2, -1895.4, -210.2), 130), ((-1901.4, -216.3, -1895.4
            ((-1819.8, -212.8, -1815.6, -209.2), 85), ((-1819.4, -209.2, -1818.7, -196), 45), ((-1815.7, -211, -1815, -203.8), 85), ((-1815, -204.6, -1812.6, -203.8), 100),
            ((-1810, -212, -1807.8, -206.8), 55), ((-1805, -213.6, -1801.6, -209), 40)]
 JOINT = 62, 55, 48
+# the corner with C6, that ended short of the grass and let a pale strip of the ground photo be seen: up to where its asphalt really goes, and round the tip
+CORNER = [(-1848.6, -305.7), (-1848.6, -302.3), (-1847.6, -301.8), (-1847.5, -291), (-1845.4, -290.5), (-1843, -292.1), (-1838, -293.3), (-1830, -294.8), (-1822, -296.2), (-1815.4, -296.6),
+          (-1815.3, -292.2), (-1761.6, -292.2), (-1761.6, -294), (-1809, -294), (-1809, -307.5), (-1848.6, -307.5)]
+TIP = [(-1849, -294), (-1847, -294), (-1845.4, -290.4), (-1846.3, -289), (-1846.7, -287), (-1846.5, -285.3), (-1845.8, -283.8), (-1844.2, -282.4), (-1846, -281), (-1851, -286)]
+LANE_EDGE = [(-1849, -305.7), (-1779, -305.75), (-1776, -306), (-1771.6, -306.6), (-1764.2, -307.95), (-1747.8, -310.6), (-1740.5, -312.1), (-1734, -312.5), (-1734, -315), (-1849, -315)]      # its concrete reaches the edge line
+CORNER_REPAIRS = [(-1847.6, -1843.9, -302, -290.4), (-1848.8, -1845.4, -306, -302), (-1822.5, -1812.4, -302, -297.2), (-1815.2, -1812.6, -306, -292), (-1820, -1815, -304.8, -301), (-1764.8, -1761.4, -296, -291.8)]
+CORNER_JOINTS = [[(-1844.2, -296.6), (-1839, -297), (-1834, -297.8), (-1828.4, -298)], [(-1844.2, -302.1), (-1828, -302.1), (-1809, -301.8)], [(-1813.5, -297.4), (-1809, -297.6)]]
+# the small boxes across the diagonals, one on each, 25 m apart: 1.5 m wide and .85 long. The points of each diagonal in the file, and where its box is
+STOPS = [(668, 313, -97.7), (675, 663, -122.7), (680, 658, -147.7), (685, 653, -172.8), (648, 690, -197.6), (643, 642, -222.7)]
+STOP_SIZE, LINE = (1.5, .85), .15
 
 
 def tint(rgb, light):
@@ -377,10 +390,41 @@ def rubbed(paths, wide, rgb, opacity, name, area, level):
     return out
 
 
+def corner(s, c6):
+    """The corner with C6, over what c6.py draws there."""
+    lane = Polygon(outline(s, C6)).buffer(0)
+    ground = Polygon(CORNER).buffer(0).difference(lane)
+    concrete = Polygon(LANE_EDGE).buffer(0).difference(lane)
+    ground = ground.difference(concrete)
+    out = [("corner asphalt", look(DARK, GREY, 6), one(ground)), ("corner concrete", look(STONE, LANE, 7), one(concrete))]
+    for k, (part, opacity) in enumerate(zip(stained(9, CORNER_REPAIRS, []), (70, 105, 120))):
+        out += groups(f"corner repairs {k + 1}", look(DARK, REPAIR, 7 + k, opacity), part, ground, 1)
+    tar = [LineString(q).buffer(.17, cap_style="flat") for q in CORNER_JOINTS] + [box(-1828.9, -298.5, -1827.8, -297.5).buffer(.15)]
+    return out + groups("corner tar", look(DARK, TAR, 10, 245), tar, ground, 1)
+
+
+def stops(s):
+    """The boxes, each square on its diagonal of the file."""
+    (la0, lo0), h, out = latlon((HALF, 0)), math.radians(HEADING), []
+
+    def place(index):
+        tag = re.search(r'<TaxiwayPoint [^>]*\bindex="%d"[^>]*>' % index, s)[0]
+        e, n = (float(re.search(r'\blon="([^"]*)"', tag)[1]) - lo0) * 84771.9, (float(re.search(r'\blat="([^"]*)"', tag)[1]) - la0) * 111044.2
+        return e * math.sin(h) + n * math.cos(h), n * math.sin(h) - e * math.cos(h)
+
+    for start, end, x in STOPS:
+        (a0, x0), (a1, x1) = sorted((place(start), place(end)))
+        long, t = math.hypot(a1 - a0, x1 - x0), (x - x0) / (x1 - x0)
+        ua, ux, a = (a1 - a0) / long, (x1 - x0) / long, a0 + (a1 - a0) * t
+        wide, deep = (c / 2 - LINE / 2 for c in STOP_SIZE)                # the line is painted on both sides of its path
+        out.append(("stop box", "DEFAULT", [(a + ua * d - ux * w, x + ux * d + ua * w) for w, d in ((-wide, -deep), (wide, -deep), (wide, deep), (-wide, deep), (-wide, -deep))]))
+    return out
+
+
 def aprons(s):
     rnd = random.Random(4)
     c6 = unary_union([Polygon(outline(s, C6)).buffer(0), Polygon(outline(s, C6_ASPHALT)).buffer(0)])
-    ground = Polygon(outline(s, SHOULDERS)).buffer(0).difference(c6)
+    ground = Polygon(outline(s, SHOULDERS)).buffer(0).difference(c6).union(Polygon(TIP).difference(c6)).buffer(.02).buffer(-.02)
     ground = max(getattr(ground, "geoms", [ground]), key=lambda g: g.area)
     bay = Polygon(CONCRETE).buffer(0).intersection(ground)
     bay = max(getattr(bay, "geoms", [bay]), key=lambda g: g.area)
@@ -395,6 +439,7 @@ def aprons(s):
             pieces = [g for g in getattr(shape, "geoms", [shape]) if g.geom_type == "Polygon" and g.area > 3]
             if pieces:
                 out.append((f"lanes {k + 1}", look(STONE, tint(BAY, .8 + .025 * (k + 1)), 2 + k), one([Polygon(g.exterior, [r for r in g.interiors if Polygon(r).area > 2]) for g in pieces])))
+    out += corner(s, c6)
     joints = [(d, at, a, b, dark) for d, at, a, b, dark in SEAMS] + [("a", -302.4, -1922, -1850, 1), ("a", -305.8, -1949, -1850, 0), ("a", -99.6, -1899, -1796, 1), ("a", -249.4, -1899, -1797, 0)]
     for strong, opacity in ((0, 46), (1, 84)):
         thin = []
@@ -434,9 +479,7 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     s = clean(s, TAG)
     flat = aprons(s)
-    marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
-    s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, [])
-    s = s[:s.index("<PaintedElements>")] + marks + s[s.index("</PaintedElements>"):]                      # insert() adds an empty line there
+    s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, stops(s))
     print(f"{len(flat)} aprons, {sum(len(p) for _, _, p in flat)} points, at most {max(len(p) for _, _, p in flat)}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
