@@ -102,7 +102,7 @@ def stripes(rnd, name, zones, count):
                 size, w = rnd.uniform(.15, .6) * (a1 - a0), rnd.uniform(.5, 2.2)
                 a, x = rnd.uniform(a0, a1 - size), rnd.uniform(x0 + 1.5, x1 - 1.5)
                 parts.append(Polygon([(a, x), (a + size * .4, x - w * .6), (a + size, x), (a + size * .6, x + w * .6)]))
-        out.append((name, look(STONE, rgb, TONE, opacity, .2), one(parts)))
+        out.append((name, look(STONE, rgb, TONE, opacity), one(parts)))
     return out
 
 
@@ -118,8 +118,8 @@ def slabs(rnd, name, zones, level, opacity=30):
                     cut = rnd.choice((0, 0, .35, .5)) * (x1 - x0)
                     (dark if rnd.random() < bias else light).append(box(at, x0 + cut, at + size, x1))
                 at += size
-    return ([(name, look(STONE, (74, 69, 62), level, opacity, .5), q) for q in shapes(dark)]
-            + [(name, look(STONE, (176, 169, 148), level, opacity, .5), q) for q in shapes(light)])
+    return ([(name, look(STONE, (74, 69, 62), level, opacity), q) for q in shapes(dark)]
+            + [(name, look(STONE, (176, 169, 148), level, opacity), q) for q in shapes(light)])
 
 
 def shapes(parts, most=70):
@@ -138,6 +138,11 @@ def blob(rnd, a, x, long, wide):
 def stains(rnd, zones):
     """zones: (a from, x from, a to, x to, how many, length, width)"""
     return [blob(rnd, rnd.uniform(a0, a1), rnd.uniform(x0, x1), rnd.uniform(.4, 1) * size, rnd.uniform(.4, 1) * wide) for a0, x0, a1, x1, n, size, wide in zones for _ in range(n)]
+
+
+def soft(name, surface, rgb, level, opacity, blobs, most=40):
+    """Stains that fade towards their edge, as one inside another. A soft edge (falloff) would widen the lines that join them: seen in the simulator."""
+    return [(name, look(surface, rgb, level, round(opacity * .58)), q) for size in (1, .62) for q in shapes([scale(b, size, size) for b in blobs], most)]
 
 
 def crack(rnd, a, x, long, across=True, wide=.05):
@@ -202,7 +207,7 @@ SPOTS = [[(-3420, -275.5), (-3416, -273), (-3411.5, -275.5), (-3414, -278), (-34
 RUNWAY_OUTLINE = [(-3590, -30), (-3576, -30), (-3545, -30), (-3470, -30), (-3258, -30), (-2760, -30.5), (-2600, -31.5), (-2420, -32), (-2411, -41), (-2402, -48),
                   (-2394, -50), (-2362, -50), (-2350, -41), (-2338, -32.6), (JOINT_04 + 8, -32.6), (JOINT_04 + 8, 33), (-2400, 32.7), (-2600, 32), (-2760, 31),
                   (-3258, 31), (-3560, 31), (-3590, 30.3)]
-CORNER = [(-3578, -28), (-3578, -64), (-3526.5, -64), (-3504, -62), (-3496, -57), (-3486, -41), (-3474, -29)]
+CORNER = [(-3578, -28), (-3578, -64), (-3526.5, -64), (-3513, -63), (-3500, -60), (-3493, -56.5), (-3485, -49.5), (-3476, -40), (-3470, -31), (-3469, -29)]
 # connector, bend and row of stands; the loop is cut in two through the island
 LOOP_NORTH = [(-3578, -60), (-3578, -262), (-3514, -266), (-3512, -256), (-3505, -248), (-3498, -243.5), (-3478, -242.5), (-3463, -243.5), (-3457.5, -250),
               (-3456.5, -266), (-3347.5, -266), (-3348, -240), (-3350, -230), (-3355, -220), (-3363, -212.5), (-3374, -208), (-3400, -207.4), (-3500, -207),
@@ -226,7 +231,7 @@ SLAB_JOINTS = (25.8, 21.8, 17.8, 13.8, 9.8, 5.8, 2, -2.2, -6.4, -10.6, -14.7, -1
 
 
 def runway(rnd):
-    asphalt, pale = (62, 62, 61), (150, 148, 138)
+    asphalt, pale = (76, 78, 75), (150, 148, 138)
     out = [("runway shoulders", look(STONE, (127, 122, 107), BASE), rough(RUNWAY_OUTLINE, rnd)),
            ("runway corner", look(STONE, (144, 140, 122), BASE), CORNER),
            ("runway slabs", look(STONE, (137, 131, 114), BASE), rough([(-3869, -30), (-3588, -30), (-3588, 30.3), (-3869, 30)], rnd)),
@@ -236,7 +241,7 @@ def runway(rnd):
     for up in (1, -1):
         out.append(("runway edge line", look(STONE, (186, 182, 168), MARK, 165), [(-3526.5, up * 21.5), (JOINT_04, up * 21.5), (JOINT_04, up * 22.3), (-3526.5, up * 22.3)]))
         x = sorted((up * 10, up * 19))
-        out.append(("runway erased", look(DARK, (48, 43, 50), JOINT, 130), [(-3165, x[0]), (-3115, x[0]), (-3115, x[1]), (-3165, x[1])]))
+        out.append(("runway erased", look(DARK, (66, 60, 70), JOINT, 95), [(-3165, x[0]), (-3115, x[0]), (-3115, x[1]), (-3165, x[1])]))
 
     def chevron(tip, w=1.35):
         return [(tip, 0), (tip - 22.6, 22.6), (tip - 22.6 - w, 22.6), (tip - w, 0), (tip - 22.6 - w, -22.6), (tip - 22.6, -22.6)]
@@ -261,7 +266,7 @@ def runway(rnd):
     out.append(("runway net barrier", look(DARK, (48, 44, 38), MARK, 170), [(-2766.2, -13.8), (-2766, -13.8), (-2766, -30), (-2766.2, -30)]))
     out.append(("runway trench", look(STONE, (178, 172, 156), MARK, 225), [(-2857.6, 33), (-2856.7, 33), (-2856.2, -31.5), (-2857.1, -31.5)]))
     spill = [box(-2857 + rnd.uniform(-2.6, 1.6), x, -2857 + rnd.uniform(1.8, 3.2), x + rnd.uniform(.4, 2.2)) for x in (-20.4, -17.6, -14, -8, -4, -.6, 3.4, 5.2, 14, 18.8)]
-    out.append(("runway trench spill", look(STONE, (150, 146, 134), JOINT, 90, .3), one([box(-2857.4, -20.5, -2856.4, 21)] + spill)))
+    out.append(("runway trench spill", look(STONE, (150, 146, 134), JOINT, 90), one([box(-2857.4, -20.5, -2856.4, 21)] + spill)))
     discs = [Point(-3110.5, x).buffer(1.15, 5) for x in (18.6, 11.1, 3.6, -3.9, -11.4, -18.9)]
     out.append(("runway old cable discs", look(STONE, (178, 172, 112), MARK, 170), one(discs + [box(-3110.62, -21, -3110.38, 21)])))
 
@@ -292,17 +297,16 @@ def runway(rnd):
     out += slabs(rnd, "runway worn slab", [(-3868, -3592, (-30, -22.8, -14.7, -6.4, 2, 9.8, 17.8, 25.8, 30), .32, .55)], TONE)
     out += slabs(rnd, "runway worn slab", [(-3576, -3262, lanes, .3, .5), (-3526, -3262, (7.8, 11.5, 15.6, 22.3), .42, .85), (-3576, -3532, (-60, -52, -44, -37, -30), .35, .5)], JOINT, 36)
     grey = stains(rnd, [(-3795, 8, -3690, 27, 9, 34, 12), (-3700, 4, -3600, 24, 6, 26, 9), (-3590, -28, -3572, 28, 6, 9, 14)])
-    out.append(("runway stain", look(STONE, (100, 95, 92), TONE, 62, 1.5), one(grey)))
+    out += soft("runway stain", STONE, (100, 95, 92), TONE, 62, grey)
     dusty = stains(rnd, [(-3842, -2, -3824, 11, 5, 14, 7), (-3865, -28, -3600, -20, 9, 22, 5), (-3570, 23, -3270, 29, 10, 26, 4)])
-    out.append(("runway dust", look(STONE, (164, 155, 128), TONE, 95, 1), one(dusty)))
+    out += soft("runway dust", STONE, (164, 155, 128), TONE, 95, dusty)
     dirty = stains(rnd, [(-3520, 8.5, -3265, 15.5, 34, 5, 4), (-3525, 16, -3270, 28, 16, 5, 3), (-3520, -28, -3270, -8, 16, 6, 3)])
-    for q in shapes(dirty, 35):
-        out.append(("runway stain", look(DARK, (62, 57, 48), JOINT, 60, .8), q))
+    out += soft("runway stain", DARK, (62, 57, 48), JOINT, 60, dirty)
     seams = [q for x in lanes[1:-1] for q in [box(-3570, x - .02, -3258.5, x + .02)] + broken(rnd, -3570, -3258.5, x, .5, (.03, .08))]
     out += [("runway seams", look(DARK, (48, 45, 38), JOINT, 110), q) for q in shapes(seams, 110)]
 
-    # asphalt: strips of the paving machine, seams, patches along the seam at 10.5 m, faded middle, earth blown over the edges
-    for x0, x1, rgb, opacity in ((13, 21.2, (44, 44, 48), 60), (-21.2, -13, (44, 44, 48), 50), (17.5, 21.2, (36, 36, 42), 45), (-9.5, 8, (92, 91, 86), 45)):
+    # asphalt, a little lighter towards the edges: strips of the paving machine, seams, patches along the seam at 10.5 m, earth blown over the edges
+    for x0, x1, rgb, opacity in ((13, 21.2, (88, 85, 74), 45), (-21.2, -14, (92, 88, 76), 70), (-9.5, 7.5, (64, 68, 68), 60), (7.5, 10.4, (92, 90, 80), 60)):
         out.append(("runway asphalt strip", look(DARK, rgb, JOINT, opacity, .5), [(-3258, x0), (JOINT_04, x0), (JOINT_04, x1), (-3258, x1)]))
     seams = [q for x in (17.4, 13.6, 10.6, 4, -3.6, -10.9, -17) for q in [box(-3258, x - .015, JOINT_04, x + .015)] + broken(rnd, -3258, JOINT_04, x, .45, (.03, .1))]
     seams += [crack(rnd, rnd.uniform(-3250, -2300), -21, 42, wide=.05) for _ in range(7)]
@@ -313,7 +317,7 @@ def runway(rnd):
     out += [("runway asphalt patches", look(DARK, (24, 23, 23), JOINT, 165), q) for q in shapes(spots, 60)]
     pale = [Polygon([(a, x), (a + size * .4, x - w), (a + size, x), (a + size * .6, x + w)]) for _ in range(46)
             for a, x, size, w in ((rnd.uniform(-3250, -2340), rnd.uniform(-19, 19), rnd.uniform(12, 60), rnd.uniform(.08, .45)),)]
-    out += [("runway asphalt worn", look(STONE, (118, 114, 106), JOINT, 70, .1), q) for q in shapes(pale, 46)]
+    out += [("runway asphalt worn", look(STONE, (118, 114, 106), JOINT, 70), q) for q in shapes(pale, 46)]
     for up in (1, -1):
         edge, at = [], -3258
         while at < JOINT_04:
@@ -323,7 +327,7 @@ def runway(rnd):
     out += each("runway slab joints", look(DARK, (40, 37, 30), JOINT, 130), [box(-3588.1, -5, -3587.9, 29.5), line([(-3588, 17.6), (-3582, 19.5)], .2),
                                                                          line([(-3579.8, -10), (-3579.4, 16)], .12), line([(-3571.2, -13), (-3571, 28)], .15)])
     fan = [[(-3520, -37), (-3513, -39), (-3506, -58), (-3513, -61)], [(-3499, -32), (-3494, -33), (-3490, -46), (-3496, -54)]]
-    out.append(("runway stain", look(STONE, (100, 95, 92), TONE, 70, .3), one(fan)))
+    out += each("runway stain", look(STONE, (100, 95, 92), TONE, 70, .3), fan, 1)
     out.append(("runway corner joint", look(DARK, (44, 40, 30), JOINT, 150), one([line([(-3530, -61), (-3528, -53), (-3522, -45), (-3514, -37.5), (-3503, -31.5)], .3)])))
     curves = [line([(-3541, -61), (-3538, -52.5), (-3531, -44), (-3522, -37)], .5), line([(-3552, -57), (-3550, -43), (-3546, -32), (-3540, -23)], .3)]
     out += each("runway old curve", look(STONE, (178, 174, 160), MARK, 95), curves)
@@ -364,7 +368,7 @@ def parking(rnd):
         part = [q.intersection(zone) for q in loose if q.intersects(zone)]
         out.append(("parking cracks", look(DARK, (44, 40, 30), JOINT, 125), one(part)))
     dirty = stains(rnd, [(-3440, -325, -2860, -307, 34, 9, 2.5), (-3448, -300, -3358, -218, 22, 8, 4), (-3570, -300, -3536, -70, 14, 5, 12), (-3530, -238, -3452, -212, 9, 9, 4)])
-    out += [("parking stain", look(DARK, (66, 60, 50), JOINT, 42, .8), q) for q in shapes(dirty, 40)]
+    out += soft("parking stain", DARK, (66, 60, 50), JOINT, 42, dirty)
     holes = [blob(rnd, a, x, rnd.uniform(.6, 1.8), rnd.uniform(.5, 1.3)) for a, x in ((-3299, -301.5), (-3238, -301.3), (-3239, -331.8), (-3179, -331.9),
                                                                                     (-3424, -249), (-3512, -325.5))]
     out += each("parking holes", look(DARK, (50, 42, 26), WORN, 175), holes)
@@ -384,11 +388,11 @@ def parking(rnd):
     # the edge of the row, eaten by grass today, was pavement in 2009: drawn to its old edge to hide the aeroplanes, with a tone of earth
     out.append(("parking verge", look(STONE, sand, TONE, 95, 1), [(-2850, -299), (-2850, -291.5), (-3135, -290.3), (-3300, -290.3), (-3336, -293.6)]))
     out.append(("parking verge", look(STONE, sand, TONE, 95, 1.5), [(-3533.5, -68), (-3526.5, -68), (-3526.5, -197), (-3532, -197)]))
-    out += [("parking hidden aeroplane", look(STONE, GROUND, BASE - 1, 255, 1.5), p) for p in
+    out += [("parking hidden aeroplane", look(STONE, GROUND, BASE - 1, 255, 2.5), p) for p in
             ([(-3528, -99), (-3528, -139), (-3519, -138), (-3517.5, -120), (-3519, -100)], [(-3581, -97.5), (-3577, -97.5), (-3577, -107.5), (-3581, -107.5)],
              [(-3154, -292), (-3139, -292), (-3140, -288), (-3153, -288)])]
-    out.append(("parking dirt", look(STONE, sand, WORN, 190, .5), one([DIRT])))
-    out += each("parking dirt", look(STONE, sand, WORN, 150, .3), SPOTS)
+    out.append(("parking dirt", look(STONE, sand, WORN, 165, .7), one([rough(DIRT, rnd, .55, 2.2)])))
+    out += each("parking dirt", look(STONE, sand, WORN, 150, .3), [rough(q, rnd, .35, 1.2) for q in SPOTS], .05)
     out.append(("parking trench", look(STONE, (170, 164, 148), MARK, 200), [(-2864.2, -291), (-2863.6, -291), (-2863.6, -340), (-2864.2, -340)]))
     out.append(("parking trench", look(STONE, (146, 140, 126), JOINT, 170, .2), [(-2848.4, -294), (-2845, -294), (-2845, -340), (-2848.4, -340)]))
     out += plates(rnd, grey)
@@ -398,7 +402,7 @@ def parking(rnd):
     return out
 
 
-GROUND = (71, 63, 52)                                               # tint that gives the brown of the ground photo there
+GROUND = (74, 61, 44)                                               # tint that gives the brown of the ground photo there
 
 
 def plates(rnd, grey):
@@ -436,7 +440,11 @@ def sign(rnd):
 
 def aprons():
     out = runway(random.Random(449)) + parking(random.Random(31)) + sign(random.Random(4))
-    assert all(Polygon(p).is_valid for _, _, p in out)
+    for name, style, p in out:
+        shape = Polygon(p)
+        assert shape.is_valid
+        if style[-1]:                                               # soft edge: no thin joining lines
+            assert shape.buffer(-.02).geom_type == "Polygon", name
     return out
 
 
