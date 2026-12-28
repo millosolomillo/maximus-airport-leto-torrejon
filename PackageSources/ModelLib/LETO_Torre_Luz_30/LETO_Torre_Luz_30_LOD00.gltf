@@ -1,0 +1,803 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_Torre_Luz_30_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_Torre_Luz_30_LOD00"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_Torre_Luz_30_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_30_LOD00"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_Acero",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_Base",
+   "normalTexture": {
+    "index": 4,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 3
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 3
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_Corona",
+   "normalTexture": {
+    "index": 7,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 6
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 8
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 6
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "BLEND",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_Cristal",
+   "extensions": {
+    "ASOBO_material_glass_v2": {
+     "glassWidth": 0
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.85,
+     0.9,
+     0.92,
+     0.16
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.04
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    1800,
+    1800,
+    1800
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_LED",
+   "normalTexture": {
+    "index": 10,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 9
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 11
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 9
+    },
+    "roughnessFactor": 1
+   },
+   "emissiveTexture": {
+    "index": 12
+   },
+   "extensions": {
+    "ASOBO_material_day_night_switch": {
+     "enabled": true
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_Torre_Luz_30",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_Torre_Luz_30_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 3
+    },
+    {
+     "attributes": {
+      "POSITION": 16,
+      "NORMAL": 17,
+      "TEXCOORD_0": 18
+     },
+     "indices": 19,
+     "material": 4
+    },
+    {
+     "attributes": {
+      "POSITION": 20,
+      "NORMAL": 21,
+      "TEXCOORD_0": 22
+     },
+     "indices": 23,
+     "material": 5
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 124,
+   "max": [
+    1.100000023841858,
+    29.700000762939453,
+    1.100000023841858
+   ],
+   "min": [
+    -1.100000023841858,
+    -0.30000001192092896,
+    -1.100000023841858
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 124,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 124,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 180,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 330,
+   "max": [
+    0.18604245781898499,
+    29.209999084472656,
+    0.18604245781898499
+   ],
+   "min": [
+    -0.18604245781898499,
+    2.700000047683716,
+    -0.18604245781898499
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 330,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 330,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 960,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 3847,
+   "max": [
+    0.75,
+    2.700000047683716,
+    0.75
+   ],
+   "min": [
+    -0.75,
+    -0.30000001192092896,
+    -0.75
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 3847,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 3847,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 8634,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 28405,
+   "max": [
+    0.9938192367553711,
+    30,
+    1.0958044528961182
+   ],
+   "min": [
+    -0.9937250018119812,
+    28.385215759277344,
+    -1.077091097831726
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 28405,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 28405,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 78198,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5126,
+   "count": 684,
+   "max": [
+    0.9781438708305359,
+    29.558189392089844,
+    1.0816395282745361
+   ],
+   "min": [
+    -0.9777897596359253,
+    28.40164566040039,
+    -1.0360804796218872
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5126,
+   "count": 684,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 18,
+   "componentType": 5126,
+   "count": 684,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 19,
+   "componentType": 5123,
+   "count": 1008,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 20,
+   "componentType": 5126,
+   "count": 3866,
+   "max": [
+    0.9725192189216614,
+    29.94999885559082,
+    1.0758203268051147
+   ],
+   "min": [
+    -0.9722916483879089,
+    28.40683937072754,
+    -1.0329228639602661
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 21,
+   "componentType": 5126,
+   "count": 3866,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 22,
+   "componentType": 5126,
+   "count": 3866,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 23,
+   "componentType": 5123,
+   "count": 16596,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 1488,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1488,
+   "byteOffset": 1488,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 992,
+   "byteOffset": 2976,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 360,
+   "byteOffset": 3968,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3960,
+   "byteOffset": 4328,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3960,
+   "byteOffset": 8288,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2640,
+   "byteOffset": 12248,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1920,
+   "byteOffset": 14888,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 46164,
+   "byteOffset": 16808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 46164,
+   "byteOffset": 62972,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 30776,
+   "byteOffset": 109136,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 17268,
+   "byteOffset": 139912,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 340860,
+   "byteOffset": 157180,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 340860,
+   "byteOffset": 498040,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 227240,
+   "byteOffset": 838900,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 156396,
+   "byteOffset": 1066140,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 8208,
+   "byteOffset": 1222536,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 8208,
+   "byteOffset": 1230744,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5472,
+   "byteOffset": 1238952,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2016,
+   "byteOffset": 1244424,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 46392,
+   "byteOffset": 1246440,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 46392,
+   "byteOffset": 1292832,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 30928,
+   "byteOffset": 1339224,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 33192,
+   "byteOffset": 1370152,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 1403344,
+   "uri": "LETO_Torre_Luz_30_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Acero_COMP.png",
+   "uri": "../texture/LETO_Torre_Luz_Acero_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Acero_NORM.png",
+   "uri": "../texture/LETO_Torre_Luz_Acero_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Acero_ALBD.png",
+   "uri": "../texture/LETO_Torre_Luz_Acero_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Base_COMP.png",
+   "uri": "../texture/LETO_Torre_Luz_Base_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Base_NORM.png",
+   "uri": "../texture/LETO_Torre_Luz_Base_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Base_ALBD.png",
+   "uri": "../texture/LETO_Torre_Luz_Base_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Corona_COMP.png",
+   "uri": "../texture/LETO_Torre_Luz_Corona_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Corona_NORM.png",
+   "uri": "../texture/LETO_Torre_Luz_Corona_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Corona_ALBD.png",
+   "uri": "../texture/LETO_Torre_Luz_Corona_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_LED_COMP.png",
+   "uri": "../texture/LETO_Torre_Luz_LED_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_LED_NORM.png",
+   "uri": "../texture/LETO_Torre_Luz_LED_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_LED_ALBD.png",
+   "uri": "../texture/LETO_Torre_Luz_LED_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_LED_EMIS.png",
+   "uri": "../texture/LETO_Torre_Luz_LED_EMIS.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  },
+  {
+   "sampler": 0,
+   "source": 6
+  },
+  {
+   "sampler": 0,
+   "source": 7
+  },
+  {
+   "sampler": 0,
+   "source": 8
+  },
+  {
+   "sampler": 0,
+   "source": 9
+  },
+  {
+   "sampler": 0,
+   "source": 10
+  },
+  {
+   "sampler": 0,
+   "source": 11
+  },
+  {
+   "sampler": 0,
+   "source": 12
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_material_day_night_switch",
+  "ASOBO_material_glass_v2",
+  "ASOBO_material_invisible",
+  "ASOBO_normal_map_convention",
+  "ASOBO_tags",
+  "ASOBO_unique_id"
+ ]
+}

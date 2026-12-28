@@ -1,0 +1,1402 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "LETO_Torre_Luz_Conjunto_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_LOD00"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_01_der",
+   "translation": [
+    1218.2781982421875,
+    24.27341651916504,
+    53.63837814331055
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_01_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_01_izq",
+   "translation": [
+    1217.078125,
+    24.27341651916504,
+    53.63837814331055
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_01_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_02_der",
+   "translation": [
+    753.3765869140625,
+    25.16544532775879,
+    33.25300979614258
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_02_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_02_izq",
+   "translation": [
+    752.1765747070312,
+    25.16544532775879,
+    33.25300979614258
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_02_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_03_der",
+   "translation": [
+    668.0717163085938,
+    25.29497528076172,
+    28.668424606323242
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_03_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_03_izq",
+   "translation": [
+    666.8717041015625,
+    25.29497528076172,
+    28.668424606323242
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_03_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_04_der",
+   "translation": [
+    606.5526733398438,
+    25.111133575439453,
+    26.568437576293945
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_04_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_04_izq",
+   "translation": [
+    605.3526611328125,
+    25.111133575439453,
+    26.568437576293945
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_04_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_05_der",
+   "translation": [
+    489.07525634765625,
+    25.351240158081055,
+    21.899944305419922
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_05_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_05_izq",
+   "translation": [
+    487.8752746582031,
+    25.351240158081055,
+    21.899944305419922
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_05_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_06_der",
+   "translation": [
+    0.6000000238418579,
+    28.450000762939453,
+    1.100000023841858
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_06_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_06_izq",
+   "translation": [
+    -0.6000000238418579,
+    28.450000762939453,
+    1.100000023841858
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_06_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_07_der",
+   "translation": [
+    -194.314697265625,
+    28.467016220092773,
+    -5.060997486114502
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_07_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_07_izq",
+   "translation": [
+    -195.51470947265625,
+    28.467016220092773,
+    -5.060997486114502
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_07_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_08_der",
+   "translation": [
+    -364.7661437988281,
+    28.4895076751709,
+    -13.439640998840332
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_08_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_08_izq",
+   "translation": [
+    -365.96612548828125,
+    28.4895076751709,
+    -13.439640998840332
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_08_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_09_der",
+   "translation": [
+    -456.7969665527344,
+    29.02355194091797,
+    -18.131906509399414
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_09_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_09_izq",
+   "translation": [
+    -457.9969482421875,
+    29.02355194091797,
+    -18.131906509399414
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_09_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_10_der",
+   "translation": [
+    -951.664306640625,
+    30.98872184753418,
+    -36.677642822265625
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_10_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_10_izq",
+   "translation": [
+    -952.8642578125,
+    30.98872184753418,
+    -36.677642822265625
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_10_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_11_der",
+   "translation": [
+    -1072.1239013671875,
+    31.829547882080078,
+    -41.26750564575195
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_11_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_11_izq",
+   "translation": [
+    -1073.323974609375,
+    31.829547882080078,
+    -41.26750564575195
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_11_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_12_der",
+   "translation": [
+    -1195.74365234375,
+    31.737499237060547,
+    -46.287086486816406
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_12_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_12_izq",
+   "translation": [
+    -1196.943603515625,
+    31.737499237060547,
+    -46.287086486816406
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_12_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_13_der",
+   "translation": [
+    -830.0662231445312,
+    30.645761489868164,
+    -32.15132522583008
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_13_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_13_izq",
+   "translation": [
+    -831.2662353515625,
+    30.645761489868164,
+    -32.15132522583008
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_13_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_14_der",
+   "translation": [
+    1331.27734375,
+    24.0507755279541,
+    58.495361328125
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_14_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_14_izq",
+   "translation": [
+    1330.077392578125,
+    24.0507755279541,
+    58.495361328125
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_14_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_15_der",
+   "translation": [
+    -710.1514892578125,
+    30.1702880859375,
+    -27.88241195678711
+   ],
+   "rotation": [
+    0.38852202892303467,
+    0.2517874836921692,
+    -0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_15_der"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Foco_15_izq",
+   "translation": [
+    -711.3515014648438,
+    30.1702880859375,
+    -27.88241195678711
+   ],
+   "rotation": [
+    0.38852202892303467,
+    -0.2517874836921692,
+    0.0,
+    0.8863710761070251
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 400000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Foco_15_izq"
+    }
+   }
+  },
+  {
+   "name": "LETO_Torre_Luz_Conjunto_Poste_16",
+   "translation": [
+    294.84930419921875,
+    9.333138465881348,
+    15.71235466003418
+   ],
+   "rotation": [
+    0.33134543895721436,
+    -0.2654469609260559,
+    0.0,
+    0.9053994417190552
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 100000.0,
+     "day_night_cycle": true,
+     "cone_angle": 150.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Torre_Luz_Conjunto_Poste_16"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Torre_Luz_Acero",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "LETO_Torre_Luz_Conjunto_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 384,
+   "max": [
+    1330.6973876953125,
+    27.39954948425293,
+    57.41536331176758
+   ],
+   "min": [
+    -1196.3636474609375,
+    8.483138084411621,
+    -47.40708541870117
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 384,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 384,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 576,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 4608,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4608,
+   "byteOffset": 4608,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3072,
+   "byteOffset": 9216,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 12288,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 13440,
+   "uri": "LETO_Torre_Luz_Conjunto_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Acero_COMP.png",
+   "uri": "../texture/LETO_Torre_Luz_Acero_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Acero_NORM.png",
+   "uri": "../texture/LETO_Torre_Luz_Acero_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Torre_Luz_Acero_ALBD.png",
+   "uri": "../texture/LETO_Torre_Luz_Acero_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_street_light",
+  "ASOBO_unique_id"
+ ]
+}
