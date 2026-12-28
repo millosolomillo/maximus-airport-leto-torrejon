@@ -242,7 +242,7 @@ def aprons(s):
               ("C5 overgrown edge", look(DARK, (52, 46, 36), LINE, 150), whole(black.intersection(c5), .05))]
     # C7 and the platform of its hangar
     # the edge lines of C62 and C63 end in yellow and go on, worn, to the platform and around it
-    edges = [([(1574.6, -186.6), (1575.3, -190), (1576.2, -193.5), (1577.2, -197.4), (1578.9, -200.6), (1581.6, -203.1), (1585.8, -205.4), (1593, -205.2), (1600, -204), (1615.5, -201)], .4),
+    edges = [([(1575.6, -187.6), (1575.4, -190.2), (1575.7, -193.2), (1576.6, -196.4), (1578.2, -199.4), (1580.4, -202), (1583, -204.1), (1586.2, -205.5), (1590, -205.8), (1595, -205.1), (1600, -204.2), (1615.5, -201)], .4),
              ([(1539.8, -195.8), (1549, -204.3), (1558.3, -213), (1563.4, -217.6), (1566.6, -221.2), (1567.4, -225), (1566.6, -232), (1565.4, -240), (1563, -257)], .4)]
     dirt = [([(1620.6, -199.5), (1646, -225)], 1.1), ([(1567, -262), (1585, -281)], .9)]
     ways = [LineString(curve(q)) for q in both(C7_DOTS)]
@@ -259,7 +259,7 @@ def aprons(s):
                ("C7 old paint", look(DARK, BROWN, LINE, 88), whole(apart([LineString(curve(q)).buffer(.16, cap_style="flat") for q in both(C7_WAY)] + dots).intersection(c7.union(platform)), .02)),
                ("C7 old edge lines", look(DARK, BROWN, LINE, 80), whole(unary_union([LineString(curve(q)).buffer(w / 2, cap_style="flat") for q, w in edges]).intersection(c7.union(platform)), .05)),
                ("C7 brown edges", look(DARK, BROWN, MARK, 55), whole(unary_union([LineString(curve(q)).buffer(w / 2) for q, w in dirt]).intersection(c7), .05)),
-               ("C7 sealed joint", look(DARK, TAR, LINE, 190), one(LineString([(1556.4, -221.4), (1577.2, -199.7)]).buffer(.22, cap_style="flat").intersection(c7)))]
+               ("C7 sealed joint", look(DARK, TAR, LINE, 190), one(LineString([(1553, -224.95), (1578.25, -199.3)]).buffer(.22, cap_style="flat").intersection(c7)))]
     # C63: up to the holding bay
     beside = unary_union([Polygon([(1615, -152.6), (1652, -146.2), (1706, -136.6), (1706, -130), (1615, -140)]), Polygon([(1615, -173.6), (1655, -170), (1706, -161.6), (1706, -168), (1615, -180)])]).intersection(c63_new)
     last = [("C63 concrete", look(STONE, CONCRETE, BASE), solid(c63)),
