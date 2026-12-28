@@ -9,6 +9,273 @@
 	<SceneryObject displayName="LETO_Cartel_Pista" lat="40.48890500000000" lon="-3.44433800000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<SimObject containerTitle="LETO_Cartel_Pista" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48852804475187" lon="-3.44419467102483" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48846266532282" lon="-3.44427582719208" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48839728589377" lon="-3.44435698335932" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48835642375061" lon="-3.44440770596385" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48835184719057" lon="-3.44441338689556" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48838316536426" lon="-3.44439239355931" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48844854479331" lon="-3.44431123739206" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48851392422237" lon="-3.44423008122482" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48855478636553" lon="-3.44417935862029" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48855936292556" lon="-3.44417367768858" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48898635454955" lon="-3.44362576629244" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48892097512049" lon="-3.44370692245969" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48885559569144" lon="-3.44378807862693" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48881473354828" lon="-3.44383880123146" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48879838869102" lon="-3.44385909027327" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48878204383375" lon="-3.44387937931508" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48881270821315" lon="-3.44385919754051" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48887808764221" lon="-3.44377804137326" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48894346707126" lon="-3.44369688520602" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48900903129498" lon="-3.44369678255769" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="43.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48903901702751" lon="-3.44373840537440" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="43.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48848829140127" lon="-3.44480649498633" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48842646514863" lon="-3.44472067474570" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48836463889599" lon="-3.44463485450507" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48832599748810" lon="-3.44458121685467" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48831054092494" lon="-3.44455976179451" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48829508436178" lon="-3.44453830673435" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48828210084872" lon="-3.44452028448382" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48881337647572" lon="-3.44463543260501" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48874799704667" lon="-3.44471658877226" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48868261761761" lon="-3.44479774493950" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48864175547445" lon="-3.44484846754403" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48862541061718" lon="-3.44486875658584" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48861887267428" lon="-3.44487687220257" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48924618829606" lon="-3.44409817877785" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48918080886700" lon="-3.44417933494509" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48913994672385" lon="-3.44423005754962" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48918246458824" lon="-3.44392205135476" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="43.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48924429084087" lon="-3.44400787159539" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="43.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48927180352329" lon="-3.44404606160247" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="43.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48912208463076" lon="-3.44423190922547" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48910662806760" lon="-3.44421045416531" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48910230022992" lon="-3.44420444674846" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48860231816978" lon="-3.44487710075507" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48858686160662" lon="-3.44485564569491" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="223.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48881776804450" lon="-3.44395045620684" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48875238861544" lon="-3.44403161237408" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48868700918639" lon="-3.44411276854133" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48862162975733" lon="-3.44419392470857" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48859057452853" lon="-3.44423247388802" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48858124377421" lon="-3.44432696481527" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48851586434516" lon="-3.44440812098251" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48847500220200" lon="-3.44445884358704" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48845865734474" lon="-3.44447913262885" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48844231248747" lon="-3.44449942167066" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48843185177883" lon="-3.44451240665742" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48901340180026" lon="-3.44379052254978" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_10" lat="40.48894802237121" lon="-3.44387167871702" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{8655F450-1638-5B6C-AF3E-6CDEBFF52152}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48890716022805" lon="-3.44392240132155" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Bordillo_2" lat="40.48889081537079" lon="-3.44394269036336" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{AE74419F-48DB-57AC-B3E2-33E54E7C9EB5}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Marquesina" lat="40.48841493838876" lon="-3.44448463168105" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{0F34299F-4F8A-5F5D-A6C0-6D7215183DC8}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Marquesina" lat="40.48844762810329" lon="-3.44444405359743" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{0F34299F-4F8A-5F5D-A6C0-6D7215183DC8}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Marquesina" lat="40.48848031781782" lon="-3.44440347551381" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{0F34299F-4F8A-5F5D-A6C0-6D7215183DC8}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Marquesina" lat="40.48888043992363" lon="-3.44390679977026" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{0F34299F-4F8A-5F5D-A6C0-6D7215183DC8}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Marquesina" lat="40.48913212953914" lon="-3.44399916369941" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{0F34299F-4F8A-5F5D-A6C0-6D7215183DC8}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking LETO_Marquesina" lat="40.48916514615080" lon="-3.44395817983495" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.400000" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{0F34299F-4F8A-5F5D-A6C0-6D7215183DC8}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48852471798082" lon="-3.44435943104428" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.088175" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_03_Black" lat="40.48857419682162" lon="-3.44429945935553" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.104773" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_03_Black" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_03_Red" lat="40.48892698952663" lon="-3.44386511348411" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.195488" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_03_Red" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_02_Blue" lat="40.48894189949367" lon="-3.44384694483365" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="312.730048" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_02_Blue" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_01_black" lat="40.48895549113505" lon="-3.44382472254972" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.543201" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_01_black" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_01_black" lat="40.48899170934840" lon="-3.44378816624674" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.319957" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_01_black" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48900354704079" lon="-3.44376549578003" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="312.829550" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_Blue" lat="40.48902128205749" lon="-3.44374773282812" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.463945" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_Blue" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_02_Silver" lat="40.48842625942734" lon="-3.44447669148392" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.717556" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_02_Silver" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_MiniCar_01_Dark_Blue" lat="40.48847641741934" lon="-3.44441810010430" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="312.433371" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_MiniCar_01_Dark_Blue" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_03_Beige" lat="40.48889185261284" lon="-3.44390038428086" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.703765" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_03_Beige" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48867037802628" lon="-3.44477090329406" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="312.800737" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48870378859959" lon="-3.44473117665654" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.546952" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_03_Black" lat="40.48912466942276" lon="-3.44420679514331" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="313.141838" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_03_Black" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48855537070457" lon="-3.44470501020659" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.383962" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_03_Blue" lat="40.48858776567881" lon="-3.44466503313521" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.029715" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_03_Blue" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_01_black" lat="40.48862038982698" lon="-3.44462525380253" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="312.741300" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_01_black" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_02_Blue" lat="40.48863646721964" lon="-3.44460291463849" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.928530" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_02_Blue" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_02_Silver" lat="40.48868621371609" lon="-3.44454144503276" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.138384" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_02_Silver" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_02_Silver" lat="40.48903838052988" lon="-3.44410642837742" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.728915" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_02_Silver" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_MiniCar_01_Cream" lat="40.48905575588098" lon="-3.44408704316041" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.862007" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_MiniCar_01_Cream" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Van_EUR_Blue" lat="40.48908645842017" lon="-3.44404644796326" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="132.202938" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Van_EUR_Blue" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48911978967483" lon="-3.44400503071424" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.195487" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
 	</SceneryObject>
@@ -26776,6 +27043,89 @@
 				<Vertex lat="40.50091164772424" lon="-3.44607654258342"/>
 				<Vertex lat="40.50090375507289" lon="-3.44606558540902"/>
 			</Apron>
+			<Apron displayName="TWR parking street" parentGroupID="1" groupIndex="7000" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1" tiling="18.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="112" green="107" blue="101" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48820146025664" lon="-3.44449602164503"/>
+				<Vertex lat="40.48906446872016" lon="-3.44342476023739"/>
+				<Vertex lat="40.48910341925932" lon="-3.44347882698899"/>
+				<Vertex lat="40.48909350574967" lon="-3.44349600970632"/>
+				<Vertex lat="40.48908922766628" lon="-3.44351757671714"/>
+				<Vertex lat="40.48909577983173" lon="-3.44353870529216"/>
+				<Vertex lat="40.48966392756169" lon="-3.44432906306766"/>
+				<Vertex lat="40.48962993025859" lon="-3.44437126427463"/>
+				<Vertex lat="40.48906112873433" lon="-3.44358171806080"/>
+				<Vertex lat="40.48904800309422" lon="-3.44357037486658"/>
+				<Vertex lat="40.48903335667494" lon="-3.44357067338018"/>
+				<Vertex lat="40.48901973359013" lon="-3.44358270688307"/>
+				<Vertex lat="40.48824041079580" lon="-3.44455008839663"/>
+			</Apron>
+			<Apron displayName="TWR parking lot" parentGroupID="1" groupIndex="7001" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="2" tiling="18.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="134" green="127" blue="118" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48826886861332" lon="-3.44451395058184"/>
+				<Vertex lat="40.48834274736815" lon="-3.44442224411285"/>
+				<Vertex lat="40.48835109391226" lon="-3.44443382984534"/>
+				<Vertex lat="40.48856815361672" lon="-3.44416439137008"/>
+				<Vertex lat="40.48855980707261" lon="-3.44415280563760"/>
+				<Vertex lat="40.48877229021704" lon="-3.44388904809405"/>
+				<Vertex lat="40.48878063676115" lon="-3.44390063382654"/>
+				<Vertex lat="40.48897808263689" lon="-3.44365554220146"/>
+				<Vertex lat="40.48914130394385" lon="-3.44388210763673"/>
+				<Vertex lat="40.48914718809247" lon="-3.44387480358168"/>
+				<Vertex lat="40.48927825974806" lon="-3.44405674249182"/>
+				<Vertex lat="40.48912984844411" lon="-3.44424096699147"/>
+				<Vertex lat="40.48909522574263" lon="-3.44419290765671"/>
+				<Vertex lat="40.48881147902053" lon="-3.44454512542256"/>
+				<Vertex lat="40.48884610172201" lon="-3.44459318475731"/>
+				<Vertex lat="40.48861008198312" lon="-3.44488615852107"/>
+				<Vertex lat="40.48857916885680" lon="-3.44484324840075"/>
+				<Vertex lat="40.48855846063009" lon="-3.44485919978980"/>
+				<Vertex lat="40.48853738286320" lon="-3.44486260462788"/>
+				<Vertex lat="40.48851985832188" lon="-3.44484859354498"/>
+			</Apron>
+			<Apron displayName="TWR parking tower slab" parentGroupID="1" groupIndex="7002" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="3" tiling="17.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="116" green="111" blue="102" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48881953774260" lon="-3.44452536809801"/>
+				<Vertex lat="40.48914474383147" lon="-3.44497678256375"/>
+				<Vertex lat="40.48932976761570" lon="-3.44474711061044"/>
+				<Vertex lat="40.48926120445211" lon="-3.44470866876275"/>
+				<Vertex lat="40.48918891749082" lon="-3.44463583350888"/>
+				<Vertex lat="40.48911472598765" lon="-3.44453284922012"/>
+				<Vertex lat="40.48907834087136" lon="-3.44444796179416"/>
+				<Vertex lat="40.48907045267227" lon="-3.44436996795899"/>
+				<Vertex lat="40.48903136709274" lon="-3.44426242211614"/>
+				<Vertex lat="40.48892674573457" lon="-3.44421346730510"/>
+				<Vertex lat="40.48880906276227" lon="-3.44435954840614"/>
+			</Apron>
+			<Apron displayName="TWR parking entrance" parentGroupID="1" groupIndex="7003" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="4" tiling="17.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="138" green="133" blue="124" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48858302036243" lon="-3.44424347661133"/>
+				<Vertex lat="40.48885107602155" lon="-3.44391073632562"/>
+				<Vertex lat="40.48889064482324" lon="-3.44396566127963"/>
+				<Vertex lat="40.48862258916411" lon="-3.44429840156533"/>
+			</Apron>
+			<Apron displayName="TWR parking pavement west" parentGroupID="1" groupIndex="7004" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="5" tiling="17.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="138" green="133" blue="124" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48842429761272" lon="-3.44452340938073"/>
+				<Vertex lat="40.48861520554556" lon="-3.44428643337238"/>
+				<Vertex lat="40.48862942558367" lon="-3.44430617202772"/>
+				<Vertex lat="40.48843851765083" lon="-3.44454314803608"/>
+			</Apron>
+			<Apron displayName="TWR parking pavement east" parentGroupID="1" groupIndex="7005" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="6" tiling="17.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="138" green="133" blue="124" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48888195361610" lon="-3.44395531621002"/>
+				<Vertex lat="40.48908332225759" lon="-3.44370535521490"/>
+				<Vertex lat="40.48909754229570" lon="-3.44372509387025"/>
+				<Vertex lat="40.48889617365421" lon="-3.44397505486536"/>
+			</Apron>
+			<Apron displayName="TWR parking side path" parentGroupID="1" groupIndex="7006" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="7" tiling="17.010000" heading="0.757473" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="138" green="133" blue="124" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48912802904085" lon="-3.44378804115951"/>
+				<Vertex lat="40.48914633528099" lon="-3.44376531743268"/>
+				<Vertex lat="40.48915517570187" lon="-3.44370882529841"/>
+				<Vertex lat="40.48916383137723" lon="-3.44372084013209"/>
+				<Vertex lat="40.48916015024714" lon="-3.44377417930115"/>
+				<Vertex lat="40.48913792124127" lon="-3.44380177239801"/>
+			</Apron>
 		</Aprons>
 		<PaintedElements>
 			<PaintedLine parentGroupID="1" groupIndex="707" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
@@ -30352,6 +30702,302 @@
 			<PaintedLine displayName="Hold line C3" parentGroupID="1" groupIndex="9412" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.49060323256269" lon="-3.45202028320392"/>
 				<Vertex lat="40.49055317466969" lon="-3.45174419603271"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7007" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48858109470791" lon="-3.44484248347981"/>
+				<Vertex lat="40.48861015304665" lon="-3.44488281899291"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7008" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48859743956518" lon="-3.44482219443800"/>
+				<Vertex lat="40.48862649790392" lon="-3.44486252995110"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7009" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48861378442244" lon="-3.44480190539619"/>
+				<Vertex lat="40.48864284276117" lon="-3.44484224090929"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7010" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48863012927970" lon="-3.44478161635438"/>
+				<Vertex lat="40.48865918761844" lon="-3.44482195186747"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7011" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48864647413696" lon="-3.44476132731257"/>
+				<Vertex lat="40.48867553247570" lon="-3.44480166282566"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7012" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48866281899423" lon="-3.44474103827075"/>
+				<Vertex lat="40.48869187733297" lon="-3.44478137378385"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7013" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48867916385149" lon="-3.44472074922894"/>
+				<Vertex lat="40.48870822219023" lon="-3.44476108474204"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7014" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48869550870876" lon="-3.44470046018713"/>
+				<Vertex lat="40.48872456704750" lon="-3.44474079570023"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7015" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48871185356602" lon="-3.44468017114532"/>
+				<Vertex lat="40.48874091190476" lon="-3.44472050665842"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7016" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48872819842328" lon="-3.44465988210351"/>
+				<Vertex lat="40.48875725676202" lon="-3.44470021761661"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7017" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48874454328055" lon="-3.44463959306170"/>
+				<Vertex lat="40.48877360161929" lon="-3.44467992857480"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7018" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48876088813781" lon="-3.44461930401989"/>
+				<Vertex lat="40.48878994647655" lon="-3.44465963953298"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7019" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48877723299508" lon="-3.44459901497807"/>
+				<Vertex lat="40.48880629133382" lon="-3.44463935049117"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7020" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48879357785234" lon="-3.44457872593626"/>
+				<Vertex lat="40.48882263619107" lon="-3.44461906144936"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7021" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48880992270960" lon="-3.44455843689445"/>
+				<Vertex lat="40.48883898104834" lon="-3.44459877240755"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7022" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48910086116889" lon="-3.44419729195021"/>
+				<Vertex lat="40.48912991950763" lon="-3.44423762746331"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7023" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48911720602616" lon="-3.44417700290840"/>
+				<Vertex lat="40.48914626436490" lon="-3.44421733842150"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7024" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48913355088342" lon="-3.44415671386659"/>
+				<Vertex lat="40.48916260922216" lon="-3.44419704937969"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7025" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48914989574069" lon="-3.44413642482478"/>
+				<Vertex lat="40.48917895407943" lon="-3.44417676033787"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7026" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48916624059795" lon="-3.44411613578297"/>
+				<Vertex lat="40.48919529893669" lon="-3.44415647129606"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7027" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48918258545521" lon="-3.44409584674115"/>
+				<Vertex lat="40.48921164379395" lon="-3.44413618225425"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7028" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48919893031248" lon="-3.44407555769934"/>
+				<Vertex lat="40.48922798865122" lon="-3.44411589321244"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7029" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48921527516974" lon="-3.44405526865753"/>
+				<Vertex lat="40.48924433350848" lon="-3.44409560417063"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7030" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48923162002701" lon="-3.44403497961572"/>
+				<Vertex lat="40.48926067836575" lon="-3.44407531512882"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7031" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48924796488427" lon="-3.44401469057391"/>
+				<Vertex lat="40.48927702322301" lon="-3.44405502608701"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7032" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48853079511684" lon="-3.44469358533005"/>
+				<Vertex lat="40.48856232650569" lon="-3.44473735365278"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7033" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48854713997411" lon="-3.44467329628824"/>
+				<Vertex lat="40.48857867136296" lon="-3.44471706461097"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7034" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48856348483137" lon="-3.44465300724643"/>
+				<Vertex lat="40.48859501622022" lon="-3.44469677556915"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7035" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48857982968864" lon="-3.44463271820462"/>
+				<Vertex lat="40.48861136107748" lon="-3.44467648652734"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7036" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48859617454590" lon="-3.44461242916281"/>
+				<Vertex lat="40.48862770593475" lon="-3.44465619748553"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7037" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48861251940317" lon="-3.44459214012100"/>
+				<Vertex lat="40.48864405079201" lon="-3.44463590844372"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7038" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48862886426043" lon="-3.44457185107919"/>
+				<Vertex lat="40.48866039564928" lon="-3.44461561940191"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7039" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48864520911769" lon="-3.44455156203738"/>
+				<Vertex lat="40.48867674050654" lon="-3.44459533036010"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7040" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48866155397496" lon="-3.44453127299556"/>
+				<Vertex lat="40.48869308536380" lon="-3.44457504131829"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7041" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48867789883222" lon="-3.44451098395375"/>
+				<Vertex lat="40.48870943022106" lon="-3.44455475227648"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7042" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48869424368949" lon="-3.44449069491194"/>
+				<Vertex lat="40.48872577507833" lon="-3.44453446323466"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7043" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48871058854674" lon="-3.44447040587013"/>
+				<Vertex lat="40.48874211993559" lon="-3.44451417419285"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7044" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48872693340401" lon="-3.44445011682832"/>
+				<Vertex lat="40.48875846479286" lon="-3.44449388515104"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7045" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48899760424030" lon="-3.44411413029592"/>
+				<Vertex lat="40.48902913562915" lon="-3.44415789861865"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7046" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48901394909756" lon="-3.44409384125411"/>
+				<Vertex lat="40.48904548048640" lon="-3.44413760957683"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7047" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48903029395483" lon="-3.44407355221230"/>
+				<Vertex lat="40.48906182534367" lon="-3.44411732053502"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7048" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48904663881209" lon="-3.44405326317049"/>
+				<Vertex lat="40.48907817020093" lon="-3.44409703149321"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7049" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48906298366936" lon="-3.44403297412868"/>
+				<Vertex lat="40.48909451505820" lon="-3.44407674245140"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7050" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48907932852661" lon="-3.44401268508687"/>
+				<Vertex lat="40.48911085991546" lon="-3.44405645340959"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7051" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48909567338388" lon="-3.44399239604506"/>
+				<Vertex lat="40.48912720477273" lon="-3.44403616436778"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7052" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48911254127658" lon="-3.44397145775391"/>
+				<Vertex lat="40.48914407266542" lon="-3.44401522607663"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7053" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48912940916927" lon="-3.44395051946276"/>
+				<Vertex lat="40.48916094055811" lon="-3.44399428778548"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7054" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48914627706197" lon="-3.44392958117161"/>
+				<Vertex lat="40.48917780845081" lon="-3.44397334949433"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7055" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48916314495467" lon="-3.44390864288046"/>
+				<Vertex lat="40.48919467634351" lon="-3.44395241120318"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7056" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48838622828097" lon="-3.44448775667474"/>
+				<Vertex lat="40.48841652314476" lon="-3.44452980859265"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7057" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48840257313823" lon="-3.44446746763292"/>
+				<Vertex lat="40.48843286800202" lon="-3.44450951955083"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7058" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48841891799550" lon="-3.44444717859111"/>
+				<Vertex lat="40.48844921285929" lon="-3.44448923050902"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7059" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48843526285276" lon="-3.44442688954930"/>
+				<Vertex lat="40.48846555771655" lon="-3.44446894146721"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7060" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48845160771003" lon="-3.44440660050749"/>
+				<Vertex lat="40.48848190257382" lon="-3.44444865242540"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7061" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48846795256729" lon="-3.44438631146568"/>
+				<Vertex lat="40.48849824743108" lon="-3.44442836338359"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7062" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48848429742455" lon="-3.44436602242387"/>
+				<Vertex lat="40.48851459228835" lon="-3.44440807434178"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7063" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48848952777887" lon="-3.44435952993049"/>
+				<Vertex lat="40.48851982264267" lon="-3.44440158184840"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7064" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48850587263614" lon="-3.44433924088868"/>
+				<Vertex lat="40.48853616749993" lon="-3.44438129280659"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7065" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48852221749340" lon="-3.44431895184687"/>
+				<Vertex lat="40.48855251235720" lon="-3.44436100376478"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7066" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48853856235067" lon="-3.44429866280505"/>
+				<Vertex lat="40.48856885721446" lon="-3.44434071472296"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7067" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48855490720793" lon="-3.44427837376324"/>
+				<Vertex lat="40.48858520207173" lon="-3.44432042568115"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7068" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48857125206519" lon="-3.44425808472143"/>
+				<Vertex lat="40.48860154692898" lon="-3.44430013663934"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7069" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48885172981584" lon="-3.44390992476395"/>
+				<Vertex lat="40.48888202467963" lon="-3.44395197668186"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7070" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48886807467310" lon="-3.44388963572214"/>
+				<Vertex lat="40.48889836953690" lon="-3.44393168764005"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7071" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48888441953036" lon="-3.44386934668033"/>
+				<Vertex lat="40.48891471439416" lon="-3.44391139859824"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7072" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48888899609040" lon="-3.44386366574862"/>
+				<Vertex lat="40.48891929095419" lon="-3.44390571766653"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7073" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48890468715337" lon="-3.44384418826848"/>
+				<Vertex lat="40.48893498201716" lon="-3.44388624018639"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7074" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48892037821635" lon="-3.44382471078834"/>
+				<Vertex lat="40.48895067308014" lon="-3.44386676270625"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7075" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48893606927932" lon="-3.44380523330820"/>
+				<Vertex lat="40.48896636414311" lon="-3.44384728522611"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7076" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48895176034230" lon="-3.44378575582806"/>
+				<Vertex lat="40.48898205520609" lon="-3.44382780774597"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7077" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48896745140527" lon="-3.44376627834792"/>
+				<Vertex lat="40.48899774626906" lon="-3.44380833026584"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7078" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48898314246824" lon="-3.44374680086779"/>
+				<Vertex lat="40.48901343733203" lon="-3.44378885278570"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7079" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48899883353121" lon="-3.44372732338765"/>
+				<Vertex lat="40.48902912839500" lon="-3.44376937530556"/>
+			</PaintedLine>
+			<PaintedLine displayName="TWR parking bays" parentGroupID="1" groupIndex="7080" type="EDGE_SERVICE_SOLID" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48901452459418" lon="-3.44370784590751"/>
+				<Vertex lat="40.48904481945798" lon="-3.44374989782542"/>
 			</PaintedLine>
 		</PaintedElements>
 		<ApronEdgeLights>
