@@ -157,8 +157,8 @@ def aprons(s):
                  ("C5 slabs old strip", look(STONE, (136, 128, 118), BAND), solid(strip)),
                  ("C5 slabs foot", look(STONE, (131, 122, 112), BASE), solid(foot)),
                  ("C5 slabs paler", look(STONE, (170, 170, 168), BAND, 90), whole(SLABS.box(59.4, -12.6, 90, 6).intersection(slabs), .05)),
-                 ("C5 slabs joints", look(DARK, SHADE, MARK, 34), whole(apart([SLABS.line(q, .1) for q in joints]).intersection(slabs.difference(strip)), .01)),
-                 ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 120), whole(apart([SLABS.line(q, .2) for q in old] + holes).intersection(slabs), .01)),
+                 ("C5 slabs joints", look(DARK, SHADE, MARK, 72), whole(apart([SLABS.line(q, .1) for q in joints]).intersection(slabs.difference(strip)), .01)),
+                 ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 85), whole(apart([SLABS.line(q, .2) for q in old] + holes).intersection(slabs), .01)),
                  ("C5 slabs strip joints", look(DARK, SHADE, MARK + 1, 64), whole(apart([SLABS.line(q, w) for q, w in sides]).intersection(strip), .01)),
                  ("C5 slabs strip band", look(STONE, LIGHT, PALE, 48), whole(unary_union(band).intersection(strip), .05))]
     # C5
@@ -168,17 +168,18 @@ def aprons(s):
     tone = lambda wanted: unary_union([g for q in ground for g in slabs_of(*q, wanted)])
     along = [[(us[0], v), (us[-1] - .1, v)] for _, (us, vs), _ in ground for v in vs[1:-1]]
     crossing = [[(u, vs[-1]), (u, vs[0])] for _, (us, vs), _ in ground for u in us]
-    light = [C5.box(209.1, -30, 216.5, 45), C5.box(133, -3.5, 136.6, 4), C5.box(-137.6, 9, -134.5, 13)]
+    light = [C5.box(209.1, -30, 216.5, 45), C5.box(133, -3.5, 136.6, 4), C5.box(-137.6, 9, -134.5, 13), C5.box(167.2, -19.1, 173.2, -11.9)]
     across = [("C5 concrete", look(STONE, OLD, OVER), solid(c5)),
-              ("C5 darker slabs", look(DARK, SHADE, BAND, 17), whole(tone("cd").intersection(c5), .5)),
-              ("C5 dark slabs", look(DARK, SHADE, BAND + 1, 15), whole(tone("d").intersection(c5), .5)),
-              ("C5 paler slabs", look(STONE, LIGHT, BAND, 34), whole(tone("kl").intersection(c5), .5)),
-              ("C5 pale slabs", look(STONE, LIGHT, BAND + 1, 50), whole(tone("l").union(unary_union(light)).intersection(c5).difference(tone("d").buffer(.02)), .5)),
+              ("C5 darker slabs", look(DARK, SHADE, BAND, 11), whole(tone("cd").intersection(c5), .5)),
+              ("C5 dark slabs", look(DARK, SHADE, BAND + 1, 9), whole(tone("d").intersection(c5), .5)),
+              ("C5 paler slabs", look(STONE, LIGHT, BAND, 21), whole(tone("kl").intersection(c5), .5)),
+              ("C5 pale slabs", look(STONE, LIGHT, BAND + 1, 30), whole(tone("l").intersection(c5).difference(unary_union([tone("d"), *light]).buffer(.02)), .5)),
+              ("C5 pale strip and patches", look(STONE, LIGHT, BAND + 1, 78), whole(unary_union(light).intersection(c5).difference(tone("d").buffer(.02)), .5)),
               ("C5 wheel marks", look(STONE, LIGHT, STREAK, 70), whole(apart([C5.shape(ring((152, 6.5), q, -50, 60, .2)) for q in (10, 12.3, 13.4, 14.6, 22)]).intersection(c5), .05)),
               ("C5 stains", look(DARK, (66, 58, 62), MARK, 46), whole(C5.shape(stains(STAINS, .42)).intersection(c5), .2)),
               ("C5 dirt of the joints", look(DARK, SHADE, STREAK + 1, 20), whole(apart([C5.line(q, .6) for q in along]).intersection(c5), .05)),
-              ("C5 joints", look(DARK, SHADE, MARK + 1, 135), whole(apart([C5.line(q, .14) for q in along if q[0][0] == FRONT[0][0]]).intersection(c5), .01)),
-              ("C5 joints of the taxiway", look(DARK, SHADE, MARK + 1, 85), whole(apart([C5.line(q, .12) for q in along if q[0][0] != FRONT[0][0]]).intersection(c5), .01)),
+              ("C5 joints", look(DARK, SHADE, MARK + 1, 78), whole(apart([C5.line(q, .14) for q in along if q[0][0] == FRONT[0][0]]).intersection(c5), .01)),
+              ("C5 joints of the taxiway", look(DARK, SHADE, MARK + 1, 60), whole(apart([C5.line(q, .12) for q in along if q[0][0] != FRONT[0][0]]).intersection(c5), .01)),
               ("C5 cross joints", look(DARK, SHADE, MARK + 1, 72), whole(apart([C5.line(q, .11) for q in along + crossing]).difference(unary_union([C5.line(q, .3) for q in along])).intersection(c5), .01)),
               ("C5 overgrown edge", look(DARK, (52, 46, 36), LINE, 150), whole(black.intersection(c5), .05))]
     # C7 and the platform of its hangar
