@@ -25,7 +25,7 @@ from main_apron import whole
 from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
-from taxiways_c2_c4 import LIGHT, SHADE, TAR, curve, streaks, worn
+from taxiways_c2_c4 import LIGHT, SHADE, TAR, curve, streaks
 
 TAG, FIRST_GROUP = "TWY east", 11001
 BASE, OVER, BAND, PALE, STREAK, MARK, LINE = 1, 2, 3, 4, 5, 6, 8
@@ -98,10 +98,34 @@ def apart(shapes, gap=.04):
     return done
 
 
-def stains(places, limit):
-    """Dark ground, longer along the taxiway; places in its own u and v."""
-    g = worn([((v0, u0, v1, u1), much) for (u0, v0, u1, v1), much in places], limit, 5)
-    return unary_union([Polygon([(u, v) for v, u in p.exterior.coords]).buffer(0) for p in getattr(g, "geoms", [g])])
+def stains(places):
+    """Dark ground in tatters: short strokes across and along the taxiway, thicker towards the middle; places in its own u and v."""
+    rnd, out = random.Random(5), []
+    for (u0, v0, u1, v1), much in places:
+        middle, half = ((u0 + u1) / 2, (v0 + v1) / 2), ((u1 - u0) / 2, (v1 - v0) / 2)
+        for _ in range(int(9 + 3.2 * half[0] * half[1] * much)):
+            u, v = (m + rnd.gauss(0, .42) * h for m, h in zip(middle, half))
+            long, wide = rnd.uniform(.5, 1.7), rnd.uniform(.12, .34)
+            du, dv = (wide, long) if rnd.random() < .6 else (long, wide)
+            out.append(Polygon([(u + a * du / 2 * rnd.uniform(.5, 1.2), v + b * dv / 2 * rnd.uniform(.6, 1.2)) for a, b in ((-1, -.7), (-.2, -1), (1, -.6), (.8, .5), (.1, 1), (-.9, .8))]).buffer(0))
+    ground = unary_union(out).buffer(.07, 2).buffer(-.07, 2).simplify(.02)
+    return apart([Polygon(g.exterior) for g in getattr(ground, "geoms", [ground]) if g.area > .12])
+
+
+def overgrown(points, wide, rnd):
+    """The edge the grass is eating: a dark line of uneven width that breaks here and there."""
+    way, out, at = LineString(points), [], 0
+    while at < way.length - .5:
+        end = min(way.length, at + rnd.uniform(3, 17))
+        steps = max(3, int((end - at) / .8))
+        side = []
+        for k in range(steps + 1):
+            q = way.interpolate(at + (end - at) * k / steps)
+            half = wide * rnd.uniform(.16, .62) * min(1, .15 + min(k, steps - k) * .6)
+            side.append((q.x, q.y + rnd.uniform(-.07, .07), half))
+        out.append(Polygon([(u, v + h) for u, v, h in side] + [(u, v - h) for u, v, h in reversed(side)]).buffer(0))
+        at = end + rnd.choice((.15, .3, .5, 1.6))
+    return out
 
 
 def slabs_of(way, joints, tones, wanted):
@@ -220,8 +244,9 @@ def aprons(s):
                  ("C5 slabs strip joints", look(DARK, SHADE, MARK + 1, 64), whole(apart([SLABS.line(q, w) for q, w in sides]).intersection(strip), .01)),
                  ("C5 slabs strip band", look(STONE, LIGHT, PALE, 48), whole(unary_union(band).intersection(strip), .05))]
     # C5
-    black = apart([C5.line(q, w) for q, w in (([(-119, -7.1), (-88, -6.9), (-50, -7.2)], .55), ([(-34, -6.6), (-10, -6)], .55), ([(-8, -5.6), (3, -5.6)], .25), ([(43, -5.4), (90, -5.2), (117, -4.7), (133, -6.4), (146, -8.6)], .5),
-                                              ([(-151, 15.3), (-124, 15.4)], .3), ([(-116, 15.5), (-72, 16.1)], .3), ([(-59, 16.9), (-12, 17)], .3))])
+    eaten = random.Random(7)
+    black = apart([C5.shape(g) for q, w in (([(-119, -7.1), (-88, -6.9), (-50, -7.2)], .55), ([(-34, -6.6), (-10, -6)], .55), ([(-8, -5.6), (3, -5.6)], .25), ([(43, -5.4), (90, -5.2), (117, -4.7), (133, -6.4), (146, -8.6)], .5),
+                                              ([(-151, 15.3), (-124, 15.4)], .3), ([(-116, 15.5), (-72, 16.1)], .3), ([(-59, 16.9), (-12, 17)], .3)) for g in overgrown(q, w, eaten)])
     ground = (C5, WEST, WEST_TONES), (C5, MIDDLE, MIDDLE_TONES), (C5, EAST, EAST_TONES), (C5, FRONT, FRONT_TONES)
     tone = lambda wanted: unary_union([g for q in ground for g in slabs_of(*q, wanted)])
     along = [[(us[0], v), (us[-1] - .1, v)] for _, (us, vs), _ in ground for v in vs[1:-1]]
@@ -234,7 +259,7 @@ def aprons(s):
               ("C5 pale slabs", look(STONE, LIGHT, BAND + 1, 30), whole(tone("l").intersection(c5).difference(unary_union([tone("d"), *light]).buffer(.02)), .5)),
               ("C5 pale strip and patches", look(STONE, LIGHT, BAND + 1, 78), whole(unary_union(light).intersection(c5).difference(tone("d").buffer(.02)), .5)),
               *[("C5 wheel marks", look(STONE, LIGHT, STREAK, 92), threads([g for q in part for g in tyre(rnd, [C5.put(*p) for p in curve(q)])], c5)) for part in (C5_WHEELS[:2], C5_WHEELS[2:])],
-              ("C5 stains", look(DARK, (66, 58, 62), MARK, 46), whole(C5.shape(stains(STAINS, .42)).intersection(c5), .2)),
+              ("C5 stains", look(DARK, (66, 58, 62), MARK, 40), whole(C5.shape(stains(STAINS)).intersection(c5), .1)),
               ("C5 dirt of the joints", look(DARK, SHADE, STREAK + 1, 20), whole(apart([C5.line(q, .6) for q in along]).intersection(c5), .05)),
               ("C5 joints", look(DARK, SHADE, MARK + 1, 78), whole(apart([C5.line(q, .14) for q in along if q[0][0] == FRONT[0][0]]).intersection(c5), .01)),
               ("C5 joints of the taxiway", look(DARK, SHADE, MARK + 1, 60), whole(apart([C5.line(q, .12) for q in along if q[0][0] != FRONT[0][0]]).intersection(c5), .01)),
