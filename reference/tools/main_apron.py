@@ -25,7 +25,8 @@ from runway import HALF, HEADING, latlon
 from saer import clean, insert
 
 TAG, FIRST_GROUP = "Main apron", 10501
-BASE, ASPHALT, TONE, DARKER, DARKEST, JOINT, WEAR = range(1, 8)        # the service road is painted from 11 on
+BASE, ASPHALT, TONE, DARKER, DARKEST, JOINT, WEAR, ROAD = range(1, 9)        # the service road is painted from 11 on
+TURNED = " across"                                                  # end of the name of what has its grain across the apron
 SLAB, A0, X0, K0 = 7.62, 3.0, -343.0, -276                          # a corner of the grid, and first slab of each line of the file
 EDGE = -639.5                                                       # south edge of the concrete
 BROKEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "main_apron_joints.txt")
@@ -78,7 +79,9 @@ EXITS = [
 # yards and lanes of another concrete: tone, outline
 YARDS = [
     (2, [(-2033, EDGE), (-1932, EDGE), (-1932, -680), (-2033, -680)]),
-    (2, [(-819, -645.5), (-798.3, -645.5), (-798.3, -712), (-812, -712), (-812, -676), (-819, -676)]),
+    (1, [(-819, EDGE), (-798.3, EDGE), (-798.3, -645), (-819, -645)]),
+    (5, [(-819, -645), (-798.3, -645), (-798.3, -650.2), (-819, -650.2)]),
+    (1, [(-819, -650.2), (-798.3, -650.2), (-798.3, -712), (-812, -712), (-812, -676), (-819, -676)]),
     (2, [(-231, -645.5), (-211, -645.5), (-204, -654), (-204, -700), (-231, -700)]),
     (1, [(-126, -645.8), (-112, -645.8), (-112, -712), (-126, -712)]),
     (2, [(163, -645.7), (229, -645.7), (226, -659), (163, -659)]),
@@ -97,7 +100,7 @@ BLACK = [
     [(-1220.5, EDGE), (-1182, EDGE), (-1182, -647), (-1220.5, -647)],
     [(-1158.5, EDGE), (-1131, EDGE), (-1126.5, -646), (-1126.3, -647), (-1158.5, -647)],
     [(-1095.5, EDGE), (-861, EDGE), (-857, -643), (-854, -647.3), (-1102, -647.3), (-1100.5, -644)],
-    [(-819, EDGE), (-778, EDGE), (-772, -643), (-768, -649), (-766, -657), (-766, -676), (-771, -676), (-771, -659), (-773, -652), (-777, -648), (-783, -646), (-798.3, -646), (-798.3, -645.5), (-819, -645.5)],
+    [(-798.3, EDGE), (-778, EDGE), (-772, -643), (-768, -649), (-766, -657), (-766, -676), (-771, -676), (-771, -659), (-773, -652), (-777, -648), (-783, -646), (-798.3, -646)],
     [(-742, EDGE), (-687, EDGE), (-681, -643), (-677.5, -649), (-676, -657), (-676, -676), (-679.5, -676), (-680, -656), (-682.5, -650), (-688, -646), (-740, -646), (-745, -649),
      (-747.5, -655), (-748, -676), (-751, -676), (-751, -657), (-750, -650), (-747, -644)],
     [(-650, EDGE), (-566, EDGE), (-562, -643), (-560, -646), (-595, -646), (-603, -649), (-607, -654), (-608.5, -662), (-608.5, -712), (-618.5, -712), (-618.5, -655), (-622, -649), (-628, -646),
@@ -117,7 +120,10 @@ ISLANDS = [([(419, EDGE), (479, EDGE), (486, -642), (491, -648), (494, -657), (4
             [(585, -647), (646, -647), (651, -650), (653.5, -656), (653.5, -668), (651, -674), (645, -677), (585, -677), (579, -674), (577, -668), (577, -656), (579.5, -650)])]
 # since 2009: slabs that are darker or paler now, as (a from, a to, x from, x to, tones up or down), and slabs with a tone of their own now
 RECENT = [(-1770, -1647, -505, -365, -1), (-1015, -690, -427, -411, -2), (-890, -690, -565, -434, -1)]
-NOW = [(-1762, -1746, -443, -419, 6), (-1318, -1308, -468, -458, 5), (-1290, -1280, -476, -450, 5), (-1318, -1308, -530, -520, 5), (-1290, -1280, -543, -534, 5)]
+NOW = [(-738, -668, -625, -609, 1), (-1762, -1746, -443, -419, 6), (-1318, -1308, -468, -458, 5), (-1290, -1280, -476, -450, 5), (-1318, -1308, -530, -520, 5), (-1290, -1280, -543, -534, 5)]
+# exits and yards poured along the apron, and the others towards the base: so go their joints and the grain of the concrete
+EXIT_TONE = {14: 5, 15: 5, 16: 5, 17: 3, 19: 2, 22: 3, 23: 3, 24: 1, 25: 3, 26: 3, 27: 2}             # the others, 4
+ALONG, YARDS_ALONG = (0, 1, 4, 17, 18, 19), (4, 6)
 GONE = [(-1400, 100, -640, -340), (550, 570, -515, -503)]           # pale in 2009 and not any more
 # joints of the exits where they can be measured: one across, and one along when it is seen
 EXIT_JOINTS = [(EXITS[6], -1229.9, -652.2), (EXITS[22], -251.2, -649.4), (EXITS[24], 305.6, -646.4), (EXITS[25], 389.8, None), (EXITS[27], 668.4, None)]
@@ -139,7 +145,12 @@ def tones():
             if a0 < a < a1 and x0 < x < x1:
                 t = tone
         out[k, r] = t
-    return out
+    calm = dict(out)                                                # a lone slab does not stand out more than a tone
+    for (k, r), t in out.items():
+        near = sorted(out[c] for c in ((k - 1, r), (k + 1, r), (k, r - 1), (k, r + 1)) if out.get(c, 6) < 6)
+        if near and t < 6 and min(abs(t - n) for n in near) >= 2:
+            calm[k, r] = near[len(near) // 2] + (1 if t > near[len(near) // 2] else -1)
+    return calm
 
 
 def cells(chosen):
@@ -248,18 +259,22 @@ def joints(inside):
 
 def aprons():
     apron = Polygon(APRON)
-    ground = unary_union([apron] + [Polygon(round_off(p)) for p in EXITS])
-    ground = max(getattr(ground, "geoms", [ground]), key=lambda g: g.area)
-    loose = [Polygon(round_off(p)) for p in EXITS if not Polygon(p).intersects(ground)]                 # they start at the asphalt shoulder
     colour = COLOUR
-    out = [("concrete", look(STONE, colour[PLAIN], BASE), one(ground))] + [("exit", look(STONE, colour[PLAIN], BASE), one(p)) for p in loose]
-    out += [("yard", look(STONE, colour[t], ASPHALT if t == 6 else BASE), one(Polygon(p))) for t, p in YARDS]
-    asphalt = look(DARK, (90, 83, 80), ASPHALT)
+    out = [("concrete", look(STONE, colour[PLAIN], BASE), one(apron))]
+    base = box(-2200, -720, 900, EDGE)
+    for k, p in enumerate(EXITS):
+        out.append(("exit" if k in ALONG else "exit" + TURNED, look(STONE, colour[EXIT_TONE.get(k, 4)], BASE), one(Polygon(round_off(p)).intersection(base))))
+    out += [("yard" if k in YARDS_ALONG else "yard" + TURNED, look(STONE, colour[t], ASPHALT if t == 6 else BASE), one(Polygon(p))) for k, (t, p) in enumerate(YARDS)]
+    out.append(("road", look(STONE, (146, 137, 127), ROAD), [(-2093, EDGE), (852.5, EDGE), (852.5, -628.7), (-2093, -628.7)]))
+    asphalt = look(DARK, (124, 122, 123), ASPHALT)
     black = [Polygon(round_off(p)) for p in BLACK] + [Polygon(round_off(o), [round_off(g)]) for o, g in ISLANDS]
-    out += [("asphalt", asphalt, one(p)) for p in black]
+    for k, p in enumerate(black):                                   # the shoulder is laid along the apron, the roads and the sides of the islands across
+        across = p if k in (0, 2, 3, len(BLACK) - 1) else p.intersection(unary_union([box(-2200, -676.5, 900, -647.5), box(-1500, -720, 300, -647.5)]))
+        for name, g in (("asphalt", p.difference(across)), ("asphalt" + TURNED, across)):
+            out += [(name, asphalt, one(q)) for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > .5]
     middle = unary_union(black).buffer(-1.5).intersection(box(-2100, -643.15, 852, -642.95))
     parts = [p for p in getattr(middle, "geoms", [middle]) if p.area > 1]
-    out += [("asphalt joint", look(DARK, (50, 46, 46), TONE, 190), one(p)) for p in parts]
+    out += [("asphalt joint", look(DARK, (72, 67, 71), TONE, 190), one(p)) for p in parts]
     # each tone lies on the milder one of its side, so that no gap can be seen between them
     tone = tones()
     for level, limit, down in ((TONE, 2, 1), (DARKER, 1, 1), (DARKEST, 0, 1), (TONE, 4, 0), (DARKER, 5, 0), (DARKER, 6, 0)):
@@ -281,7 +296,10 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     flat = aprons()
     marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
-    s = insert(clean(s, TAG), nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, [])
+    s, place = clean(s, TAG), lambda p: latlon((p[0] + HALF, p[1]))
+    along, across = [f for f in flat if not f[0].endswith(TURNED)], [f for f in flat if f[0].endswith(TURNED)]
+    s = insert(s, nl, TAG, FIRST_GROUP, HEADING, place, along, [])
+    s = insert(s, nl, TAG, FIRST_GROUP + len(along), HEADING + 270, place, across, [])
     s = s[:s.index("<PaintedElements>")] + marks + s[s.index("</PaintedElements>"):]                      # insert() adds an empty line there
     print(f"{len(flat)} aprons, {sum(len(p) for _, _, p in flat)} points, at most {max(len(p) for _, _, p in flat)}")
     if a.write:

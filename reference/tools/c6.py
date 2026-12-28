@@ -1,0 +1,148 @@
+"""Give taxiway C6 the look it has now in LETO.xml: colour of its concrete and joints, and asphalt shoulders with their faded repairs.
+
+Read on recent aerial imagery, used only as a reference. The colours are relative to those of the main apron beside it, as seen in the simulator.
+The outlines are the ones of the aprons already in the file (`CONCRETE`, `SHOULDERS`), which stay below. The edge of the repairs is uneven at
+random, always the same; their place, size and tone are read one by one.
+
+Metres: a along the runway from its centre (positive to the north-east), x across (positive to the north-west). It can be run again: what it
+wrote before is replaced.
+
+    python reference/tools/c6.py [--xml PATH] [--write]
+"""
+import argparse
+import math
+import random
+import re
+
+from shapely.geometry import MultiPolygon, Polygon, box
+from shapely.ops import unary_union
+
+from letoxml import XML_PATH
+from main_apron import SLAB, whole
+from old_area import DARK, STONE, fray, look, one
+from runway import HALF, HEADING, latlon
+from saer import clean, insert
+
+TAG, FIRST_GROUP = "TWY C6", 10801
+CONCRETE = 12                                                       # group index of the apron with the shape of C6
+SHOULDERS = {1547: 2, 1088: 2, 1: 2, 3104: -5, 3105: -5, 3106: -5, 3107: -5, 3109: -5, 4026: -5}        # its asphalt, and the priority to be above it
+CORNER = 3127                                                       # asphalt of the corner with C4: darker
+LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (128, 125, 126), (97, 93, 104), (74, 69, 76), (166, 163, 155)
+FADED = (112, 109, 113)
+PAD = [(-2397.5, -328.3), (-2359.5, -328.3), (-2359.5, -341.5), (-2397.5, -341.5)]                      # old concrete, warmer
+TRENCH = [(-1281.7, -313.3), (-1277.7, -313.3), (-1277.7, -339.5), (-1281.7, -339.5)]
+# joints of the asphalt, sealed with tar: x, from a, to a
+SEALS = [(-297, -2464, -1951), (-301.3, -2497, -1951), (-332, -2346, -1805), (-335.7, -2346, -2110), (-337, -1948, -1805),
+         (-297.6, -1845, -1764), (-301.8, -1845, -1762), (-302.6, -1760, -1424), (-307.3, -1760, -1424), (-304.5, -1322, -1228), (-308.6, -1322, -1250),
+         (-301.4, -1112, 408), (-305.2, -1112, 408), (-308.7, -1100, 408), (-299.2, 419, 448), (-304, 419, 455), (-308, 419, 455)]
+# repairs: from a, to a, from x, to x. Dark ones, and those that the sun has bleached
+DARK_REPAIRS = [(-1822, -1815, -303, -293), (-1766, -1760, -311, -293), (-1438, -1422.5, -307.5, -298), (-1324, -1303, -301, -293.5), (-1261, -1226, -313.5, -306.5),
+                (-1130, -1114, -313, -293), (-612, -592, -312, -302), (-610, -595, -303, -297.5), (-398, -375, -312, -305.3), (-273, -256, -303.5, -297.7), (-268, -257, -312, -302),
+                (-208, -100, -305, -301.6), (-13, 0, -312, -297.6), (287, 394, -311.8, -308.7), (391, 409, -312, -305.4), (408, 418, -312.4, -297.6), (-873, -853, -312, -297),
+                (-1962, -1952.5, -341, -328.5), (-2272, -2259, -335.5, -332), (-2350, -2347.6, -335, -328.3)]
+OLD_REPAIRS = [(-1848, -1843.5, -297, -292), (-1778, -1774, -302, -295), (-1641, -1633, -312, -302), (-1608, -1596, -310.5, -304), (-1512, -1490, -308, -303), (-1273, -1259, -312, -298),
+               (-1252, -1237, -303, -297.5), (-1114, -1093, -312, -297.6), (-1029, -1025, -312.4, -297.4), (-1024, -981, -301.5, -297.4), (-960, -950, -311, -303), (-935, -905, -305, -301.6),
+               (-925, -895, -309.5, -307), (-840, -832, -307.5, -304.5), (-809, -793, -307, -304.6), (-790, -786, -305, -302), (-776, -772, -300.7, -298), (-772, -750, -305, -301.6),
+               (-757, -749, -301, -298), (-634, -623, -305, -301.5), (-590, -577, -308.5, -306), (-562, -525, -308.4, -305), (-558, -551, -305, -302), (-528, -517, -311.5, -307.6),
+               (-460, -452, -308.5, -304.6), (-322, -308, -310, -305.5), (-256, -243, -303.5, -301.6), (-216, -206, -309, -305.5), (-137, -126, -309, -305.5), (-44, -28, -304.6, -303),
+               (-29, -26, -303, -298), (-18, -10, -310, -304), (0, 5, -309, -303), (10, 20, -304.6, -302), (20, 48, -305, -302), (32, 52, -308.5, -306), (71, 82, -305, -302),
+               (112, 127, -305, -301.6), (169, 182, -305, -301.6), (186, 191, -308.6, -307), (231, 250, -305, -301.8), (292, 298, -309, -302), (304, 311, -305, -301.6),
+               (376, 392, -309, -306.5), (388, 393, -300.6, -298), (419, 450, -305.2, -302.8), (-2258, -2228, -335.4, -332.3), (-2275, -2271, -331, -328.3), (-2128, -2122, -297, -292.6),
+               (-2402, -2345, -296.6, -292.4), (-2045, -2020, -301.2, -297.2), (-1813, -1810, -340, -336.5)]
+# dark repairs of the concrete, with square edges
+PATCHES = [(-1725, -1704, -324.5, -317.5), (-1704, -1697.5, -323.5, -320.8), (-1726, -1720, -330.5, -325.8), (-1691, -1689, -325, -317.5), (-1683, -1673.5, -325, -319), (-1673.5, -1651, -321, -319.6),
+           (-1668, -1666.4, -325, -321), (-1660, -1658.4, -325, -321)]
+# concrete bases of the edge lights
+LAMPS = ([(-366 + 58.45 * k, -301.7) for k in range(-12, 15) if k != 14] + [(270, -301.7), (453, -301)] + [(a, -301.7) for a in (-1781, -1770, -1759, -1747, -1689, -1652, -1631, -1573, -1515, -1457, -1437)]
+         + [(a, -301.3) for a in (-2454, -2411, -2401, -2391, -2381, -2369, -2359, -2348, -2337, -2320, -2304.5, -2272, -2211.5, -2151, -2090, -2030, -1969)]
+         + [(a, -331.6) for a in (-2337, -2320, -2304.5, -2272, -2211.5, -2151, -2090, -2029.5, -1969, -1908.5, -1848)] + [(-1303, -301.7), (-1273, -301.7), (-1248, -302)])
+
+
+def outline(s, group):
+    """Corners of an apron of the file, in metres."""
+    text = re.search(r'<Apron [^>]*groupIndex="%d".*?</Apron\s*>' % group, s, re.S)[0]
+    (la0, lo0), h = latlon((HALF, 0)), math.radians(HEADING)
+    out = []
+    for la, lo in re.findall(r'<Vertex lat="([-\d.]+)" lon="([-\d.]+)"', text):
+        e, n = (float(lo) - lo0) * 84771.9, (float(la) - la0) * 111044.2
+        out.append((e * math.sin(h) + n * math.cos(h), n * math.sin(h) - e * math.cos(h)))
+    return out
+
+
+def groups(name, style, parts, inside, count):
+    parts = sorted((q for p in parts for g in [p.intersection(inside)] for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > .1), key=lambda p: p.bounds[0])
+    out = []
+    for k in range(count):
+        g = unary_union(parts[len(parts) * k // count:len(parts) * (k + 1) // count])
+        if "repair" in name:                                        # no holes
+            g = unary_union([Polygon(q.exterior) for q in getattr(g, "geoms", [g])])
+        out.append((name, style, whole(g, .05)))
+    return out
+
+
+def aprons(s):
+    rnd = random.Random(6)
+    lane = Polygon(outline(s, CONCRETE))
+    out = [("concrete", look(STONE, LANE, 2), outline(s, CONCRETE)), ("pad", look(STONE, (149, 139, 122), 2), PAD), ("trench", look(STONE, (158, 153, 143), 4), TRENCH)]
+    black = {level: [] for level in set(SHOULDERS.values())}
+    for group, level in SHOULDERS.items():
+        p = outline(s, group)
+        if level > 0:                                               # the concrete goes over the edge of the asphalt
+            p = one(Polygon(p).difference(lane))
+        out.append(("asphalt", look(DARK, GREY, level), p))
+        black[level].append(Polygon(p))
+    out.append(("corner", look(DARK, FADED, 1), outline(s, CORNER)))
+
+    def rough(b):
+        """A repair: patches of tar side by side and one on another, in the given limits."""
+        a0, a1, x0, x1 = b
+        wide, parts = x1 - x0, []
+        n = max(2, round((a1 - a0) / max(1.6, min(wide * .9, 7))))
+        step = (a1 - a0) / n
+        for k in range(n):
+            a = a0 + step * (k + .5 + rnd.uniform(-.2, .2))
+            low, high = x0 + wide * rnd.choice((0, 0, .08, .22)), x1 - wide * rnd.choice((0, 0, .08, .22))
+            corners = [(a - step * .7, low), (a + step * .7, low), (a + step * .7, high), (a - step * .7, high)]
+            parts.append(Polygon(fray(corners, rnd, min(.7, wide * .13))).buffer(0))
+        return unary_union(parts).buffer(-.12).buffer(.12).simplify(.09).intersection(box(a0 - .4, x0 - .4, a1 + .4, x1 + .4))
+
+    old, new, seals = [rough(b) for b in OLD_REPAIRS], [rough(b) for b in DARK_REPAIRS], [box(a, x - .19, b, x + .19) for x, a, b in SEALS]
+    for level, parts in black.items():
+        zone = unary_union(parts).difference(lane).intersection(box(-2496, -400, 600, -200))              # further west they go under PE8
+        n = 5 if level > 0 else 2
+        out += groups("old repairs", look(DARK, FADED, level + 1), old, zone, n) + groups("repairs", look(DARK, REPAIR, level + 2), new, zone, 3 if level > 0 else 1)
+        out += groups("tar", look(DARK, TAR, level + 3 if level > 0 else -2, 190), seals, zone, 3)
+        out += groups("lamp bases", look(STONE, LAMP, level + 4 if level > 0 else -1), [box(a - .85, x - .85, a + .85, x + .85) for a, x in LAMPS], zone, 2)
+    out += groups("patches", look(DARK, (100, 96, 102), 4), [box(a, x, b, y) for a, b, x, y in PATCHES], lane, 1)
+    # joints of the concrete: two along it, and a slab every 7.62 m at the north-east end
+    along = [box(a, x - .07, b, x + .07) for x, a, b in ((-319.3, -412, 505), (-328.3, -412, 505), (-323.7, -412, 505), (-325.8, -1600, -412), (-331.5, -1130, -412), (-319.2, -1130, -412))]
+    out += groups("joints along", look(DARK, (62, 53, 43), 4, 75), along, lane, 1)
+    across = [box(3 + SLAB * k - .06, -329.3, 3 + SLAB * k + .06, -319.3) for k in range(-54, 66)]
+    out += groups("joints across", look(DARK, (62, 53, 43), 5, 75), across, lane, 1)
+    for name, style, p in out:
+        assert Polygon(p).is_valid, name
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--xml", default=XML_PATH)
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args()
+    with open(a.xml, encoding="utf-8", newline="") as fh:
+        s = fh.read()
+    nl = "\r\n" if "\r\n" in s else "\n"
+    s = clean(s, TAG)
+    flat = aprons(s)
+    marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
+    s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, [])
+    s = s[:s.index("<PaintedElements>")] + marks + s[s.index("</PaintedElements>"):]                      # insert() adds an empty line there
+    print(f"{len(flat)} aprons, {sum(len(p) for _, _, p in flat)} points, at most {max(len(p) for _, _, p in flat)}")
+    if a.write:
+        with open(a.xml, "w", encoding="utf-8", newline="") as fh:
+            fh.write(s)
+        print("written")
+
+
+if __name__ == "__main__":
+    main()
