@@ -16,7 +16,7 @@ import random
 import re
 
 from shapely.affinity import affine_transform
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from c6 import outline
@@ -148,14 +148,19 @@ def aprons(s):
     # the slabs behind the hangars of C5
     joints = [[(4.5, v), (190.8, v)] for v in (6, 2.3, -5.2, -9.1)] + [[(204, v), (231, v)] for v in (13, 9.4, 5.6, 1.8, -5.8, -9.5)] + [[(156, v), (190.8, v)] for v in (13.4, 9.6)] + [[(u, -12.7), (u, 9 if u < 156 else 18.4)] for u in BEHIND]
     old = [[(65.5, 9.2), (65.5, -.5)], [(138.7, 9.2), (138.7, -12.7)], [(159.4, 17.3), (191, 17.3)], [(150.3, -12.4), (150.3, 9.4)]]
-    inside = [[(191.4, v), (203.2, v)] for v in (13, 9.5, 1.9, -1.7, -5.8)]
+    # the old strip: two rows of slabs with a pale band between them, a dark line on each side of the band, and patches and manholes
+    sides = [([(196.9, -12.7), (196.9, 17.2)], .16), ([(198.78, -12.7), (198.78, 17.2)], .16)]
+    sides += [([(191.4, v), (196.82, v)], w) for v, w in ((13, .26), (9.45, .16), (1.85, .3), (-5.87, .18), (-9.7, .1))] + [([(198.86, v), (203.2, v)], w) for v, w in ((12.9, .1), (9.5, .1), (1.6, .16), (-5.9, .18))]
+    band = [SLABS.box(*b) for b in ((197.15, 1.2, 198.5, 17.2), (197.15, -12.7, 198.5, -2.6), (191.8, 2.7, 196.6, 4), (194.3, 13.15, 196.8, 13.6), (195, -11.1, 196.7, -10.3), (194.4, -3.9, 195.1, -2.8))]
+    holes = [SLABS.shape(Point(u, v).buffer(w, 4)) for u, v, w in ((197.8, 5.05, .3), (194.2, 15.85, .32), (195.7, 17.1, .22), (201.35, 17, .38))]
     diagonal += [("C5 slabs", look(STONE, NEW, OVER), solid(slabs.difference(strip.buffer(-.01)).union(strip))),
                  ("C5 slabs old strip", look(STONE, (136, 128, 118), BAND), solid(strip)),
                  ("C5 slabs foot", look(STONE, (131, 122, 112), BASE), solid(foot)),
                  ("C5 slabs paler", look(STONE, (170, 170, 168), BAND, 90), whole(SLABS.box(59.4, -12.6, 90, 6).intersection(slabs), .05)),
                  ("C5 slabs joints", look(DARK, SHADE, MARK, 34), whole(apart([SLABS.line(q, .1) for q in joints]).intersection(slabs.difference(strip)), .01)),
-                 ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 120), whole(apart([SLABS.line(q, .2) for q in old] + [SLABS.line(q, .14) for q in inside]).intersection(slabs), .01)),
-                 ("C5 slabs strip line", look(STONE, LIGHT, PALE, 90), one(SLABS.box(197.3, -12.7, 197.7, 18).intersection(strip)))]
+                 ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 120), whole(apart([SLABS.line(q, .2) for q in old] + holes).intersection(slabs), .01)),
+                 ("C5 slabs strip joints", look(DARK, SHADE, MARK + 1, 64), whole(apart([SLABS.line(q, w) for q, w in sides]).intersection(strip), .01)),
+                 ("C5 slabs strip band", look(STONE, LIGHT, PALE, 48), whole(unary_union(band).intersection(strip), .05))]
     # C5
     black = apart([C5.line(q, w) for q, w in (([(-119, -7.1), (-88, -6.9), (-50, -7.2)], .55), ([(-34, -6.6), (-10, -6)], .55), ([(-8, -5.6), (3, -5.6)], .25), ([(43, -5.4), (90, -5.2), (117, -4.7), (133, -6.4), (146, -8.6)], .5),
                                               ([(-151, 15.3), (-124, 15.4)], .3), ([(-116, 15.5), (-72, 16.1)], .3), ([(-59, 16.9), (-12, 17)], .3))])
