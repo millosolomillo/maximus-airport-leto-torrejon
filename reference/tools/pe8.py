@@ -290,8 +290,9 @@ def aprons(s):
         at = [-2795.5 + 9 * k for k in range(44 if x > -334 else 45)]
         middle, half = [x + rnd.uniform(-.05, .05) for _ in at], [rnd.uniform(.14, .2) for _ in at]
         return Polygon([(a, m - h) for a, m, h in zip(at, middle, half)] + [(a, m + h) for a, m, h in zip(at, middle, half)][::-1])
-    # C6 as far as the old concrete: it was 4 m short, and its edge line was on the asphalt
-    out.append(("C6 edge", look(STONE, LANE, 2), one(box(-2497.2, SOUTH, -2359.5, -322).difference(Polygon(outline(s, C6)).buffer(0)))))
+    # C6 as far as C1: it was 3 to 4 m short on one side and 1.3 on the other, and its edge lines were off the concrete
+    for strip in (box(-2497.2, SOUTH, -1812, -322), box(-2496.5, -309, -1951, -305.6)):
+        out.append(("C6 edge", look(STONE, LANE, 2), one(strip.difference(Polygon(outline(s, C6)).buffer(0)))))
     out.append(("asphalt corner", look(DARK, GREY, -4), [(-2796, -341.5), (-2780, -341.5), (-2780, -334), (-2796, -334)]))      # it was rounded
     out += [("tar", look(DARK, TAR, -1, 245), one(wavy(x))) for x in SEALS]
     out.append(("lamp bases", look(STONE, LAMP, 0), one(unary_union([box(a - .97, x - .97, a + .97, x + .97) for a, x in LAMPS]))))
