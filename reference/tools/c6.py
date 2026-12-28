@@ -61,8 +61,10 @@ PATCHES = [(-1725, -1704, -324.5, -317.5), (-1704, -1697.5, -323.5, -320.8), (-1
            (-1668, -1666.4, -325, -321), (-1660, -1658.4, -325, -321)]
 # concrete bases of the edge lights
 LAMPS = ([(-366 + 58.45 * k, -301.7) for k in range(-12, 15) if k != 14] + [(270, -301.7), (453, -301)] + [(a, -301.7) for a in (-1781, -1770, -1759, -1747, -1689, -1652, -1631, -1573, -1515, -1457, -1437)]
-         + [(a, -301.3) for a in (-2454, -2411, -2401, -2391, -2381, -2369, -2359, -2348, -2337, -2320, -2304.5, -2272, -2211.5, -2151, -2090, -2030, -1969)]
-         + [(a, -331.6) for a in (-2337, -2320, -2304.5, -2272, -2211.5, -2151, -2090, -2029.5, -1969, -1908.5, -1848)] + [(-1303, -301.7), (-1273, -301.7), (-1248, -302)])
+         + [(a, -301.3) for a in (-2452.2, -2418.6, -2410.7, -2400.2, -2389.5, -2379, -2368.2, -2357.6, -2346.9, -2319.2, -2303.6, -2271, -2210.5, -2150, -2089.7, -2029.3, -1969.2)]
+         + [(a, -331.6) for a in (-2452.2, -2418.5, -2319.8, -2304, -2271, -2210.5, -2150, -2089.7, -2029.3, -1969.2, -1908.8, -1848.3, -1821)] + [(-1303, -301.7), (-1273, -301.7), (-1248, -302)])
+# longer slabs, of signs it seems
+SLABS = [(-2421.2, -301.3), (-2335.9, -301.5), (-2422, -332.2), (-2337, -331.8), (-1826.5, -332)]
 
 
 def outline(s, group):
@@ -173,7 +175,7 @@ def aprons(s):
         for k, (part, opacity) in enumerate(zip(stains, (70, 105, 120))):              # one over another: they are not equally dark, nor is their edge sharp
             out += groups("repairs %d" % (k + 1), look(DARK, REPAIR, level + 1 + k, opacity), part, zone, (6, 9, 8)[k] if level > 0 else 2)
         out += groups("tar", look(DARK, TAR, level + 4 if level > 0 else -1, 245), seals, zone, 3)
-        out += groups("lamp bases", look(STONE, LAMP, level + 5 if level > 0 else 0), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps], zone, 2)
+        out += groups("lamp bases", look(STONE, LAMP, level + 5 if level > 0 else 0), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps] + [box(a - .7, x - 1.4, a + .7, x + 1.4) for a, x in SLABS], zone, 2)
     out += groups("patches", look(DARK, (100, 96, 102), 4), [box(a, x, b, y) for a, b, x, y in PATCHES], lane, 1)
     # joints of the concrete, as dark as they are in the imagery, and a slab every 7.62 m at the north-east end
     for name, opacity, lines in (("joints along", 175, [(x, -412, 505) for x in (-319.3, -320.3, -324.1, -328, -328.9)]),
