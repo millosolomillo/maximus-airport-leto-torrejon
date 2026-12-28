@@ -1,7 +1,7 @@
 """NO ENTRY signs painted on the ground of C5 and C7, in LETO.xml: white letters on red with a white frame, a little worn (RD 862/2009, 5.2.16.7).
 
-Places, size and which way they read, from recent aerial imagery; colours and frame, from the author. The two of C7 are at its crossing with
-C62: one is read towards the runway and the other coming from it. They are small aprons. The centre line of the taxiway is painted by the simulator
+Places, size and which way they read, from recent aerial imagery; colours and frame, from the author. C5 has two, on both sides of its crossing
+with C61 and C62, and C7 two at its crossing with C62: one is read towards the runway and the other coming from it. They are small aprons. The centre line of the taxiway is painted by the simulator
 over everything, so its path is cut in three and the piece under the sign has no line. It can be run again.
 
     python reference/tools/no_entry.py [--xml PATH] [--write]
@@ -19,10 +19,11 @@ from letoxml import XML_PATH
 from twy_lights import KX, KY
 
 # name, middle in metres from the centre of the runway (north-east, north-west), top of the letters towards the runway (1) or away (-1),
-# path under it, towards the runway or away (start, end). The sign is centred on our centre line and square to it
+# path under it, towards the runway or away (start, end), as they are once the signs before it are in. The sign is centred on our centre line and square to it
 SIGNS = [("C5", (641.9, -178.2), 1, ("325", "714")),
          ("C7 to runway", (1520.4, -158.9), 1, ("715", "25")),
-         ("C7 from runway", (1553.4, -192.1), -1, ("25", "23"))]
+         ("C7 from runway", (1553.4, -192.1), -1, ("25", "23")),
+         ("C5 from runway", (673.6, -210.0), -1, ("325", "1080"))]
 LONG, DEEP, FRAME = 11.2, 4.0, .2
 HIGH, WIDE, STROKE, PITCH = 2.9, .92, .28, 1.27                              # letters
 STONE, DARK = "{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}", "{27C94335-87AB-4FBE-98FE-B16997A362BE}"
@@ -30,7 +31,7 @@ STONE, DARK = "{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}", "{27C94335-87AB-4FBE-98F
 # wear is bare pavement seen through the paint and scuffs of wheels, drawn at random, always the same
 RED, WHITE = (STONE, (128, 56, 50), 225), (STONE, (176, 172, 165), 220)
 BARE, SCUFF = (STONE, (126, 120, 108), 165), (DARK, (52, 48, 46), 45)
-TAG, FIRST_GROUP = "No entry", 9451
+TAG, FIRST_GROUP, MORE = "No entry", 9451, 11101                       # the numbers after the third sign belong to others: the rest go on from MORE
 W, H = (WIDE - STROKE) / 2, (HIGH - STROKE) / 2                             # half the size of the letter, to the middle of the stroke
 C = .22                                                                     # cut corners of the round letters
 LETTERS = {
@@ -87,14 +88,15 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     s = re.sub(rf'\t*<Apron displayName="{TAG} .*?</Apron>\r?\n', "", s, flags=re.S)
     pattern = re.search(r'<Apron displayName="Hold line C5 stop bar"[^>]*>', s).group(0)
-    body, group = "", FIRST_GROUP
+    body, group, count = "", FIRST_GROUP, 0
 
     def rectangle(x, y):
         return [(-x, -y), (x, -y), (x, y), (-x, y)]
 
     shapes = [("frame", WHITE, 10, rectangle(LONG / 2, DEEP / 2)), ("ground", RED, 11, rectangle(LONG / 2 - FRAME, DEEP / 2 - FRAME))]
     shapes += [("letter", WHITE, 12, p) for p in letters("NO ENTRY")]
-    for name, middle, top, path in SIGNS:
+    for k, (name, middle, top, path) in enumerate(SIGNS):
+        group = MORE if k == 3 else group
         p, q = node(s, path[0]), node(s, path[1])
         size = math.dist(p, q)
         ax, ay = (q[0] - p[0]) / size, (q[1] - p[1]) / size
@@ -107,7 +109,7 @@ def main():
             head = pattern
             for key, value in (("displayName", f"{TAG} {name} {what}"), ("groupIndex", group), ("surface", surface), ("priority", priority), ("opacity", opacity)):
                 head = re.sub(rf'\b{key}="[^"]*"', f'{key}="{value}"', head)
-            group += 1
+            group, count = group + 1, count + 1
             body += "\t\t\t" + head + nl + '\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>' % colour + nl
             for x, y in points:
                 body += '\t\t\t\t<Vertex lat="%.14f" lon="%.14f"/>' % latlon(x0 + x * uy + y * ux, y0 - x * ux + y * uy) + nl
@@ -115,7 +117,7 @@ def main():
         s = cut_line(s, nl, name, (x0, y0), path)
     assert s.count("\t\t</Aprons>") == 1
     s = s.replace("\t\t</Aprons>", body + "\t\t</Aprons>")
-    print(f"{group - FIRST_GROUP} aprons, {len(SIGNS)} signs")
+    print(f"{count} aprons, {len(SIGNS)} signs")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
             fh.write(s)
