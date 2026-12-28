@@ -40,6 +40,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/hold_lines.py` | Holding position lines of C8 and C3 on a black ground, like the ones at both runway ends, and the white stop bar of C5 (`--write`; it can be run again). |
 | `tools/saer_ground.py` | Fill the trench of the simulator's ground across the SAER apron with two narrow terrain `Rectangle`s (`--write`; it can be run again). |
 | `tools/tower_parking.py` | Pave the surroundings of the control tower: street, car parks, bays, kerbs, car shelters and parked cars of the simulator (`--write`; it can be run again). |
+| `tools/fighter_shelters.py` | Place the 24 shelters of the fighter apron (`LETO_Caseta_Caza_1` to `_6`), each one centred on the line of its combat stand, which stay where the author has them. The six models lean with the slope of the apron, measured in the simulator (`--write`; it can be run again). |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
 | `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |

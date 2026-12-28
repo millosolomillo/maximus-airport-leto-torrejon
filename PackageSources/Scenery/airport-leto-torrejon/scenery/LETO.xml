@@ -276,6 +276,78 @@
 	<SceneryObject displayName="TWR parking Microsoft_Car_EUR_04_White" lat="40.48911978967483" lon="-3.44400503071424" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="314.195487" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<SimObject containerTitle="Microsoft_Car_EUR_04_White" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 1" lat="40.49667613217793" lon="-3.43948884213327" alt="-0.00300000000000" pitch="0.000000" bank="0.000000" heading="13.544304" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F27D65A1-FEBB-5A74-A867-8B37FF089B4C}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 2" lat="40.49653549873999" lon="-3.43929872816280" alt="0.00400000000000" pitch="0.000000" bank="0.000000" heading="13.254521" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F27D65A1-FEBB-5A74-A867-8B37FF089B4C}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 3" lat="40.49639325339555" lon="-3.43909975127517" alt="-0.00200000000000" pitch="0.000000" bank="0.000000" heading="13.565471" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 4" lat="40.49625090165325" lon="-3.43890018936882" alt="0.01800000000000" pitch="0.000000" bank="0.000000" heading="13.310222" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 5" lat="40.49610876435068" lon="-3.43870180653931" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="14.784478" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 6" lat="40.49596582767873" lon="-3.43849902845193" alt="0.02100000000000" pitch="0.000000" bank="0.000000" heading="13.471573" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 7" lat="40.49582551446068" lon="-3.43831067518063" alt="-0.00100000000000" pitch="0.000000" bank="0.000000" heading="12.179944" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 8" lat="40.49568508130641" lon="-3.43812166245125" alt="-0.00600000000000" pitch="0.000000" bank="0.000000" heading="13.645673" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 33" lat="40.49726869713542" lon="-3.43877086798815" alt="0.00300000000000" pitch="0.000000" bank="0.000000" heading="70.008526" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{FDCE898B-079C-5DC2-B99F-377191918987}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 34" lat="40.49713496351581" lon="-3.43857927428033" alt="-0.02500000000000" pitch="0.000000" bank="0.000000" heading="72.574728" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{FDCE898B-079C-5DC2-B99F-377191918987}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 35" lat="40.49699165987649" lon="-3.43838394348267" alt="0.00300000000000" pitch="0.000000" bank="0.000000" heading="72.964789" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{FDCE898B-079C-5DC2-B99F-377191918987}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 36" lat="40.49684645383174" lon="-3.43818786979625" alt="0.00500000000000" pitch="0.000000" bank="0.000000" heading="73.728097" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{51AB0C11-FED7-5239-80A3-F4296257F306}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 37" lat="40.49670278690301" lon="-3.43799239713418" alt="-0.03000000000000" pitch="0.000000" bank="0.000000" heading="75.813063" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{51AB0C11-FED7-5239-80A3-F4296257F306}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 38" lat="40.49655446983331" lon="-3.43779510859346" alt="-0.04600000000000" pitch="0.000000" bank="0.000000" heading="72.989926" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{51AB0C11-FED7-5239-80A3-F4296257F306}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 39" lat="40.49641446433927" lon="-3.43760106572054" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="71.137802" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{51AB0C11-FED7-5239-80A3-F4296257F306}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 40" lat="40.49628157541488" lon="-3.43740980186594" alt="-0.01200000000000" pitch="0.000000" bank="0.000000" heading="73.474897" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{51AB0C11-FED7-5239-80A3-F4296257F306}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 41" lat="40.49616921881769" lon="-3.44013008104534" alt="-0.00300000000000" pitch="0.000000" bank="0.000000" heading="69.107857" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F4980550-EF3A-500E-B8BD-D4A24F9DB247}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 42" lat="40.49603586549163" lon="-3.43993774622668" alt="0.00400000000000" pitch="0.000000" bank="0.000000" heading="73.028412" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F4980550-EF3A-500E-B8BD-D4A24F9DB247}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 43" lat="40.49589055964182" lon="-3.43974074395105" alt="-0.00800000000000" pitch="0.000000" bank="0.000000" heading="72.338498" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 44" lat="40.49574701263565" lon="-3.43954442850335" alt="0.00800000000000" pitch="0.000000" bank="0.000000" heading="72.995181" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 45" lat="40.49560203801349" lon="-3.43934755557202" alt="0.02600000000000" pitch="0.000000" bank="0.000000" heading="73.400649" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 46" lat="40.49545608017237" lon="-3.43915029869399" alt="0.02000000000000" pitch="0.000000" bank="0.000000" heading="70.809046" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 47" lat="40.49531656275800" lon="-3.43895555680068" alt="-0.00200000000000" pitch="0.000000" bank="0.000000" heading="70.297698" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter shelter 48" lat="40.49518496312782" lon="-3.43876390679973" alt="-0.01100000000000" pitch="0.000000" bank="0.000000" heading="73.787319" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
 	</SceneryObject>
@@ -1756,22 +1828,22 @@
 		<TaxiwayParking parentGroupID="1" groupIndex="239" index="482" type="RAMP_MIL_COMBAT" lat="40.49595999996487" lon="-3.43849999999848" heading="13.087339" radius="11.000000" name="NONE" number="6" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="240" index="483" type="RAMP_MIL_COMBAT" lat="40.49581999995689" lon="-3.43830999999901" heading="10.690024" radius="11.000000" name="NONE" number="7" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="241" index="484" type="RAMP_MIL_COMBAT" lat="40.49568999994580" lon="-3.43811999999844" heading="12.721740" radius="11.000000" name="NONE" number="8" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1567" index="716" type="RAMP_MIL_COMBAT" lat="40.49726657884064" lon="-3.43877627729350" heading="69.748358" radius="11.000000" name="NONE" number="33" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1601" index="733" type="RAMP_MIL_COMBAT" lat="40.49713277148907" lon="-3.43858704295710" heading="71.636090" radius="11.000000" name="NONE" number="34" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1635" index="750" type="RAMP_MIL_COMBAT" lat="40.49699067818424" lon="-3.43838555121485" heading="72.741962" radius="11.000000" name="NONE" number="35" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1669" index="767" type="RAMP_MIL_COMBAT" lat="40.49684631698721" lon="-3.43818685567561" heading="74.203212" radius="11.000000" name="NONE" number="36" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1703" index="784" type="RAMP_MIL_COMBAT" lat="40.49670261216786" lon="-3.43798786265135" heading="74.075709" radius="11.000000" name="NONE" number="37" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1737" index="801" type="RAMP_MIL_COMBAT" lat="40.49655314539048" lon="-3.43779792146411" heading="72.578948" radius="11.000000" name="NONE" number="38" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1771" index="818" type="RAMP_MIL_COMBAT" lat="40.49641167813786" lon="-3.43760497910318" heading="69.616458" radius="11.000000" name="NONE" number="39" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1805" index="835" type="RAMP_MIL_COMBAT" lat="40.49628253884016" lon="-3.43740521198296" heading="72.552272" radius="11.000000" name="NONE" number="40" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1858" index="857" type="RAMP_MIL_COMBAT" lat="40.49616668909541" lon="-3.44013663615029" heading="68.854651" radius="11.000000" name="NONE" number="41" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1890" index="873" type="RAMP_MIL_COMBAT" lat="40.49603284947177" lon="-3.43994928318924" heading="72.101450" radius="11.000000" name="NONE" number="42" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1924" index="890" type="RAMP_MIL_COMBAT" lat="40.49588899306998" lon="-3.43974469088313" heading="72.129187" radius="11.000000" name="NONE" number="43" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1958" index="907" type="RAMP_MIL_COMBAT" lat="40.49574657616181" lon="-3.43954473793947" heading="73.474866" radius="11.000000" name="NONE" number="44" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="1992" index="924" type="RAMP_MIL_COMBAT" lat="40.49560274377172" lon="-3.43933980321320" heading="71.631646" radius="11.000000" name="NONE" number="45" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="2026" index="941" type="RAMP_MIL_COMBAT" lat="40.49545513209472" lon="-3.43915131928647" heading="70.387272" radius="11.000000" name="NONE" number="46" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="2060" index="958" type="RAMP_MIL_COMBAT" lat="40.49531381772243" lon="-3.43895910087453" heading="68.771555" radius="11.000000" name="NONE" number="47" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
-		<TaxiwayParking parentGroupID="1" groupIndex="2092" index="974" type="RAMP_MIL_COMBAT" lat="40.49518527538632" lon="-3.43876215704610" heading="72.866737" radius="11.000000" name="NONE" number="48" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1567" index="716" type="RAMP_MIL_COMBAT" lat="40.49726657884064" lon="-3.43877627729350" heading="249.748358" radius="11.000000" name="NONE" number="33" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1601" index="733" type="RAMP_MIL_COMBAT" lat="40.49713277148907" lon="-3.43858704295710" heading="251.636090" radius="11.000000" name="NONE" number="34" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1635" index="750" type="RAMP_MIL_COMBAT" lat="40.49699067818424" lon="-3.43838555121485" heading="252.741962" radius="11.000000" name="NONE" number="35" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1669" index="767" type="RAMP_MIL_COMBAT" lat="40.49684631698721" lon="-3.43818685567561" heading="254.203212" radius="11.000000" name="NONE" number="36" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1703" index="784" type="RAMP_MIL_COMBAT" lat="40.49670261216786" lon="-3.43798786265135" heading="254.075709" radius="11.000000" name="NONE" number="37" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1737" index="801" type="RAMP_MIL_COMBAT" lat="40.49655314539048" lon="-3.43779792146411" heading="252.578948" radius="11.000000" name="NONE" number="38" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1771" index="818" type="RAMP_MIL_COMBAT" lat="40.49641167813786" lon="-3.43760497910318" heading="249.616458" radius="11.000000" name="NONE" number="39" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1805" index="835" type="RAMP_MIL_COMBAT" lat="40.49628253884016" lon="-3.43740521198296" heading="252.552272" radius="11.000000" name="NONE" number="40" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1858" index="857" type="RAMP_MIL_COMBAT" lat="40.49616668909541" lon="-3.44013663615029" heading="248.854651" radius="11.000000" name="NONE" number="41" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1890" index="873" type="RAMP_MIL_COMBAT" lat="40.49603284947177" lon="-3.43994928318924" heading="252.101450" radius="11.000000" name="NONE" number="42" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1924" index="890" type="RAMP_MIL_COMBAT" lat="40.49588899306998" lon="-3.43974469088313" heading="252.129187" radius="11.000000" name="NONE" number="43" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1958" index="907" type="RAMP_MIL_COMBAT" lat="40.49574657616181" lon="-3.43954473793947" heading="253.474866" radius="11.000000" name="NONE" number="44" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="1992" index="924" type="RAMP_MIL_COMBAT" lat="40.49560274377172" lon="-3.43933980321320" heading="251.631646" radius="11.000000" name="NONE" number="45" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="2026" index="941" type="RAMP_MIL_COMBAT" lat="40.49545513209472" lon="-3.43915131928647" heading="250.387272" radius="11.000000" name="NONE" number="46" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="2060" index="958" type="RAMP_MIL_COMBAT" lat="40.49531381772243" lon="-3.43895910087453" heading="248.771555" radius="11.000000" name="NONE" number="47" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
+		<TaxiwayParking parentGroupID="1" groupIndex="2092" index="974" type="RAMP_MIL_COMBAT" lat="40.49518527538632" lon="-3.43876215704610" heading="252.866737" radius="11.000000" name="NONE" number="48" suffix="NONE" numberMarking="FALSE" has3DMesh="TRUE" drawDirt="TRUE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="5451" index="1048" type="HELICOPTER" lat="40.50078462299334" lon="-3.45119823280638" heading="227.080814" radius="9.000000" name="N_PARKING" number="1" suffix="NONE" numberMarking="FALSE" has3DMesh="FALSE" drawDirt="FALSE" touchdown="FALSE" centralZone="FALSE" helicopterStand="FALSE" alignmentLine="FALSE" collocatedWithTLOF="FALSE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="5453" index="1049" type="HELICOPTER" lat="40.50096598700710" lon="-3.45141948243487" heading="227.080814" radius="9.000000" name="N_PARKING" number="2" suffix="NONE" numberMarking="FALSE" has3DMesh="FALSE" drawDirt="FALSE" touchdown="FALSE" centralZone="FALSE" helicopterStand="FALSE" alignmentLine="FALSE" collocatedWithTLOF="FALSE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
 		<TaxiwayParking parentGroupID="1" groupIndex="5455" index="1050" type="HELICOPTER" lat="40.50114669151536" lon="-3.45163992751925" heading="227.080814" radius="9.000000" name="N_PARKING" number="3" suffix="NONE" numberMarking="FALSE" has3DMesh="FALSE" drawDirt="FALSE" touchdown="FALSE" centralZone="FALSE" helicopterStand="FALSE" alignmentLine="FALSE" collocatedWithTLOF="FALSE" numberBiasX="0.000000" numberBiasZ="0.000000" numberHeading="0.000000"/>
