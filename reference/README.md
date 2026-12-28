@@ -32,6 +32,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/runway.py` + `runway_marks.json` | Hand-painted marks of runway 04-22 (thresholds, numbers, 04D, centreline, touchdown zone, aiming points, arresting cables, erased marks); switches off those of the simulator and removes the blast pads. Run it last. |
 | `tools/runway_wear.py` | Wear of the runway, drawn by `runway.py`: concrete at the 04 end, shoulders, darker stretches, rubber and joints, as see-through aprons, and the hard surface of the old runway. |
 | `tools/old_area.py` | Disused pavement south-west of THR 04: the old runway from 449 m on and the old parking of the business jets, with its numbers and wear. |
+| `tools/apron_road.py` | Paint the road for vehicles along the south edge of the main apron: lines, give way and stop marks, chequers (`--write`; it can be run again). |
 | `tools/runway_aids.py` | Lights of the runway and approaches, and the ILS of runway 22 (ITJA), with the numbers of the AIP (`--write`; it can be run again). |
 | `tools/c9_centre.py` | Move the centre line of C9 onto the painted one, from the SAER apron to its last bend (`--write`; it can be run again). |
 | `tools/hold_lines.py` | Holding position lines of C8 and C3 on a black ground, like the ones at both runway ends, and the white stop bar of C5 (`--write`; it can be run again). |
@@ -131,6 +132,11 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
     - Medido en el simulador: `27C94335` sale unas 1,6 veces más claro que su tinte cuando el hormigón sale 1,3 veces más claro que en las imágenes.
     - Una vez el simulador no enseñó LETO tras compilar bien; al volver a compilar, sin cambios en el archivo, apareció.
     - Para los matorrales: en el extremo oeste crecen malas hierbas en las juntas de las losas (`SLAB_JOINTS` y `SLAB_CROSS`, en metros). Ahí solo está pintada la junta. Los aprons excluyen la vegetación automática de dentro: comprobar que dejan poner plantas a mano.
+  - **Plataforma principal** (en curso; medida en imágenes de Google Maps, solo como referencia, enderezadas con la pista):
+    - Hecho en el archivo, sin ver aún en el simulador: pintura de la **calle de coches** (`apron_road.py`), de 2,9 km. Lo que no se lee en la imagen (el número de los discos amarillos) no está dibujado.
+    - Falta: hormigón y parches por tramos, marcas viejas, arcén de asfalto y salidas entre edificios, y caminos `VEHICLE` del SDK para que circulen los vehículos del simulador (los prefieren si enlazan bien).
+    - La imagen de Google coincide con la foto del suelo a unos 0,4 m, salvo al este de a = 280 m, donde se desplaza de 1,5 a 3 m: `apron_road.py` ya lleva las medidas corregidas.
+    - Para el 3D: hay barreras rojas y blancas junto a los ajedrezados y torres de iluminación en el borde sur de la calle.
     - Pendiente: modelo 3D del DVOR VTZ, sobre la pista vieja a 1400 m del umbral 04 (la imagen y las coordenadas del AIP coinciden en 2 m): anillo de antenas blancas de unos 14 m de diámetro sobre una malla de unos 30 m. Los ejemplos del SDK no traen ninguno; otro escenario dice usar uno de serie del simulador, sin confirmar cuál.
   - Colores de la 04 medidos en el simulador: coinciden con la imagen. Los tres rectángulos oscuros pequeños sobre el hormigón no son de ningún apron nuestro.
   - Tras el umbral 22 se queda la losa del autor (grupo 357) con las flechas de hoy encima.
