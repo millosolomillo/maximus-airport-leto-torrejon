@@ -278,7 +278,8 @@ def aprons():
     for k, p in enumerate(black):                                   # the shoulder is laid along the apron, the roads and the sides of the islands across
         across = p if k in (0, 2, 3, len(BLACK) - 1) else p.intersection(unary_union([box(-2200, -676.5, 900, -647.5), box(-1500, -720, 300, -647.5)]))
         for name, g in (("asphalt", p.difference(across)), ("asphalt" + TURNED, across)):
-            out += [(name, asphalt, one(q)) for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > .5]
+            style = look(DARK, (115, 112, 112), ASPHALT) if name.endswith(TURNED) and p is not black[len(BLACK) - 1] else asphalt       # it looks lighter when turned
+            out += [(name, style, one(q)) for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > .5]
     middle = unary_union(black).buffer(-1.5).intersection(box(-2100, -643.15, 852, -642.95))
     parts = [p for p in getattr(middle, "geoms", [middle]) if p.area > 1]
     out += [("asphalt joint", look(DARK, (72, 67, 71), TONE, 190), one(p)) for p in parts]

@@ -27,8 +27,8 @@ TAG, FIRST_GROUP = "TWY C6", 10801
 CONCRETE = 12                                                       # group index of the apron with the shape of C6
 SHOULDERS = {1547: 2, 1088: 2, 1: 2, 3104: -5, 3105: -5, 3106: -5, 3107: -5, 3109: -5, 4026: -5}        # its asphalt, and the priority to be above it
 CORNER = 3127                                                       # asphalt of the corner with C4: darker
-LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (128, 125, 126), (97, 93, 104), (74, 69, 76), (166, 163, 155)
-FADED = (112, 109, 113)
+LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (82, 76, 84), (70, 65, 71), (166, 163, 155)
+FADED = (106, 102, 105)
 PAD = [(-2397.5, -328.3), (-2359.5, -328.3), (-2359.5, -341.5), (-2397.5, -341.5)]                      # old concrete, warmer
 TRENCH = [(-1281.7, -313.3), (-1277.7, -313.3), (-1277.7, -339.5), (-1281.7, -339.5)]
 # joints of the asphalt, sealed with tar: x, from a, to a
