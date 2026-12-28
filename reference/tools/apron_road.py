@@ -25,7 +25,7 @@ LINE, DASH, MARK = 11, 12, 13                                       # above the 
 WEST, EAST = -2093, 852.5
 RED_LINE, EDGE, CENTRE, SOUTH = -628.85, -629.5, -634.5, -639.2     # apron safety line, edge of the road, centre line and dashed edge
 STEP, LONG = 1.15, .6                                               # dashes
-WHITE, CREAM = (174, 169, 156), (182, 177, 158)
+WHITE, CREAM = (192, 186, 172), (196, 189, 166)
 THIN = .003                                                         # half the width of a joining line
 
 # dashed edge: where aircraft or vehicles cross it
@@ -95,30 +95,30 @@ def halves(parts, x, count):
 
 
 def aprons():
-    out = [("red line", look(STONE, (150, 98, 86), LINE, 125), [(WEST, RED_LINE - .15), (EAST, RED_LINE - .15), (EAST, RED_LINE + .15), (WEST, RED_LINE + .15)]),
-           ("edge line", look(STONE, WHITE, LINE, 185), [(WEST, EDGE - .16), (EAST, EDGE - .16), (EAST, EDGE + .16), (WEST, EDGE + .16)])]
-    out += [("centre line", look(STONE, WHITE, LINE, 215), p) for p in comb(CENTRE, .2, [(WEST, EAST)])]
+    out = [("red line", look(STONE, (166, 104, 91), LINE, 195), [(WEST, RED_LINE - .15), (EAST, RED_LINE - .15), (EAST, RED_LINE + .15), (WEST, RED_LINE + .15)]),
+           ("edge line", look(STONE, WHITE, LINE, 225), [(WEST, EDGE - .16), (EAST, EDGE - .16), (EAST, EDGE + .16), (WEST, EDGE + .16)])]
+    out += [("centre line", look(STONE, WHITE, LINE, 245), p) for p in comb(CENTRE, .2, [(WEST, EAST)])]
     crossed = [box(a, SOUTH - .2, b, SOUTH + .2) for a, b in CROSSED]
-    out += [("dashed edge", look(STONE, WHITE, LINE, 120), p) for p in halves(crossed, SOUTH, 2)]
+    out += [("dashed edge", look(STONE, WHITE, LINE, 150), p) for p in halves(crossed, SOUTH, 2)]
     dashes = [Polygon(p) for p in comb(SOUTH, .38, CROSSED)]
-    out += [("dashed edge black", look(DARK, (46, 40, 32), DASH, 165), p) for p in halves(dashes, SOUTH - .19 + THIN, 5)]
+    out += [("dashed edge black", look(DARK, (36, 32, 28), DASH, 215), p) for p in halves(dashes, SOUTH - .19 + THIN, 5)]
     give = {EDGE: [triangle(a + 2.4, -632.1, 1) for a in YIELD_N] + [triangle(a, -632.1, w) for a, w in LONE],
             SOUTH: [triangle(a - 2.4, -636.9, -1) for a in YIELD_S]}
     give[EDGE] += [box(a - .25, x - .25, a + .25, x + .25) for a in YIELD_N for x in (-630.2, -631.4, -632.6, -633.8)]
     give[SOUTH] += [box(a - .25, x - .25, a + .25, x + .25) for a in YIELD_S for x in (-635.2, -636.4, -637.6, -638.7)]
     for x, parts in give.items():
-        out += [("give way", look(STONE, CREAM, MARK, 215), p) for p in halves(parts, x, 2)]
+        out += [("give way", look(STONE, CREAM, MARK, 245), p) for p in halves(parts, x, 2)]
     for a in STOP_N:
-        out.append(("stop", look(STONE, CREAM, MARK, 205), one([box(a - .25, CENTRE + .15, a + .25, EDGE - .2)] + word(a + 2.9, -632.1, -1, 0))))
+        out.append(("stop", look(STONE, CREAM, MARK, 240), one([box(a - .25, CENTRE + .15, a + .25, EDGE - .2)] + word(a + 2.9, -632.1, -1, 0))))
     for a in STOP_S:
-        out.append(("stop", look(STONE, CREAM, MARK, 205), one([box(a - .25, SOUTH + .25, a + .25, CENTRE - .15)] + word(a - 2.9, -636.9, 1, 0))))
+        out.append(("stop", look(STONE, CREAM, MARK, 240), one([box(a - .25, SOUTH + .25, a + .25, CENTRE - .15)] + word(a - 2.9, -636.9, 1, 0))))
     for bar, (a, x), middle in SIDE:
         parts = word(a, x, 0, 1)
         if bar:
             parts.append(box(bar[0], bar[2] - .3, bar[1], bar[2] + .3))
         if middle:
             parts.append(box(middle - .08, SIDE_END, middle + .08, bar[2] if bar else -646.6))
-        out.append(("side stop", look(STONE, (184, 181, 170), MARK, 225), one(parts)))
+        out.append(("side stop", look(STONE, (196, 192, 180), MARK, 245), one(parts)))
     out += [("disc", look(STONE, (164, 154, 112), MARK, 130), p) for p in [hung([Point(a, x).buffer(.7, 5) for a, x in DISCS], CENTRE)]]
     light, dark = [], []
     for a, b in CHEQUERS:
@@ -128,9 +128,9 @@ def aprons():
             for row in (0, 1):
                 cell = box(a + size * k, -628.55 + 1.95 * row, a + size * (k + 1), -626.6 + 1.95 * row)
                 (light if (k + row) % 2 else dark).append(cell.buffer(-.01, join_style="mitre"))
-    for name, tint, opacity, parts in (("chequer light", (166, 147, 134), 165, light), ("chequer dark", (124, 100, 90), 115, dark)):
+    for name, tint, opacity, parts in (("chequer light", (176, 159, 147), 215, light), ("chequer dark", (124, 94, 85), 165, dark)):
         out += [(name, look(STONE, tint, LINE, opacity), p) for p in halves(parts, RED_LINE + .1, 2)]
-    out += each("bars", look(STONE, WHITE, MARK, 200), [box(a, x - .16, b, x + .16) for a, b, x in BARS])
+    out += each("bars", look(STONE, WHITE, MARK, 240), [box(a, x - .16, b, x + .16) for a, b, x in BARS])
     for name, _, p in out:
         assert Polygon(p).is_valid, name
     drawn = sum(Polygon(p).area for name, _, p in out if name == "give way")

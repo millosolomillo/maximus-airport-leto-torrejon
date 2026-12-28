@@ -262,12 +262,19 @@ def aprons():
     colour = COLOUR
     out = [("concrete", look(STONE, colour[PLAIN], BASE), one(apron))]
     base = box(-2200, -720, 900, EDGE)
-    for k, p in enumerate(EXITS):
-        out.append(("exit" if k in ALONG else "exit" + TURNED, look(STONE, colour[EXIT_TONE.get(k, 4)], BASE), one(Polygon(round_off(p)).intersection(base))))
-    out += [("yard" if k in YARDS_ALONG else "yard" + TURNED, look(STONE, colour[t], ASPHALT if t == 6 else BASE), one(Polygon(p))) for k, (t, p) in enumerate(YARDS)]
-    out.append(("road", look(STONE, (146, 137, 127), ROAD), [(-2093, EDGE), (852.5, EDGE), (852.5, -628.7), (-2093, -628.7)]))
-    asphalt = look(DARK, (124, 122, 123), ASPHALT)
     black = [Polygon(round_off(p)) for p in BLACK] + [Polygon(round_off(o), [round_off(g)]) for o, g in ISLANDS]
+    exits = [Polygon(round_off(p)).intersection(base).buffer(0) for p in EXITS]
+    yards = unary_union([Polygon(p) for _, p in YARDS])
+    closed = unary_union(exits + black + [apron, yards]).buffer(.7).buffer(-.7)
+    for k, p in enumerate(exits):                                   # it goes 3 m under the asphalt beside it, and fills the slits between them
+        taken = unary_union([q for j, q in enumerate(exits) if j != k] + [yards])
+        g = p.union(p.buffer(3).intersection(closed).intersection(base).difference(taken)).buffer(.01).buffer(-.01)
+        g = max(getattr(g, "geoms", [g]), key=lambda q: q.area).simplify(.02)
+        exits[k] = g
+        out.append(("exit" if k in ALONG else "exit" + TURNED, look(STONE, colour[EXIT_TONE.get(k, 4)], BASE), one(g)))
+    out += [("yard" if k in YARDS_ALONG else "yard" + TURNED, look(STONE, colour[t], ASPHALT if t == 6 else BASE), one(Polygon(p))) for k, (t, p) in enumerate(YARDS)]
+    out.append(("road", look(STONE, (140, 131, 121), ROAD), [(-2093, EDGE), (852.5, EDGE), (852.5, -628.7), (-2093, -628.7)]))
+    asphalt = look(DARK, (124, 122, 123), ASPHALT)
     for k, p in enumerate(black):                                   # the shoulder is laid along the apron, the roads and the sides of the islands across
         across = p if k in (0, 2, 3, len(BLACK) - 1) else p.intersection(unary_union([box(-2200, -676.5, 900, -647.5), box(-1500, -720, 300, -647.5)]))
         for name, g in (("asphalt", p.difference(across)), ("asphalt" + TURNED, across)):
