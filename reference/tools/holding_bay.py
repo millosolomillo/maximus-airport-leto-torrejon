@@ -11,7 +11,7 @@ It can be run again, after taxiways_east.py: what it wrote before is replaced.
 """
 import argparse, math, random, re
 
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from c6 import outline
@@ -48,6 +48,82 @@ SMALL = [((1905, -118), 26, 30, (8, 30), 62), ((1945, -120), 28, 32, (8, 30), 74
          ((1865, -120), 28, 24, (10, 32), 50), ((1822, -110), 26, 22, (12, 34), 50), ((1800, -70), 16, 16, (14, 36), 50), ((1775, -140), 18, 16, (16, 40), 44)]
 VEIL = [((1760, -142), 20, 9), ((1800, -80), 22, 9), ((1810, -120), 28, 12), ((1860, -120), 32, 15), ((1905, -120), 32, 20), ((1945, -120), 32, 22), ((1985, -120), 32, 22), ((2022, -120), 28, 22)]
 DIRTY = [((1930, -122), 32, 20, (10, 34)), ((2000, -122), 34, 22, (8, 30)), ((1850, -122), 32, 14, (12, 36)), ((1795, -110), 24, 12, (18, 44))]
+
+
+# dirt round the corner of the grass island: how much darker than the clean concrete (3.5 % each step), in squares of 2 m, from a = 1745 on and
+# from x = -30 down, as measured on the imagery. Out of the concrete, the numbers are of the margin and the grass and are not used
+DIRT = ["333334343776765454432332221001", "223333333667764444211221001000", "999993343334557865432222211100", "999999963434437996432211100000", "999999999444344478754323121110",
+        "999999999994433444554311100000", "999999999999934434454432211110", "999999999999994434455533211010", "999999999999996444456543321110", "999999999999999455365633321000",
+        "999999999999999945399775432110", "968999999999999944399976432010", "999999999999999944334876543110", "999999999999999994444866443110", "999999999999999994444775543220",
+        "999999999999999995453775542110", "999999999999999995554877653111", "999999999999999995554797643211", "999999999999999998553676643210", "999999999999999999553898543111",
+        "999999999999999999543887755221", "999999999999999999344797654221", "999999999999999999444887643221", "999999999999999999444788533111", "999999999999999999443698554221",
+        "999999999999999999543797654221", "999999999999999999443576654221", "999999999999999999343576553210", "999999999999999997443586543221", "999999999999999996443787432110",
+        "999999999999999994343576554444", "999999999999999994444685421000", "999999999999999995444694321110", "999989999999999965444773331000", "997799999999999944456753311100",
+        "999999999999999844568753301100", "999999999999999554377543211000", "999999999999994444356422111000", "999999999999963345475422111000", "999999999999533456774421110000",
+        "999999999964434346632210100000", "999999855444433356221110100001", "999543444454327573322111110001", "654553343444437743222110000000", "544455444666555332110000000010",
+        "444444655777544221100000000000", "438767867865443221000000000000", "367677765655432211100100000000", "454676555444322111100100010000", "544444443322211000000000100000",
+        "644554443331110000000002011001", "544443322100000000000000000000", "445432211000000000001000001111", "211100000000000000110000000000", "111110000000002220000000011111"]
+STAINS = [((1773.6, -38.4, 1778.6, -34.6), .8), ((1783.9, -53.9, 1788.6, -50.4), .74), ((1787.4, -82, 1791, -78.8), .75), ((1763.9, -34.1, 1772, -29.6), .84)]     # patches
+TURNS = [[(1790.5, -54), (1789.8, -60), (1791, -65), (1795.5, -67.5)], [(1794, -55.5), (1791.8, -60), (1792.5, -64.5), (1797, -67.5)], [(1788.5, -66), (1791.5, -71), (1793, -79)],
+         [(1799.5, -72.5), (1794.5, -78), (1792, -84), (1791.3, -90)], [(1799, -77.5), (1795.5, -82), (1794.3, -89)], [(1798.5, -78), (1799, -84), (1798.3, -90)],
+         [(1772.5, -32.5), (1775.5, -37), (1778, -39.5), (1783, -41.5), (1786, -46)], [(1776, -31), (1782, -35), (1786, -40), (1790, -45.5)],
+         [(1788, -36), (1794, -43), (1798, -52), (1800, -62)], [(1784, -45.5), (1790, -47), (1797, -46.5)]]                                      # tyre marks seen there
+SWEEP = [(1766, -31), (1778, -34), (1787, -41), (1792, -50), (1794, -62), (1794, -76), (1792, -90), (1788, -102), (1780, -112), (1768, -119)]          # the way most of them go
+
+
+def shade(rgb, light):
+    """That colour with so much of its light, a little warmer the darker it is, as the dirt in the imagery."""
+    return tuple(round(c * light * (1 + k * (1 - light))) for c, k in zip(rgb, (.04, 0, -.03)))
+
+
+def dirt(bay):
+    """The dirt round the corner: opaque steps, patches and tyre marks."""
+    rnd = random.Random(2222)
+    rough = [[rnd.gauss(0, .8) for _ in range(16)] for _ in range(30)]                               # slow waves, so that the steps do not look drawn with a ruler
+    inside = [[bay.contains(Point(1746 + 2 * c, -31 - 2 * q)) for c in range(30)] for q in range(55)]
+
+    def amount(a, x):
+        c, q = (a - 1746) / 2, (-31 - x) / 2
+        total = weight = 0
+        for i in (math.floor(q), math.floor(q) + 1):
+            for j in (math.floor(c), math.floor(c) + 1):
+                if 0 <= i < 55 and 0 <= j < 30 and inside[i][j]:                                       # near the edge, only what is concrete counts
+                    w = max(0, 1 - abs(q - i)) * max(0, 1 - abs(c - j))
+                    total, weight = total + w * int(DIRT[i][j]), weight + w
+        u, v = (a - 1745) / 4, (-30 - x) / 4
+        i, j, u, v = int(v), int(u), u % 1, v % 1
+        wave = (rough[i][j] * (1 - u) + rough[i][j + 1] * u) * (1 - v) + (rough[i + 1][j] * (1 - u) + rough[i + 1][j + 1] * u) * v
+        fade = min(1, max(0, (a - 1747) / 24)) if x < -100 else 1                                   # towards C63 it dies away: no straight end
+        return (total / weight + wave) * fade if weight > .01 else 0
+
+    size, out = .5, []
+    square = lambda i, j: box(1745 + size * i, -30 - size * (j + 1), 1745 + size * (i + 1), -30 - size * j)
+    spots = {(i, j): amount(1745 + size * (i + .5), -30 - size * (j + .5)) for i in range(120) for j in range(220)}
+    for level, least in enumerate((1.6, 2.7, 3.8, 4.9, 6)):
+        shape = unary_union([square(*k) for k, v in spots.items() if v >= least]).buffer(1.5).buffer(-3).buffer(1.5).simplify(.08).buffer(0).intersection(bay)
+        out.append((f"dirt {level + 1}", look(STONE, shade(BAY, 1 - .035 * (least + (.55 if level else 0))), 2 + level), one([g for g in getattr(shape, "geoms", [shape]) if g.area > 14])))
+    for corners, light in STAINS:
+        out.append(("dirt patch", look(STONE, shade(BAY, light), 7), one(box(*corners).intersection(bay))))
+    near = unary_union([square(*k) for k, v in spots.items() if v >= 2.4]).buffer(.6).intersection(bay)
+    way = LineString(curve(SWEEP))
+
+    def along(count, spread, wide, strands, cover):
+        """Tyre marks side by side with the sweep, each on its own piece of it."""
+        marks = []
+        for _ in range(count):
+            long, off, drift = rnd.uniform(9, 34), rnd.gauss(0, spread), rnd.uniform(-2.2, 2.2)
+            first, path = rnd.uniform(0, max(1, way.length - long)), []
+            for k in range(13):
+                p, q = way.interpolate(first + long * k / 12 - .1), way.interpolate(first + long * k / 12 + .1)
+                size, side = p.distance(q) or 1, off + drift * k / 12
+                path.append((p.x - (q.y - p.y) / size * side, p.y + (q.x - p.x) / size * side))
+            marks += tyre(rnd, path, wide, strands, cover)
+        return marks
+
+    out += [("dirt dark wheel marks", look(DARK, SHADE, 8, 80), threads(part, near)) for part in shared(along(46, 3.6, .5, 5, .75))]
+    pale = [g for q in TURNS for off in (-.9, .9) for g in tyre(rnd, list(LineString(curve(q)).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .35, 8, .85)]
+    pale += along(24, 4.2, .3, 4, .7)
+    return out + [("dirt pale wheel marks", look(STONE, (196, 186, 168), 9, 125), threads(part, bay)) for part in shared(pale)]
 
 
 def round_island(s):
@@ -104,7 +180,7 @@ def aprons(s):
         # opaque: the simulator shows a thin veil of a darker colour at about half its strength
         left = .9333 ** (level + 1)
         out.append((f"slabs {least}", look(STONE, tuple(round(c * left + d * (1 - left)) for c, d in zip(BAY, SHADE)), 2 + level), whole(unary_union(cells).intersection(bay), 1)))
-    fringe = bay.difference(bay.buffer(-3.4)).intersection(unary_union([box(1700, -140, 1800, -45), box(1700, -170, 1760, -155)]))
+    fringe = bay.difference(bay.buffer(-3.4)).intersection(unary_union([box(1700, -140, 1745, -45), box(1700, -170, 1760, -155)]))
     out.append(("weathered sides", look(STONE, WEATHERED, 6, 120), whole(fringe, .3)))
     out.append(("patch", look(DARK, SHADE, 6, 34), one(box(*moved([(1851, -158)])[0], *moved([(1856, -108)])[0]))))
     put = lambda t, x: (t, x)
@@ -124,6 +200,7 @@ def aprons(s):
         rnd.shuffle(veil)
         dark = n % 3 == 2
         out += [("dark veil of marks" if dark else "veil of marks", look(DARK, SHADE, 5, 13) if dark else look(STONE, LIGHT, 5 + n % 3, 30), threads(part, bay)) for part in shared(veil)]
+    out += dirt(bay)
     a0, a1, half, rgb = RUNWAY_END
     out += [("runway end concrete", look(STONE, rgb, 1), [(a0, -half), (a1, -half), (a1, half), (a0, half)]),
             ("runway end joints", look(DARK, SHADE, 2, 42), one([box(a - .06, -half, a + .06, half) for a in ACROSS if a0 < a < a1])),
