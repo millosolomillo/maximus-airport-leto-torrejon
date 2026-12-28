@@ -2,7 +2,7 @@
 against the greyer shoulders, the joints, the repairs and the tyre marks that sweep towards the runway.
 
 Read on recent aerial imagery, used only as a reference: the outline of the concrete, the tone of each lane, the joints and the tyre marks are where they
-are seen there, like the small boxes across the diagonals, where the fighters stop according to the author; only how wide and how strong each mark is, is chosen. The author's first aprons (13, 14, 15 and the dirt 5 to 8) stay below as they
+are seen there, like the small solid boxes across the diagonals, where the fighters stop according to the author; only how wide and how strong each mark is, is chosen. The author's first aprons (13, 14, 15 and the dirt 5 to 8) stay below as they
 were, and so does the outline of the shoulders (1546). None of the lines there is touched. CORNER is the
 corner with C6 to the north-east, over what `c6.py` draws.
 
@@ -345,7 +345,7 @@ CORNER_REPAIRS = [(-1847.6, -1843.9, -302, -290.4), (-1848.8, -1845.4, -306, -30
 CORNER_JOINTS = [[(-1844.2, -296.6), (-1839, -297), (-1834, -297.8), (-1828.4, -298)], [(-1844.2, -302.1), (-1828, -302.1), (-1809, -301.8)], [(-1813.5, -297.4), (-1809, -297.6)]]
 # the small boxes across the diagonals, one on each, 25 m apart: 1.5 m wide and .85 long. The points of each diagonal in the file, and where its box is
 STOPS = [(668, 313, -97.7), (675, 663, -122.7), (680, 658, -147.7), (685, 653, -172.8), (648, 690, -197.6), (643, 642, -222.7)]
-STOP_SIZE, LINE = (1.5, .85), .15
+STOP_SIZE, PAINT = (1.5, .85), (152, 131, 58)                      # solid, as the author says; the simulator shows this tint like the yellow of its lines
 
 
 def tint(rgb, light):
@@ -416,9 +416,9 @@ def stops(s):
         (a0, x0), (a1, x1) = sorted((place(start), place(end)))
         long, t = math.hypot(a1 - a0, x1 - x0), (x - x0) / (x1 - x0)
         ua, ux, a = (a1 - a0) / long, (x1 - x0) / long, a0 + (a1 - a0) * t
-        wide, deep = (c / 2 - LINE / 2 for c in STOP_SIZE)                # the line is painted on both sides of its path
-        out.append(("stop box", "DEFAULT", [(a + ua * d - ux * w, x + ux * d + ua * w) for w, d in ((-wide, -deep), (wide, -deep), (wide, deep), (-wide, deep), (-wide, -deep))]))
-    return out
+        wide, deep = (c / 2 for c in STOP_SIZE)
+        out.append(Polygon([(a + ua * d - ux * w, x + ux * d + ua * w) for w, d in ((-wide, -deep), (wide, -deep), (wide, deep), (-wide, deep))]))
+    return [("stop box", look(STONE, PAINT, 22), one(g)) for g in out]
 
 
 def aprons(s):
@@ -457,6 +457,7 @@ def aprons(s):
         edge = [box(*corners).exterior.interpolate(k / (4 * n), normalized=True).coords[0] for k in range(4 * n)]
         rough = Polygon([(a + rnd.uniform(-.12, .12), x + rnd.uniform(-.12, .12)) for a, x in edge]).buffer(0)
         out.append(("repair", look(DARK, (70, 63, 62), 12, strong), one(max(getattr(rough, "geoms", [rough]), key=lambda g: g.area))))
+    out += stops(s)
     out.append(("sealed dashes", look(DARK, (44, 38, 34), 13, 190), one([box(a - .15, x0, a + .15, x1) for a, row in DASHES.items() for x0, x1 in row])))
     pale = tint(BAY, 1.1)
     for marks, rgb, strong, name, level in ((DARK_MARKS, SHADE, (15, 9), "dark wheel marks", 14), (PALE_MARKS, pale, (23, 14), "pale wheel marks", 18)):
@@ -479,7 +480,9 @@ def main():
     nl = "\r\n" if "\r\n" in s else "\n"
     s = clean(s, TAG)
     flat = aprons(s)
-    s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, stops(s))
+    marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
+    s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, [])
+    s = s[:s.index("<PaintedElements>")] + marks + s[s.index("</PaintedElements>"):]                      # insert() adds an empty line there
     print(f"{len(flat)} aprons, {sum(len(p) for _, _, p in flat)} points, at most {max(len(p) for _, _, p in flat)}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
