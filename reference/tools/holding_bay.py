@@ -63,7 +63,7 @@ DIRT = ["333334343776765454432332221001", "223333333667764444211221001000", "999
         "999999999964434346632210100000", "999999855444433356221110100001", "999543444454327573322111110001", "654553343444437743222110000000", "544455444666555332110000000010",
         "444444655777544221100000000000", "438767867865443221000000000000", "367677765655432211100100000000", "454676555444322111100100010000", "544444443322211000000000100000",
         "644554443331110000000002011001", "544443322100000000000000000000", "445432211000000000001000001111", "211100000000000000110000000000", "111110000000002220000000011111"]
-STAINS = [((1773.6, -38.4, 1778.6, -34.6), .8), ((1783.9, -53.9, 1788.6, -50.4), .74), ((1787.4, -82, 1791, -78.8), .75), ((1763.9, -34.1, 1772, -29.6), .84)]     # patches
+STAINS = [((1773.6, -38.4, 1778.6, -34.6), .7), ((1783.9, -53.9, 1788.6, -50.4), .67), ((1787.4, -82, 1791, -78.8), .67), ((1763.9, -34.1, 1772, -29.6), .81)]     # patches
 TURNS = [[(1790.5, -54), (1789.8, -60), (1791, -65), (1795.5, -67.5)], [(1794, -55.5), (1791.8, -60), (1792.5, -64.5), (1797, -67.5)], [(1788.5, -66), (1791.5, -71), (1793, -79)],
          [(1799.5, -72.5), (1794.5, -78), (1792, -84), (1791.3, -90)], [(1799, -77.5), (1795.5, -82), (1794.3, -89)], [(1798.5, -78), (1799, -84), (1798.3, -90)],
          [(1772.5, -32.5), (1775.5, -37), (1778, -39.5), (1783, -41.5), (1786, -46)], [(1776, -31), (1782, -35), (1786, -40), (1790, -45.5)],
@@ -73,57 +73,60 @@ SWEEP = [(1766, -31), (1778, -34), (1787, -41), (1792, -50), (1794, -62), (1794,
 
 def shade(rgb, light):
     """That colour with so much of its light, a little warmer the darker it is, as the dirt in the imagery."""
-    return tuple(round(c * light * (1 + k * (1 - light))) for c, k in zip(rgb, (.04, 0, -.03)))
+    return tuple(round(c * light * (1 + k * (1 - light))) for c, k in zip(rgb, (.12, -.02, -.1)))
 
 
 def dirt(bay):
-    """The dirt round the corner: opaque steps, patches and tyre marks."""
+    """The dirt round the corner: many small opaque steps from clean to dark, patches, and wide soft tyre marks along the turn."""
     rnd = random.Random(2222)
-    rough = [[rnd.gauss(0, .8) for _ in range(16)] for _ in range(30)]                               # slow waves, so that the steps do not look drawn with a ruler
-    inside = [[bay.contains(Point(1746 + 2 * c, -31 - 2 * q)) for c in range(30)] for q in range(55)]
+    rough = [[rnd.gauss(0, .45) for _ in range(16)] for _ in range(30)]                              # slow waves, so that the steps do not look drawn with a ruler
+    whole_square = bay.buffer(-1)                                                                     # squares half on the margin are not used
+    known = {(i, j): int(DIRT[i][j]) for i in range(55) for j in range(30) if whole_square.contains(Point(1746 + 2 * j, -31 - 2 * i))}
 
     def amount(a, x):
         c, q = (a - 1746) / 2, (-31 - x) / 2
         total = weight = 0
-        for i in (math.floor(q), math.floor(q) + 1):
-            for j in (math.floor(c), math.floor(c) + 1):
-                if 0 <= i < 55 and 0 <= j < 30 and inside[i][j]:                                       # near the edge, only what is concrete counts
-                    w = max(0, 1 - abs(q - i)) * max(0, 1 - abs(c - j))
-                    total, weight = total + w * int(DIRT[i][j]), weight + w
+        for i in range(round(q) - 3, round(q) + 4):
+            for j in range(round(c) - 3, round(c) + 4):
+                if (i, j) in known:
+                    w = math.exp(-((q - i) ** 2 / 2 + (c - j) ** 2 / 1.1))
+                    total, weight = total + w * known[i, j], weight + w
         u, v = (a - 1745) / 4, (-30 - x) / 4
         i, j, u, v = int(v), int(u), u % 1, v % 1
         wave = (rough[i][j] * (1 - u) + rough[i][j + 1] * u) * (1 - v) + (rough[i + 1][j] * (1 - u) + rough[i + 1][j + 1] * u) * v
         fade = min(1, max(0, (a - 1747) / 24)) if x < -100 else 1                                   # towards C63 it dies away: no straight end
-        return (total / weight + wave) * fade if weight > .01 else 0
+        return (total / weight * 1.08 + wave) * fade if weight > 1e-6 else 0
 
     size, out = .5, []
     square = lambda i, j: box(1745 + size * i, -30 - size * (j + 1), 1745 + size * (i + 1), -30 - size * j)
     spots = {(i, j): amount(1745 + size * (i + .5), -30 - size * (j + .5)) for i in range(120) for j in range(220)}
-    for level, least in enumerate((1.6, 2.7, 3.8, 4.9, 6)):
-        shape = unary_union([square(*k) for k, v in spots.items() if v >= least]).buffer(1.5).buffer(-3).buffer(1.5).simplify(.08).buffer(0).intersection(bay)
-        out.append((f"dirt {level + 1}", look(STONE, shade(BAY, 1 - .035 * (least + (.55 if level else 0))), 2 + level), one([g for g in getattr(shape, "geoms", [shape]) if g.area > 14])))
+    for level in range(9):
+        least = .7 + .8 * level
+        shape = unary_union([square(*k) for k, v in spots.items() if v >= least]).buffer(1.2).buffer(-2.4).buffer(1.2).simplify(.08).buffer(0).intersection(bay)
+        out.append((f"dirt {level + 1}", look(STONE, shade(BAY, 1 - .035 * (least + .3)), 2 + level), one([g for g in getattr(shape, "geoms", [shape]) if g.area > 14])))
     for corners, light in STAINS:
-        out.append(("dirt patch", look(STONE, shade(BAY, light), 7), one(box(*corners).intersection(bay))))
-    near = unary_union([square(*k) for k, v in spots.items() if v >= 2.4]).buffer(.6).intersection(bay)
+        out.append(("dirt patch", look(STONE, shade(BAY, light), 11), one(box(*corners).intersection(bay))))
+    near = unary_union([square(*k) for k, v in spots.items() if v >= 1.4]).buffer(.6).intersection(bay)
     way = LineString(curve(SWEEP))
 
-    def along(count, spread, wide, strands, cover):
+    def along(count, spread, wide):
         """Tyre marks side by side with the sweep, each on its own piece of it."""
         marks = []
         for _ in range(count):
-            long, off, drift = rnd.uniform(9, 34), rnd.gauss(0, spread), rnd.uniform(-2.2, 2.2)
+            long, off, drift = rnd.uniform(12, 44), rnd.gauss(0, spread), rnd.uniform(-2.2, 2.2)
             first, path = rnd.uniform(0, max(1, way.length - long)), []
             for k in range(13):
                 p, q = way.interpolate(first + long * k / 12 - .1), way.interpolate(first + long * k / 12 + .1)
-                size, side = p.distance(q) or 1, off + drift * k / 12
-                path.append((p.x - (q.y - p.y) / size * side, p.y + (q.x - p.x) / size * side))
-            marks += tyre(rnd, path, wide, strands, cover)
+                gap, side = p.distance(q) or 1, off + drift * k / 12
+                path.append((p.x - (q.y - p.y) / gap * side, p.y + (q.x - p.x) / gap * side))
+            marks.append(taper(rnd, path, rnd.uniform(*wide)))
         return marks
 
-    out += [("dirt dark wheel marks", look(DARK, SHADE, 8, 80), threads(part, near)) for part in shared(along(46, 3.6, .5, 5, .75))]
-    pale = [g for q in TURNS for off in (-.9, .9) for g in tyre(rnd, list(LineString(curve(q)).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .35, 8, .85)]
-    pale += along(24, 4.2, .3, 4, .7)
-    return out + [("dirt pale wheel marks", look(STONE, (196, 186, 168), 9, 125), threads(part, bay)) for part in shared(pale)]
+    for n in range(4):
+        out += [("dirt dark wheel marks", look(DARK, SHADE, 12 + n % 2, 27), threads(part, near)) for part in shared(along(20, 3.8, (.35, 1.1)))]
+    out += [("dirt pale wheel marks", look(STONE, LIGHT, 13, 42), threads(part, near)) for part in shared(along(16, 4.2, (.25, .6)))]
+    seen = [taper(rnd, list(LineString(curve(q)).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .42) for q in TURNS for off in (-.9, .9)]
+    return out + [("dirt pale wheel marks", look(STONE, LIGHT, 13, 74), threads(part, bay)) for part in shared(seen)]
 
 
 def round_island(s):
@@ -150,20 +153,25 @@ def shared(shapes, most=1750):
     return groups
 
 
+def taper(rnd, path, wide):
+    """A wide soft mark along the path that ends in a point."""
+    way = LineString(path)
+    n = max(5, round(way.length / 2.2))
+    left, right = [], []
+    for k in range(n + 1):
+        a, b = way.interpolate(way.length * k / n - .1), way.interpolate(way.length * k / n + .1)
+        long = math.dist(a.coords[0], b.coords[0]) or 1
+        ux, uy, half = (b.x - a.x) / long, (b.y - a.y) / long, wide / 2 * max(0, math.sin(math.pi * k / n)) ** .6 * rnd.uniform(.75, 1.2) + .01
+        left.append((a.x - uy * half, a.y + ux * half))
+        right.append((a.x + uy * half, a.y - ux * half))
+    return Polygon(left + right[::-1]).buffer(0)
+
+
 def smears(rnd, count, middle, spread, size):
     """Wide soft marks that end in a point, along turns at random."""
     out = []
     for q in scuffs(rnd, count, middle, spread, size):
-        way, wide = LineString(q), rnd.uniform(.35, 1.1)
-        n = max(5, round(way.length / 2.2))
-        left, right = [], []
-        for k in range(n + 1):
-            a, b = way.interpolate(way.length * k / n - .1), way.interpolate(way.length * k / n + .1)
-            long = math.dist(a.coords[0], b.coords[0]) or 1
-            ux, uy, half = (b.x - a.x) / long, (b.y - a.y) / long, wide / 2 * max(0, math.sin(math.pi * k / n)) ** .6 * rnd.uniform(.75, 1.2) + .01
-            left.append((a.x - uy * half, a.y + ux * half))
-            right.append((a.x + uy * half, a.y - ux * half))
-        out.append(Polygon(left + right[::-1]).buffer(0))
+        out.append(taper(rnd, q, rnd.uniform(.35, 1.1)))
     return out
 
 
