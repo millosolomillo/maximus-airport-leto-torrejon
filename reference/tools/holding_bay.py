@@ -25,7 +25,8 @@ from taxiways_east import CONCRETE, WEATHERED, scuffs, threads, tyre
 
 TAG, FIRST_GROUP = "TWY bay 22", 11201
 FLOOR = 1000000003                          # the aprons underneath are at 1000000001 and 1000000002
-BLACK_GROUND = 333                          # of the hold line: it goes above all this
+DASHES = 1.8          # metres from one dash of a hold line to the next, as the simulator paints them
+HOLD_LINE, BLACK_GROUND = 358, 333                          # of the hold line: it goes above all this
 SHIFT = -2.5, .7                            # from the imagery to the file, in this part
 # tone of the slabs, 0 to 6 from pale to dark: strips of 8 m along the bay from its south-east edge up, in stretches of 10 m from a = 1742
 TONES = ["3333333344444434444554554545455", "2122222222222122233334454455444", "0000111121211122333344455444555", "0000001112211122233334455554555",
@@ -147,6 +148,27 @@ def dirt(bay):
     return out + rubbed([curve(q) for q in TURNS], [.4] * len(TURNS), LIGHT, 32, "dirt pale wheel marks", bay)
 
 
+def fit_ground(s):
+    """The black ground of the hold line, as long as what the simulator paints of it: whole dashes and gaps, ending in a dash, in the middle
+    of the line (it fits both captures of this line and the ground the author made for the one of runway 04)."""
+    line = re.search(r'<PaintedLine [^>]*groupIndex="%d".*?</PaintedLine\s*>' % HOLD_LINE, s, re.S)[0]
+    base, unit = latlon((HALF, 0)), [[(b - c) / 1000 for b, c in zip(latlon(p), latlon((HALF, 0)))] for p in ((HALF + 1000, 0), (HALF, 1000))]
+    size = unit[0][0] * unit[1][1] - unit[1][0] * unit[0][1]
+    ends = [((float(la) - base[0]) * unit[1][1] - (float(lo) - base[1]) * unit[1][0]) / size for la, lo in re.findall(r'<Vertex lat="([^"]*)" lon="([^"]*)"', line)]
+    long = max(ends) - min(ends)
+    trim = (long - (math.floor(long / DASHES - .5) + .5) * DASHES) / 2
+    ends = [min(ends) + trim, max(ends) - trim]
+    ground = re.search(r'<Apron [^>]*groupIndex="%d".*?</Apron\s*>' % BLACK_GROUND, s, re.S)
+    corners = iter(outline(s, BLACK_GROUND))
+
+    def moved(m):
+        a, x = next(corners)
+        end = min(ends, key=lambda e: abs(e - a))
+        return m[0] if abs(end - a) < .02 else 'lat="%.14f" lon="%.14f"' % latlon((HALF + end, x))
+
+    return s[:ground.start()] + re.sub(r'lat="[^"]*" lon="[^"]*"', moved, ground[0]) + s[ground.end():]
+
+
 def round_island(s):
     """The author's apron 359 with that edge, instead of the straight pieces it had between the corner with C63 and the one by the runway."""
     old = re.search(r'(<Apron [^>]*groupIndex="359".*?>\s*?\n)(.*?)([ \t]*</Apron\s*>)', s, re.S)
@@ -264,7 +286,7 @@ def main():
     s = clean(s, TAG)
     s, found = re.subn(r'(<Apron [^>]*groupIndex="%d"[^>]*priority=")\d+' % BLACK_GROUND, r"\g<1>%d" % (FLOOR + 14), s)
     assert found == 1
-    s = round_island(s)
+    s = fit_ground(round_island(s))
     marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
     flat = aprons(s)
     s = insert(s, nl, TAG, FIRST_GROUP, HEADING, lambda p: latlon((p[0] + HALF, p[1])), flat, [])

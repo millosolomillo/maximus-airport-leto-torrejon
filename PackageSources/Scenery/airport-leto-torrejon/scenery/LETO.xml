@@ -2982,10 +2982,10 @@
 			</Apron>
 			<Apron parentGroupID="1" groupIndex="333" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000017" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
-				<Vertex lat="40.50790853201238" lon="-3.43058399279420"/>
-				<Vertex lat="40.50959550000000" lon="-3.42849140000000"/>
-				<Vertex lat="40.50961040000000" lon="-3.42851200000000"/>
-				<Vertex lat="40.50792268886889" lon="-3.43060274300465"/>
+				<Vertex lat="40.50790495243224" lon="-3.43058841070145"/>
+				<Vertex lat="40.50959393719135" lon="-3.42849332709420"/>
+				<Vertex lat="40.50960881665097" lon="-3.42851395253138"/>
+				<Vertex lat="40.50791877638227" lon="-3.43060757302457"/>
 			</Apron>
 			<Apron parentGroupID="1" groupIndex="357" surface="{5999A15F-F9B2-44C5-A54C-C2B2BE460492}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000001" tiling="128.000000" offsetU="128" heading="0.802851" falloff="0.000000" opacity="255" groundMerging="TRUE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Vertex lat="40.50853240926012" lon="-3.43077675977699"/>
