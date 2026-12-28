@@ -65,6 +65,26 @@ def along_c3(a, x):
     return (a - ORIGIN[0]) * math.cos(t) + (x - ORIGIN[1]) * math.sin(t), (x - ORIGIN[1]) * math.cos(t) - (a - ORIGIN[0]) * math.sin(t)
 
 
+def curve(points, steps=6):
+    """A smooth line through the points (Catmull-Rom)."""
+    p = [points[0], *points, points[-1]]
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for k in range(steps):
+            t = k / steps
+            out.append(tuple(.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t ** 3) for i in (0, 1)))
+    return out + [points[-1]]
+
+
+def rounded(points, reach, steps=8):
+    """The line with each corner turned into a bend that starts that far before it."""
+    out = [points[0]]
+    for a, b, c in zip(points, points[1:], points[2:]):
+        p, q = (tuple(b[i] + (o[i] - b[i]) * min(.5, reach / math.dist(o, b)) for i in (0, 1)) for o in (a, c))
+        out += [tuple((1 - t) ** 2 * p[i] + 2 * t * (1 - t) * b[i] + t * t * q[i] for i in (0, 1)) for t in (k / steps for k in range(steps + 1))]
+    return out + [points[-1]]
+
+
 def edge_line(s, name):
     """A painted line of the file, in metres."""
     (la0, lo0), h = latlon((HALF, 0)), math.radians(HEADING)
@@ -152,13 +172,13 @@ def aprons(s):
           ("C3 worn slabs", look(STONE, (143, 132, 118), STREAK, 95), whole(patches, .05)),
           ("C3 dark streaks", look(DARK, SHADE, STREAK, 46), whole(streaks(C3_DARK, -255, 163, rnd, lane, (18, -16, 5)).intersection(long), .05)),
           ("C3 light streaks", look(STONE, LIGHT, PALE, 38), whole(streaks(C3_LIGHT, -255, 163, rnd, lane, (8, -27, 15)).intersection(long), .05)),
-          ("C3 marks", look(DARK, SHADE, MARK, 70), whole(unary_union(scuffs + [LineString([bent(*q) for q in ((166, -5.6), (240, -5.8), (262, -7.1), (290, -9.8), (318, -13.3), (345, -17.5))]).buffer(.13),
-                                                                              LineString([bent(*q) for q in ((162, -19.6), (158.6, -20.4), (155.8, -22), (154, -24.6), (152.8, -28))]).buffer(.7)]).intersection(shape), .05)),
+          ("C3 marks", look(DARK, SHADE, MARK, 70), whole(unary_union(scuffs + [LineString([bent(*q) for q in curve([(166, -5.6), (240, -5.8), (262, -7.1), (290, -9.8), (318, -13.3), (345, -17.5)])]).buffer(.13),
+                                                                              LineString([bent(*q) for q in curve([(162, -19.6), (158.6, -20.4), (155.8, -22), (154, -24.6), (152.8, -28)])]).buffer(.7)]).intersection(shape), .05)),
           ("C3 sealed joint", look(DARK, TAR, MARK, 235), one(LineString([bent(-191.5, -19), bent(-168, -32.6)]).buffer(.24, cap_style="flat").difference(Polygon(BEND))))]
     # C4
     shape = Polygon(outline(s, 2)).buffer(0)
     way = Polygon([(496.5, -92), (496.5, -275), (518.6, -288), (518.6, -92)])
-    brown = LineString([(507.2, -300), (507.1, -200), (506.9, -100), (506.8, -60), (505, -48), (500, -38), (497, -34.5)]).buffer(.4)
+    brown = LineString([(507.2, -300), (507.1, -200), (506.9, -100)] + curve([(506.8, -66), (506.6, -58), (505, -48), (501.4, -40), (497, -34.5)])).buffer(.4)
     fine = unary_union([LineString(c).buffer(.08, join_style="mitre", cap_style="flat") for c in CRACKS] + [LineString([(447.9, -34.5), (447.6, -55)]).buffer(.08), LineString([(440, -40.6), (505, -40.6)]).buffer(.08)])
     c4 = [("C4 concrete", look(STONE, (134, 126, 117), BASE), one(shape)),
           ("C4 lane", look(STONE, (139, 131, 122), OVER), one(way.intersection(shape))),
