@@ -3,7 +3,7 @@ grey shoulders and the marks of the tyres all over it. The lines are not touched
 like another line goes beside them.
 
 The outlines are those of the aprons already in the file (356 and 359), which stay underneath; the edge of 359 along the grass island is
-made round, as in the imagery. Tones and the larger tyre marks are read on
+made round, as in the imagery. The same concrete goes over the end of the runway, with its joints; marks and size of the runway stay. Tones and the larger tyre marks are read on
 recent aerial imagery; the small ones, with more of them where the imagery has more, and the shape of the streaks are at random.
 It can be run again, after taxiways_east.py: what it wrote before is replaced.
 
@@ -31,6 +31,11 @@ SHIFT = -2.5, .7                            # from the imagery to the file, in t
 TONES = ["3333333344444434444554554545455", "2122222222222122233334454455444", "0000111121211122333344455444555", "0000001112211122233334455554555",
          "1111001111212222333334456665545", " 222100111211232333445556655555", "    110112322222333455566555555", "    110123222222333445666655555",
          "    110122111111333455565555555", "    110111111122444556666666665", "    111111234444444444444444444"]
+BAY = 146, 140, 130                         # its concrete, where it is cleanest
+# end of the runway, over the author's slabs (356): inside the edge lines, that the simulator paints, and under the marks and the rubber
+RUNWAY_END = 1680.6, 1829.6, 29.1, (142, 136, 126)
+ACROSS = [1682.9 + 5.02 * k for k in range(30)]                                     # its joints, measured from a = 1698 to 1764 and followed to the ends
+ALONG = [-28.4, -23.5, -18.7, -13.8, -8.7, -3.6, 1.5, 6.5, 11.6, 16.7, 21.3, 26]    # faint: seen at -23.5, -18.7, -13.8, 16.7 and 21.3; the others are filling
 # edge of the grass island between C63 and the runway, as seen in the imagery and brought to the file: from the runway side round to C63
 ISLAND = [(1743, -34.3), (1748.5, -34.9), (1754.5, -36.1), (1760.5, -38.8), (1765.5, -41.8), (1769.5, -45.1), (1773, -48.8), (1776, -53.3), (1778, -58.3), (1779.5, -65.3), (1780.2, -72.3),
           (1780.2, -79.3), (1779.5, -87.3), (1778, -94.3), (1775.5, -100.8), (1772, -105.8), (1767.5, -109.3), (1761.5, -111.8), (1753, -114.5)]
@@ -93,10 +98,12 @@ def aprons(s):
     bay = Polygon(outline(s, 356)).buffer(0).intersection(bay_side)
     side = Polygon(outline(s, 359)).buffer(0).union(bay).intersection(bay_side).difference(bay.buffer(-.02))
     biggest = lambda g: max(getattr(g, "geoms", [g]), key=lambda p: p.area)
-    out = [("shoulder", look(STONE, CONCRETE, 0), one(biggest(side))), ("concrete", look(STONE, (146, 140, 130), 1), one(biggest(bay)))]
+    out = [("shoulder", look(STONE, CONCRETE, 0), one(biggest(side))), ("concrete", look(STONE, BAY, 1), one(biggest(bay)))]
     for level, least in enumerate((2, 3, 4, 5)):
         cells = [box(1742 + 10 * k, -162.8 + 8 * r, 1752 + 10 * k, -154.8 + 8 * r) for r, row in enumerate(TONES) for k, t in enumerate(row) if t != " " and int(t) >= least]
-        out.append((f"slabs {least}", look(DARK, SHADE, 2 + level, 17), whole(unary_union(cells).intersection(bay), 1)))
+        # opaque: the simulator shows a thin veil of a darker colour at about half its strength
+        left = .9333 ** (level + 1)
+        out.append((f"slabs {least}", look(STONE, tuple(round(c * left + d * (1 - left)) for c, d in zip(BAY, SHADE)), 2 + level), whole(unary_union(cells).intersection(bay), 1)))
     fringe = bay.difference(bay.buffer(-3.4)).intersection(unary_union([box(1700, -140, 1800, -45), box(1700, -170, 1760, -155)]))
     out.append(("weathered sides", look(STONE, WEATHERED, 6, 120), whole(fringe, .3)))
     out.append(("patch", look(DARK, SHADE, 6, 34), one(box(*moved([(1851, -158)])[0], *moved([(1856, -108)])[0]))))
@@ -117,6 +124,10 @@ def aprons(s):
         rnd.shuffle(veil)
         dark = n % 3 == 2
         out += [("dark veil of marks" if dark else "veil of marks", look(DARK, SHADE, 5, 13) if dark else look(STONE, LIGHT, 5 + n % 3, 30), threads(part, bay)) for part in shared(veil)]
+    a0, a1, half, rgb = RUNWAY_END
+    out += [("runway end concrete", look(STONE, rgb, 1), [(a0, -half), (a1, -half), (a1, half), (a0, half)]),
+            ("runway end joints", look(DARK, SHADE, 2, 42), one([box(a - .06, -half, a + .06, half) for a in ACROSS if a0 < a < a1])),
+            ("runway end long joints", look(DARK, SHADE, 3, 22), one([box(a0, x - .05, a1, x + .05) for x in ALONG]))]
     for name, _, p in out:
         assert Polygon(p).is_valid, name
     return [(name, (*style[:3], style[3] + FLOOR, *style[4:]), p) for name, style, p in out]
