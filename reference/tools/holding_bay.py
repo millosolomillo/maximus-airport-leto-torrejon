@@ -1,5 +1,6 @@
 """Give the holding bay of runway 22 its present look in LETO.xml: the pale concrete of C63 all the way, with the tone of each slab, the
-grey shoulders and the marks of the tyres all over it. The lines are not touched: they stay yellow, as their author wants them.
+grey shoulders and the marks of the tyres all over it. The lines are not touched, and nothing that looks
+like another line goes beside them.
 
 The outlines are those of the aprons already in the file (356 and 359), which stay underneath. Tones and the larger tyre marks are read on
 recent aerial imagery; the small ones, with more of them where the imagery has more, and the shape of the streaks are at random.
@@ -18,8 +19,8 @@ from main_apron import whole
 from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
-from taxiways_c2_c4 import LIGHT, SHADE, TAR, curve, streaks
-from taxiways_east import CONCRETE, WEATHERED, apart, scuffs, threads, tyre
+from taxiways_c2_c4 import LIGHT, SHADE, curve, streaks
+from taxiways_east import CONCRETE, WEATHERED, scuffs, threads, tyre
 
 TAG, FIRST_GROUP = "TWY bay 22", 11201
 FLOOR = 1000000003                          # the aprons underneath are at 1000000001 and 1000000002
@@ -34,7 +35,6 @@ WHEELS = [[(1987, -84), (1994, -90), (1997, -98), (1996, -103), (1990, -106)], [
           [(2025, -84), (2036, -94), (2042, -109), (2038, -125), (2025, -140), (2005, -151), (1980, -156.5)], [(1941, -102), (1955, -103), (1965, -109), (1969, -117), (1966, -125)], [(2037, -141), (2043, -148), (2046, -156), (2042, -163)],
           [(2020, -92), (2027, -100), (2028.5, -111)], [(1921, -109), (1930, -107), (1937, -112)], [(1797, -76), (1795.5, -92), (1796, -104), (1790, -117), (1776, -129)], [(1800, -76), (1800.5, -98), (1797, -113), (1787, -127), (1772, -134)],
           [(1793, -78), (1791, -94), (1791, -106), (1784, -117), (1770, -127)]]
-ERASED = [(1809, -118), (1815, -114.5), (1835, -108.8), (1861, -100.5), (1866.5, -95), (1866.5, -88), (1862, -83), (1855, -82.3), (1826, -82)]
 SMALL = [((1905, -118), 26, 30, (8, 30), 62), ((1945, -120), 28, 32, (8, 30), 74), ((1985, -120), 28, 34, (8, 28), 80), ((2022, -118), 26, 34, (8, 28), 80), ((1965, -135), 24, 30, (6, 20), 74), ((2025, -138), 18, 26, (6, 20), 74),
          ((1865, -120), 28, 24, (10, 32), 50), ((1822, -110), 26, 22, (12, 34), 50), ((1800, -70), 16, 16, (14, 36), 50), ((1775, -140), 18, 16, (16, 40), 44)]
 VEIL = [((1760, -142), 20, 9), ((1800, -80), 22, 9), ((1810, -120), 28, 12), ((1860, -120), 32, 15), ((1905, -120), 32, 20), ((1945, -120), 32, 22), ((1985, -120), 32, 22), ((2022, -120), 28, 22)]
@@ -86,10 +86,10 @@ def aprons(s):
     out.append(("weathered sides", look(STONE, WEATHERED, 6, 120), whole(fringe, .3)))
     out.append(("patch", look(DARK, SHADE, 6, 34), one(box(*moved([(1851, -158)])[0], *moved([(1856, -108)])[0]))))
     put = lambda t, x: (t, x)
-    out.append(("dark streaks", look(DARK, SHADE, 7, 40), whole(streaks([(-151, .7), (-153.5, .5), (-160.6, .8), (-159.4, .4), (-84.5, .7), (-86.3, .4), (-81.2, .5)], 1700, 2046, rnd, put, (16, -158, -78)).intersection(bay), .05)))
-    out.append(("light streaks", look(STONE, LIGHT, 7, 34), whole(streaks([(-156.4, .8), (-82.8, .5), (-145, .6)], 1706, 2040, rnd, put, (6, -150, -98)).intersection(bay), .05)))
+    out.append(("dark streaks", look(DARK, SHADE, 7, 40), whole(streaks([(-151, .7), (-84.5, .7), (-86.3, .4)], 1700, 2046, rnd, put, (14, -152, -84)).intersection(bay), .05)))
+    out.append(("light streaks", look(STONE, LIGHT, 7, 34), whole(streaks([(-156.6, .8), (-145, .6)], 1706, 2040, rnd, put, (6, -150, -98)).intersection(bay), .05)))
     marks = [g for q in WHEELS[:8] for off in (-1.1, 1.1) for g in tyre(rnd, list(LineString(curve(moved(q))).parallel_offset(abs(off), "left" if off > 0 else "right").coords), .4, 9, .9)]
-    turn = [g for q in WHEELS[8:] for g in tyre(rnd, curve(moved(q)), .6, 9, .85)] + tyre(rnd, curve(moved(ERASED)), .35, 7, .9)
+    turn = [g for q in WHEELS[8:] for g in tyre(rnd, curve(moved(q)), .6, 9, .85)]
     for n, part in enumerate(shared(marks) + shared(turn)):
         out.append(("wheel marks", look(STONE, (196, 186, 168), 8 + n % 2, 84), threads(part, bay)))
     # small marks all over: middle, how far from it, how many, radius of the turns, strength
@@ -102,8 +102,6 @@ def aprons(s):
         rnd.shuffle(veil)
         dark = n % 3 == 2
         out += [("dark veil of marks" if dark else "veil of marks", look(DARK, SHADE, 5, 13) if dark else look(STONE, LIGHT, 5 + n % 3, 30), threads(part, bay)) for part in shared(veil)]
-    joint = [[(1722, -162), (2049.6, -159.9)], [(1850.5, -74.2), (2049.6, -75.6)], [(2049.7, -75.8), (2049.7, -159.7)]]
-    out.append(("edge joint", look(DARK, TAR, 12, 120), whole(apart([LineString(q).buffer(.15, cap_style="flat") for q in joint]), .01)))
     for name, _, p in out:
         assert Polygon(p).is_valid, name
     return [(name, (*style[:3], style[3] + FLOOR, *style[4:]), p) for name, style, p in out]
