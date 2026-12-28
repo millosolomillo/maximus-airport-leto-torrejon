@@ -72,11 +72,13 @@ FRONT_TONES = ["...dd.lllllk", "...d-kkk-lkk", "d--kc-kc--k-", "cddddc----kk", "
 BEHIND = [round(191.3 - 6.02 * k, 2) for k in range(1, 31)] + [round(203.3 + 6.1 * k, 2) for k in range(1, 5)]
 ROWS = [round(-1.5 + 3.77 * k, 2) for k in range(-3, 6)]
 STAINS = [((-88.5, -6.4, -81, -3.6), 1), ((-76.5, -6.2, -69.5, -3.4), .9), ((-99.5, -4.5, -96, -.5), .9), ((-81.5, .2, -78.5, 1.6), .9), ((-74, 7.6, -71, 8.6), 1), ((-41, -5, -37.5, .5), .8), ((-24, -4, -17, -1), .8), ((120, -5, 131, -1.5), 1)]
-# the dotted lines of the platform of C7, one dot every 1.25 m; they are lost between these stretches
-C7_DOTS = [[(1587.2, -218.7), (1591, -218.7), (1594, -217.9), (1598.5, -215.6), (1602.4, -212.8), (1605.3, -210.5), (1608, -209.1), (1611, -208.2), (1614.5, -207.8), (1619.4, -208.2)],
-           [(1618.2, -231.9), (1620.5, -232.3), (1623.1, -231.8), (1625.9, -231), (1628.6, -229.2)], [(1581.2, -226), (1581.2, -228), (1580.8, -230.6)],
-           [(1572.2, -244.2), (1571, -247.8), (1570.3, -251.5), (1570.6, -255.4), (1571.5, -259), (1573.4, -262.6), (1576.5, -266), (1580.5, -268.4), (1584.6, -268.9), (1588.3, -267.9),
-            (1591.3, -266), (1593.4, -263.2), (1594.6, -259.8), (1594.8, -257), (1594.1, -253.9)]]
+# the lines of the platform of C7, south-west half: the way to the hangar and the dotted one, which leaves it, goes round and comes back to it, one dot
+# every 1.25 m; old paint, brown by now. In the imagery the dotted ones are lost here and there, but the two halves are the same: each fills the gaps of the other
+C7_WAY = [(1582.2, -220.1), (1583.8, -223), (1585.5, -229), (1586.4, -235), (1586.7, -240), (1587.7, -244.4), (1590, -248.4), (1594, -252.8), (1600, -258.6), (1605, -263.6)]
+C7_DOTS = [(1582.2, -220.1), (1581.7, -223), (1581.3, -226), (1580.8, -230.2), (1578.2, -235.9), (1575.1, -240.1), (1572.2, -244.2), (1571, -247.8), (1570.3, -251.5), (1570.6, -255.4), (1571.5, -259),
+           (1573.4, -262.6), (1576.5, -266), (1580.5, -268.4), (1584.6, -268.9), (1588.3, -267.9), (1591.3, -266), (1593.4, -263.2), (1594.6, -259.8), (1594.6, -256.5), (1593.6, -253.6), (1592, -250.7)]
+C7_AXIS = 1362.3                                                     # a + x on the axis between them
+
 # where wheels have turned on the platform of C5, in its u and v
 C5_WHEELS = [[(162, 16), (164.5, 13), (166.2, 10), (166.8, 7), (166.5, 4), (165.2, 1.5)], [(160.7, 14.2), (163, 12), (164.2, 9), (164.5, 6.5), (163.5, 3), (160.2, -1)],
              [(168, 13), (169.2, 9), (169, 5.5), (167.5, 1), (164.5, -2.7)], [(176, 12), (174.5, 9), (172.5, 7), (170.5, 5.7)], [(150.7, 9), (150.4, 7.4), (148.5, 5.2)], [(140.5, 5.5), (140.2, 2), (139, -1)]]
@@ -164,6 +166,11 @@ def scuffs(rnd, count, middle, spread, size):
     return out
 
 
+def both(points):
+    """The line and the one of the other half."""
+    return points, [(C7_AXIS - x, C7_AXIS - a) for a, x in points]
+
+
 def aprons(s):
     """By direction of the grain: the aprons."""
     rnd = random.Random(62)
@@ -234,10 +241,12 @@ def aprons(s):
               ("C5 cross joints", look(DARK, SHADE, MARK + 1, 72), whole(apart([C5.line(q, .11) for q in along + crossing]).difference(unary_union([C5.line(q, .3) for q in along])).intersection(c5), .01)),
               ("C5 overgrown edge", look(DARK, (52, 46, 36), LINE, 150), whole(black.intersection(c5), .05))]
     # C7 and the platform of its hangar
-    bends = [[(1585, -222), (1594, -223.6), (1605, -224.4), (1611, -227.4), (1617, -233), (1626.4, -242.7)], [(1583, -222.6), (1585.6, -229), (1586.2, -242), (1590, -249), (1598, -257.4), (1605, -264)],
-             [(1501, -183.6), (1530, -181), (1560, -176.8), (1590, -170), (1621.7, -163.4)]]
-    edges = [([(1579, -203.2), (1586, -205.8), (1600, -204), (1615.5, -201)], .6), ([(1566.4, -224), (1565.4, -240), (1563, -257)], .6), ([(1620.6, -199.5), (1646, -225)], 1.1), ([(1567, -262), (1585, -281)], .9)]
-    dots = [Point(way.interpolate(1.25 * k)).buffer(.27, 3) for way in (LineString(curve(q)) for q in C7_DOTS) for k in range(int(way.length / 1.25) + 1)]
+    # the edge lines of C62 and C63 end in yellow and go on, worn, to the platform and around it
+    edges = [([(1574.6, -186.6), (1575.3, -190), (1576.2, -193.5), (1577.2, -197.4), (1578.9, -200.6), (1581.6, -203.1), (1585.8, -205.4), (1593, -205.2), (1600, -204), (1615.5, -201)], .4),
+             ([(1539.8, -195.8), (1549, -204.3), (1558.3, -213), (1563.4, -217.6), (1566.6, -221.2), (1567.4, -225), (1566.6, -232), (1565.4, -240), (1563, -257)], .4)]
+    dirt = [([(1620.6, -199.5), (1646, -225)], 1.1), ([(1567, -262), (1585, -281)], .9)]
+    ways = [LineString(curve(q)) for q in both(C7_DOTS)]
+    dots = [Point(way.interpolate(1.25 * k)).buffer(.25, 3) for way in ways for k in range(1, int(way.length / 1.25))]
     fringe = platform.difference(platform.buffer(-3.2)).difference(box(1590, -300, 1660, -232)).intersection(box(1500, -300, 1700, -100))
     across += [("C7 concrete", look(STONE, CONCRETE, BASE), solid(c7)),
                ("C7 pale concrete", look(STONE, (141, 133, 121), OVER), solid(c7_new)),
@@ -247,9 +256,9 @@ def aprons(s):
                ("C7 platform fringe", look(STONE, WEATHERED, BAND, 110), whole(fringe.difference(box(1583.9, -198, 1584, -190)), .05)),
                *[("C7 platform wheel marks", look(STONE, (188, 178, 160), PALE, 72), threads([g for q in scuffs(rnd, 22, middle, spread, size) for g in tyre(rnd, q, .3, 6, .75)], platform))
                  for middle, spread, size in [((1612, -222), 14, (6, 24))] * 2 + [((1592, -248), 16, (6, 26))] * 2],
-               ("C7 platform dots", look(DARK, BROWN, MARK, 70), whole(unary_union(dots).intersection(platform), .05)),
-               ("C7 taken off paint", look(DARK, BROWN, LINE, 90), whole(apart([LineString(curve(q)).buffer(.17, cap_style="flat") for q in bends]).intersection(c7), .05)),
-               ("C7 brown edges", look(DARK, BROWN, MARK, 55), whole(unary_union([LineString(curve(q)).buffer(w / 2) for q, w in edges]).intersection(c7), .05)),
+               ("C7 old paint", look(DARK, BROWN, LINE, 88), whole(apart([LineString(curve(q)).buffer(.16, cap_style="flat") for q in both(C7_WAY)] + dots).intersection(c7.union(platform)), .02)),
+               ("C7 old edge lines", look(DARK, BROWN, LINE, 80), whole(unary_union([LineString(curve(q)).buffer(w / 2, cap_style="flat") for q, w in edges]).intersection(c7.union(platform)), .05)),
+               ("C7 brown edges", look(DARK, BROWN, MARK, 55), whole(unary_union([LineString(curve(q)).buffer(w / 2) for q, w in dirt]).intersection(c7), .05)),
                ("C7 sealed joint", look(DARK, TAR, LINE, 190), one(LineString([(1556.4, -221.4), (1577.2, -199.7)]).buffer(.22, cap_style="flat").intersection(c7)))]
     # C63: up to the holding bay
     beside = unary_union([Polygon([(1615, -152.6), (1652, -146.2), (1706, -136.6), (1706, -130), (1615, -140)]), Polygon([(1615, -173.6), (1655, -170), (1706, -161.6), (1706, -168), (1615, -180)])]).intersection(c63_new)
@@ -279,6 +288,9 @@ def main():
         group += len(part)
         flat += part
     s = s[:s.index("<PaintedElements>")] + marks + s[s.index("</PaintedElements>"):]                      # insert() adds an empty line there
+    # there is no line in the middle of that platform: its taxi path is left without it
+    s, found = re.subn(r'(<TaxiwayPath [^>]*centerLine=")(?:TRUE|FALSE)("[^>]*start="1085" end="23")', r"\1FALSE\2", s)
+    assert found == 1
     print(f"{len(flat)} aprons, {sum(len(p) for _, _, p in flat)} points, at most {max(len(p) for _, _, p in flat)}")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:
