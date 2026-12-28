@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{831ED7C8-EA01-55B0-B592-4314FD9B7C8A}">
+	<LODS>
+		<LOD minSize="90" ModelFile="LETO_SAER_EC135V_LOD00.gltf"/>
+		<LOD minSize="35" ModelFile="LETO_SAER_EC135V_LOD01.gltf"/>
+		<LOD minSize="7" ModelFile="LETO_SAER_EC135V_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_SAER_EC135V_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

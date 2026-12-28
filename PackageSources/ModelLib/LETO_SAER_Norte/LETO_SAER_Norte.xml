@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{68F2D3F8-70AD-5160-AF0C-7923BD90DD1B}">
+	<LODS>
+		<LOD minSize="90" ModelFile="LETO_SAER_Norte_LOD00.gltf"/>
+		<LOD minSize="30" ModelFile="LETO_SAER_Norte_LOD01.gltf"/>
+		<LOD minSize="6" ModelFile="LETO_SAER_Norte_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_SAER_Norte_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

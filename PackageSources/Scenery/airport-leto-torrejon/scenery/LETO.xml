@@ -432,6 +432,24 @@
 	<SceneryObject displayName="Fighter equipment 28 Microsoft_Car_Military" lat="40.49617460626973" lon="-3.43740514327181" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="254.474897" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<SimObject containerTitle="Microsoft_Car_Military" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="SAER building LETO_SAER_Hangar" lat="40.50182634968077" lon="-3.45210647135642" alt="0.12000000000000" pitch="0.000000" bank="0.000000" heading="137.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{4C7B38C3-DE1C-5E22-8581-DC17E12C3A47}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="SAER building LETO_SAER_Oficinas" lat="40.50182634968077" lon="-3.45210647135642" alt="0.12000000000000" pitch="0.000000" bank="0.000000" heading="137.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{CBB13BED-DB4F-5269-8631-CECBDE75168C}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="SAER building LETO_SAER_Norte" lat="40.50182634968077" lon="-3.45210647135642" alt="0.02000000000000" pitch="0.000000" bank="0.000000" heading="137.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{68F2D3F8-70AD-5160-AF0C-7923BD90DD1B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="SAER building LETO_SAER_Bo105" lat="40.50186598028853" lon="-3.45312437527053" alt="0.10000000000000" pitch="0.000000" bank="0.000000" heading="219.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{3E4B70B4-C863-5358-A04E-D1AF1DC59994}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="SAER building LETO_SAER_EC135M" lat="40.50182634968077" lon="-3.45210647135642" alt="0.12000000000000" pitch="0.000000" bank="0.000000" heading="137.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F8D6C197-2269-5450-A195-FFB3AE496F1A}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="SAER building LETO_SAER_EC135V" lat="40.50182634968077" lon="-3.45210647135642" alt="0.12000000000000" pitch="0.000000" bank="0.000000" heading="137.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{831ED7C8-EA01-55B0-B592-4314FD9B7C8A}" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
 	</SceneryObject>
@@ -849,6 +867,8 @@
 	</Polygon>
 	<Rectangle displayName="Ground - SAER W" groupIndex="9161" width="110.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50050046356446" longitude="-3.45156790486537" altitude="609.736959" latitude2="40.50059938939015" longitude2="-3.45168858648091" altitude2="610.058307"/>
 	<Rectangle displayName="Ground - SAER E" groupIndex="9162" width="67.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50119651593904" longitude="-3.45058588994871" altitude="609.992351" latitude2="40.50129544176473" longitude2="-3.45070657156425" altitude2="610.194514"/>
+	<Rectangle displayName="SAER building ground soft 1" groupIndex="9163" width="222.000000" falloff="12.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50162900300712" longitude="-3.45210752590234" altitude="610.753000" latitude2="40.50226819375769" longitude2="-3.45288785631274" altitude2="609.939949"/>
+	<Rectangle displayName="SAER building ground soft 2" groupIndex="9164" width="186.000000" falloff="6.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="1" precision="TRUE" forceElevation="FALSE" latitude="40.50164455289117" longitude="-3.45209424571199" altitude="610.748809" latitude2="40.50214206734137" longitude2="-3.45270161628915" altitude2="610.115970"/>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>

@@ -1,0 +1,388 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_SAER_EC135V_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_SAER_EC135V_LOD00"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_SAER_EC135V_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_SAER_EC135V_LOD00"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_SAER_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_SAER_EcV",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "BLEND",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_SAER_Cristal",
+   "extensions": {
+    "ASOBO_material_glass_v2": {
+     "glassWidth": 0
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.6,
+     0.68,
+     0.7,
+     0.22
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.04
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_SAER_EC135V",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1
+     },
+     "indices": 2,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_SAER_EC135V_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 3,
+      "NORMAL": 4,
+      "TEXCOORD_0": 5
+     },
+     "indices": 6,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 7,
+      "NORMAL": 8,
+      "TEXCOORD_0": 9
+     },
+     "indices": 10,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 192,
+   "max": [
+    27.06731605529785,
+    3.4700000286102295,
+    0.603325366973877
+   ],
+   "min": [
+    16.89747428894043,
+    0.019999999552965164,
+    -8.730380058288574
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 192,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 288,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 67942,
+   "max": [
+    26.896814346313477,
+    3.549999952316284,
+    0.3887927532196045
+   ],
+   "min": [
+    17.110580444335938,
+    0.01235389243811369,
+    -8.761507034301758
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 67942,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 67942,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5125,
+   "count": 204342,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 3159,
+   "max": [
+    22.31804084777832,
+    2.326218605041504,
+    0.38408732414245605
+   ],
+   "min": [
+    19.621726989746094,
+    0.9649999737739563,
+    -3.354048728942871
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 3159,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 3159,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5123,
+   "count": 15156,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 2304,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2304,
+   "byteOffset": 2304,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 4608,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 815304,
+   "byteOffset": 5184,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 815304,
+   "byteOffset": 820488,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 543536,
+   "byteOffset": 1635792,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 817368,
+   "byteOffset": 2179328,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 37908,
+   "byteOffset": 2996696,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 37908,
+   "byteOffset": 3034604,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 25272,
+   "byteOffset": 3072512,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 30312,
+   "byteOffset": 3097784,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 3128096,
+   "uri": "LETO_SAER_EC135V_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_EcV_COMP.png",
+   "uri": "../texture/LETO_SAER_EcV_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_EcV_NORM.png",
+   "uri": "../texture/LETO_SAER_EcV_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_EcV_ALBD.png",
+   "uri": "../texture/LETO_SAER_EcV_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_invisible",
+  "ASOBO_tags",
+  "ASOBO_material_glass_v2"
+ ]
+}
