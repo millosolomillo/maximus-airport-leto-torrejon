@@ -348,6 +348,90 @@
 	<SceneryObject displayName="Fighter shelter 48" lat="40.49518496312782" lon="-3.43876390679973" alt="-0.01100000000000" pitch="0.000000" bank="0.000000" heading="73.787319" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
 		<LibraryObject name="{E19326D9-E5FB-5626-83E7-BA066415D7B4}" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 1 LETO_Generador" lat="40.49654249002664" lon="-3.43918325749491" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="16.254521" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 2 LETO_Generador" lat="40.49607421677177" lon="-3.43859967848137" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="192.784478" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 3 LETO_Generador" lat="40.49582535499156" lon="-3.43819788537088" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="8.179944" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 4 LETO_Generador" lat="40.49720990656621" lon="-3.43863481319768" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="74.574728" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 5 LETO_Generador" lat="40.49664157316656" lon="-3.43779917374917" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="255.989926" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 6 LETO_Generador" lat="40.49596321772601" lon="-3.43987170384499" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="71.028412" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 7 LETO_Generador" lat="40.49537655863083" lon="-3.43911404280581" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="246.809046" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{36D0DF7A-E1F1-502C-9034-A29437EDB4CC}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 8 Navy_Chocks_Pack01" lat="40.49669184456340" lon="-3.43957428013668" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="101.544304" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 9 Navy_Chocks_Pack02" lat="40.49649381984602" lon="-3.43922130099233" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="287.254521" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{1CE35717-1AE4-401F-92D0-3896DD58F7AB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 10 Navy_Chocks_Pack01" lat="40.49637751691501" lon="-3.43901432088117" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="281.565471" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 11 Navy_Chocks_Pack02" lat="40.49600773019348" lon="-3.43857624824559" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="106.471573" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{1CE35717-1AE4-401F-92D0-3896DD58F7AB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 12 Navy_Chocks_Pack01" lat="40.49567465537214" lon="-3.43821541271087" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="97.645673" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 13 Navy_Chocks_Pack01" lat="40.49734098124768" lon="-3.43876765678545" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="165.008526" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 14 Navy_Chocks_Pack02" lat="40.49692751306185" lon="-3.43835819760518" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="344.964789" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{1CE35717-1AE4-401F-92D0-3896DD58F7AB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 15 Navy_Chocks_Pack01" lat="40.49676783114293" lon="-3.43801393583287" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="165.813063" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 16 Navy_Chocks_Pack02" lat="40.49622494054186" lon="-3.43735087805812" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="339.474897" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{1CE35717-1AE4-401F-92D0-3896DD58F7AB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 17 Navy_Chocks_Pack01" lat="40.49595448778562" lon="-3.43976740674896" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="158.338498" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 18 Navy_Chocks_Pack01" lat="40.49553002559681" lon="-3.43935636359799" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="348.400649" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{17FEF37D-10DB-4269-A3E4-F54C6EC4893B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 19 Navy_Chocks_Pack02" lat="40.49525340001858" lon="-3.43892592884364" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="340.297698" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{1CE35717-1AE4-401F-92D0-3896DD58F7AB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 20 Cone_Long_Yellow" lat="40.49671460750054" lon="-3.43956709724914" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="13.544304" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 21 Cone_Long_Yellow" lat="40.49672238152652" lon="-3.43956403745557" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="13.544304" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 22 Cone_Long_Yellow" lat="40.49623545587348" lon="-3.43881466799189" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="13.310222" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 23 Cone_Long_Yellow" lat="40.49690429625316" lon="-3.43824193569708" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="73.728097" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 24 Cone_Long_Yellow" lat="40.49690263042601" lon="-3.43825235842052" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="73.728097" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 25 Cone_Long_Yellow" lat="40.49568285540410" lon="-3.43951872720147" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="72.995181" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 26 Cone_Long_Yellow" lat="40.49525692852578" lon="-3.43875446238129" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="73.787319" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="TRUE">
+		<LibraryObject name="{EABADA82-B33B-4BB9-9DD5-DB609923770E}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 27 Microsoft_Truck_Military_01_Green" lat="40.49566727589630" lon="-3.43797558848324" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="15.645673" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Truck_Military_01_Green" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="Fighter equipment 28 Microsoft_Car_Military" lat="40.49617460626973" lon="-3.43740514327181" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="254.474897" imageComplexity="NORMAL" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<SimObject containerTitle="Microsoft_Car_Military" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
 	</SceneryObject>
