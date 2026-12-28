@@ -28,6 +28,14 @@
 			<AssetDir>PackageSources\ModelLib\</AssetDir>
 			<OutputDir>Scenery\airport-leto-torrejon\modelLib\</OutputDir>
 		</AssetGroup>
+		<AssetGroup Name="modules">
+			<Type Version="0">Copy</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\Modules\</AssetDir>
+			<OutputDir>modules\</OutputDir>
+		</AssetGroup>
 		<AssetGroup Name="scenery">
 			<Type Version="0">BGL</Type>
 			<Flags>

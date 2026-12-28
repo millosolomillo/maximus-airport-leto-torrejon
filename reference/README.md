@@ -42,6 +42,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/tower_parking.py` | Pave the surroundings of the control tower: street, car parks, bays, kerbs, car shelters and parked cars of the simulator (`--write`; it can be run again). |
 | `tools/fighter_shelters.py` | Place the 24 shelters of the fighter apron (`LETO_Caseta_Caza_1` to `_6`), each one centred on the line of its combat stand, which stay where the author has them. The six models lean with the slope of the apron, measured in the simulator (`--write`; it can be run again). |
 | `tools/fighter_equipment.py` | Place towed power units (`LETO_Generador`), and chocks, cones and two military vehicles of the simulator beside some fighter shelters, as decoration (`--write`; it can be run again, after `fighter_shelters.py`). |
+| `tools/fighter_aircraft.py`, `.cpp` | Build `PackageSources/Modules/leto-fighters.wasm`, which parks six Spanish F-18s of the IVAO MTL (called by their title, not included) under the shelters and takes one away when the user is on its stand. Run it again if the stands move. |
 | `tools/saer_parkings.py` | Make those stands real parkings (N_PARKING 1-11) joined to C9 (`--write`; it can be run again, after `saer.py`). |
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
 | `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |
