@@ -17,7 +17,7 @@ import re
 
 from shapely.affinity import affine_transform
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import nearest_points, unary_union
 
 from c6 import outline
 from letoxml import XML_PATH
@@ -69,18 +69,23 @@ EAST_TONES = ["lkkkkkllkkccck", "k-k---k--ccddc", "k-------ccdddc", "k------cddd
 FRONT = [137.3, 143.3, 149.3, 155.2, 161.2, 167.2, 173.2, 179.2, 185.2, 191.2, 197.3, 203.2, 208.9], [41, 33.7, 26, 18.3, 10.6, 3.8, -4.5, -11.9, -19.1, -26.5]
 FRONT_TONES = ["...dd.lllllk", "...d-kkk-lkk", "d--kc-kc--k-", "cddddc----kk", "ddddddd-----", "ddddd---l-kk", ".dddddc-----", "....dlc-lkkk", ".......kllll"]
 # and those behind the hangars, in SLABS; one stretch is paler
-BEHIND = [10.7, *[round(16.8 + 6.1 * k, 1) for k in range(22)], 154.9, 161, 167, 173, 179.1, 185.3, 209.5, 215.7, 221.8, 227.8]
+BEHIND = [round(191.3 - 6.02 * k, 2) for k in range(1, 31)] + [round(203.3 + 6.1 * k, 2) for k in range(1, 5)]
+ROWS = [round(-1.5 + 3.77 * k, 2) for k in range(-3, 6)]
 STAINS = [((-88.5, -6.4, -81, -3.6), 1), ((-76.5, -6.2, -69.5, -3.4), .9), ((-99.5, -4.5, -96, -.5), .9), ((-81.5, .2, -78.5, 1.6), .9), ((-74, 7.6, -71, 8.6), 1), ((-41, -5, -37.5, .5), .8), ((-24, -4, -17, -1), .8), ((120, -5, 131, -1.5), 1)]
+# the dotted lines of the platform of C7, one dot every 1.25 m; they are lost between these stretches
+C7_DOTS = [[(1587.2, -218.7), (1591, -218.7), (1594, -217.9), (1598.5, -215.6), (1602.4, -212.8), (1605.3, -210.5), (1608, -209.1), (1611, -208.2), (1614.5, -207.8), (1619.4, -208.2)],
+           [(1618.2, -231.9), (1620.5, -232.3), (1623.1, -231.8), (1625.9, -231), (1628.6, -229.2)], [(1581.2, -226), (1581.2, -228), (1580.8, -230.6)],
+           [(1572.2, -244.2), (1571, -247.8), (1570.3, -251.5), (1570.6, -255.4), (1571.5, -259), (1573.4, -262.6), (1576.5, -266), (1580.5, -268.4), (1584.6, -268.9), (1588.3, -267.9),
+            (1591.3, -266), (1593.4, -263.2), (1594.6, -259.8), (1594.8, -257), (1594.1, -253.9)]]
+# where wheels have turned on the platform of C5, in its u and v
+C5_WHEELS = [[(162, 16), (164.5, 13), (166.2, 10), (166.8, 7), (166.5, 4), (165.2, 1.5)], [(160.7, 14.2), (163, 12), (164.2, 9), (164.5, 6.5), (163.5, 3), (160.2, -1)],
+             [(168, 13), (169.2, 9), (169, 5.5), (167.5, 1), (164.5, -2.7)], [(176, 12), (174.5, 9), (172.5, 7), (170.5, 5.7)], [(150.7, 9), (150.4, 7.4), (148.5, 5.2)], [(140.5, 5.5), (140.2, 2), (139, -1)]]
 C62_DARK = [(-183.5, .35), (-187.4, .5), (-190, .4), (-179, .5), (-166, .4), (-203.8, .4)]
 C62_LIGHT = [(-184.6, .7), (-181, .9), (-199, 1), (-202.4, .7), (-168.5, .8)]
 C61_DARK = [(-5.5, .4), (6.1, .55), (-2.7, 1.3), (22.3, .6), (.6, .5), (-19, .5)]
 C61_LIGHT = [(7.3, 1), (-4.5, .5), (13.8, .8), (-10, .9), (20.8, .6)]
 C7_DARK = [(9.3, .8), (7.9, .5), (5.6, .5), (1.2, .7), (-.5, .5), (-4.5, .6), (12.4, .5), (-2.4, .4)]
 C7_LIGHT = [(3.4, 1.2), (14, .7), (-.1, .6), (-3.2, .8), (10.6, .6)]
-
-
-def ring(centre, radius, start, stop, wide, step=6):
-    return LineString([(centre[0] + radius * math.cos(math.radians(d)), centre[1] + radius * math.sin(math.radians(d))) for d in range(start, stop + 1, step)]).buffer(wide / 2, cap_style="flat")
 
 
 def apart(shapes, gap=.04):
@@ -103,13 +108,59 @@ def slabs_of(way, joints, tones, wanted):
     return [way.box(us[k] + .02, vs[n + 1] + .02, us[k + 1] - .02, vs[n] - .02) for n, row in enumerate(tones) for k, tone in enumerate(row) if tone in wanted]
 
 
+def tyre(rnd, path, wide=.42, strands=16, cover=.95):
+    """The mark of a tyre along the path: thin broken threads, fewer towards its ends. Where it goes is read; the threads are at random."""
+    way = LineString(path)
+    out = []
+    for _ in range(strands):
+        off, s = rnd.gauss(0, wide / 3.5), rnd.uniform(0, 1.5)
+        while s < way.length - .5:
+            long = min(rnd.uniform(.8, 3.6), way.length - s)
+            fade = min(1, .2 + min(s, way.length - s - long) / 3)
+            if rnd.random() < cover * fade:
+                n, w, left, right = max(3, round(long / .6)), rnd.uniform(.03, .1), [], []
+                for k in range(n + 1):
+                    a, b = way.interpolate(s + long * k / n - .05), way.interpolate(s + long * k / n + .05)
+                    size = math.dist(a.coords[0], b.coords[0]) or 1
+                    ux, uy, half = (b.x - a.x) / size, (b.y - a.y) / size, w / 2 * math.sin(math.pi * k / n)
+                    left.append(((a.x + b.x) / 2 - uy * (off + half), (a.y + b.y) / 2 + ux * (off + half)))
+                    right.append(((a.x + b.x) / 2 - uy * (off - half), (a.y + b.y) / 2 + ux * (off - half)))
+                out.append(Polygon(left + right[-2:0:-1]).buffer(0))
+            s += long + rnd.uniform(.1, .9)
+    return out
+
+
+def threads(shapes, area):
+    """All of them as one shape: each is joined to the nearest one already in by a line 6 mm wide that crosses no other, so nothing is closed."""
+    parts = [g for q in shapes for g in getattr(q.intersection(area), "geoms", [q.intersection(area)]) if g.area > .002]
+    kept = []
+    for g in parts:                                                         # two threads that touch would do as one: the second is left out
+        if all(g.distance(k) > .012 for k in kept[-400:]):
+            kept.append(g)
+    done, left = [kept[0]], kept[1:]
+    near = [(kept[0].distance(g), 0) for g in left]
+    out = [kept[0]]
+    while left:
+        k = min(range(len(left)), key=lambda i: near[i][0])
+        g = left.pop(k)
+        a, b = nearest_points(done[near.pop(k)[1]], g)
+        size = max(a.distance(b), 1e-6)
+        ux, uy = (b.x - a.x) / size * .006, (b.y - a.y) / size * .006
+        out += [LineString([(a.x - ux, a.y - uy), (b.x + ux, b.y + uy)]).buffer(.003, cap_style="flat"), g]
+        done.append(g)
+        near = [min(n, (g.distance(h), len(done) - 1)) for n, h in zip(near, left)]
+    shape = unary_union(out)
+    assert shape.geom_type == "Polygon" and not [r for r in shape.interiors if Polygon(r).area > .02], shape.geom_type
+    return list(Polygon(shape.exterior).exterior.coords)[:-1]
+
+
 def scuffs(rnd, count, middle, spread, size):
-    """Marks of wheels that turn, at random."""
+    """Paths of wheels that turn, at random."""
     out = []
     for _ in range(count):
         r, d = rnd.uniform(*size), rnd.randrange(0, 300)
         c = middle[0] + rnd.uniform(-spread, spread), middle[1] + rnd.uniform(-spread, spread)
-        out.append(ring(c, r, d, d + rnd.randrange(20, 60, 10), rnd.uniform(.12, .25), 10))
+        out.append([(c[0] + r * math.cos(math.radians(t)), c[1] + r * math.sin(math.radians(t))) for t in range(d, d + rnd.randrange(20, 60, 10) + 1, 5)])
     return out
 
 
@@ -146,19 +197,19 @@ def aprons(s):
                 ("C61 dark streaks", look(DARK, SHADE, STREAK, 42), whole(C61.streaks(C61_DARK, -84, 88, rnd, (12, -15, 20)).intersection(c61), .05)),
                 ("C61 stain", look(DARK, SHADE, MARK, 70), one(C61.shape(LineString([(-36.5, 13), (-34.6, 11), (-33, 9), (-32.2, 7.7)]).buffer(.5)).intersection(c61)))]
     # the slabs behind the hangars of C5
-    joints = [[(4.5, v), (190.8, v)] for v in (6, 2.3, -5.2, -9.1)] + [[(204, v), (231, v)] for v in (13, 9.4, 5.6, 1.8, -5.8, -9.5)] + [[(156, v), (190.8, v)] for v in (13.4, 9.6)] + [[(u, -12.7), (u, 9 if u < 156 else 18.4)] for u in BEHIND]
-    old = [[(65.5, 9.2), (65.5, -.5)], [(138.7, 9.2), (138.7, -12.7)], [(159.4, 17.3), (191, 17.3)], [(150.3, -12.4), (150.3, 9.4)]]
+    joints = [[(4, v), (232, v)] for v in ROWS[1:]] + [[(u, -13.5), (u, 19)] for u in BEHIND]
+    old = [[(u, -13.5), (u, 19)] for u in (BEHIND[6], BEHIND[8])] + [[(156, ROWS[-1]), (191, ROWS[-1])]]             # the ones that show most
     # the old strip: two rows of slabs with a pale band between them, a dark line on each side of the band, and patches and manholes
     sides = [([(196.9, -12.7), (196.9, 17.2)], .16), ([(198.78, -12.7), (198.78, 17.2)], .16)]
-    sides += [([(191.4, v), (196.82, v)], w) for v, w in ((13, .26), (9.45, .16), (1.85, .3), (-5.87, .18), (-9.7, .1))] + [([(198.86, v), (203.2, v)], w) for v, w in ((12.9, .1), (9.5, .1), (1.6, .16), (-5.9, .18))]
+    sides += [([(191.4, v), (196.82, v)], w) for v, w in ((13, .26), (9.45, .16), (5.7, .08), (1.85, .3), (-5.87, .18), (-9.6, .1))] + [([(198.86, v), (203.2, v)], w) for v, w in ((13, .1), (9.45, .1), (5.7, .08), (1.85, .16), (-5.87, .18), (-9.6, .08))]
     band = [SLABS.box(*b) for b in ((197.15, 1.2, 198.5, 17.2), (197.15, -12.7, 198.5, -2.6), (191.8, 2.7, 196.6, 4), (194.3, 13.15, 196.8, 13.6), (195, -11.1, 196.7, -10.3), (194.4, -3.9, 195.1, -2.8))]
     holes = [SLABS.shape(Point(u, v).buffer(w, 4)) for u, v, w in ((197.8, 5.05, .3), (194.2, 15.85, .32), (195.7, 17.1, .22), (201.35, 17, .38))]
     diagonal += [("C5 slabs", look(STONE, NEW, OVER), solid(slabs.difference(strip.buffer(-.01)).union(strip))),
                  ("C5 slabs old strip", look(STONE, (136, 128, 118), BAND), solid(strip)),
                  ("C5 slabs foot", look(STONE, (131, 122, 112), BASE), solid(foot)),
-                 ("C5 slabs paler", look(STONE, (170, 170, 168), BAND, 90), whole(SLABS.box(59.4, -12.6, 90, 6).intersection(slabs), .05)),
+                 ("C5 slabs paler", look(STONE, (170, 170, 168), BAND, 90), whole(SLABS.box(BEHIND[21], ROWS[0], BEHIND[16], ROWS[5]).intersection(slabs), .05)),
                  ("C5 slabs joints", look(DARK, SHADE, MARK, 72), whole(apart([SLABS.line(q, .1) for q in joints]).intersection(slabs.difference(strip)), .01)),
-                 ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 85), whole(apart([SLABS.line(q, .2) for q in old] + holes).intersection(slabs), .01)),
+                 ("C5 slabs dark joints", look(DARK, SHADE, MARK + 1, 85), whole(apart([SLABS.line(q, .15) for q in old] + holes).intersection(slabs), .01)),
                  ("C5 slabs strip joints", look(DARK, SHADE, MARK + 1, 64), whole(apart([SLABS.line(q, w) for q, w in sides]).intersection(strip), .01)),
                  ("C5 slabs strip band", look(STONE, LIGHT, PALE, 48), whole(unary_union(band).intersection(strip), .05))]
     # C5
@@ -175,7 +226,7 @@ def aprons(s):
               ("C5 paler slabs", look(STONE, LIGHT, BAND, 21), whole(tone("kl").intersection(c5), .5)),
               ("C5 pale slabs", look(STONE, LIGHT, BAND + 1, 30), whole(tone("l").intersection(c5).difference(unary_union([tone("d"), *light]).buffer(.02)), .5)),
               ("C5 pale strip and patches", look(STONE, LIGHT, BAND + 1, 78), whole(unary_union(light).intersection(c5).difference(tone("d").buffer(.02)), .5)),
-              ("C5 wheel marks", look(STONE, LIGHT, STREAK, 70), whole(apart([C5.shape(ring((152, 6.5), q, -50, 60, .2)) for q in (10, 12.3, 13.4, 14.6, 22)]).intersection(c5), .05)),
+              *[("C5 wheel marks", look(STONE, LIGHT, STREAK, 92), threads([g for q in part for g in tyre(rnd, [C5.put(*p) for p in curve(q)])], c5)) for part in (C5_WHEELS[:2], C5_WHEELS[2:])],
               ("C5 stains", look(DARK, (66, 58, 62), MARK, 46), whole(C5.shape(stains(STAINS, .42)).intersection(c5), .2)),
               ("C5 dirt of the joints", look(DARK, SHADE, STREAK + 1, 20), whole(apart([C5.line(q, .6) for q in along]).intersection(c5), .05)),
               ("C5 joints", look(DARK, SHADE, MARK + 1, 78), whole(apart([C5.line(q, .14) for q in along if q[0][0] == FRONT[0][0]]).intersection(c5), .01)),
@@ -186,7 +237,7 @@ def aprons(s):
     bends = [[(1585, -222), (1594, -223.6), (1605, -224.4), (1611, -227.4), (1617, -233), (1626.4, -242.7)], [(1583, -222.6), (1585.6, -229), (1586.2, -242), (1590, -249), (1598, -257.4), (1605, -264)],
              [(1501, -183.6), (1530, -181), (1560, -176.8), (1590, -170), (1621.7, -163.4)]]
     edges = [([(1579, -203.2), (1586, -205.8), (1600, -204), (1615.5, -201)], .6), ([(1566.4, -224), (1565.4, -240), (1563, -257)], .6), ([(1620.6, -199.5), (1646, -225)], 1.1), ([(1567, -262), (1585, -281)], .9)]
-    dots = [LineString([(c[0] + r * math.cos(math.radians(d + t)), c[1] + r * math.sin(math.radians(d + t))) for t in (0, 2)]).buffer(.22, quad_segs=1) for c, r, i, j in (((1582, -256.5), 12, 0, 360), ((1601, -219), 12.5, 60, 190)) for d in range(i, j, 9)]
+    dots = [Point(way.interpolate(1.25 * k)).buffer(.27, 3) for way in (LineString(curve(q)) for q in C7_DOTS) for k in range(int(way.length / 1.25) + 1)]
     fringe = platform.difference(platform.buffer(-3.2)).difference(box(1590, -300, 1660, -232)).intersection(box(1500, -300, 1700, -100))
     across += [("C7 concrete", look(STONE, CONCRETE, BASE), solid(c7)),
                ("C7 pale concrete", look(STONE, (141, 133, 121), OVER), solid(c7_new)),
@@ -194,7 +245,8 @@ def aprons(s):
                ("C7 dark streaks", look(DARK, SHADE, STREAK, 46), whole(C7.streaks(C7_DARK, -80, 140, rnd, (22, -5.5, 14)).intersection(c7).difference(platform), .05)),
                ("C7 platform", look(STONE, CREAM, OVER), solid(platform)),
                ("C7 platform fringe", look(STONE, WEATHERED, BAND, 110), whole(fringe.difference(box(1583.9, -198, 1584, -190)), .05)),
-               ("C7 platform wheel marks", look(STONE, (188, 178, 160), PALE, 48), whole(apart(scuffs(rnd, 38, (1612, -222), 14, (6, 24)) + scuffs(rnd, 38, (1592, -248), 16, (6, 26))).intersection(platform), .05)),
+               *[("C7 platform wheel marks", look(STONE, (188, 178, 160), PALE, 72), threads([g for q in scuffs(rnd, 22, middle, spread, size) for g in tyre(rnd, q, .3, 6, .75)], platform))
+                 for middle, spread, size in [((1612, -222), 14, (6, 24))] * 2 + [((1592, -248), 16, (6, 26))] * 2],
                ("C7 platform dots", look(DARK, BROWN, MARK, 70), whole(unary_union(dots).intersection(platform), .05)),
                ("C7 taken off paint", look(DARK, BROWN, LINE, 90), whole(apart([LineString(curve(q)).buffer(.17, cap_style="flat") for q in bends]).intersection(c7), .05)),
                ("C7 brown edges", look(DARK, BROWN, MARK, 55), whole(unary_union([LineString(curve(q)).buffer(w / 2) for q, w in edges]).intersection(c7), .05)),
