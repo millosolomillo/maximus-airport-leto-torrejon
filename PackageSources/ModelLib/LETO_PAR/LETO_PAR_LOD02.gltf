@@ -137,6 +137,48 @@
     },
     "roughnessFactor": 1
    }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    1800,
+    1800,
+    1800
+   ],
+   "extras": {},
+   "name": "LETO_TACAN_Baliza_LED",
+   "normalTexture": {
+    "index": 7,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 6
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 8
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 6
+    },
+    "roughnessFactor": 1
+   },
+   "emissiveTexture": {
+    "index": 9
+   },
+   "extensions": {
+    "ASOBO_material_day_night_switch": {
+     "enabled": true
+    }
+   }
   }
  ],
  "meshes": [
@@ -174,6 +216,15 @@
      },
      "indices": 11,
      "material": 2
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 3
     }
    ]
   }
@@ -250,10 +301,10 @@
   {
    "bufferView": 8,
    "componentType": 5126,
-   "count": 1057,
+   "count": 1069,
    "max": [
     2.822857141494751,
-    6.550000190734863,
+    7.156632900238037,
     18.049999237060547
    ],
    "min": [
@@ -266,19 +317,53 @@
   {
    "bufferView": 9,
    "componentType": 5126,
-   "count": 1057,
+   "count": 1069,
    "type": "VEC3"
   },
   {
    "bufferView": 10,
    "componentType": 5126,
-   "count": 1057,
+   "count": 1069,
    "type": "VEC2"
   },
   {
    "bufferView": 11,
    "componentType": 5123,
-   "count": 1683,
+   "count": 1701,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 20,
+   "max": [
+    1.329797387123108,
+    7.329999923706055,
+    -0.14049522578716278
+   ],
+   "min": [
+    1.2197974920272827,
+    7.179999828338623,
+    -0.23575802147388458
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 54,
    "type": "SCALAR"
   }
  ],
@@ -333,32 +418,56 @@
   },
   {
    "buffer": 0,
-   "byteLength": 12684,
+   "byteLength": 12828,
    "byteOffset": 7140,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 12684,
-   "byteOffset": 19824,
+   "byteLength": 12828,
+   "byteOffset": 19968,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 8456,
-   "byteOffset": 32508,
+   "byteLength": 8552,
+   "byteOffset": 32796,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3366,
-   "byteOffset": 40964,
+   "byteLength": 3402,
+   "byteOffset": 41348,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 240,
+   "byteOffset": 44752,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 240,
+   "byteOffset": 44992,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 160,
+   "byteOffset": 45232,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 108,
+   "byteOffset": 45392,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 44332,
+   "byteLength": 45500,
    "uri": "LETO_PAR_LOD02.bin"
   }
  ],
@@ -392,6 +501,26 @@
    "mimeType": "image/png",
    "name": "LETO_PAR_Equipo_ALBD.png",
    "uri": "../texture/LETO_PAR_Equipo_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_COMP.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_NORM.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_ALBD.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_EMIS.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_EMIS.png"
   }
  ],
  "textures": [
@@ -418,6 +547,22 @@
   {
    "sampler": 0,
    "source": 5
+  },
+  {
+   "sampler": 0,
+   "source": 6
+  },
+  {
+   "sampler": 0,
+   "source": 7
+  },
+  {
+   "sampler": 0,
+   "source": 8
+  },
+  {
+   "sampler": 0,
+   "source": 9
   }
  ],
  "samplers": [
@@ -427,6 +572,7 @@
   }
  ],
  "extensionsUsed": [
+  "ASOBO_material_day_night_switch",
   "ASOBO_material_invisible",
   "ASOBO_normal_map_convention",
   "ASOBO_tags",

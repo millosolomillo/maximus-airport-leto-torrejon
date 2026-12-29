@@ -185,7 +185,9 @@ def antena(s):
             for i in(2,3):
                 p_,q_=V(f(i,y)),V(f(i+1,y)); q_=p_.lerp(q_,1 if i==2 else .86); M,l=eje(p_,q_); s.caja(0,l,-.01,.01,-.022,.0,'t_rojo',M,T=None)
         s.caja(2.10,2.22,y1-.16,y1-.04,6.65,6.74,'t_blanco',B); s.tubo(G(2.14,y1-.1,6.74),G(1.74,y1-.02,7.26),.03,'t_blanco',8)      # luz roja en su mastil, con la base en la esquina del techo: fotos de Torrejon
-        t=G(1.74,y1-.02,0); s.torno((t.x,t.y),[(0,7.18),(.045,7.19),(.05,7.24),(.04,7.30),(0,7.33)],12,'t_rojo')
+        t=G(1.74,y1-.02,0); s.torno((t.x,t.y),[(0,7.18),(.045,7.19),(.05,7.24),(.04,7.30),(0,7.33)],12,'t_rojo','LETO_TACAN_Baliza_LED')
+    elif L==2:
+        s.tubo(G(2.14,y1-.1,6.62),G(1.74,y1-.02,7.2),.04,'t_blanco',6); t=G(1.74,y1-.02,0); s.torno((t.x,t.y),[(.055,7.18),(.05,7.28),(0,7.33)],12,'t_rojo','LETO_TACAN_Baliza_LED')
     if L==0:
         for y in(-.66,-.41,-.14,.13): s.caja(3.13,3.19,y-.018,y+.018,5.33,5.40,'t_galva',B)         # cierres del labio
         n_=V((F[1][1]-F[0][1],0,-(F[1][0]-F[0][0]))).normalized(); p=V(f(0,-1.0)).lerp(V(f(1,-1.0)),.5); s.tubo(B@p,B@(p+n_*.05),.06,'t_galva',6,True)

@@ -15,6 +15,7 @@ TAG = "PAR"                          # todo lo nuestro se llama "PAR <objeto> n"
 HDG = 133.38
 PLACED = {
     "LETO_PAR": [(40.4943749012, -3.4459366508)],
+    "LETO_PAR_Luces": [(40.4943749012, -3.4459366508)],          # destello de la baliza, en el mismo sitio que la antena (blender/leto_luces/luces.py)
     "LETO_PAR_Caseta_Blanca": [(40.4937550939, -3.4455223259)],
     "LETO_PAR_Caseta_Beis": [(40.4873251877, -3.4535389563),
               (40.4890711930, -3.4513752078),

@@ -8,10 +8,10 @@ me=bpy.data.meshes.new('s'); me.from_pydata([(-30,-30,0),(30,-30,0),(30,30,0),(-
 for o in L: o.hide_render=o not in Z
 for i,o in enumerate(Z): o.location.x=60*i
 su.scale=(20,20,1)
-im={h:bpy.data.images.new('ao'+h,K,K,float_buffer=True,is_data=True) for h in('Equipo','Casetas')}
+im={h:bpy.data.images.new('ao'+h,K,K,float_buffer=True,is_data=True) for h in('Equipo','Casetas','Baliza_LED')}
 MS={m for o in Z for m in o.data.materials}
 for m in MS:
-    m.use_nodes=True; n=m.node_tree.nodes.new('ShaderNodeTexImage'); n.image=im[m.name[len('LETO_PAR_'):]]; m.node_tree.nodes.active=n
+    m.use_nodes=True; n=m.node_tree.nodes.new('ShaderNodeTexImage'); n.image=im[next(k for k in im if m.name.endswith(k))]; m.node_tree.nodes.active=n
 bpy.context.view_layer.objects.active=Z[0]; [o.select_set(o in Z) for o in L]; bpy.ops.object.bake(type='AO',margin=3); ao={}
 for h in('Equipo','Casetas'): a=np.array(im[h].pixels[:],'f4').reshape(K,K,4)[::-1,:,0]; ao[h]=zoom(gf(a,.7),2,order=1)
 print('oclusion',round(time.time()-t),'s'); atlas.guarda(out+'/blender/textures',ao)
