@@ -28,7 +28,7 @@ De dos fotos hechas desde fuera de la base (±5 %) y de la imagen aérea recient
 
 | Triángulos por nivel | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| `LETO_PAR` | 4409 | 2431 | 615 | 302 |
+| `LETO_PAR` | 4409 | 2431 | 617 | 304 |
 | `LETO_PAR_Caseta_Blanca` | 392 | 270 | 84 | 72 |
 | `LETO_PAR_Caseta_Beis` | 134 | 124 | 44 | 34 |
 | `LETO_PAR_Caseta_Ladrillo` | 506 | 366 | 96 | 56 |

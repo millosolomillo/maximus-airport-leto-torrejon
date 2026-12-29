@@ -162,17 +162,18 @@ def antena(s):
     cs([Am,Ap_,f(0,y1),f(0,yb)],c0,'foco_f'); cs([f(0,yb),f(0,y1),f(1,y1),f(1,yb)],c0)                    # rampa de abajo y labio
     for i in(1,2,3,4): cs([f(i,y0),f(i,y1),f(i+1,y1),f(i+1,y0)],c0)
     cs([f(5,y0),f(5,y1),Tp,Tm],c0)
-    cs([f(i,y1) for i in range(6)],c0,'foco_l'); cs([Ap_,f(0,y1),f(5,y1)],c0); cs([Ap_,f(5,y1),Tp],c0)
+    cs([f(i,y1) for i in range(6)],c0,'foco_l'); cc=V((1.95,-.1,6.0)); cs([Ap_,f(0,y1),f(5,y1)],cc); cs([Ap_,f(5,y1),Tp],cc)     # con c0 la union quedaba del reves: un agujero
     cs([(1.93,y0,T1)]+[f(i,y0) for i in(5,4,3,2,1,0)]+[(1.93,y0,T0)],c0,'foco_l')
     a,b,c,d=(2.47,-1.41,5.44),(2.68,-1.41,5.635),(2.77,yb,5.60),(2.56,yb,5.405); a_,b_=(2.45,-1.41,5.54),(2.67,-1.41,5.735); t1,q5,mm=(2.77,yb,5.80),(3.15,yb,5.78),(2.42,y0,5.82)
     cs([f(0,yb),f(1,yb),q5,t1,c,d],c1); cs([f(1,yb),f(1,y0),(3.15,y0,5.78),q5],c1); cs([t1,q5,(3.15,y0,5.78),mm],c1)
     if L<3:
         def boca(P,c,k=.82): cs(P,c); q=sum((V(p) for p in P),V())/len(P); cs([q+(V(p)-q)*k for p in P],c,'t_negro',.004)
-        (boca if L<2 else cs)([a,b,c,d],c1); cs([a,d,f(0,yb)],c1); cs([a,b,b_,a_],c1); cs([b,c,t1,b_],c1); cs([a_,b_,t1],c1); cs([a_,t1,mm],c1)
+        (boca if L<2 else cs)([a,b,c,d],c1); cs([a,d,f(0,yb)],V((2.6,-1.3,5.0))); cs([a,b,b_,a_],c1); cs([b,c,t1,b_],c1); cs([a_,b_,t1],c1); cs([a_,t1,mm],c1)
         cs([Am,f(0,yb),a],c1); cs([Am,a,a_],c1); cs([Am,a_,Tm],c1); cs([Tm,a_,mm],c1)
         lo=[(2.55,y1,5.68),(3.05,y1,5.76),(3.05,.62,5.86),(2.55,.62,5.78)]; m=V((2.8,.42,5.85)); up=[(2.55,.62,5.93),(3.05,.62,5.95),(3.05,y1,6.24),(2.55,y1,6.24)]      # toma de +Y
         (boca if L<2 else cs)(lo,m); cs([lo[3],lo[2],up[1],up[0]],m); cs(up,m); cs([lo[1],lo[2],up[1],up[2]],m); cs([lo[0],lo[3],up[0],up[3]],m)
     else: cs([Am,f(0,yb),d],c1); cs([Am,d,t1,Tm],c1); cs([Tm,t1,mm],c1)
+    if L>1: cs([Am,Ap_,Tp,Tm],c0)                                                              # tapa de atras: de lejos no hay brida
     if L<2:
         s.caja(1.89,1.94,-ha-.04,ha+.04,T0-.05,T1+.02,'t_rojo',B)                                  # brida de union
         ye=-.75; m=V((2.85,-.65,6.05)); xa,xb=2.62,3.05                                            # registro lateral: tapa redondeada y frente oscuro
