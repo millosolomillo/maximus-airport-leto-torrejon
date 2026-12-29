@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{0EA49F81-A210-5710-9228-D677C7562DC3}">
+	<LODS>
+		<LOD minSize="110" ModelFile="LETO_Avion_F4C_LOD00.gltf"/>
+		<LOD minSize="45" ModelFile="LETO_Avion_F4C_LOD01.gltf"/>
+		<LOD minSize="16" ModelFile="LETO_Avion_F4C_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Avion_F4C_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
