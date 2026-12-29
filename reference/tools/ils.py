@@ -10,17 +10,16 @@ python reference/tools/ils.py [--write]
 import argparse, re, uuid
 
 from letoxml import XML_PATH
-from runway import latlon
 
 TAG = "ILS"                          # todo lo nuestro se llama "ILS <objeto> n": por ahi se encuentra y se sustituye
 HDG = 133.38
-PLACED = {                           # con runway.latlon: metros a lo largo del eje de pista y a su izquierda, mirando a la 22
-    "LETO_ILS_LOC": [(-2765.3, -.66)],
-    "LETO_ILS_LOC_Luces": [(-2765.3, -.66)],                        # destellos de las balizas, en el mismo sitio que su objeto (blender/leto_luces/luces.py)
-    "LETO_ILS_Caseta": [(-2771.7, -83.9)],
-    "LETO_ILS_GP": [(1422.2, 109.1)],
-    "LETO_ILS_GP_Luces": [(1422.2, 109.1)],
-    "LETO_ILS_Equipos": [(1399.3, 109.9)],
+PLACED = {                           # latitud y longitud
+    "LETO_ILS_LOC": [(40.47864229194822, -3.46827349175149)],
+    "LETO_ILS_LOC_Luces": [(40.47864229194822, -3.46827349175149)],                        # destellos de las balizas, en el mismo sitio que su objeto (blender/leto_luces/luces.py)
+    "LETO_ILS_Caseta": [(40.47808554367464, -3.46761166483258)],
+    "LETO_ILS_GP": [(40.50672950936396, -3.43528681830121)],
+    "LETO_ILS_GP_Luces": [(40.50672950936396, -3.43528681830121)],
+    "LETO_ILS_Equipos": [(40.50658457081856, -3.43547921642868)],
 }
 p = argparse.ArgumentParser()
 p.add_argument("--xml", default=XML_PATH)
@@ -32,8 +31,7 @@ s, old = re.subn(rf'\t<SceneryObject displayName="{TAG} LETO_ILS\w* \d+".*?</Sce
 new = ""
 for model, where in PLACED.items():
     guid = "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, "maximus-airport-leto-torrejon/" + model)).upper() + "}"
-    for i, (along, left) in enumerate(where, 1):
-        lat, lon = latlon((1829 + along, left))
+    for i, (lat, lon) in enumerate(where, 1):
         new += (f'\t<SceneryObject displayName="{TAG} {model} {i}" lat="{lat:.14f}" lon="{lon:.14f}" alt="0.00000000000000" pitch="0.000000" bank="0.000000" '
                 f'heading="{HDG:.6f}" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">\n'
                 f'\t\t<LibraryObject name="{guid}" scale="1.000000"/>\n\t</SceneryObject>\n')
