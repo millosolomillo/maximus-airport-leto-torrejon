@@ -192602,7 +192602,7 @@
 				<Vertex lat="40.48620548965352" lon="-3.45471837723877"/>
 			</Apron>
 			<Apron displayName="TWY C2-C4 C2 asphalt" parentGroupID="1" groupIndex="10952" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="2" tiling="18.010000" heading="0.813672" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="60" green="59" blue="63" alpha="255" override="TRUE"/>
+				<Coloration red="84" green="85" blue="86" alpha="255" override="TRUE"/>
 				<Vertex lat="40.48724360214843" lon="-3.45710953428115"/>
 				<Vertex lat="40.48802301748143" lon="-3.45614542583709"/>
 				<Vertex lat="40.48785227535856" lon="-3.45620272225203"/>
@@ -192615,7 +192615,7 @@
 				<Vertex lat="40.48730539118130" lon="-3.45689271166865"/>
 			</Apron>
 			<Apron displayName="TWY C2-C4 C2 asphalt streaks" parentGroupID="1" groupIndex="10953" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="4" tiling="18.010000" heading="0.813672" falloff="0.000000" opacity="60" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="38" green="36" blue="40" alpha="255" override="TRUE"/>
+				<Coloration red="60" green="60" blue="61" alpha="255" override="TRUE"/>
 				<Vertex lat="40.48736707766247" lon="-3.45644568620462"/>
 				<Vertex lat="40.48738297353719" lon="-3.45646652089665"/>
 				<Vertex lat="40.48738331504178" lon="-3.45646609816104"/>

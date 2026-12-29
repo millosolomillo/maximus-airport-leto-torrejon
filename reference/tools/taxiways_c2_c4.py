@@ -141,9 +141,9 @@ def aprons(s):
     # C2: concrete, and asphalt by the runway
     concrete = unary_union([Polygon(outline(s, g)).buffer(0) for g in (9, 11, 3111)]).buffer(.05, join_style="mitre")
     c2 = [("C2 concrete", look(STONE, TAXIWAY, BASE), one(concrete)),
-          ("C2 asphalt", look(DARK, (60, 59, 63), OVER), outline(s, 3)),
+          ("C2 asphalt", look(DARK, (84, 85, 86), OVER), outline(s, 3)),
           ("C2 lane", look(STONE, (123, 118, 108), OVER), one(unary_union([box(-1370.8 + 1.03 * k, end, -1369.77 + 1.03 * k, -80) for k, end in enumerate(C2_ENDS)]).intersection(concrete).difference(Polygon(outline(s, 3)).buffer(.02)))),
-          ("C2 asphalt streaks", look(DARK, (38, 36, 40), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
+          ("C2 asphalt streaks", look(DARK, (60, 60, 61), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
           ("C2 dark streaks", look(DARK, SHADE, STREAK, 22), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
           ("C2 light streaks", look(STONE, LIGHT, PALE, 20), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
     # C3: only its concrete, the rest is drawn by c3_exit.py on top
