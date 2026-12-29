@@ -281,6 +281,22 @@ def cortes(P, paso=.25, fuera=.45):
     return out
 
 
+# The street between this plot and Ala 45 belongs to ala45_suelo.py, 7 m wide as on the aerial images. It was first laid here, 10 m wide: cede() takes that out and leaves ours where theirs ends.
+# What was drawn above for it stays only so that the seed goes on giving the same place to everything else.
+SW = "Calle suroeste"
+ALA45 = [(-72.9, -50.), (-66., -50.), (-66., -213.2), (-65.5, -221.4), (-65.2, -223.2), (-64.7, -224.8), (-63.9, -226.3), (-62.8, -227.7), (-61.5, -228.9), (-60., -229.8), (-51.5, -233.9), (-51.5, -240.1), (-60.9, -241.7), (-63.1, -242.7), (-64.5, -244.7), (-65.5, -247.2), (-72.9, -247.2)]
+SUR = [(-51.5, -233.9), (-45., -233.7), (494.3, -233.7), (494.3, -241.5), (-45., -241.4), (-51.5, -240.1)]
+
+
+def cede():
+    def suya(f):
+        v = [float(t) for t in f[7].split()]; return f[0] == SW or f[0] in (SW + " empalme", "Boca", "Boca fin", "Trazo", "Borde pintado", "Rodada", "Parche") and max(v[::2]) < -64.4 and max(v[1::2]) < -43
+    FILAS[:] = [f for f in FILAS if not suya(f.split("|"))]; DUROS[:] = [d for d in DUROS if d[0] != SW] + [(SW, SUR, True), ("Calle del Ala 45", ALA45, True), ("Al otro lado", box(-100, -67, -262, 50), False), ("Al otro lado", box(-75, -64, -262, -247.2), False), ("Al otro lado", box(494.3, 520, -262, 60), False)]
+    pon(SW, "N", VIEJO, -79, 255, 0, SUR, 1)
+    for i in range(8): k, x = 1 - (i + .5) / 8, -51.5 + 2.4 * i; lo, hi = [max(-241.4, -240.1 - .2 * (t - x) - .48 * i) for t in (x, x + 2.4)], [min(-233.7, -233.9 + .03 * (t + 51.5)) for t in (x, x + 2.4)]; pon(SW + " empalme", "N", tuple(round(a + (b - a) * k) for a, b in zip(VIEJO, (115, 112, 112))), -78, 255, 0, [(x, lo[0]), (x + 2.4, lo[1]), (x + 2.4, hi[1]), (x, hi[0])], 1)
+    P = roto(box(-65.95, -64.6, -57.8, -50.2), .12); pon("Entrada grava", "P", (132, 121, 104), -59, 255, .04, P); TIERRAS.append(("Entrada grava", P))
+
+
 def tramos(C, libre=True):
     run = []
     for q in C:
@@ -307,8 +323,8 @@ def ralea(run, k):
 def bordillos(nombre, P):
     n = 0
     for run in tramos(cortes(P)):
-        if nombre == "Calle suroeste" and not (-168 < run[0][0][1] < -50 or -168 < run[-1][0][1] < -50): continue
-        if nombre == "Calle suroeste": run = [q for q in run if -168 < q[0][1] < -51]
+        if nombre in (SW, "Calle del Ala 45") and not (-168 < run[0][0][1] < -50 or -168 < run[-1][0][1] < -50): continue
+        if nombre in (SW, "Calle del Ala 45"): run = [q for q in run if -168 < q[0][1] < -51]
         L = [0.]; [L.append(L[-1] + math.dist(a[0], b[0])) for a, b in zip(run, run[1:])]
         if L[-1] < 1.5: continue
         def en(d):
@@ -328,7 +344,7 @@ def juntas_entre():
     """joint with dirt where two pavements meet"""
     n, hecho = 0, set()
     for k, (nombre, P, si) in enumerate(DUROS):
-        if not si or nombre.startswith("Ruina"): continue
+        if not si or nombre.startswith(("Ruina", "Calle del Ala")): continue
         for run in tramos(cortes(P, .4, .12), False):
             c = tuple(round(v / 2) for v in run[len(run) // 2][0])
             if c in hecho: continue
@@ -354,10 +370,11 @@ def pies():
 
 
 # ==== worn edge of the grass: outside every paved ground, below it
-def orilla():
+def orilla(solo=None):
     n = 0
     for k, (nombre, P, si) in enumerate(DUROS):
-        if not si: continue
+        if not si or solo and nombre not in solo: continue
+        n0 = len(FILAS)
         P = P if area(P) > 0 else P[::-1]; B = []                              # to the left: the outside is on the right
         for a, b in zip(P, P[1:] + P[:1]):
             L = math.dist(a, b); m = max(1, round(L / 1.6)); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
@@ -371,15 +388,24 @@ def orilla():
                     pon("Orilla", "P", TIERRA, -60, 235, .05, v + [(x - uy * .3, y + ux * .3) for (x, y), (ux, uy) in run[::-1]]); n += 1
                 run = run[-1:] if not tapado else []
             if not tapado: run.append((c, u))
+        if nombre == SW and not solo: del FILAS[n0:]                           # see cede()
     return n
 
 
-if __name__ == "__main__":
-    PAVIMENTO += [P for _, P, _ in DUROS] + [P for n, P in TIERRAS if n.startswith(("Camino", "Entrada", "Aparcamiento", "Senda roja"))]
+def pavimento():
+    PAVIMENTO[:] = [P for _, P, _ in DUROS] + [P for n, P in TIERRAS if n.startswith(("Camino", "Entrada", "Aparcamiento", "Senda roja"))]
     for r in FILAS:
         c = r.split("|"); v = [float(t) for t in c[7].split()]
-        if c[0] in ("Boca", "Calle suroeste", "Losa del tubo", "Losa del deflector", "Calle suroeste empalme"): PAVIMENTO.append(list(zip(v[::2], v[1::2])))
-    nb = sum(bordillos(k, P) for k, P, _ in DUROS if k in CON_BORDILLO); nj, np_ = juntas_entre(), pies(); n = orilla()
+        if c[0] in ("Boca", SW, "Losa del tubo", "Losa del deflector", SW + " empalme"): PAVIMENTO.append(list(zip(v[::2], v[1::2])))
+
+
+if __name__ == "__main__":
+    pavimento(); nb = 0
+    for k, P, _ in DUROS:
+        if k in CON_BORDILLO:
+            f, b = len(FILAS), len(BORDILLOS); nb += bordillos(k, P)
+            if k == SW: nb -= len(BORDILLOS) - b; del FILAS[f:], BORDILLOS[b:]    # see cede()
+    np_ = pies(); n = orilla(); cede(); pavimento(); R = random.Random(45); nb += bordillos("Calle del Ala 45", ALA45); nj = juntas_entre(); n += orilla((SW, "Calle del Ala 45"))
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "motores_bordillos.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("# length|x|y|turn: kerb pieces, in metres and degrees. Written by motores_trazado.py\n" + "".join("%d|%.3f|%.3f|%.2f\n" % b for b in BORDILLOS))
     print(nb, "bordillos;", nj, "juntas;", np_, "pies")

@@ -36,7 +36,7 @@ OBJETOS = [
     (815.0, 219.0, 0, "Mando"),
     (850.0, 143.0, 0, "Oficina"),
     (843.0, 98.0, 0, "Garaje"),
-    (-33.5, 234.0, 0, "Banco"),
+    # "Banco" (-33.5, 234.0) no se coloca: su sitio es del hangar de pruebas 1 (LETO_PTN_Banco, de motores.py)
     (277.0, 106.0, 0, "Paneles"),
     (412.6, 104.75, 0, "Enlace"),
     (241.6, 183.4, 0, "Roja"),

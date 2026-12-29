@@ -110,7 +110,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 4895,
+   "count": 4893,
    "type": "VEC3",
    "max": [
     93.8499984741211,
@@ -126,51 +126,51 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 4895,
+   "count": 4893,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 4895,
+   "count": 4893,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5125,
-   "count": 18285,
+   "count": 18315,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 58740,
+   "byteLength": 58716,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 58740,
-   "byteOffset": 58740,
+   "byteLength": 58716,
+   "byteOffset": 58716,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 39160,
-   "byteOffset": 117480,
+   "byteLength": 39144,
+   "byteOffset": 117432,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 73140,
-   "byteOffset": 156640,
+   "byteLength": 73260,
+   "byteOffset": 156576,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 229780,
+   "byteLength": 229836,
    "uri": "LETO_PTN_Borde_4_LOD00.bin"
   }
  ]

@@ -175,7 +175,8 @@ Cajas y paredes sencillas en todos los edificios, tapias y tubería. Los edifici
 - Ver cómo apoya. Los edificios son llanos y el terreno del IGN tiene pendientes de hasta un 1 %: entre 30 y 60 cm de punta a punta en los más largos. Los cimientos bajan 1 m para taparlo, pero en la parte alta el suelo puede comerse la acera, que solo levanta 8 cm.
 - Ver si los tramos de tubería casan. Llevan dentro una pendiente del 0,54 %, la media del terreno del IGN; si el del simulador es distinto, habrá algún escalón. Las bridas de las puntas tapan unos 6 cm.
 - Los cables del poste eléctrico: se ven en las fotos, pero no a dónde van.
-- `Banco` y `Almacen` quedan un poco fuera del contorno pedido. Se han incluido porque pertenecen al conjunto; se quitan borrando su línea en `naves.py`.
+- `Almacen` queda un poco fuera del contorno pedido. Se ha incluido porque pertenece al conjunto; se quita borrando su línea en `naves.py`.
+- `Banco` ya no se coloca: en su sitio está el hangar de pruebas 1 de `motores.py` (`nota-motores.md`).
 
 ## Pendiente de retocar
 

@@ -1,14 +1,13 @@
-"""Surroundings of the control tower in LETO.xml: streets, car park, tower slab, bays, kerbs, lawns, trees, street furniture and parked cars.
+"""Surroundings of the control tower in LETO.xml: streets, car park, tower slab, bays, kerbs, street furniture and parked cars. The lawns, trees and bushes come from motores.py.
 
 In metres in the frame of the tower model: x along the building to the north-east, y towards the apron. Traced on recent satellite imagery (Google,
 Airbus 2026), which matches the vertices of the author's aprons in this frame. The author's ground, lines and STOPs stay as they are: the slab, the
 west street and the side street start on the vertices of his "Main apron" exits and go on with his same surface, tiling, heading and colour; the side
 street turns from his concrete into asphalt little by little. The slab joints run over both sides of the seam.
 The asphalt of the car park is darker than on the imagery on purpose, as newly laid. Made up: the lamps, signs, benches and bins, the stains, the cars
-in the shade of the building and the van; the kind of trees and hedge. The high floodlight mast at (-51, 15.5) is left out: it comes in a separate model.
+in the shade of the building and the van. The high floodlight mast at (-51, 15.5) is left out: it comes in a separate model.
 The streets are flat aprons that follow the ground, so the cars of the simulator stand on them; kerbs, verges and pavements are the model
-LETO_TWR_Entorno, made from these outlines and from the measured height of the ground; the lawns are LETO_TWR_Terreno, projected on the terrain; lamps
-and signs are LETO_TWR_Calle. It can be run again: what it wrote before is replaced.
+LETO_TWR_Entorno, made from these outlines and from the measured height of the ground; lamps and signs are LETO_TWR_Calle. It can be run again: what it wrote before is replaced.
 
     python reference/tools/tower_parking.py [--xml PATH] [--write]
 """
@@ -63,14 +62,14 @@ LOT_SW, LOT_NW = arc(-56.65, -31.2, 3.3, 180, 270), arc(-56.4, 4.7, 3.4, 90, 180
 
 # name, surface, tiling, heading, colour, opacity, falloff, priority, outline
 GROUND = [
-    ("west street", ASPHALT, 18, ACROSS, STREET_C, 255, 0, 1, [(-65.11, -19.40), (-75.11, -19.42), (-75.11, -50), (-65.1, -50)]),
+    ("west street", ASPHALT, 18, ACROSS, STREET_C, 255, 0, 1, [(-65.11, -19.40), (-75.11, -19.42), (-75.11, -36.5), (-74.0, -44.5), (-73.0, -50), (-65.95, -50), (-65.4, -46), (-65.1, -42.3)]),
     ("street", ASPHALT, 18, ALONG, STREET_C, 255, 0, 1, [(-65.1, -42.3), (74, -42.3), (74, -35.94), (67.0, -35.94), *CORNER_F[::-1], (62.862, -29), (58.363, -29), *CORNER_E[::-1], *CORNER_W[::-1]]),
     ("side street", CONCRETE, 17, ACROSS, SIDE_C, 255, 0, 1, [(62.862, -19.225), (58.363, -19.231), (58.363, -29), (62.862, -29)]),
     ("lot", ASPHALT, 18, ALONG, LOT_C, 255, 0, 2, [(-15.8, -35.94), (17.0, -35.94), (17.0, -34.5), (46.45, -34.5), (46.45, -24.0), (51.2, -24.0), (51.2, -5.0), (46.5, -5.0), (46.5, 13.35), (21.55, 13.35), (21.55, 8.8), (0, 8.8), (-16.59, 13.15), (-54.95, 13.15),
                                                    (-54.95, 8.1), *LOT_NW, *LOT_SW, (-15.8, -34.5)]),
     ("tower slab", CONCRETE, 17, ALONG, EXIT_C, 255, 0, 3, [(-16.589, 28.65), (-16.589, 5.4), (-12.4, 1.2), (12.0, 1.2), (15.3, 4.5), (15.3, 19.9), (4.906, 28.68)]),
     ("entrance", CONCRETE, 17, ALONG, FRONT_C, 255, 0, 3, box(-20.4, 20.7, -28.75, -21.4))]
-GROUND += [("worn end", ASPHALT, 18, h, STREET_C, 150, 3, 0, b) for h, b in ((ACROSS, box(-75.11, -65.1, -56, -47)), (ALONG, box(71, 80, -42.3, -35.94)))]
+GROUND += [("worn end", ASPHALT, 18, h, STREET_C, 150, 3, 0, b) for h, b in ((ACROSS, box(-72.9, -66, -56, -47)), (ALONG, box(71, 80, -42.3, -35.94)))]
 GROUND += ramp(58.363, 62.862, -20.6, -29.0, SIDE_C, STREET_C, 12)
 # dust carried from one ground to the next, thinner the further it gets, in steps too small to be seen
 def dust(surface, colour, top, n, step, x0, x1, y0, y1, dx, dy):
@@ -132,17 +131,6 @@ KERBS = [[*[(x, y) for x, y in (LOT_SW[::-1])], *LOT_NW[::-1], (-54.95, 8.1), (-
          [(-65.05, -19.5), *CORNER_W, (-57.2, -35.94)]]
 STEPS = [(-12.25, 13.35, -24.3, -22.95, .165)]                                       # x, x, y, y, top over the ground of the tower
 
-# ---- LETO_TWR_Terreno: lawn, with drier and bare patches in it; it is cut out along every hard ground
-MEADOW = [box(-65.1, -16.5, -36, 46.65), box(4.85, 58.4, -36, 46.72), [(-65.1, -42.2), (3, -42.2), (3, -46.9), (-16, -46.3), (-40, -47.1), (-65.1, -46.4)], [(3, -42.2), (74, -42.2), (74, -46.2), (55, -47.0), (30, -46.4), (8, -47.2), (3, -46.9)]]
-DRY = [[(-40, 27), (-33, 22), (-25, 24), (-19, 21), (-18, 30), (-27, 33), (-36, 32)], [(-63, 12), (-57, 11), (-52, 15.5), (-55, 20), (-62, 19)], [(-30, 14), (-18, 13.6), (-18, 18), (-26, 18.5)], [(-52, 36), (-44, 34), (-41, 41), (-50, 43)], [(-64.5, -14), (-60.5, -16), (-60.4, -4), (-64, -2)],
-       [(29, 24), (38, 19), (46, 22), (44, 31), (34, 33)], [(48, 8), (57, 10), (56, 23), (50, 20)], [(17, 13), (21, 14.5), (28, 15), (24, 21), (18, 22)], [(47, -33), (56, -31), (57.5, -24), (49, -25)], [(-50, -45.8), (-30, -44), (-12, -45.6), (-14, -47.4), (-50, -47.4)], [(6, -45.4), (28, -44), (60, -45), (72, -44.6), (72, -47.6), (6, -47.6)]]
-BARE = [[(15.8, 15.5), (18.4, 15), (20.4, 18), (18.4, 21), (16.2, 20.4)], [(-55, 13.6), (-50, 13.6), (-49, 15.4), (-53.6, 16)], [(50, -31), (54, -31.6), (55, -28), (51.4, -27)], [(-49, -42.3), (-43, -42.3), (-43.4, -44.6), (-48, -44.8)], [(-8, -42.4), (0, -42.4), (3, -46), (-6, -46.6)], [(52, 16), (55.4, 17), (54.6, 20.4), (52, 19.6)]]
-
-# ---- trees and hedge: model, x, y, scale
-TREES = [("43_Arbol", -46.4, -43.4, .62), ("43_Arbol", -3.4, -45.6, .68), ("SAER_Olivo", -61.6, -17.6, 1.15), ("43_Arbol", 60.2, -46.2, .55), ("SAER_Joven", 54.2, -27.2, .85), ("SAER_Mata", -60.6, 1.8, .9), ("SAER_Mata", 54.6, -8.4, 1.1), ("SAER_Mata", 53.4, -2.0, .9), ("SAER_Mata", -62.8, 24.2, 1.0), ("SAER_Mata", 16.9, 18.4, .8)]
-TREES += [("SAER_Mata", x, -35.22 + .1 * math.sin(i * 2.3), .52 + .11 * math.sin(i * 1.7)) for i, x in enumerate([-55.8 + 1.45 * j for j in range(27)] + [19.4 + 1.45 * j for j in range(19)]) if i % 9 != 4]
-TREES += [("SAER_Mata", x, y, s) for x, y, s in ((-17.2, -.6, .72), (-15.6, -.7, .80), (-14.1, -.55, .68), (14.9, -.6, .74), (16.5, -.7, .66), (17.9, -.55, .80))]          # in the planters beside the shaft
-
 # ---- LETO_TWR_Calle: what, x, y, turn (the light of a lamp and the face of a sign look to -y at 0)
 STREET = [("farola", x, y, r) for x, y, r in ((-30.0, -35.22, 180), (31.6, -35.22, 180), (-36.0, 13.9, 0), (34.0, 14.1, 0), (-60.7, -9.0, 90))]
 STREET += [("stop", 57.4, -34.2, 180), ("park", 18.6, -35.22, 0), ("v20", -20.0, -35.22, 0), ("hidrante", -49.8, -23.4, 0), ("hidrante", 52.6, -11.6, 0)] + [("papelera", x, y, r) for x, y, r in ((-17.2, -21.9, 0), (18.9, -21.9, 0), (-14.2, -7.0, 180))]
@@ -168,21 +156,6 @@ def cars():
     return [("Microsoft_" + n, x + r.uniform(-.1, .1), y + r.uniform(-.15, .15), (BEARING - 90 + way + r.uniform(-1.5, 1.5)) % 360) for x, y, way, n in CARS]
 
 
-def tufts():
-    """tall grass here and there on the lawns, away from every hard ground"""
-    r, out = random.Random(7), []
-    hard = [g[-1] for g in GROUND if g[5] == 255] + [p for _, p in RAISED]
-    for z in MEADOW:
-        x0, x1, y0, y1 = min(p[0] for p in z) + 1.6, max(p[0] for p in z) - 1.6, min(p[1] for p in z) + 1.6, max(p[1] for p in z) - 1.6
-        for _ in range(int((x1 - x0) * (y1 - y0) / 26)):
-            p = r.uniform(x0, x1), r.uniform(y0, y1)
-            ring = [(p[0] + 2.2 * math.cos(a), p[1] + 2.2 * math.sin(a)) for a in (0, .8, 1.6, 2.4, 3.1, 3.9, 4.7, 5.5)]
-            dry = any(inside(p, q) for q in DRY + BARE)
-            if r.random() < (.75 if dry else .3) and not any(inside(q, h) for q in ring + [p] for h in hard) and all(math.dist(p, q[1:3]) > 3 for q in out) and not (45.5 < p[0] < 60 and -22 < p[1] < -12):
-                out.append(("SAER_Hierba", *p, r.uniform(.45, .8)))
-    return out
-
-
 def insert(s):
     for tag in ("Apron", "PaintedLine", "SceneryObject", "ProjectedMesh"):
         s = re.sub(rf'\t*<{tag} displayName="{TAG}(?:(?!</{tag}>).)*</{tag}>\n', "", s, flags=re.S)
@@ -198,21 +171,17 @@ def insert(s):
                    '\t\t\t\t<Coloration red="%d" green="%d" blue="%d" alpha="255" override="TRUE"/>\n' % colour + "".join(map(vertex, points)) + "\t\t\t</Apron>\n")
         group += 1
     assert group < FIRST_GROUP + GROUPS, group
-    r = random.Random(4)
     head = '<SceneryObject displayName="%s %s" lat="%.14f" lon="%.14f" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="%.6f" imageComplexity="%s" altitudeIsAgl="TRUE" snapToGround="%s" snapToNormal="%s">'
-    placed = [("LETO_TWR_" + n, 0, 0, BEARING + 90, "VERY_SPARSE", "FALSE", "FALSE", 1, 0) for n in ("Entorno", "Calle")]
-    placed += [("LETO_Marquesina", x, y, BEARING + 90 + turn, "NORMAL", "TRUE", "TRUE", 1, 0) for x, y, turn in SHELTERS]
-    placed += [("LETO_" + n, x, y, r.uniform(0, 360), "NORMAL", "TRUE", "TRUE" if n == "SAER_Hierba" else "FALSE", z, 1) for n, x, y, z in TREES + tufts()]
-    placed += [(n, x, y, h, "NORMAL", "TRUE", "FALSE", 1, 0) for n, x, y, h in cars()]
-    for name, x, y, h, density, snap, normal, scale, many in placed:
-        what = f'<SimObject containerTitle="{name}" scale="1.000000"/>' if name.startswith("Microsoft") else f'<LibraryObject name="{guid(name)}" scale="{scale:.6f}"/>'
-        objects += "\t" + head % (TAG, name, *latlon(x, y), h % 360, density, snap, normal) + "\n" + ("\t\t<UseInstancing/>\n" if many else "") + "\t\t" + what + "\n\t</SceneryObject>\n"
-    mesh = (f'\t<ProjectedMesh displayName="{TAG} terrain" groupIndex="{FIRST_GROUP + GROUPS - 1}" priority="0" groundMerging="FALSE">\n\t\t' + head % (TAG, "LETO_TWR_Terreno", *latlon(0, 0), (BEARING + 90) % 360, "VERY_SPARSE", "TRUE", "FALSE")
-            + f'\n\t\t\t<LibraryObject name="{guid("LETO_TWR_Terreno")}" scale="1.000000"/>\n\t\t</SceneryObject>\n\t</ProjectedMesh>\n')
-    for mark, text in (("\t\t</Aprons>", aprons), ('\t<SceneryObject displayName="LETO_QRA"', mesh + objects)):
+    placed = [("LETO_TWR_" + n, 0, 0, BEARING + 90, "VERY_SPARSE", "FALSE", "FALSE") for n in ("Entorno", "Calle")]
+    placed += [("LETO_Marquesina", x, y, BEARING + 90 + turn, "NORMAL", "TRUE", "TRUE") for x, y, turn in SHELTERS]
+    placed += [(n, x, y, h, "NORMAL", "TRUE", "FALSE") for n, x, y, h in cars()]
+    for name, x, y, h, density, snap, normal in placed:
+        what = f'<SimObject containerTitle="{name}" scale="1.000000"/>' if name.startswith("Microsoft") else f'<LibraryObject name="{guid(name)}" scale="1.000000"/>'
+        objects += "\t" + head % (TAG, name, *latlon(x, y), h % 360, density, snap, normal) + "\n\t\t" + what + "\n\t</SceneryObject>\n"
+    for mark, text in (("\t\t</Aprons>", aprons), ('\t<SceneryObject displayName="LETO_QRA"', objects)):
         assert s.count(mark) == 1, mark
         s = s.replace(mark, text + mark)
-    return s, f"{len(GROUND)} aprons, {len(paint)} painted shapes, {len(SHELTERS)} shelters, {len(TREES)} trees and bushes, {len(tufts())} patches of grass, {len(CARS)} cars; groups up to {group - 1}"
+    return s, f"{len(GROUND)} aprons, {len(paint)} painted shapes, {len(SHELTERS)} shelters, {len(CARS)} cars; groups up to {group - 1}"
 
 
 def main():

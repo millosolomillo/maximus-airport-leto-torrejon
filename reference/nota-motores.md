@@ -6,6 +6,10 @@
 
 `python reference/tools/motores.py --write`, que se puede repetir. Si cambia el suelo, antes `motores_trazado.py`. El suelo va por debajo del del autor, que no se toca. Usa `LETO_Naves_Hierba`, `_Riego`, `_Detalle` y `LETO_Naves_Pasto` por su nombre, sin cambiarlos. Vehículos, árboles y matas, del simulador base.
 
+La calle que la separa del Ala 45 es de `ala45_suelo.py`: en la imagen aérea mide 7 m, como allí. Aquí solo van el bordillo y el césped de este lado; `cede()`, en `motores_trazado.py`, lleva el contorno de esa calle y hay que ajustarlo si cambia.
+
+El hangar de pruebas 1 ocupa el sitio de `LETO_Naves_Banco`, que ya no se coloca.
+
 ## Medido, deducido e inventado
 
 - Medido en la imagen aérea (1 m, más o menos) y con las alturas del IGN: contornos, cubiertas, alturas, calles, patios, tuberías, vallas y árboles.

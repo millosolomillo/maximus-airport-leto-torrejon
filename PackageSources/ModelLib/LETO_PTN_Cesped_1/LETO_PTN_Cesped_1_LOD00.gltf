@@ -126,15 +126,15 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 9,
+   "count": 10,
    "type": "VEC3",
    "max": [
     93.8499984741211,
     0.0,
-    70.25
+    70.4000015258789
    ],
    "min": [
-    -93.9000015258789,
+    -94.0,
     0.0,
     -70.05000305175781
    ]
@@ -142,51 +142,51 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 9,
+   "count": 10,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 9,
+   "count": 10,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5125,
-   "count": 21,
+   "count": 24,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 108,
+   "byteLength": 120,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 108,
-   "byteOffset": 108,
+   "byteLength": 120,
+   "byteOffset": 120,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 72,
-   "byteOffset": 216,
+   "byteLength": 80,
+   "byteOffset": 240,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 84,
-   "byteOffset": 288,
+   "byteLength": 96,
+   "byteOffset": 320,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 372,
+   "byteLength": 416,
    "uri": "LETO_PTN_Cesped_1_LOD00.bin"
   }
  ]
