@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{96CA2756-B757-5629-B478-C923599F14FB}">
+	<LODS>
+		<LOD minSize="50" ModelFile="LETO_Naves_Valla_16_LOD00.gltf"/>
+		<LOD minSize="18" ModelFile="LETO_Naves_Valla_16_LOD01.gltf"/>
+		<LOD minSize="3" ModelFile="LETO_Naves_Valla_16_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

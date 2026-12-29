@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{839E40FC-4880-5987-8919-B01E2B2EB335}">
+	<LODS>
+		<LOD minSize="35" ModelFile="LETO_Naves_Farola_LOD00.gltf"/>
+		<LOD minSize="14" ModelFile="LETO_Naves_Farola_LOD01.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_Naves_Farola_LOD02.gltf"/>
+		<LOD minSize="1" ModelFile="LETO_Naves_Farola_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
