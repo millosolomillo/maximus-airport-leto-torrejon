@@ -82,11 +82,11 @@ Todas las texturas son propias. Ninguna imagen de Google, Esri ni otra ortofoto 
 ## Qué se ha comprobado
 
 Visto en el simulador, con un paquete de prueba aparte que solo lleva estos objetos:
-- De día, de cerca: apoyan bien el poste bajo, los 4 del hangar y la torre 5. Las torres 1 a 12 se vieron bien apoyadas en una versión anterior; de la 8 a la 13 se movieron después entre 2 y 4 m, y los pies de la 13, la 14 y la 15 no se han mirado.
+- De día, de cerca: apoyan bien el poste bajo, los 4 del hangar y las torres 5 y 8 a 15 (29-12-2026). Las torres 1 a 12 ya se habían visto bien apoyadas en una versión anterior.
 - De noche: iluminan la plataforma principal y la del hangar.
 - De lejos: las luces de la terminal se ven a 12 km de altura y las del hangar a 6 km.
 - Sin salto visible entre niveles, mirado en el poste doble entre 12 y 280 m.
-- Colisión, rodando contra ellos a unos 12 nudos con una avioneta y la detección de choques desactivada: la torre 5 y el poste bajo la paran, igual que el búnker QRA. **Los 4 postes del hangar no la paraban** en esa prueba: se notaba la base, pero atravesaba el poste y el armario. Después se les ha puesto una caja de colisión más ancha (60 x 64 cm hasta 2,5 m de alto), **todavía sin probar en el simulador**.
+- Colisión, rodando contra ellos a unos 12 nudos con una avioneta y la detección de choques desactivada: las torres 5, 6 y 15 y el poste bajo la paran, igual que el búnker QRA. **Postes del hangar**, con la caja de colisión ampliada (60 x 64 cm hasta 2,5 m de alto): los dos del sur la paran y los dos del norte no; se nota el golpe, pero los atraviesa. Se deja así.
 
 Sin el simulador:
 - `validate.py`: 0 errores sobre el `LETO.xml` del commit `c48914f`.
@@ -96,6 +96,6 @@ Sin el simulador:
 ## Qué falta
 
 - Compilar el escenario completo con estos objetos dentro.
-- Compilar y probar en el simulador la colisión nueva de los 4 postes del hangar. El paquete de prueba compilado lleva la anterior.
+- Saber por qué los dos postes del norte del hangar no paran la avioneta, si llega a importar.
 - Compararlos al lado del búnker QRA y las carpas.
 - Una foto desde el suelo de los postes del hangar permitiría corregir los focos y el armario.
