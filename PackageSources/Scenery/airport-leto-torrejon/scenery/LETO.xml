@@ -2131,6 +2131,21 @@
 	<SceneryObject displayName="SAER building LETO_SAER_EC135V" lat="40.50182634968077" lon="-3.45210647135642" alt="0.12000000000000" pitch="0.000000" bank="0.000000" heading="137.080814" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
 		<LibraryObject name="{831ED7C8-EA01-55B0-B592-4314FD9B7C8A}" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="43 Grupo LETO_43_Hangar" lat="40.48004777745452" lon="-3.45520500906316" alt="0.25400000000000" pitch="0.000000" bank="0.000000" heading="133.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{1B0803E2-F92B-558E-8F4A-BC4922F5E2E1}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="43 Grupo LETO_43_Canadair" lat="40.48004777745452" lon="-3.45520500906316" alt="0.25400000000000" pitch="0.000000" bank="0.000000" heading="133.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{7C996453-DDD1-5582-B671-B852137312E1}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="43 Grupo LETO_43_Oficinas" lat="40.48035590704347" lon="-3.45479870061150" alt="0.13000000000000" pitch="0.000000" bank="0.000000" heading="133.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F749B222-E078-5732-BC53-0F98404375A4}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="43 Grupo LETO_43_Terminal" lat="40.48162734580241" lon="-3.45350541387503" alt="0.03000000000000" pitch="0.000000" bank="0.000000" heading="133.000000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{719CA6CA-975E-5064-B33B-879AECF30560}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="43 Grupo LETO_43_Cartel" lat="40.48164939231504" lon="-3.45406962370610" alt="0.11000000000000" pitch="0.000000" bank="0.000000" heading="358.850000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="FALSE" snapToNormal="FALSE">
+		<LibraryObject name="{F97EF23D-F5BD-59D4-9D84-D73C41D19A08}" scale="1.000000"/>
+	</SceneryObject>
 	<SceneryObject displayName="LETO_QRA" lat="40.49990980000000" lon="-3.43640990000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="178.400000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{64A8D744-E4FE-5A1C-80D8-330FA9E26361}" scale="1.000000"/>
 	</SceneryObject>
