@@ -15,7 +15,7 @@ import re
 from letoxml import XML_PATH
 from qra_north import FRONT, KX, KY, latlon
 
-FIRST_GROUP, GROUPS = 12000, 100
+FIRST_GROUP, GROUPS = 23200, 100
 SURFACE = "{052FEFB1-11E3-4951-B5C4-D93CE253FD9E}"       # as the author's taxi paths
 RADIUS = 11                                              # as the other fighter stands
 ENTRY = "1085"                                           # the author's point of C7 before the platform
