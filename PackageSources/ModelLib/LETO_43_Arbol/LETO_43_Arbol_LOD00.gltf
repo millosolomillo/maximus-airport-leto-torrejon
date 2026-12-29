@@ -1,0 +1,321 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "LETO_43_Arbol_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_43_Arbol_LOD00"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "name": "LETO_SAER_Corteza",
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "name": "LETO_SAER_Plantas",
+   "alphaMode": "MASK",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "normalTexture": {
+    "index": 4,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 3
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 3
+    },
+    "roughnessFactor": 1
+   },
+   "alphaCutoff": 0.4
+  }
+ ],
+ "meshes": [
+  {
+   "name": "LETO_43_Arbol_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 843,
+   "max": [
+    3.099867820739746,
+    9.122465133666992,
+    3.3343918323516846
+   ],
+   "min": [
+    -3.0698909759521484,
+    -0.25,
+    -2.5020995140075684
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 843,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 843,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 2934,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 6072,
+   "max": [
+    4.869973659515381,
+    11.401930809020996,
+    4.836385250091553
+   ],
+   "min": [
+    -5.069395542144775,
+    3.338310718536377,
+    -4.788312911987305
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 6072,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 6072,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 9108,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 10116,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 10116,
+   "byteOffset": 10116,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 6744,
+   "byteOffset": 20232,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5868,
+   "byteOffset": 26976,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 72864,
+   "byteOffset": 32844,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 72864,
+   "byteOffset": 105708,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 48576,
+   "byteOffset": 178572,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 18216,
+   "byteOffset": 227148,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 245364,
+   "uri": "LETO_43_Arbol_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_Corteza_COMP.png",
+   "uri": "../texture/LETO_SAER_Corteza_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_Corteza_NORM.png",
+   "uri": "../texture/LETO_SAER_Corteza_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_Corteza_ALBD.png",
+   "uri": "../texture/LETO_SAER_Corteza_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_Plantas_COMP.png",
+   "uri": "../texture/LETO_SAER_Plantas_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_Plantas_NORM.png",
+   "uri": "../texture/LETO_SAER_Plantas_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_Plantas_ALBD.png",
+   "uri": "../texture/LETO_SAER_Plantas_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id"
+ ]
+}
