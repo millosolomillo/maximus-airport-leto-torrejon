@@ -1,4 +1,4 @@
-"""Give taxiways C2, C3 and C4 their present look in LETO.xml: colour, streaks along the way, cracks, tar and the pale end of C3.
+"""Give taxiways C2, C3 and C4 their present look in LETO.xml: colour, streaks along the way, cracks and tar. The pale end of C3 is in c3_exit.py.
 
 The outlines are those of the aprons already in the file, that stay below. The rest was read by eye on recent aerial imagery at its highest zoom.
 The three are of the same concrete as C6, so they take its colour. Few aprons: marks that look the same are one shape, joined by lines 6 mm wide.
@@ -144,27 +144,15 @@ def aprons(s):
           ("C2 asphalt streaks", look(DARK, (70, 66, 68), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
           ("C2 dark streaks", look(DARK, SHADE, STREAK, 38), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
           ("C2 light streaks", look(STONE, LIGHT, PALE, 36), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
-    # C3: the concrete by the runway is newer and paler, between the edge lines
+    # C3: its end by the runway, newer and paler, is drawn by c3_exit.py on top
     shape = Polygon(c3_outline(s)).buffer(0)
-    north, south = ([p for p in edge_line(s, name) if along_c3(*p)[0] > 164 and p[1] < -33 and p[0] < -540 and shape.buffer(3).contains(Point(p))]
-                    for name in ("TWY edge line C2 NE - C3 W", "TWY edge line C3 E - C6 - C4 SW"))
-    north.sort(key=lambda p: along_c3(*p)[0])
-    south.sort(key=lambda p: along_c3(*p)[0])
-    width = lambda line, u: next((along_c3(*p)[1] for p in line if along_c3(*p)[0] >= u), 0)
-    pale = Polygon([bent(164, width(north, 164))] + north + south[::-1] + [bent(164, width(south, 164))]).buffer(0).intersection(shape)
-    pale = max(getattr(pale, "geoms", [pale]), key=lambda g: g.area)
     long = Polygon([bent(-262, -60), bent(164, -60), bent(164, 40), bent(-262, 40)]).intersection(shape).intersection(box(-1300, -312.5, 0, 0)).difference(Polygon(BEND).buffer(.1))
     lane = lambda t, across: bent(t, across)
-    bands = [(185, 222, 2, 6), (164, 184, 4, 6), (226, 251, 3, 6), (257, 292, -3.8, -1.6), (185, 236, -18.6, -16), (240, 268, -21, -18.4), (284, 316, -9, -7), (296, 330, -30, -26.5)]
-    patches = unary_union([Polygon([bent(a, c), bent(b, c), bent(b, d), bent(a, d)]) for a, b, c, d in bands]).intersection(pale)
     scuffs = [LineString([bent(-186 + q * math.cos(math.radians(d)), -28 + q * math.sin(math.radians(d))) for d in range(92, 170, 8)]).buffer(.17) for q in (30, 27.4, 24)]
     c3 = [("C3 concrete", look(STONE, (136, 128, 120), BASE), one(shape)),
-          ("C3 pale concrete", look(STONE, (158, 152, 143), OVER), one(pale)),
-          ("C3 worn slabs", look(STONE, (143, 132, 118), STREAK, 95), whole(patches, .05)),
-          ("C3 dark streaks", look(DARK, SHADE, STREAK, 46), whole(streaks(C3_DARK, -255, 163, rnd, lane, (18, -16, 5)).intersection(long), .05)),
-          ("C3 light streaks", look(STONE, LIGHT, PALE, 38), whole(streaks(C3_LIGHT, -255, 163, rnd, lane, (8, -27, 15)).intersection(long), .05)),
-          ("C3 marks", look(DARK, SHADE, MARK, 70), whole(unary_union(scuffs + [LineString([bent(*q) for q in curve([(166, -5.6), (240, -5.8), (262, -7.1), (290, -9.8), (318, -13.3), (345, -17.5)])]).buffer(.13),
-                                                                              LineString([bent(*q) for q in curve([(162, -19.6), (158.6, -20.4), (155.8, -22), (154, -24.6), (152.8, -28)])]).buffer(.7)]).intersection(shape), .05)),
+          ("C3 dark streaks", look(DARK, SHADE, STREAK, 66), whole(streaks(C3_DARK, -255, 163, rnd, lane, (18, -16, 5)).intersection(long), .05)),
+          ("C3 light streaks", look(STONE, LIGHT, PALE, 54), whole(streaks(C3_LIGHT, -255, 163, rnd, lane, (8, -27, 15)).intersection(long), .05)),
+          ("C3 marks", look(DARK, SHADE, MARK, 70), whole(unary_union(scuffs + [LineString([bent(*q) for q in curve([(162, -19.6), (158.6, -20.4), (155.8, -22), (154, -24.6), (152.8, -28)])]).buffer(.7)]).intersection(shape), .05)),
           ("C3 sealed joint", look(DARK, TAR, MARK, 235), one(LineString([bent(-191.5, -19), bent(-168, -32.6)]).buffer(.24, cap_style="flat").difference(Polygon(BEND))))]
     # C4
     shape = Polygon(outline(s, 2)).buffer(0)
