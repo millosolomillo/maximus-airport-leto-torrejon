@@ -1,6 +1,7 @@
 """Give taxiways C2, C3 and C4 their present look in LETO.xml: colour, streaks along the way, cracks and tar. What C3 has on its concrete is in c3_exit.py.
 
-The outlines are those of the aprons already in the file, that stay below. The rest was read by eye on recent aerial imagery at its highest zoom.
+The outlines are those of the aprons already in the file, that stay below; that of the asphalt of C2, the author's own too, is redrawn with its two
+round corners, measured on recent imagery: it cut them with straight lines, up to 4 m over the grass. The rest was read by eye on recent aerial imagery at its highest zoom.
 The three are of the same concrete as C6, so they take its colour. Few aprons: marks that look the same are one shape, joined by lines 6 mm wide.
 The grain of the material goes along each taxiway. It can be run again: what it wrote before is replaced.
 
@@ -34,6 +35,8 @@ TURN, ORIGIN = 30.3, (-1000, -183.5)                                # direction 
 # streaks along the taxiway: place across it, width
 C2_DARK = [(-1381.1, .8), (-1376.6, .5), (-1366.5, .45), (-1359.7, .5), (-1357.4, .9), (-1350.9, .5), (-1339.6, .8), (-1337.8, .5)]
 C2_LIGHT = [(-1367.5, .7), (-1363.1, .8), (-1356.1, 1), (-1352.6, .7), (-1344.7, .9)]
+C2_ENDS = [-296, -268, -281, -247, -290, -259, -274, -236, -252, -285, -264, -241, -278, -256, -293, -249, -270, -287, -261, -298]          # where the paler middle fades out, every metre across
+C2_CORNERS = [((-1424.1, -70.8), 37.5, 1), ((-1291.9, -73), 42, -1)]                       # centre and radius of each arc, and the side of the taxiway
 C3_DARK = [(-6.1, .6), (-8.8, 1.1), (-10.7, .5), (-16.2, .7), (2.3, .5), (.2, .4), (15.9, .5), (-26.7, .8)]
 C3_LIGHT = [(-7.4, 1), (8.4, .9), (-2.6, .8), (12, .8), (-20.4, .7)]
 C4_DARK = [(496.7, .4), (519.4, .5), (526.8, .5), (503.4, .4), (531.5, .4)]
@@ -134,16 +137,34 @@ def worn(places, limit, seed=7, cell=.3):
     return unary_union([Polygon(g.exterior, [r for r in g.interiors if Polygon(r).area > 2.5]) for g in getattr(solid, "geoms", [solid])])
 
 
+def c2_mouth(s):
+    """The asphalt of C2 with its corners round, down to the outer edge of the runway shoulder, for the author's apron (3)."""
+    sides = []
+    for (a, x), r, side in C2_CORNERS:
+        end = math.asin((-34 - x) / r)
+        n = math.ceil(end * r / 1.5)
+        sides.append([(a + side * r * math.cos(end * k / n), x + r * math.sin(end * k / n)) for k in range(n + 1)])
+    west, east = sides
+    corners = [(-1386.1, -92.79), *west, (west[-1][0], -32.5), (east[-1][0], -32.5), *east[::-1], (-1333.68, -93.39)]
+    old = re.search(r'<Apron [^>]*groupIndex="3" .*?</Apron\s*>', s, re.S)[0]
+    vertex = re.search(r'[ \t]*<Vertex [^>]*/>\r?\n', old)[0]
+    new = "".join(re.sub(r'lat="[^"]*" lon="[^"]*"', 'lat="%.14f" lon="%.14f"' % latlon((a + HALF, x)), vertex) for a, x in corners)
+    first, last = old.index(vertex), old.rindex("<Vertex")
+    last = old.index("\n", last) + 1
+    return s.replace(old, old[:first] + new + old[last:])
+
+
 def aprons(s):
     """By taxiway: direction of its grain and its aprons."""
     rnd = random.Random(24)
     # C2: concrete, and asphalt by the runway
     concrete = unary_union([Polygon(outline(s, g)).buffer(0) for g in (9, 11, 3111)]).buffer(.05, join_style="mitre")
     c2 = [("C2 concrete", look(STONE, TAXIWAY, BASE), one(concrete)),
-          ("C2 asphalt", look(DARK, (116, 117, 119), OVER), outline(s, 3)),
-          ("C2 asphalt streaks", look(DARK, (70, 66, 68), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
-          ("C2 dark streaks", look(DARK, SHADE, STREAK, 38), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
-          ("C2 light streaks", look(STONE, LIGHT, PALE, 36), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
+          ("C2 asphalt", look(DARK, (84, 85, 86), OVER), outline(s, 3)),
+          ("C2 lane", look(STONE, (123, 118, 108), OVER), one(unary_union([box(-1370.8 + 1.03 * k, end, -1369.77 + 1.03 * k, -80) for k, end in enumerate(C2_ENDS)]).intersection(concrete).difference(Polygon(outline(s, 3)).buffer(.02)))),
+          ("C2 asphalt streaks", look(DARK, (60, 60, 61), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
+          ("C2 dark streaks", look(DARK, SHADE, STREAK, 22), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
+          ("C2 light streaks", look(STONE, LIGHT, PALE, 20), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
     # C3: only its concrete, the rest is drawn by c3_exit.py on top
     shape = Polygon(c3_outline(s)).buffer(0)
     # its streaks are drawn by c3_exit.py now: they are still thrown here so that those of C4, which come after, stay as they were
@@ -177,7 +198,7 @@ def main():
     with open(a.xml, encoding="utf-8", newline="") as fh:
         s = fh.read()
     nl = "\r\n" if "\r\n" in s else "\n"
-    s = clean(s, TAG)
+    s = c2_mouth(clean(s, TAG))
     marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
     group, flat = FIRST_GROUP, []
     for direction, part in aprons(s):

@@ -1,91 +1,107 @@
-# Torrejón LETO scenery for MSFS 2020
+# Torrejón LETO scenery for MSFS 2024
 
-WIP for LETO. Let's make it properly :)
+Madrid-Torrejón air base (LETO) for Microsoft Flight Simulator 2024. WIP. Let's make it properly :)
 
----
+[Versión en español más abajo](#escenario-torrejón-leto-para-msfs-2024)
 
-## IMPORTANT: for users who have Navigraph Installed, read below!
-
-### Step-by-Step Instructions:
-
-1. **Uninstall Navigraph Navdata**  
-   Open the Navigraph Hub, go to the MSFS Navdata section, and click **Remove**.
-
-2. **Launch MSFS Once**  
-   This clears cached navdata and lets MSFS rebuild its internal database without Navigraph.
-
-3. **Close MSFS**
-
-4. **Install Your Custom Scenery**  
-   Place the scenery into your MSFS `Community` folder.
-
-5. **Launch MSFS Again**  
-   This allows MSFS to index and register your new scenery.
-
-6. **Close MSFS**
-
-7. **Reinstall Navigraph Navdata**  
-   Open the Navigraph Hub again and reinstall the MSFS navdata.  
-   The latest version of the Hub will detect your scenery and prioritize it correctly.
+> This is the `msfs2024` branch, where the work goes on. The MSFS 2020 version stays in [`master`](https://github.com/millosolomillo/maximus-airport-leto-torrejon/tree/master).
 
 ---
 
-## Work-in-Progress Notes
+## What it has
 
-This scenery is still under development. Current particularities:
+- **Runway 04/22**: markings, lights, approach lights and PAPI, checked against the Spanish AIP.
+- **Taxiways and aprons**: redrawn after recent imagery, with their slabs, patches, joints, stains and tyre marks. Holding positions, signs, edge lines and blue edge lights.
+- **Aprons**: main apron, fighter stands, SAER, CLAEX and INTA, with 70 parkings (36 cargo, 26 fighter, 8 helicopter) and two helipads.
+- **Navigation**: ILS 22 (ITJA 109.50), VOR/DME VTZ 115.10, TACAN TJZ (112.50 / CH 72X) and 11 of the 13 published approaches.
+- **Surroundings**: no simulator trees or buildings where there are none in real life, or where our own buildings will go.
+- **Ground photo**, as a second package: the simulator shows this area blurred.
 
-- Made in MSFS 2020. It works in MSFS 2024, but there are too many trees there; an exclusion polygon will be added.
-- No 3D buildings planned in the first phase.
-- No navaids planned; no overrides, leaving Navigraph to handle all navdata.
-- Runway inclination profile follows the AIP.
-- Ground textures are still in progress.
-- Taxiway lighting is not yet implemented.
-- Parking stands are mostly complete, with a few fighter lanes still pending.
-- The northern area of the airfield still needs work.
+## Still to do
 
----
-
-# Escenario Torrejón LETO para MSFS 2020
-
-Trabajo en progreso para LETO. Vamos a hacerlo bien :)
+- 3D buildings, aircraft and objects: being modelled, not in this branch yet.
+- LOC A and LOC B approaches. The other eleven load well in the simulator, but only the ILS has been flown.
+- The runway follows the heights of the AIP in the project, but the simulator does not follow them exactly.
+- Some details are not checked in the simulator yet. They are listed in the [technical notes](reference/README.md).
 
 ---
 
-## IMPORTANTE: para usuarios que tengan Navigraph instalado, leer abajo
+## Building it from this repository
 
-### Instrucciones paso a paso:
+You need MSFS 2024 with its SDK, and Python 3 with `pillow` for the ground photo.
 
-1. **Desinstalar los datos de navegación de Navigraph**  
-   Abre Navigraph Hub, ve a la sección de MSFS Navdata y haz clic en **Remove**.
+1. Make the tiles of the ground photo, only once: they are not in the repository.
 
-2. **Inicia MSFS una vez**  
-   Esto limpia la caché de datos de navegación y permite que MSFS reconstruya su base de datos interna sin interferencias de Navigraph.
+   ```bash
+   python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles
+   ```
 
-3. **Cierra MSFS**
+2. Open `LETO.xml` in the Project Editor of the simulator (Developer Mode).
+3. Build `maximus-airport-leto-torrejon` and `maximus-leto-foto2009`, one by one.
+4. Copy both packages from `Packages` to your `Community` folder.
 
-4. **Instala el escenario personalizado**  
-   Coloca el escenario en la carpeta `Community` de MSFS.
+Be careful with **Clean All**: it also deletes the photo package already built.
 
-5. **Inicia MSFS de nuevo**  
-   Esto permite que MSFS indexe y registre el nuevo escenario.
+Data sources, tools and pending work are in [`reference/README.md`](reference/README.md) (mostly in Spanish).
 
-6. **Cierra MSFS**
+## Credits and licence
 
-7. **Reinstala los datos de navegación de Navigraph**  
-   Abre Navigraph Hub otra vez y reinstala los datos de MSFS.  
-   La última versión del Hub detectará tu escenario y lo priorizará correctamente.
+- Scenery: [CC BY-NC-SA 4.0](LICENSE). Free, never for sale.
+- Ground photo: orthophotos of 2025 and 2009, © Comunidad de Madrid / Sistema Cartográfico Nacional, CC BY 4.0.
+- Aeronautical data: ENAIRE and AIP España.
+
+For flight simulation only. Not for real navigation.
 
 ---
 
-## Notas del estado de desarrollo
+# Escenario Torrejón LETO para MSFS 2024
 
-Este escenario sigue en desarrollo. Particularidades actuales:
+Base aérea de Madrid-Torrejón (LETO) para Microsoft Flight Simulator 2024. Trabajo en progreso. Vamos a hacerlo bien :)
 
-- Creado en MSFS 2020. Funciona en MSFS 2024, pero aparecen demasiados árboles; se añadirá un polígono de exclusión.
-- No hay edificios 3D previstos en la primera fase.
-- No se añadirán radioayudas (a menos que haya demanda); no habrá sobrescritura, dejando que Navigraph gestione todos los datos de navegación.
-- Perfil de inclinación de la pista según publicado en el AIP.
-- Las texturas del suelo están en progreso.
-- La iluminación de las calles de rodaje aún no está implementada.
-- Los estacionamientos están casi terminados, faltan algunos puestos para cazas.
-- La zona norte del aeródromo aún está sin hacer.
+> Esta es la rama `msfs2024`, donde sigue el trabajo. La versión para MSFS 2020 se queda en [`master`](https://github.com/millosolomillo/maximus-airport-leto-torrejon/tree/master).
+
+---
+
+## Qué tiene
+
+- **Pista 04/22**: marcas, luces, luces de aproximación y PAPI, contrastados con el AIP.
+- **Calles de rodaje y plataformas**: rehechas según imagen reciente, con sus losas, parches, juntas, manchas y rodadas. Puntos de espera, carteles, líneas de borde y luces azules.
+- **Estacionamientos**: plataforma principal, puestos de cazas, SAER, CLAEX e INTA, con 70 puestos (36 de carga, 26 de caza, 8 de helicóptero) y dos helipuertos.
+- **Navegación**: ILS 22 (ITJA 109.50), VOR/DME VTZ 115.10, TACAN TJZ (112.50 / CH 72X) y 11 de las 13 aproximaciones publicadas.
+- **Alrededores**: sin árboles ni edificios del simulador donde en la realidad no los hay, o donde irán los nuestros.
+- **Foto del terreno**, en un segundo paquete: el simulador enseña esta zona borrosa.
+
+## Qué falta
+
+- Edificios, aviones y objetos 3D: se están modelando y aún no están en esta rama.
+- Aproximaciones LOC A y LOC B. Las otras once cargan bien en el simulador, pero solo se ha volado la ILS.
+- La pista lleva en el proyecto las alturas del AIP, pero el simulador no las sigue con exactitud.
+- Algunos detalles están sin comprobar en el simulador. La lista está en las [notas técnicas](reference/README.md).
+
+---
+
+## Compilarlo desde este repositorio
+
+Hace falta MSFS 2024 con su SDK, y Python 3 con `pillow` para la foto del terreno.
+
+1. Genera las teselas de la foto, solo una vez: no están en el repositorio.
+
+   ```bash
+   python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles
+   ```
+
+2. Abre `LETO.xml` en el Project Editor del simulador (modo desarrollador).
+3. Compila `maximus-airport-leto-torrejon` y `maximus-leto-foto2009`, uno a uno.
+4. Copia los dos paquetes de `Packages` a tu carpeta `Community`.
+
+Cuidado con **Clean All**: borra también el paquete de la foto ya compilado.
+
+Las fuentes de datos, las herramientas y lo pendiente están en [`reference/README.md`](reference/README.md).
+
+## Créditos y licencia
+
+- Escenario: [CC BY-NC-SA 4.0](LICENSE). Gratis, nunca a la venta.
+- Foto del terreno: ortofotos de 2025 y 2009, © Comunidad de Madrid / Sistema Cartográfico Nacional, CC BY 4.0.
+- Datos aeronáuticos: ENAIRE y AIP España.
+
+Solo para simulación. No usar para navegación real.
