@@ -4,7 +4,7 @@
 
 ## Integración
 
-`python reference/tools/ils.py --write` pone los seis en `LETO.xml`; se puede repetir. La radioayuda no se toca: la escribe `runway_aids.py`.
+Integrado en `msfs2024`: los seis están en `LETO.xml`, puestos por `python reference/tools/ils.py --write`, que se puede repetir. La radioayuda no se toca: la escribe `runway_aids.py`.
 
 ## Posición
 
@@ -36,4 +36,6 @@ Se rehace con Blender 5.2 y `blender/leto_ils/hornea.py`; después, `exporta.py`
 
 ## Estado
 
-Compila. Primera versión vista en el simulador el 29-12-2026; las antenas se rehicieron después y falta ver las nuevas.
+Compila. Visto en el simulador y dado por bueno por el autor el 29-12-2026.
+
+Sin comprobar: la colisión con un avión y los FPS.

@@ -487,6 +487,24 @@
 	<SceneryObject displayName="TACAN_TJZ 2" lat="40.49889422030000" lon="-3.44548808000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{5DA2F5A7-8934-5DC1-80CB-0B651BD219C1}" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_LOC 1" lat="40.47864229194822" lon="-3.46827349175149" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{17078676-B396-5344-8A3C-39614ACA9375}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_LOC_Luces 1" lat="40.47864229194822" lon="-3.46827349175149" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{5322FBA2-418B-5400-9E55-E399C16E2148}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_Caseta 1" lat="40.47808554367464" lon="-3.46761166483258" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{BEF218FD-44CD-52AF-B2D3-530F785837EB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_GP 1" lat="40.50672950936396" lon="-3.43528681830121" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{67AF8D34-C66B-5EC4-BD7A-C67E92DF8A32}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_GP_Luces 1" lat="40.50672950936396" lon="-3.43528681830121" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{8A6AF2C1-0A25-5894-A4C8-7097439CE534}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_Equipos 1" lat="40.50658457081856" lon="-3.43547921642868" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6A388758-B88A-5DED-870E-0B0864722ECB}" scale="1.000000"/>
+	</SceneryObject>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>
