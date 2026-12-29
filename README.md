@@ -19,7 +19,7 @@ Madrid-Torrejón air base (LETO) for Microsoft Flight Simulator 2024. WIP. Let's
 
 ## Still to do
 
-- 3D buildings, aircraft and objects: being modelled, not in this branch yet.
+- More 3D buildings and objects. Already here: floodlights of the main apron, VOR, ILS, PAR, TACAN, the Ala 12 museum plot and the Ala 45 area.
 - LOC A and LOC B approaches. The other eleven load well in the simulator, but only the ILS has been flown.
 - The runway follows the heights of the AIP in the project, but the simulator does not follow them exactly.
 - Some details are not checked in the simulator yet. They are listed in the [technical notes](reference/README.md).
@@ -73,7 +73,7 @@ Base aérea de Madrid-Torrejón (LETO) para Microsoft Flight Simulator 2024. Tra
 
 ## Qué falta
 
-- Edificios, aviones y objetos 3D: se están modelando y aún no están en esta rama.
+- Más edificios y objetos 3D. Ya están las torres de luz de la plataforma, el VOR, el ILS, el PAR, el TACAN, la parcela del museo del Ala 12 y la zona del Ala 45.
 - Aproximaciones LOC A y LOC B. Las otras once cargan bien en el simulador, pero solo se ha volado la ILS.
 - La pista lleva en el proyecto las alturas del AIP, pero el simulador no las sigue con exactitud.
 - Algunos detalles están sin comprobar en el simulador. La lista está en las [notas técnicas](reference/README.md).

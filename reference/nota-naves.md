@@ -19,7 +19,7 @@ Ya no usa nada del SAER de Diego: la hierba, las matas y sus texturas son propia
 
 ## Cómo integrarlo
 
-`LETO.xml` no va incluido. Hace falta el grupo `modelLib` en `PackageDefinitions`, el mismo de `nota-torres-postes-luz.md`; solo puede haber uno. Después:
+**Ya integrado en `msfs2024`**: `python reference/tools/objetos_3d.py --write` lo vuelve a colocar todo. Lo que sigue queda como referencia.  Hace falta el grupo `modelLib` en `PackageDefinitions`, el mismo de `nota-torres-postes-luz.md`; solo puede haber uno. Después:
 
 ```
 python reference/tools/naves.py --write

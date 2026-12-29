@@ -4,7 +4,7 @@
 
 ## Cómo integrarlo
 
-`LETO.xml` no va incluido. Hace falta el grupo `modelLib` en `PackageDefinitions`, el mismo de `nota-torres-postes-luz.md` y de la rama `3d-modeling`; solo puede haber uno. Después:
+**Ya integrado en `msfs2024`**: `python reference/tools/objetos_3d.py --write` lo vuelve a colocar todo. Lo que sigue queda como referencia.  Hace falta el grupo `modelLib` en `PackageDefinitions`, el mismo de `nota-torres-postes-luz.md` y de la rama `3d-modeling`; solo puede haber uno. Después:
 
 ```
 python reference/tools/vor.py --write

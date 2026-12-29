@@ -4,7 +4,7 @@
 
 ## Cómo integrarlo
 
-`LETO.xml` no va incluido. Hacen falta dos cosas:
+**Ya integrado en `msfs2024`**: `python reference/tools/objetos_3d.py --write` lo vuelve a colocar todo. Lo que sigue queda como referencia.  Hacen falta dos cosas:
 
 1. **El grupo `modelLib` en `PackageDefinitions/maximus-airport-leto-torrejon.xml`.** Es el mismo que ya tiene la rama `3d-modeling`: si esa rama se integra antes, no hay que añadir nada. Solo puede haber uno.
 

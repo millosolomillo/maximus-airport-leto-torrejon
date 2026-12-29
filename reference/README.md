@@ -59,6 +59,23 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |
 | `tools/tacan.py` | Places the 3D model of the TACAN TJZ, `LETO_TACAN*` (`--write`). See `nota-tacan.md`. |
 | `tools/par.py` | Places the 3D models of the PAR radar and the huts along the runway, `LETO_PAR*` (`--write`). See `nota-par.md`. |
+| `tools/objetos_3d.py` | Coloca todos los objetos de `3d-objetos` en el orden bueno y comprueba que el paquete los lleva enteros (`--write`; se puede repetir). |
+| `tools/torre_luz.py` | Coloca las 15 torres de la plataforma principal y el objeto con sus luces (`--write`; se puede repetir). |
+| `tools/poste_focos.py` | Coloca el poste bajo de la PE4 (`--write`; se puede repetir). Su luz la pone `torre_luz.py`. |
+| `tools/postes_qra.py` | Coloca los 4 postes del hangar del fondo de la C7 y el objeto con sus luces (`--write`; se puede repetir). |
+| `tools/vor.py` | Coloca el DVOR VTZ y su poste monitor (`--write`; se puede repetir). |
+| `tools/naves.py` | Coloca la zona de naves junto a los refugios de los cazas (`--write`; se puede repetir). |
+| `tools/naves_suelo.py` | Pinta el suelo de esa zona a partir de `naves_suelo.txt`, que va al lado (`--write`; `--remove` lo quita entero). |
+| `tools/naves_verde.py` | Pone el césped, los árboles y los setos a partir de `naves_verde.txt` (`--write`; `--remove`). |
+| `tools/naves_personas.py` | Pone tres operarios del juego base en las puertas de los dos hangares que dan a la plataforma (`--write`; `--remove`). |
+| `tools/naves_coches.py`, `.cpp`, `.txt` | Compila `PackageSources/Modules/leto-naves-coches.wasm`, que pone los vehículos aparcados de día y los quita de noche. No toca `LETO.xml`. |
+| `tools/ala45.py` | Coloca los edificios y objetos de la zona del Ala 45 (`--write`; se puede repetir). |
+| `tools/ala45_suelo.py` | Pinta su suelo a partir de `ala45_suelo.txt` (`--write`; se puede repetir). |
+| `tools/ala45_verde.py` | Pone césped, árboles y matas a partir de `ala45_verde.txt` (`--write`; se puede repetir). |
+| `tools/ala45_coches.py` | Compila `PackageSources/Modules/leto-ala45-coches.wasm`: coches de día, ninguno de noche. No toca `LETO.xml`. |
+| `tools/ala45_marco.py` | Cambia nueve piezas del autor. Aplicado; ver la lista en `nota-ala45.md`. |
+| `tools/aviones.py` | Coloca los cuatro aviones expuestos del museo del Ala 12 (`--write`; se puede repetir). Ver `nota-aviones.md`. |
+| `tools/3d/` | Herramientas de modelado: exportar, revisar, medir el terreno y mirar en el simulador. Lista en `CLAUDE.md`. |
 | `distance_signs.json`, `tools/distance_signs.py` | Runway distance remaining signs: positions, numbers and where they face, and the script that adds them (`--write`). |
 | `taxi_signs.json`, `tools/taxi_signs.py` | Signs beside the holding positions: places, facing and text, and the script that adds them (`--write`). |
 | `tools/no_entry.py` | NO ENTRY signs painted on the ground of C5 and C7, with their wear, and the gap of the centre line under them (`--write`). |
