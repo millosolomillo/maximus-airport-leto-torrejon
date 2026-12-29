@@ -156,7 +156,7 @@ def aprons(s):
     brown = LineString([(507.2, -300), (507.1, -200), (506.9, -100)] + curve([(506.8, -66), (506.6, -58), (505, -48), (501.4, -40), (497, -34.5)])).buffer(.4)
     fine = unary_union([LineString(c).buffer(.08, join_style="mitre", cap_style="flat") for c in CRACKS] + [LineString([(447.9, -34.5), (447.6, -55)]).buffer(.08), LineString([(440, -40.6), (505, -40.6)]).buffer(.08)])
     c4 = [("C4 concrete", look(STONE, TAXIWAY, BASE), one(shape)),
-          ("C4 lane", look(STONE, (122, 119, 111), OVER), one(way.intersection(shape))),
+          ("C4 lane", look(STONE, (126, 121, 110), OVER), one(way.intersection(shape))),
           ("C4 dark streaks", look(DARK, SHADE, STREAK, 36), whole(streaks(C4_DARK, -311, -60, rnd, fine=(14, 497, 531)).intersection(shape), .05)),
           ("C4 light streaks", look(STONE, LIGHT, PALE, 34), whole(streaks(C4_LIGHT, -272, -60, rnd, fine=(10, 498, 531)).intersection(shape), .05)),
           ("C4 worn", look(DARK, SHADE, MARK, 26), whole(worn(WORN, .38).intersection(shape), .5)),

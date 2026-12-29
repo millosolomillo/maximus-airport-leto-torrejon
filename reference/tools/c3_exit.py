@@ -200,7 +200,7 @@ def fading(ways, rgb, opacity, name, area, level):
     return out
 
 
-def worn(part, put, middle, light, colour, lines, bands, first, seed=12, dark=62, pale=34):
+def worn(part, put, middle, light, colour, lines, bands, first, seed=12, dark=16, pale=14):
     """What a taxiway has on its concrete: its tone, a pale band under the centre line and dark dirt beside the lines, none of it even.
 
     `put` gives the place of a point from metres along the way and to the north of its middle; `light` is how pale it is, as u, w and a surface;
@@ -231,7 +231,7 @@ def worn(part, put, middle, light, colour, lines, bands, first, seed=12, dark=62
 
 def tone(light):
     """The grey of the taxiways, paler or darker without changing its hue."""
-    return tuple(round(c * (1 + 2.6 * (light - 1))) for c in TAXIWAY)
+    return tuple(round(c * light) for c in TAXIWAY)
 
 
 def way(ground, north, south, at):
@@ -247,7 +247,7 @@ def way(ground, north, south, at):
     edge = lambda line, more: (lambda x: np.where(x >= line[0][0], np.array([at(line, p) for p in x]) - middle(x) + more, np.nan))
     lines = [(inside(q, a, b), wide, strong) for q, a, b, wide, strong in TRACKS]
     lines += [(edge(north, -.6), .5, .85), (edge(north, .55), .36, .7), (edge(south, .6), .52, .85), (edge(south, -.55), .36, .7)]
-    out, level = worn(part, along_way, long, (u, w, z), tone, lines, [(-.05, .62)], 2 - FLOOR, dark=27)                   # as strong as they show in a capture
+    out, level = worn(part, along_way, long, (u, w, z), tone, lines, [(-.05, .62)], 2 - FLOOR, dark=16, pale=20)                   # as strong as they show in a capture
     area = part.union(Polygon([bent(WEST - .1, -40), bent(WEST + 9, -40), bent(WEST + 9, 40), bent(WEST - .1, 40)]).intersection(ground))
     # dirt without a shape
     rng = np.random.default_rng(13)

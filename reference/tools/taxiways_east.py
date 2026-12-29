@@ -221,7 +221,7 @@ def aprons(s):
     # its dirt is drawn by c62.py now: these are still thrown here so that the rest, which comes after, stays as it was
     C62.streaks(C62_LIGHT, 690, 1496, rnd, (8, -204, -163)), C62.streaks(C62_DARK, 672, 1500, rnd, (14, -194, -173))
     diagonal = [("C61 concrete", look(STONE, TAXIWAY, BASE), solid(c61)),
-                ("C61 side of the apron", look(STONE, (107, 104, 95), BASE), one([p for p in getattr(side, "geoms", [side]) if p.area > .5])),
+                ("C61 side of the apron", look(STONE, (112, 107, 96), BASE), one([p for p in getattr(side, "geoms", [side]) if p.area > .5])),
                 ("C61 light streaks", look(STONE, LIGHT, PALE, 34), whole(C61.streaks(C61_LIGHT, -62, 88, rnd, (6, -26, 18)).intersection(c61), .05)),
                 ("C61 dark streaks", look(DARK, SHADE, STREAK, 42), whole(C61.streaks(C61_DARK, -84, 88, rnd, (12, -15, 20)).intersection(c61), .05)),
                 ("C61 stain", look(DARK, SHADE, MARK, 70), one(C61.shape(LineString([(-36.5, 13), (-34.6, 11), (-33, 9), (-32.2, 7.7)]).buffer(.5)).intersection(c61)))]
@@ -272,7 +272,7 @@ def aprons(s):
     dots = [Point(way.interpolate(1.25 * k)).buffer(.25, 3) for way in ways for k in range(1, int(way.length / 1.25))]
     fringe = platform.difference(platform.buffer(-3.2)).difference(box(1590, -300, 1660, -232)).intersection(box(1500, -300, 1700, -100))
     across += [("C7 concrete", look(STONE, TAXIWAY, BASE), solid(c7)),
-               *[("C7 pale concrete", look(STONE, tuple(round(p + (q - p) * k / 9) for p, q in zip((141, 133, 121), (115, 112, 101))), OVER),
+               *[("C7 pale concrete", look(STONE, tuple(round(p + (q - p) * k / 9) for p, q in zip((141, 133, 121), (120, 115, 102))), OVER),
                   solid(c7_new.intersection(C7.box(-400 if k == 0 else -72 + 6 * k, -60, 400 if k == 9 else -66 + 6 * k, 60)))) for k in range(10)],      # paler by the runway
                ("C7 light streaks", look(STONE, (186, 175, 155), PALE, 46), whole(C7.streaks(C7_LIGHT, -84, 63, rnd, (12, -6, 14)).intersection(c7_new), .05)),
                ("C7 dark streaks", look(DARK, SHADE, STREAK, 46), whole(C7.streaks(C7_DARK, -80, 140, rnd, (22, -5.5, 14)).intersection(c7).difference(platform), .05)),
