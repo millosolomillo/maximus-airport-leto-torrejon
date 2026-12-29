@@ -241,7 +241,7 @@
    ],
    "min": [
     -10.399999618530273,
-    -0.5,
+    -0.699999988079071,
     -2.5
    ],
    "type": "VEC3"
@@ -301,69 +301,69 @@
   {
    "bufferView": 8,
    "componentType": 5126,
-   "count": 147,
+   "count": 128,
    "max": [
     0.8500000238418579,
     3.221153736114502,
-    3.4000000953674316
+    3.299999952316284
    ],
    "min": [
-    -11.300000190734863,
-    -0.5,
-    -3
+    -12,
+    -0.800000011920929,
+    -11.699999809265137
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 9,
    "componentType": 5126,
-   "count": 147,
+   "count": 128,
    "type": "VEC3"
   },
   {
    "bufferView": 10,
    "componentType": 5126,
-   "count": 147,
+   "count": 128,
    "type": "VEC2"
   },
   {
    "bufferView": 11,
    "componentType": 5123,
-   "count": 246,
+   "count": 216,
    "type": "SCALAR"
   },
   {
    "bufferView": 12,
    "componentType": 5126,
-   "count": 10154,
+   "count": 10158,
    "max": [
     1.803138256072998,
     9.65999984741211,
-    3.2699999809265137
+    3.299999952316284
    ],
    "min": [
-    -11.100000381469727,
-    -0.20000000298023224,
-    -2.9200000762939453
+    -12,
+    -0.6000000238418579,
+    -11.699999809265137
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 13,
    "componentType": 5126,
-   "count": 10154,
+   "count": 10158,
    "type": "VEC3"
   },
   {
    "bufferView": 14,
    "componentType": 5126,
-   "count": 10154,
+   "count": 10158,
    "type": "VEC2"
   },
   {
    "bufferView": 15,
    "componentType": 5123,
-   "count": 20850,
+   "count": 20856,
    "type": "SCALAR"
   }
  ],
@@ -418,56 +418,56 @@
   },
   {
    "buffer": 0,
-   "byteLength": 1764,
+   "byteLength": 1536,
    "byteOffset": 12008,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1764,
-   "byteOffset": 13772,
+   "byteLength": 1536,
+   "byteOffset": 13544,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1176,
-   "byteOffset": 15536,
+   "byteLength": 1024,
+   "byteOffset": 15080,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 492,
-   "byteOffset": 16712,
+   "byteLength": 432,
+   "byteOffset": 16104,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteLength": 121848,
-   "byteOffset": 17204,
+   "byteLength": 121896,
+   "byteOffset": 16536,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 121848,
-   "byteOffset": 139052,
+   "byteLength": 121896,
+   "byteOffset": 138432,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 81232,
-   "byteOffset": 260900,
+   "byteLength": 81264,
+   "byteOffset": 260328,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 41700,
-   "byteOffset": 342132,
+   "byteLength": 41712,
+   "byteOffset": 341592,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 383832,
+   "byteLength": 383304,
    "uri": "LETO_TACAN_LOD00.bin"
   }
  ],

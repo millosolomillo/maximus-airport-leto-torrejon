@@ -10,10 +10,10 @@ add(C,'m_so',5.2,3.1,155); add(C,'m_ne',5.2,3.1,155); add(C,'m_se',5.3,2.6,155);
 for k in ('so','ne'): add(C,'f_'+k,5.83,.3,150)
 for k in ('se','no'): add(C,'f_'+k,5.9,.3,150)
 for k in ('so','se','ne','no'): add(C,'b_'+k,1.7,1.65,190)
-add(C,'b_top',1.7,1.7,110); add(C,'acera',6.4,.6,100); add(C,'visera',1.7,.75,190); add(C,'caja_f',1.7,1.2,230); add(C,'caja_l',.5,1.7,190); add(C,'puerta',.95,2.05,240)
+add(C,'b_top',1.7,1.7,110); add(C,'acera',6.4,.9,100); add(C,'visera',1.7,.75,190); add(C,'caja_f',1.7,1.2,230); add(C,'caja_l',.5,1.7,190); add(C,'puerta',.95,2.05,240)
 add(C,'cajon_f',.7,1.85,170); add(C,'cajon_l',.67,1.85,170); add(C,'cajon_t',.7,.7,120); add(C,'placa',.72,.48,900); add(C,'rayo',.17,.15,900); add(C,'radio',.17,.15,900)
 add(E,'radomo',3.142,2.45,330); add(E,'faldon',2.985,.71,330); add(E,'aro',3.3,.2,330); add(E,'cono',1.04,1.04,330); add(E,'brida',1.56,1.56,190); add(E,'piso',2.66,2.66,260)
-add(E,'armario_f',.65,.85,420); add(E,'armario_l',.27,.85,420); add(E,'zocalo',2.6,.25,300)
+add(E,'armario_f',.65,.85,420); add(E,'armario_l',.27,.85,420); add(E,'losa',15.0,7.1,80); add(E,'zocalo',2.6,.25,300)
 for k in ('rojo','blanco','galva','negro','gris','hormigon','ambar'): add(E,'t_'+k,2.0 if k in('rojo','blanco','galva') else 1.0,.42,300)
 def pack(h):
     L=sorted((n for n in P if P[n][0]==h),key=lambda n:-P[n][2]*P[n][3]); G=6; sky=[(0,0,N)]                  # skyline
@@ -61,7 +61,11 @@ def pinta(n):
         H+=.0006*m; ro+=.05
     elif n[:2]=='f_': col=pared(rayas(7),0)*.98; H=.0006*m
     elif n in('b_so','b_se','b_ne','b_no'): col=pared(rayas(3),.5); H=.0011*m+.0011*f; ro+=.18
-    elif n in('b_top','acera','t_hormigon'): col=HORM*1.12*(1+.03*g+.025*f+.03*m)[...,None]; H=.0009*m+.0006*f; ro+=.25
+    elif n=='losa':                                        # hormigon claro, juntas cada 3,75 x 3,55 m, manchas suaves
+        col=S(146,139,127)*(1+.045*g+.03*f+.02*m)[...,None]; H=.0009*m+.0006*f; ro+=.25
+        for t in [np.abs(U-w*k/4) for k in(1,2,3)]+[np.abs(V-a/2)]: H-=.006*np.exp(-(t/.012)**2); col*=(1-.4*np.exp(-(t/.014)**2))[...,None]
+        q=np.clip(.6*g+.5*f-.9,0,1)[...,None]*.3; col=col*(1-q)+S(104,92,76)*q; b=np.minimum(np.minimum(U,w-U),np.minimum(V,a-V)); q=np.clip(1-b/.35+.4*f,0,1)[...,None]*.3; col=col*(1-q)+S(128,106,80)*q
+    elif n in('b_top','acera','t_hormigon'): col=HORM*(.95 if n=='acera' else 1.0)*(1+.03*g+.025*f+.03*m)[...,None]; H=.0009*m+.0006*f; ro+=.25
     elif n=='visera':
         c=np.where(((U>.62)&(U<1.45))[...,None],BLANCO,ROJO); col=pared(c,0); H=.001*m
     elif n=='caja_f':
@@ -103,7 +107,7 @@ def pinta(n):
     elif n=='piso':
         gx,gy=(U/.034)%1,(V/.1)%1; b=(gx<.24)|(gy<.08); col=np.where(b[...,None],S(120,24,22),S(24,20,19)); H=np.where(b,.004,0); mg=np.minimum(np.minimum(U,w-U),np.minimum(V,a-V)); e=mg<.05; col[e]=ROJO; H[e]=.004; col*=(1+.05*g)[...,None]
     elif n[:7]=='armario':
-        col=pared(np.broadcast_to(GRIS*1.04,(pa,pw,3)),.2); ro-=.12
+        col=pared(np.broadcast_to(GRIS*.74,(pa,pw,3)),.2); ro-=.12
         if n=='armario_f':
             b=np.minimum(np.minimum(U,w-U),np.minimum(V,a-V)); e=np.abs(b-.03)<.004; col[e]*=.4; H[e]-=.003
             e=(np.abs(U-.09)<.016)&((np.abs(V-.2)<.03)|(np.abs(V-.65)<.03)); col[e]*=.35; e=(np.abs(U-.36)<.07)&(np.abs(V-.76)<.018); col[e]=S(60,60,62)
@@ -120,7 +124,7 @@ def hojas(ao=None):
         A=np.zeros((N,N,3)); Ro=np.full((N,N),.7); Me=np.zeros((N,N)); No=np.zeros((N,N,3)); No[...,2]=1; O=np.ones((N,N)); A[:]=S(120,110,100)
         for n in [n for n in P if P[n][0]==h]:
             d=P[n][3]; x,y,w,a=P[n][4]; c,r,m,H=pinta(n); gy,gx=np.gradient(H*d); q=np.dstack([-gx,gy,np.ones_like(gx)]); q/=np.linalg.norm(q,axis=2,keepdims=True); o=np.ones((a,w))
-            if ao is not None and not n.startswith('t_') and n not in('placa','rayo','radio','zocalo','brida','piso','acera'):
+            if ao is not None and not n.startswith('t_') and n not in('placa','rayo','radio','zocalo','brida','piso','acera','t_hormigon'):
                 o=np.clip(ao[h][y:y+a,x:x+w],0,1); k=np.clip(1-o,0,1)[...,None]; c=c*(1-.38*k)*(1-.0*k)
             G=3; iy=np.clip(np.arange(-G,a+G),0,a-1); ix=np.clip(np.arange(-G,w+G),0,w-1); sl=(slice(y-G,y+a+G),slice(x-G,x+w+G)); ii=np.ix_(iy,ix)
             A[sl],Ro[sl],Me[sl],No[sl],O[sl]=c[ii],r[ii],m[ii],q[ii],o[ii]

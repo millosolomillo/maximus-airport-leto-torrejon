@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector as V, Matrix
 from mathutils.geometry import tessellate_polygon
 import atlas
-D=.15; B=-.5                                               # D: lo que tapa la pista en la foto (estimado); B: hundido en el suelo
+D=.15; B=-.7                                               # D: lo que tapa la pista en la foto (estimado); B: hundido en el suelo
 X0,X1,Y0,Y1=-10.4,-5.1,-2.7,2.5; EA,ET=2.29+D,2.83+D       # caseta: planta y altura del muro delante y detras
 rad=math.radians
 class Malla:
@@ -114,7 +114,7 @@ def caseta(s):
         s.caja(a-.03,b+.12,c-.11,c,h-.09,h-.08,'t_blanco'); s.caja(a-.03,b+.12,c-.115,c-.105,h-.09,h,'t_blanco'); s.caja(a-.035,a-.025,c-.11,c,h-.09,h,'t_blanco'); s.caja(b+.115,b+.125,c-.11,c,h-.09,h,'t_blanco')
     else: s.caja(a-.03,b+.12,c-.115,c,h-.09,h,'t_blanco')
     if L<3:
-        x=X0+.17; R=[(x+.18,c-.055,h-.08),(x+.18,c-.055,h-.2),(x,Y0-.07,h-.5),(x,Y0-.07,.12)]
+        x=X0+.17; R=[(x+.18,c-.055,h-.08),(x+.18,c-.055,h-.2),(x,Y0-.07,h-.5),(x,Y0-.07,.03)]
         for p,q in zip(R,R[1:]): s.tubo(p,q,.085,'t_blanco',14)
         if L==0:
             for p in R[1:3]: s.torno(p[:2],[(.03,p[2]-.045),(.046,p[2]-.03),(.046,p[2]+.03),(.03,p[2]+.045)],14,'t_blanco')
@@ -128,10 +128,10 @@ def caseta(s):
     for x,k in((a-e,1),(b+e,-1)):
         q=[(x,Y0,h-(.05 if e else 0)),(x,c-e,h-(.05 if e else 0)),(x,c-e,h),(x,Y0,t)]; s.tira(q if k>0 else [q[1],q[0],q[3],q[2]],'t_rojo')
     # armario electrico sobre dos tubos
-    a,b,c=X0+.88,X0+1.5,Y0-.3; s.caja(a,b,c,c+.25,.48+D,1.29+D,'t_gris',S='armario_f',E='armario_l',O='armario_l')
+    a,b,c=X0+.88,X0+1.5,Y0-.3; s.caja(a,b,c,c+.25,.48+D,1.29+D,'armario_l',S='armario_f',E='armario_l',O='armario_l')
     if L<3:
         for x in(a+.24,a+.38): s.tubo((x,c+.12,-.2),(x,c+.12,.5+D),.06,'t_gris',10)
-        if L<2: s.caja(a-.02,b+.02,c-.03,c+.27,1.29+D,1.31+D,'t_gris'); [s.caja(a+.05,b-.05,c+.25,Y0,q,q+.04,'t_galva') for q in(.75,1.3)]
+        if L<2: s.caja(a-.02,b+.02,c-.03,c+.27,1.29+D,1.31+D,'armario_l'); [s.caja(a+.05,b-.05,c+.25,Y0,q,q+.04,'t_galva') for q in(.75,1.3)]
     # cajon blanco del lado SO, tuberias
     s.caja(X0-.67,X0,Y1-1.46,Y1-.76,B+.35,1.65+D,'t_blanco',O='cajon_f',S='cajon_l',N='cajon_l',T='cajon_t',E=None,B=None)
     if L==0: s.caja(X0-.7,X0,Y1-1.49,Y1-.73,1.65+D,1.68+D,'t_blanco')
@@ -139,7 +139,7 @@ def caseta(s):
         for y0 in(1.02-.14,1.02-.24): s.tubo((X0-.04,y0,1.5),(X0-.04,y0,za(y0)),.04,'t_blanco',10)
         s.tubo((X0-.04,.6,1.5),(X0-.04,.9,1.5),.04,'t_blanco',8); s.tubo((X1-.73,Y0-.04,.1),(X1-.73,Y0-.04,1.0),.05,'t_blanco',10)
     # balizas rojas: SO en un mastil con antena, NE pegada al muro
-    for x,y,b0 in((X0-.36,2.16,1.2),(X1+.36,.55,-.2)):
+    for x,y,b0 in((X0-.36,2.16,1.2),(X1+.36,.55,-.6)):
         s.tubo((x,y,b0),(x,y,3.5),.055 if L<3 else .08,'t_rojo',12)
         if L<2: [s.caja(min(x,X0 if x<X0 else X1),max(x,X0 if x<X0 else X1),y-.02,y+.02,q-.02,q+.02,'t_rojo') for q in(1.5,2.4)]
         s.torno((x,y),[(.05,3.5),(.068,3.52),(.068,3.6),(.05,3.61)],16,'t_ambar') if L<2 else None
@@ -147,13 +147,10 @@ def caseta(s):
     if L<3:
         x,y=X0-.3,2.02; s.tubo((x,y,1.5),(x,y,4.0),.04,'t_rojo',8); s.tubo((x,y,4.0),(x,y,4.8),.03,'t_blanco',8,True)
         if L<2: s.tubo((x,y,4.25),(x-.38,y+.05,3.95),.02,'t_blanco',6,True); s.tubo((x-.38,y+.05,3.72),(x-.38,y+.05,4.12),.012,'t_galva',6)
-    # acera
-    if L<3:
-        w=.5; h=.06
-        for p,q in((((X0-w,Y0-w-.2),(X1+w,Y0)),0),(((X0-w,Y1),(X1+w,Y1+w)),0),(((X0-w-.4,Y0-w-.2),(X0-w,Y1+w)),1),(((X0-w,Y0),(X0,Y1)),1),(((X1,Y0),(X1+w,Y1)),1)):
-            (x0,y0),(x1,y1)=p; r=[(x0,y0,h),(x1,y0,h),(x1,y1,h),(x0,y1,h)]; s.quad(r if not q else r[1:]+r[:1],'acera',v1=min(.6,(x1-x0) if q else (y1-y0)),u1=(y1-y0) if q else (x1-x0))
-        a,b,c,d=X0-w-.4,X1+w,Y0-w-.2,Y1+w; k=-.35
-        for p,q in(((a,c),(b,c)),((b,c),(b,d)),((b,d),(a,d)),((a,d),(a,c))): s.quad([(*p,k),(*q,k),(*q,h),(*p,h)],'acera',v1=.41)
+    # losa: 7,1 x 15 m, medida en la imagen aerea; llega al camino. Nivelada, con el canto hundido
+    a,b,c,d,h,k=-12.0,-4.9,-3.3,11.7,.02,-.8
+    s.quad([(b,c,h),(b,d,h),(a,d,h),(a,c,h)],'losa')
+    for p,q in(((a,c),(b,c)),((b,c),(b,d)),((b,d),(a,d)),((a,d),(a,c))): s.quad([(*p,k),(*q,k),(*q,h),(*p,h)],'acera',v1=.82)
 
 def torre(s):
     L=s.l; zb=1.44+D; q=.85

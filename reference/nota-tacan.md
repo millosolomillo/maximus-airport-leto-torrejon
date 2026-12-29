@@ -29,9 +29,10 @@ Se rehace con Blender 5.2 y `blender/leto_tacan/hornea.py`; después, `exportar.
 - Antena de 1 m de ancho y 3,7 m de alto; 9 m hasta la tapa, sin contar lo que tapa la pista. Se han supuesto 15 cm tapados.
 - Plataforma de 2,6 m de lado, girada unos 26° respecto a la caseta. Base de 1,7 x 1,7 m.
 - Caseta de 5,3 x 5,2 m, alineada con la pista. Siete franjas por pared, tres en la base y tejado a cuadros de 3 x 3.
+- Losa de hormigón de 7,1 x 15 m, medida en la imagen aérea: va del frente de la caseta hacia atrás y llega al camino.
 - Ventana, caja con rejillas, armario, cajón lateral, canalón, bajante, mástil y balizas.
 
-**Aproximado:** giro de la torre de celosía (sus patas se confunden con la escalera) y ancho de la acera, que se ve en 2009.
+**Aproximado:** giro de la torre de celosía (sus patas se confunden con la escalera). Las juntas de la losa son inventadas.
 
 **Inventado**
 - Cara trasera: puerta, visera y rejilla. La cara noreste sigue las mismas franjas.
@@ -46,7 +47,6 @@ Cajas en la caseta, la base, la torre, la plataforma y la antena.
 
 ## Qué falta
 
-- Compilarlo y verlo en el simulador, de día y de noche.
-- Comprobar que apoya bien: está hecho sobre suelo llano, con las bases enterradas 50 cm y la acera 35 cm.
+- Visto en el simulador el 29-12-2026, de día y de noche: apoya bien, y los colores y las balizas están bien. Después se han cambiado la losa (antes, una acera inventada) y el gris del armario: **eso falta verlo**. La losa va nivelada, con 80 cm de canto enterrado.
 - Probar la colisión con un avión.
 - Compararlo con el búnker QRA y las carpas.
