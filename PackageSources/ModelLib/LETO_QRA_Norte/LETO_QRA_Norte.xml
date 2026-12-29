@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{9E8905F0-EC0C-5DDD-8AD7-4D9C625D6F2E}">
+	<LODS>
+		<LOD minSize="150" ModelFile="LETO_QRA_Norte_LOD00.gltf"/>
+		<LOD minSize="45" ModelFile="LETO_QRA_Norte_LOD01.gltf"/>
+		<LOD minSize="14" ModelFile="LETO_QRA_Norte_LOD02.gltf"/>
+		<LOD minSize="3" ModelFile="LETO_QRA_Norte_LOD03.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_QRA_Norte_LOD04.gltf"/>
+	</LODS>
+</ModelInfo>
