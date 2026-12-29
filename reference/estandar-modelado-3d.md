@@ -64,6 +64,8 @@ Como guía: unos 300 o más en lo que se ve a pie de avión, y bastante más en 
 |---|---|---|
 | `LETO_QRA` (1 en el escenario) | 199k / 79k / 43k / 8k / 3k | 150 / 45 / 18 / 4 / 0 |
 | `LETO_TWR` (1) | 22k / 4,6k / 1,3k / 0,7k / 0,5k | 60 / 25 / 10 / 3 / 0 |
+| `LETO_TWR_EDIF` (1) | 9,5k / 2,8k / 1,6k / 0,3k | 60 / 25 / 8 / 0 |
+| `LETO_TWR_Entorno` (1) | 33k / 9,4k / 2,1k | 75 / 24 / 0 |
 | `LETO_Caseta_Caza_*` (24) | 55k / 10,7k / 2,3k / 0,3k | 50 / 20 / 5 / 0 |
 | `LETO_Generador` (7) | 44k / 9,7k / 3,7k / 0,6k | 40 / 14 / 2 / 0,5 |
 

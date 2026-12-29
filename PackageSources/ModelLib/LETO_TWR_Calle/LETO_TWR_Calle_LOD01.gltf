@@ -1,0 +1,609 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_TWR_Calle_LOD01",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_TWR_Calle_LOD01"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_TWR_Calle_LOD01",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_TWR_Calle_LOD01"
+    }
+   }
+  },
+  {
+   "name": "TWR_Luz_Calle_1",
+   "translation": [
+    -30.0,
+    7.780776887200768,
+    33.57
+   ],
+   "rotation": [
+    0.707107,
+    0.0,
+    -0.0,
+    0.707107
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TWR_Luz_Calle_1"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 6000,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  },
+  {
+   "name": "TWR_Luz_Calle_2",
+   "translation": [
+    31.6,
+    7.901991522858448,
+    33.57
+   ],
+   "rotation": [
+    0.707107,
+    0.0,
+    -0.0,
+    0.707107
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TWR_Luz_Calle_2"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 6000,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  },
+  {
+   "name": "TWR_Luz_Calle_3",
+   "translation": [
+    -36.0,
+    7.953417071700073,
+    -12.25
+   ],
+   "rotation": [
+    0.707107,
+    0.0,
+    -0.0,
+    0.707107
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TWR_Luz_Calle_3"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 6000,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  },
+  {
+   "name": "TWR_Luz_Calle_4",
+   "translation": [
+    34.0,
+    7.947833372776586,
+    -12.45
+   ],
+   "rotation": [
+    0.707107,
+    0.0,
+    -0.0,
+    0.707107
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TWR_Luz_Calle_4"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 6000,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  },
+  {
+   "name": "TWR_Luz_Calle_5",
+   "translation": [
+    -59.050000000000004,
+    7.864756202325225,
+    9.0
+   ],
+   "rotation": [
+    0.707107,
+    0.0,
+    -0.0,
+    0.707107
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TWR_Luz_Calle_5"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 6000,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_TWR_Calle_LOD01",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_TWR_Calle_LOD01",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_43_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_43_Cal",
+   "normalTexture": {
+    "index": 0,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    1500,
+    1400,
+    1230
+   ],
+   "extras": {},
+   "name": "LETO_43_Cal_Luz",
+   "normalTexture": {
+    "index": 0,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_day_night_switch": {
+     "enabled": true
+    }
+   }
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Cal_NORM.png",
+   "uri": "../texture/LETO_43_Cal_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Cal_COMP.png",
+   "uri": "../texture/LETO_43_Cal_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Cal_ALBD.png",
+   "uri": "../texture/LETO_43_Cal_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 3993,
+   "type": "VEC3",
+   "min": [
+    -60.939998626708984,
+    -0.7192230820655823,
+    -20.700000762939453
+   ],
+   "max": [
+    57.70000076293945,
+    8.158416748046875,
+    40.5
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 3993,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 3993,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 8964,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC3",
+   "min": [
+    -59.2599983215332,
+    7.873777389526367,
+    -12.659998893737793
+   ],
+   "max": [
+    34.099998474121094,
+    8.046417236328125,
+    33.779998779296875
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 30,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 40,
+   "type": "VEC3",
+   "min": [
+    -60.81999969482422,
+    -0.5192230939865112,
+    -14.220000267028809
+   ],
+   "max": [
+    34.119998931884766,
+    7.9534173011779785,
+    35.34000015258789
+   ]
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 40,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 40,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5125,
+   "count": 150,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 47916,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 47916,
+   "byteLength": 47916,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 95832,
+   "byteLength": 31944,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 127776,
+   "byteLength": 35856,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 163632,
+   "byteLength": 240,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 163872,
+   "byteLength": 240,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 164112,
+   "byteLength": 160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 164272,
+   "byteLength": 120,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 164392,
+   "byteLength": 480,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 164872,
+   "byteLength": 480,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 165352,
+   "byteLength": 320,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 165672,
+   "byteLength": 600,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 166272,
+   "uri": "LETO_TWR_Calle_LOD01.bin"
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_invisible",
+  "ASOBO_tags",
+  "ASOBO_material_day_night_switch",
+  "ASOBO_street_light"
+ ]
+}

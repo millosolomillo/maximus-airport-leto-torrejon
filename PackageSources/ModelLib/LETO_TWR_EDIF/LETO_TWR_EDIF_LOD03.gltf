@@ -42,7 +42,7 @@
 				0
 			],
 			"extras":{},
-			"name":"LETO_TWR_Edificio",
+			"name":"LETO_TWR_Muros",
 			"normalTexture":{
 				"index":0,
 				"scale":1
@@ -66,6 +66,40 @@
 				},
 				"roughnessFactor":1
 			}
+		},
+		{
+			"alphaMode":"OPAQUE",
+			"doubleSided":false,
+			"emissiveFactor":[
+				0,
+				0,
+				0
+			],
+			"extras":{},
+			"name":"LETO_TWR_Edificio",
+			"normalTexture":{
+				"index":3,
+				"scale":1
+			},
+			"occlusionTexture":{
+				"index":4
+			},
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					1,
+					1,
+					1,
+					1
+				],
+				"baseColorTexture":{
+					"index":5
+				},
+				"metallicFactor":1,
+				"metallicRoughnessTexture":{
+					"index":4
+				},
+				"roughnessFactor":1
+			}
 		}
 	],
 	"meshes":[
@@ -80,6 +114,15 @@
 					},
 					"indices":3,
 					"material":0
+				},
+				{
+					"attributes":{
+						"POSITION":4,
+						"NORMAL":5,
+						"TEXCOORD_0":6
+					},
+					"indices":7,
+					"material":1
 				}
 			]
 		}
@@ -96,9 +139,36 @@
 		{
 			"sampler":0,
 			"source":2
+		},
+		{
+			"sampler":0,
+			"source":3
+		},
+		{
+			"sampler":0,
+			"source":4
+		},
+		{
+			"sampler":0,
+			"source":5
 		}
 	],
 	"images":[
+		{
+			"mimeType":"image/png",
+			"name":"LETO_TWR_Muros_NORM.png",
+			"uri":"../texture/LETO_TWR_Muros_NORM.png"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"LETO_TWR_Muros_COMP.png",
+			"uri":"../texture/LETO_TWR_Muros_COMP.png"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"LETO_TWR_Muros_ALBD.png",
+			"uri":"../texture/LETO_TWR_Muros_ALBD.png"
+		},
 		{
 			"mimeType":"image/png",
 			"name":"LETO_TWR_Edificio_NORM.png",
@@ -119,61 +189,119 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":444,
+			"count":308,
 			"max":[
 				50.29999923706055,
-				10.619999885559082,
-				26.200000762939453
+				12,
+				24.200000762939453
 			],
 			"min":[
 				-49.20000076293945,
 				-0.800000011920929,
-				2
+				4.300000190734863
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":444,
+			"count":308,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":444,
+			"count":308,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":678,
+			"count":462,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":4,
+			"componentType":5126,
+			"count":272,
+			"max":[
+				50.29999923706055,
+				12.119999885559082,
+				24.200000762939453
+			],
+			"min":[
+				-49.20000076293945,
+				-0.800000011920929,
+				-6.099999904632568
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":5,
+			"componentType":5126,
+			"count":272,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":6,
+			"componentType":5126,
+			"count":272,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":7,
+			"componentType":5123,
+			"count":420,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":5328,
+			"byteLength":3696,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":5328,
-			"byteOffset":5328,
+			"byteLength":3696,
+			"byteOffset":3696,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3552,
-			"byteOffset":10656,
+			"byteLength":2464,
+			"byteOffset":7392,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1356,
-			"byteOffset":14208,
+			"byteLength":924,
+			"byteOffset":9856,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":3264,
+			"byteOffset":10780,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3264,
+			"byteOffset":14044,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2176,
+			"byteOffset":17308,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":840,
+			"byteOffset":19484,
 			"target":34963
 		}
 	],
@@ -185,7 +313,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":15564,
+			"byteLength":20324,
 			"uri":"LETO_TWR_EDIF_LOD03.bin"
 		}
 	]

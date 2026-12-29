@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{C581F883-1DD6-5437-A9FE-5AF49AB9C3B5}">
+	<LODS>
+		<LOD minSize="0" ModelFile="LETO_TWR_Terreno_LOD00.gltf"/>
+	</LODS>
+</ModelInfo>

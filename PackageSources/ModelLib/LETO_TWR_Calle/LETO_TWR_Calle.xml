@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{B89B134B-BBF6-5A7A-93D6-29E3B4933A3C}">
+	<LODS>
+		<LOD minSize="60" ModelFile="LETO_TWR_Calle_LOD00.gltf"/>
+		<LOD minSize="20" ModelFile="LETO_TWR_Calle_LOD01.gltf"/>
+		<LOD minSize="7" ModelFile="LETO_TWR_Calle_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_TWR_Calle_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
