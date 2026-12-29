@@ -59,6 +59,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |
 | `tools/tacan.py` | Places the 3D model of the TACAN TJZ, `LETO_TACAN*` (`--write`). See `nota-tacan.md`. |
 | `tools/par.py` | Places the 3D models of the PAR radar and the huts along the runway, `LETO_PAR*` (`--write`). See `nota-par.md`. |
+| `tools/inta_radio.py` | Places the 3D models of the INTA radio site, `LETO_INTA*` (`--write`). See `nota-inta-radio.md`. |
 | `tools/objetos_3d.py` | Coloca todos los objetos de `3d-objetos` en el orden bueno y comprueba que el paquete los lleva enteros (`--write`; se puede repetir). |
 | `tools/torre_luz.py` | Coloca las 15 torres de la plataforma principal y el objeto con sus luces (`--write`; se puede repetir). |
 | `tools/poste_focos.py` | Coloca el poste bajo de la PE4 (`--write`; se puede repetir). Su luz la pone `torre_luz.py`. |
