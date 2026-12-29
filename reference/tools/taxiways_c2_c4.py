@@ -22,7 +22,7 @@ from shapely.ops import unary_union
 from c6 import BEND, outline
 from letoxml import XML_PATH
 from main_apron import whole
-from old_area import DARK, STONE, look, one
+from old_area import DARK, STONE, TAXIWAY, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 
@@ -139,7 +139,7 @@ def aprons(s):
     rnd = random.Random(24)
     # C2: concrete, and asphalt by the runway
     concrete = unary_union([Polygon(outline(s, g)).buffer(0) for g in (9, 11, 3111)]).buffer(.05, join_style="mitre")
-    c2 = [("C2 concrete", look(STONE, (134, 126, 118), BASE), one(concrete)),
+    c2 = [("C2 concrete", look(STONE, TAXIWAY, BASE), one(concrete)),
           ("C2 asphalt", look(DARK, (116, 117, 119), OVER), outline(s, 3)),
           ("C2 asphalt streaks", look(DARK, (70, 66, 68), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
           ("C2 dark streaks", look(DARK, SHADE, STREAK, 38), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
@@ -149,14 +149,14 @@ def aprons(s):
     # its streaks are drawn by c3_exit.py now: they are still thrown here so that those of C4, which come after, stay as they were
     for places, fine in ((C3_DARK, (18, -16, 5)), (C3_LIGHT, (8, -27, 15))):
         streaks(places, -255, 163, rnd, bent, fine)
-    c3 = [("C3 concrete", look(STONE, (136, 128, 120), BASE), one(shape))]
+    c3 = [("C3 concrete", look(STONE, TAXIWAY, BASE), one(shape))]
     # C4
     shape = Polygon(outline(s, 2)).buffer(0)
     way = Polygon([(496.5, -92), (496.5, -275), (518.6, -288), (518.6, -92)])
     brown = LineString([(507.2, -300), (507.1, -200), (506.9, -100)] + curve([(506.8, -66), (506.6, -58), (505, -48), (501.4, -40), (497, -34.5)])).buffer(.4)
     fine = unary_union([LineString(c).buffer(.08, join_style="mitre", cap_style="flat") for c in CRACKS] + [LineString([(447.9, -34.5), (447.6, -55)]).buffer(.08), LineString([(440, -40.6), (505, -40.6)]).buffer(.08)])
-    c4 = [("C4 concrete", look(STONE, (134, 126, 117), BASE), one(shape)),
-          ("C4 lane", look(STONE, (139, 131, 122), OVER), one(way.intersection(shape))),
+    c4 = [("C4 concrete", look(STONE, TAXIWAY, BASE), one(shape)),
+          ("C4 lane", look(STONE, (122, 119, 111), OVER), one(way.intersection(shape))),
           ("C4 dark streaks", look(DARK, SHADE, STREAK, 36), whole(streaks(C4_DARK, -311, -60, rnd, fine=(14, 497, 531)).intersection(shape), .05)),
           ("C4 light streaks", look(STONE, LIGHT, PALE, 34), whole(streaks(C4_LIGHT, -272, -60, rnd, fine=(10, 498, 531)).intersection(shape), .05)),
           ("C4 worn", look(DARK, SHADE, MARK, 26), whole(worn(WORN, .38).intersection(shape), .5)),

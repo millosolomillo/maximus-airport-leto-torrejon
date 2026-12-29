@@ -22,7 +22,7 @@ from shapely.ops import substring, unary_union
 
 from c6 import BEND, outline
 from letoxml import XML_PATH
-from old_area import DARK, STONE, look, one
+from old_area import DARK, STONE, TAXIWAY, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 from taxiways_c2_c4 import TURN, along_c3, bent, c3_outline, curve, edge_line
@@ -30,8 +30,6 @@ from taxiways_c2_c4 import TURN, along_c3, bent, c3_outline, curve, edge_line
 SHADE = 60, 54, 47                                                  # of the dark marks
 TAG, FIRST_GROUP, FLOOR = "TWY C3 exit", 11601, 6                   # above the aprons of taxiways_c2_c4.py there
 PALE = 161, 156, 144                                                # clean slabs by the runway
-REST, GREY, LESS = (136, 128, 120), (106, 98.5, 91), .122             # the concrete by C6, and the rest of C3 and its shoulders: measured on a capture against the runway, and a little less so that the lines stand out as there; how much darker that shows
-DARKER = -190, -40                                                  # from where to where it goes from one to the other
 ASPHALT = -34                                                       # x where the asphalt of the runway ends
 WEST, EAST = 163.2, 402
 # corners of the steps of the pale concrete, towards the south shoulder: where each starts and how far it goes
@@ -102,7 +100,7 @@ WAY_FROM, WAY = (-200, 23), [
     "3443415445444443332333334233322233322233533347", "4444344454334332322233434333223333323244533257", "4344445665445574447745234331343221322676474444",
     "4445445554444444444444444444444444444444444235", "5344446644444444444444444444444444444444444444"]
 # dark tracks: metres to the north of the middle, from, to, width, strength
-TRACKS = [(1.3, -200, 163, .3, 1), (-1.4, -200, 163, .34, 1), (-3.2, -135, 160, .2, .6), (3.4, 20, 160, .16, .4), (6, -110, 158, .2, .45), (8.2, 60, 160, .2, .4), (-5.5, 100, 160, .16, .35), (1.3, 163, 170, .2, .6)]
+TRACKS = [(1.3, -200, 163, .3, 1), (-1.05, -200, 163, .32, 1), (-3.2, -135, 160, .2, .6), (3.4, 20, 160, .16, .4), (6, -110, 158, .2, .45), (8.2, 60, 160, .2, .4), (-5.5, 100, 160, .16, .35), (1.3, 163, 170, .2, .6)]
 # dirt without a clear edge: line, width, strength
 GRIME = [([(163, -17.3), (159, -18.4), (155.8, -20.2), (153.6, -22.8), (152.2, -26.4)], .95, .85), ([(163.4, -17.5), (163.8, -22), (163.6, -27)], .5, .5), ([(159, 2), (159.6, -4), (159.2, -11)], 1.7, .42),
          ([(153, -6), (162, -6.4)], 1.1, .45)]
@@ -128,13 +126,13 @@ def tint(light):
     return tuple(round(c * light ** p) for c, p in zip(PALE, (1.7, 1.9, 2.05)))
 
 
-def field(table, start, long, amount, seed, reach=3):
+def field(table, start, long, amount, seed, reach=3, before=8):
     """The table as a smooth surface, sharp across the way and softer along it; gives where it is over a value, as a shape."""
     rng = np.random.default_rng(seed)
     t = np.array([[int(c) for c in row] for row in table], float)
     down, along = t.shape
     step = long / 5
-    u, v = np.arange(-8, long * along + 8, step), np.arange(-reach, down + reach, .25)
+    u, v = np.arange(-before, long * along + 8, step), np.arange(-reach, down + reach, .25)
     at, row = np.clip((u - long / 2) / long, 0, along - 1.001), np.clip(np.floor(v), 0, down - 1).astype(int)
     k = at.astype(int)
     z = t[row][:, k] * (1 - at + k) + t[row][:, k + 1] * (at - k)
@@ -202,7 +200,7 @@ def fading(ways, rgb, opacity, name, area, level):
     return out
 
 
-def worn(part, put, middle, light, colour, lines, bands, first, seed=12):
+def worn(part, put, middle, light, colour, lines, bands, first, seed=12, dark=62, pale=34):
     """What a taxiway has on its concrete: its tone, a pale band under the centre line and dark dirt beside the lines, none of it even.
 
     `put` gives the place of a point from metres along the way and to the north of its middle; `light` is how pale it is, as u, w and a surface;
@@ -221,31 +219,35 @@ def worn(part, put, middle, light, colour, lines, bands, first, seed=12):
     for q, wide in bands:
         z = np.exp(-((across[:, None] - q) / wide) ** 2 / 2) * (1 + .2 * noise_of(rng, (len(across), len(long)), 3, 5))
         for n, value in enumerate((.4, .68)):
-            out.append(("pale band", look(STONE, (150, 145, 134), level + n, 74), one(tidy(over(long, across, z, value, .5, put, .05).intersection(part), .4))))
+            out.append(("pale band", look(STONE, (150, 145, 134), level + n, pale), one(tidy(over(long, across, z, value, .5, put, .05).intersection(part), .4))))
     z = np.zeros((len(across), len(long)))
     for where, wide, strong in lines:
         z = np.maximum(z, np.nan_to_num((strong(long)[None] if callable(strong) else strong) * np.exp(-((across[:, None] - where(long)[None]) / wide) ** 2 / 2)))
     z = z * (1 + .2 * noise_of(rng, z.shape, 2, 3) + .2 * noise_of(rng, z.shape, 4, 14))
     for n, value in enumerate((.34, .54, .76)):
-        out.append(("tracks", look(DARK, SHADE, level + 2 + n, 62), one(tidy(over(long, across, z, value, .4, put, .04).intersection(part), .3))))
+        out.append(("tracks", look(DARK, SHADE, level + 2 + n, dark), one(tidy(over(long, across, z, value, .4, put, .04).intersection(part), .3))))
     return out, level + 5
+
+
+def tone(light):
+    """The grey of the taxiways, paler or darker without changing its hue."""
+    return tuple(round(c * (1 + 2.6 * (light - 1))) for c in TAXIWAY)
 
 
 def way(ground, north, south, at):
     """From C6 to the pale concrete."""
-    part = Polygon([bent(-262, -60), bent(WEST, -60), bent(WEST, 40), bent(-262, 40)]).intersection(ground).intersection(box(-1300, -312.5, 0, 0)).difference(Polygon(BEND).buffer(.5))
+    part = Polygon([bent(-262, -60), bent(WEST, -60), bent(WEST, 40), bent(-262, 40)]).intersection(ground).intersection(box(-1225.1, -312.5, 0, 0)).difference(Polygon(BEND).buffer(.5))
     part = part.difference(Polygon([bent(-262, -60), bent(-154, -60), bent(-154, -29.5), bent(-262, -29.5)]))            # c6.py draws there
     part = max(getattr(part, "geoms", [part]), key=lambda g: g.area)
-    u, w, z = field(WAY, WAY_FROM, 8, .3, 7, 16)
-    z = (1 - LESS * np.clip((u - DARKER[0]) / (DARKER[1] - DARKER[0]), 0, 1)) * (1 + .026 * (z - 5))
-    colour = lambda light: tuple(round(p + (q - p) * (1 - light) / LESS) for p, q in zip(REST, GREY))
+    u, w, z = field(WAY, WAY_FROM, 8, .3, 7, 16, 80)
+    z = 1 + .026 * (z - np.median(z, 0))                                # across: along the way it does not change
     long = np.arange(-201, 172, 1.)
     middle = lambda x: np.interp(x, *zip(*CENTRE))
     inside = lambda q, a, b: (lambda x: np.where((x >= a) & (x <= b), q, np.nan))
     edge = lambda line, more: (lambda x: np.where(x >= line[0][0], np.array([at(line, p) for p in x]) - middle(x) + more, np.nan))
     lines = [(inside(q, a, b), wide, strong) for q, a, b, wide, strong in TRACKS]
     lines += [(edge(north, -.6), .5, .85), (edge(north, .55), .36, .7), (edge(south, .6), .52, .85), (edge(south, -.55), .36, .7)]
-    out, level = worn(part, along_way, long, (u, w, z), colour, lines, [(-.05, .62)], 2 - FLOOR)
+    out, level = worn(part, along_way, long, (u, w, z), tone, lines, [(-.05, .62)], 2 - FLOOR, dark=27)                   # as strong as they show in a capture
     area = part.union(Polygon([bent(WEST - .1, -40), bent(WEST + 9, -40), bent(WEST + 9, 40), bent(WEST - .1, 40)]).intersection(ground))
     # dirt without a shape
     rng = np.random.default_rng(13)
@@ -283,7 +285,7 @@ def aprons(s, ground):
     shape = max(getattr(shape, "geoms", [shape]), key=lambda g: g.area)
     beside = Polygon([bent(*q) for q in [(WEST, 40), (EAST + 8, 40), (EAST + 8, -85), (WEST, -85)]]).intersection(ground)
     out = way(ground, whole_north, whole_south, at)
-    out += [("shoulders", look(STONE, tuple(round(c) for c in GREY), -1), one(beside)), ("concrete", look(STONE, tint(.7), 0), one(shape))]
+    out += [("shoulders", look(STONE, TAXIWAY, -1), one(beside)), ("concrete", look(STONE, tint(.7), 0), one(shape))]
     surface = field(TONES, LIGHT_FROM, 4, .22, 3)
     for k in range(1, 10):
         pieces = tidy(over(*surface, k - .5, 1.5).intersection(shape), 1.2)

@@ -22,7 +22,7 @@ from shapely.ops import unary_union
 
 from letoxml import XML_PATH
 from main_apron import SLAB, whole
-from old_area import DARK, STONE, look, one
+from old_area import DARK, STONE, TAXIWAY, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 
@@ -32,7 +32,7 @@ SHOULDERS = {1547: 2, 1088: 2, 1: 2, 3104: -5, 3105: -5, 3106: -5, 3107: -5, 310
 CORNER = 3127                                                       # asphalt of the corner with C4
 # asphalt of the corner with C3, that follows the edge line up to there: 1 ended in a straight cut
 BEND = [(-1125, -283), (-1129.6, -288.5), (-1130.1, -293), (-1129.9, -296.4), (-1129.7, -297.6), (-1113, -298.5), (-1114.2, -297), (-1114.2, -291)]
-LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (80, 74, 80), (40, 34, 34), (166, 163, 155)
+LANE, GREY, REPAIR, TAR, LAMP = TAXIWAY, (122, 117, 118), (80, 74, 80), (40, 34, 34), (166, 163, 155)
 PAD = [(-2397.5, -328.3), (-2359.5, -328.3), (-2359.5, -341.5), (-2397.5, -341.5)]                      # old concrete, warmer
 TRENCH = [(-1281.7, -313.3), (-1277.7, -313.3), (-1277.7, -339.5), (-1281.7, -339.5)]
 # joints of the asphalt, sealed with tar: x, from a, to a

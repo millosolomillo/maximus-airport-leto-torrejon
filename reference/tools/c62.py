@@ -14,7 +14,7 @@ import re
 import numpy as np
 from shapely.geometry import Polygon
 
-from c3_exit import GREY, LESS, REST, field, worn
+from c3_exit import field, tone, worn
 from c6 import outline
 from letoxml import XML_PATH
 from runway import HALF, HEADING, latlon
@@ -23,7 +23,6 @@ from taxiways_c2_c4 import edge_line
 
 TAG, FIRST_GROUP, FIRST = "TWY C62 wear", 11701, 2                  # over the concrete of taxiways_east.py, at 1
 MIDDLE = -183.9                                                     # x of the middle
-ENDS = (655, 770), (1430, 1525)                                     # it goes from the colour of the crossings to the darker one, and back
 # light by cells of 12 m by 1 m, from a 640 and 23 m to the north of the middle: 6 is the usual, two hundredths and a half each
 WAY_FROM, WAY = (640, 23), [
     "554455540023454323445553333312355576656556566656576555665554565555666456575", "504555542123444323444552333213345565555555555556565445555444565554565556465",
@@ -61,9 +60,7 @@ def aprons(s):
     group = re.search(r'<Apron displayName="TWY east C62 concrete"[^>]*groupIndex="(\d+)"', s)[1]
     ground = Polygon(outline(s, int(group))).buffer(0)
     u, w, z = field(WAY, WAY_FROM, 12, .3, 8, 6)
-    (a, b), (c, d) = ENDS
-    z = (1 - LESS * np.clip(np.minimum((u - a) / (b - a), (d - u) / (d - c)), 0, 1)) * (1 + .028 * (z - 6))
-    colour = lambda light: tuple(round(p + (q - p) * (1 - light) / LESS) for p, q in zip(REST, GREY))
+    z = 1 + .028 * (z - np.median(z, 0))                                # across: along the way it does not change
     long = np.arange(645, 1530, 1.)
     north, south = ([p for p in edge_line(s, name) if 655 < p[0] < 1545 and low < p[1] < high] for name, low, high in
                     (("TWY edge line C7 S - C62 NW", -177, -170), ("TWY edge line C62 SE", -202, -190)))
@@ -75,7 +72,7 @@ def aprons(s):
     strength = lambda dark: (lambda x: np.clip(.34 + 2.9 * np.interp(x, np.arange(680, 1481, 40), dark) / 100, .4, 1) * np.clip(np.minimum((x - 655) / 25, (1520 - x) / 40), 0, 1))      # they fade at both ends
     lines = [(lambda x, q=q, a=a, b=b: np.where((x >= a) & (x <= b), q, np.nan), wide, strong) for q, a, b, wide, strong in TRACKS]
     lines += [(beside(north, -.75), .55, strength(NORTH)), (beside(south, .7), .5, strength(SOUTH))]
-    return worn(ground, lambda p, q: (p, MIDDLE + q), long, (u, w, z), colour, lines, [(-.2, .55)], FIRST, 21)[0]
+    return worn(ground, lambda p, q: (p, MIDDLE + q), long, (u, w, z), tone, lines, [(-.2, .55)], FIRST, 21)[0]
 
 
 def main():

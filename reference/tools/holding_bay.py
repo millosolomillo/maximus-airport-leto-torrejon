@@ -17,11 +17,11 @@ from shapely.ops import substring, unary_union
 from c6 import outline
 from letoxml import XML_PATH
 from main_apron import whole
-from old_area import DARK, STONE, look, one
+from old_area import DARK, STONE, TAXIWAY, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 from taxiways_c2_c4 import LIGHT, SHADE, curve, streaks
-from taxiways_east import CONCRETE, WEATHERED, scuffs, threads, tyre
+from taxiways_east import WEATHERED, scuffs, threads, tyre
 
 TAG, FIRST_GROUP = "TWY bay 22", 11201
 FLOOR = 1000000003                          # the aprons underneath are at 1000000001 and 1000000002
@@ -237,7 +237,7 @@ def aprons(s):
     bay = Polygon(outline(s, 356)).buffer(0).intersection(bay_side)
     side = Polygon(outline(s, 359)).buffer(0).union(bay).intersection(bay_side).difference(bay.buffer(-.02))
     biggest = lambda g: max(getattr(g, "geoms", [g]), key=lambda p: p.area)
-    out = [("shoulder", look(STONE, CONCRETE, 0), one(biggest(side))), ("concrete", look(STONE, BAY, 1), one(biggest(bay)))]
+    out = [("shoulder", look(STONE, TAXIWAY, 0), one(biggest(side))), ("concrete", look(STONE, BAY, 1), one(biggest(bay)))]
     for level, least in enumerate((2, 3, 4, 5)):
         cells = [box(1742 + 10 * k, -162.8 + 8 * r, 1752 + 10 * k, -154.8 + 8 * r) for r, row in enumerate(TONES) for k, t in enumerate(row) if t != " " and int(t) >= least]
         # opaque: the simulator shows a thin veil of a darker colour at about half its strength
