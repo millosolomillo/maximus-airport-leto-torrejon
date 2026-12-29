@@ -26,7 +26,6 @@ BAR = ("C5", (609.1, -146.1), 45.1, (-11.9, 12.7), 1.0, 9404)
 POINTS = [(-7.67, .9), (-4.08, .9), (-1.63, .8), (1.87, .9), (5.4, .9), (8.36, .5)]
 WIDTH = 2.35
 TRIM = 0.86          # the simulator draws the line this much shorter at each end (measured in it); the author's own lines are longer too
-SHORTER = {"C2": 0.52}      # measured in it on its own line, between the edge lines
 
 
 def latlon(along, across):
@@ -58,11 +57,10 @@ def main():
 
     for name, node, middle, direction, length, group in LINES:
         at, h, w = frame(*middle, direction), length / 2, WIDTH / 2
-        trim = SHORTER.get(name, TRIM)
         if name not in BARE:
             aprons += apron(f"{name} ground", group, (4, 4, 4), 1000000003, "{D624D61F-0A37-4CDC-9602-6711E326D4D4}", [at(-h, -w), at(h, -w), at(h, w), at(-h, w)])
         lines += nl.join([f'\t\t\t<PaintedLine displayName="Hold line {name}" parentGroupID="1" groupIndex="{group + 10}" type="HOLD_SHORT_BACKWARD" '
-                          'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - trim, 0), at(h + trim, 0), "\t\t\t</PaintedLine>", ""])
+                          'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - TRIM, 0), at(h + TRIM, 0), "\t\t\t</PaintedLine>", ""])
         s, k = re.subn(rf'(<TaxiwayPoint [^>]*\bindex="{node}" type=")HOLD_SHORT(?:_NO_DRAW)?"', r'\g<1>HOLD_SHORT_NO_DRAW"', s)
         assert k == 1, node
     name, middle, direction, (left, right), width, group = BAR
