@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{A99C2A14-999F-56CC-95DC-FFBE8C243C96}">
+	<LODS>
+		<LOD minSize="40" ModelFile="LETO_Ala45_Contenedor_Granate_LOD00.gltf"/>
+		<LOD minSize="16" ModelFile="LETO_Ala45_Contenedor_Granate_LOD01.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Ala45_Contenedor_Granate_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

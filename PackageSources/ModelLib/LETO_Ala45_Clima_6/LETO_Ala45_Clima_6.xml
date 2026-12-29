@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{E0DC4D46-13CB-5C4F-BF82-02F85D0A63E2}">
+	<LODS>
+		<LOD minSize="50" ModelFile="LETO_Ala45_Clima_6_LOD00.gltf"/>
+		<LOD minSize="20" ModelFile="LETO_Ala45_Clima_6_LOD01.gltf"/>
+		<LOD minSize="6" ModelFile="LETO_Ala45_Clima_6_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Ala45_Clima_6_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

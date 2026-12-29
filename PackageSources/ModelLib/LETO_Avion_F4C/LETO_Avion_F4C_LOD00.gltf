@@ -1,0 +1,401 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_Avion_F4C_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_Avion_F4C_LOD00"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_Avion_F4C_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_Avion_F4C_LOD00"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Avion_F4C_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Avion_F4C_Piel",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "BLEND",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Avion_F4C_Cristal",
+   "extensions": {
+    "ASOBO_material_glass_v2": {
+     "glassWidth": 0
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.85,
+     0.9,
+     0.92,
+     0.16
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.04
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_Avion_F4C",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_Avion_F4C_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 946,
+   "max": [
+    5.855000019073486,
+    5.019999980926514,
+    8.875
+   ],
+   "min": [
+    -5.855000019073486,
+    0,
+    -8.845000267028809
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 946,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 946,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 1794,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 12731,
+   "max": [
+    5.885000228881836,
+    5.019999980926514,
+    9.295000076293945
+   ],
+   "min": [
+    -5.885000228881836,
+    0,
+    -8.845000267028809
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 12731,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 12731,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 41028,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 374,
+   "max": [
+    0.4749999940395355,
+    3.5199999809265137,
+    6.014999866485596
+   ],
+   "min": [
+    -0.4749999940395355,
+    2.700000047683716,
+    1.7949999570846558
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 374,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 374,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 2016,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 11352,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 11352,
+   "byteOffset": 11352,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 7568,
+   "byteOffset": 22704,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3588,
+   "byteOffset": 30272,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 152772,
+   "byteOffset": 33860,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 152772,
+   "byteOffset": 186632,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 101848,
+   "byteOffset": 339404,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 82056,
+   "byteOffset": 441252,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4488,
+   "byteOffset": 523308,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4488,
+   "byteOffset": 527796,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2992,
+   "byteOffset": 532284,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4032,
+   "byteOffset": 535276,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 539308,
+   "uri": "LETO_Avion_F4C_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Avion_F4C_Piel_COMP.png",
+   "uri": "../texture/LETO_Avion_F4C_Piel_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Avion_F4C_Piel_NORM.png",
+   "uri": "../texture/LETO_Avion_F4C_Piel_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Avion_F4C_Piel_ALBD.png",
+   "uri": "../texture/LETO_Avion_F4C_Piel_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_material_glass_v2",
+  "ASOBO_material_invisible",
+  "ASOBO_normal_map_convention",
+  "ASOBO_tags",
+  "ASOBO_unique_id"
+ ]
+}

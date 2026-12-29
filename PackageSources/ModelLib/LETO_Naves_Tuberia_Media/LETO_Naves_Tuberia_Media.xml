@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{30990667-FD56-545F-97DF-5B78134CFCC9}">
+	<LODS>
+		<LOD minSize="40" ModelFile="LETO_Naves_Tuberia_Media_LOD00.gltf"/>
+		<LOD minSize="15" ModelFile="LETO_Naves_Tuberia_Media_LOD01.gltf"/>
+		<LOD minSize="4" ModelFile="LETO_Naves_Tuberia_Media_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Naves_Tuberia_Media_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

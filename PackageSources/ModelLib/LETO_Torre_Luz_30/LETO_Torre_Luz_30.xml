@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{121C8098-2D09-584B-9DB9-7E8AEF016194}">
+	<LODS>
+		<LOD minSize="45" ModelFile="LETO_Torre_Luz_30_LOD00.gltf"/>
+		<LOD minSize="15" ModelFile="LETO_Torre_Luz_30_LOD01.gltf"/>
+		<LOD minSize="4" ModelFile="LETO_Torre_Luz_30_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Torre_Luz_30_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{2EF5EA91-E931-5104-BF1B-06B71E33EE71}">
+	<LODS>
+		<LOD minSize="25" ModelFile="LETO_Ala45_Jaula_LOD00.gltf"/>
+		<LOD minSize="10" ModelFile="LETO_Ala45_Jaula_LOD01.gltf"/>
+		<LOD minSize="2" ModelFile="LETO_Ala45_Jaula_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -1,0 +1,307 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_Avion_RF4C_LOD02",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_Avion_RF4C_LOD02"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_Avion_RF4C_LOD02",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_Avion_RF4C_LOD02"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Avion_RF4C_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Avion_RF4C_Piel",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_Avion_RF4C",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_Avion_RF4C_LOD02",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1090,
+   "max": [
+    5.855000019073486,
+    5.019999980926514,
+    9.59000015258789
+   ],
+   "min": [
+    -5.855000019073486,
+    0,
+    -9.5600004196167
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1090,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1090,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 1986,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 1477,
+   "max": [
+    5.855000019073486,
+    5.019999980926514,
+    9.59000015258789
+   ],
+   "min": [
+    -5.855000019073486,
+    0,
+    -9.5600004196167
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 1477,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 1477,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 3324,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 13080,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 13080,
+   "byteOffset": 13080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 8720,
+   "byteOffset": 26160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3972,
+   "byteOffset": 34880,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 17724,
+   "byteOffset": 38852,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 17724,
+   "byteOffset": 56576,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 11816,
+   "byteOffset": 74300,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 6648,
+   "byteOffset": 86116,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 92764,
+   "uri": "LETO_Avion_RF4C_LOD02.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Avion_RF4C_Piel_COMP.png",
+   "uri": "../texture/LETO_Avion_RF4C_Piel_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Avion_RF4C_Piel_NORM.png",
+   "uri": "../texture/LETO_Avion_RF4C_Piel_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Avion_RF4C_Piel_ALBD.png",
+   "uri": "../texture/LETO_Avion_RF4C_Piel_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_material_invisible",
+  "ASOBO_normal_map_convention",
+  "ASOBO_tags",
+  "ASOBO_unique_id"
+ ]
+}

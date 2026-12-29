@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{0A263A91-E38D-5410-ACA7-891EBD00EF5D}">
+	<LODS>
+		<LOD minSize="50" ModelFile="LETO_Ala45_Tuberia_5_LOD00.gltf"/>
+		<LOD minSize="20" ModelFile="LETO_Ala45_Tuberia_5_LOD01.gltf"/>
+		<LOD minSize="8" ModelFile="LETO_Ala45_Tuberia_5_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Ala45_Tuberia_5_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
