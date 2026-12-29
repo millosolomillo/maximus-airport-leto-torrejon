@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{5404C5C7-9A9D-5481-B5DA-93B3AF0A951D}">
+	<LODS>
+		<LOD minSize="32.0" ModelFile="LETO_PTN_Patio_LOD00.gltf"/>
+		<LOD minSize="10.7" ModelFile="LETO_PTN_Patio_LOD01.gltf"/>
+		<LOD minSize="3.8" ModelFile="LETO_PTN_Patio_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Patio_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

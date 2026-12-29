@@ -1,0 +1,456 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "LETO_PTN_Cerca_Azul_LOD01",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_PTN_Cerca_Azul_LOD01"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_PTN_Obj_Chapa",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 3
+     },
+     "detailNormalTexture": {
+      "index": 4,
+      "scale": 1
+     },
+     "UVScale": 14.02,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_PTN_Obj_Muro",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 5
+     },
+     "detailNormalTexture": {
+      "index": 6,
+      "scale": 1
+     },
+     "UVScale": 10.25,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "BLEND",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_PTN_Valla",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 7
+    },
+    "metallicFactor": 0.2,
+    "roughnessFactor": 0.5
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "LETO_PTN_Cerca_Azul_LOD01",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 5994,
+   "max": [
+    27.134000778198242,
+    3.023399829864502,
+    20.93400001525879
+   ],
+   "min": [
+    -27.134000778198242,
+    -0.5873212218284607,
+    -20.93400001525879
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 5994,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 5994,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 12924,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 1360,
+   "max": [
+    27.229999542236328,
+    0.5432087779045105,
+    21.030000686645508
+   ],
+   "min": [
+    -27.229999542236328,
+    -0.5873212218284607,
+    -21.030000686645508
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 1360,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 1360,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 2040,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 488,
+   "max": [
+    27.108999252319336,
+    2.563208818435669,
+    20.909000396728516
+   ],
+   "min": [
+    -27.108999252319336,
+    -0.03732124716043472,
+    -20.909000396728516
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 488,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 488,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 732,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 71928,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 71928,
+   "byteOffset": 71928,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 47952,
+   "byteOffset": 143856,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 25848,
+   "byteOffset": 191808,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 16320,
+   "byteOffset": 217656,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 16320,
+   "byteOffset": 233976,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 10880,
+   "byteOffset": 250296,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4080,
+   "byteOffset": 261176,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5856,
+   "byteOffset": 265256,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5856,
+   "byteOffset": 271112,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3904,
+   "byteOffset": 276968,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1464,
+   "byteOffset": 280872,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 282336,
+   "uri": "LETO_PTN_Cerca_Azul_LOD01.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_PTN_Obj_COMP.png",
+   "uri": "../texture/LETO_PTN_Obj_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_PTN_Obj_NORM.png",
+   "uri": "../texture/LETO_PTN_Obj_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_PTN_Obj_ALBD.png",
+   "uri": "../texture/LETO_PTN_Obj_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_DetChapa_ALBD.png",
+   "uri": "../texture/LETO_SAER_DetChapa_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_SAER_DetChapa_NORM.png",
+   "uri": "../texture/LETO_SAER_DetChapa_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_QRAN_DetMuro_ALBD.png",
+   "uri": "../texture/LETO_QRAN_DetMuro_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_QRAN_DetMuro_NORM.png",
+   "uri": "../texture/LETO_QRAN_DetMuro_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Malla_ALBD.png",
+   "uri": "../texture/LETO_43_Malla_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  },
+  {
+   "sampler": 0,
+   "source": 6
+  },
+  {
+   "sampler": 0,
+   "source": 7
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_detail_map"
+ ]
+}

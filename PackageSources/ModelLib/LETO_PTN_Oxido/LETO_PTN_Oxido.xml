@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{DCF8FF7C-0EC8-5ADE-A09B-1BA0ED3B5ED8}">
+	<LODS>
+		<LOD minSize="11.9" ModelFile="LETO_PTN_Oxido_LOD00.gltf"/>
+		<LOD minSize="4.0" ModelFile="LETO_PTN_Oxido_LOD01.gltf"/>
+		<LOD minSize="1.4" ModelFile="LETO_PTN_Oxido_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Oxido_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

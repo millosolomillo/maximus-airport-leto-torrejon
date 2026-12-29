@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{133D3616-1EA4-5C13-A606-ED3038DE594E}">
+	<LODS>
+		<LOD minSize="58.6" ModelFile="LETO_PTN_Tuberia_4_LOD00.gltf"/>
+		<LOD minSize="19.5" ModelFile="LETO_PTN_Tuberia_4_LOD01.gltf"/>
+		<LOD minSize="7.0" ModelFile="LETO_PTN_Tuberia_4_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Tuberia_4_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

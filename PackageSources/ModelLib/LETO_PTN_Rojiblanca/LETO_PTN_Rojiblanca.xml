@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{48BD7A64-EF68-539D-83AA-7945D91F66B7}">
+	<LODS>
+		<LOD minSize="10.3" ModelFile="LETO_PTN_Rojiblanca_LOD00.gltf"/>
+		<LOD minSize="3.4" ModelFile="LETO_PTN_Rojiblanca_LOD01.gltf"/>
+		<LOD minSize="1.2" ModelFile="LETO_PTN_Rojiblanca_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Rojiblanca_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

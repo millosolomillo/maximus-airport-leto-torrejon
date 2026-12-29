@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{39411497-0664-5D45-9779-2597C8AB41A8}">
+	<LODS>
+		<LOD minSize="28" ModelFile="LETO_43_Arbol_LOD00.gltf"/>
+		<LOD minSize="9" ModelFile="LETO_43_Arbol_LOD01.gltf"/>
+		<LOD minSize="1" ModelFile="LETO_43_Arbol_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

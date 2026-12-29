@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{096BCA60-F045-5923-BE88-21BDF050090F}">
+	<LODS>
+		<LOD minSize="18.7" ModelFile="LETO_PTN_Cerca_Motores_S_LOD00.gltf"/>
+		<LOD minSize="6.2" ModelFile="LETO_PTN_Cerca_Motores_S_LOD01.gltf"/>
+		<LOD minSize="2.2" ModelFile="LETO_PTN_Cerca_Motores_S_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Cerca_Motores_S_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{903F990B-DE8C-57F1-AB37-78B6A948993F}">
+	<LODS>
+		<LOD minSize="0.6" ModelFile="LETO_PTN_Bordillo_3_LOD00.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Bordillo_3_LOD01.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -1,0 +1,391 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_43_Cartel_LOD01",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_43_Cartel_LOD01"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_43_Cartel_LOD01",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_43_Cartel_LOD01"
+    }
+   }
+  },
+  {
+   "name": "G43_Luz_19",
+   "translation": [
+    -1.9,
+    2.3,
+    0.62
+   ],
+   "rotation": [
+    0.258825,
+    0.0,
+    -0.0,
+    0.965924
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "G43_Luz_19"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 300,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  },
+  {
+   "name": "G43_Luz_20",
+   "translation": [
+    1.9,
+    2.3,
+    0.62
+   ],
+   "rotation": [
+    0.258825,
+    0.0,
+    -0.0,
+    0.965924
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "G43_Luz_20"
+    },
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.93,
+      0.82
+     ],
+     "intensity": 300,
+     "day_night_cycle": true,
+     "cone_angle": 125,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_43_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    30,
+    30,
+    30
+   ],
+   "extras": {},
+   "name": "LETO_43_Car",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "emissiveTexture": {
+    "index": 3
+   },
+   "extensions": {
+    "ASOBO_material_day_night_switch": {
+     "enabled": true
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_43_Cartel",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1
+     },
+     "indices": 2,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_43_Cartel_LOD01",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 3,
+      "NORMAL": 4,
+      "TEXCOORD_0": 5
+     },
+     "indices": 6,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 24,
+   "max": [
+    4.400000095367432,
+    4.550000190734863,
+    0.6000000238418579
+   ],
+   "min": [
+    -4.400000095367432,
+    -0.5,
+    -0.5600000023841858
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 36,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 13593,
+   "max": [
+    4.425000190734863,
+    4.579999923706055,
+    0.6299999952316284
+   ],
+   "min": [
+    -4.425000190734863,
+    -0.699999988079071,
+    -0.5799999833106995
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 13593,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 13593,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5123,
+   "count": 19263,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 288,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 72,
+   "byteOffset": 576,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 163116,
+   "byteOffset": 648,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 163116,
+   "byteOffset": 163764,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 108744,
+   "byteOffset": 326880,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 38526,
+   "byteOffset": 435624,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 474152,
+   "uri": "LETO_43_Cartel_LOD01.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Car_COMP.png",
+   "uri": "../texture/LETO_43_Car_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Car_NORM.png",
+   "uri": "../texture/LETO_43_Car_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Car_ALBD.png",
+   "uri": "../texture/LETO_43_Car_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_43_Car_EMIS.png",
+   "uri": "../texture/LETO_43_Car_EMIS.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_invisible",
+  "ASOBO_tags",
+  "ASOBO_material_day_night_switch",
+  "ASOBO_street_light"
+ ]
+}

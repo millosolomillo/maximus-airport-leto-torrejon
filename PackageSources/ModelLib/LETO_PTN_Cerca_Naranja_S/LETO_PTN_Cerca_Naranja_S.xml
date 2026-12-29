@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{A929232B-7583-5582-A920-70BEA2E73F9B}">
+	<LODS>
+		<LOD minSize="60.0" ModelFile="LETO_PTN_Cerca_Naranja_S_LOD00.gltf"/>
+		<LOD minSize="21.7" ModelFile="LETO_PTN_Cerca_Naranja_S_LOD01.gltf"/>
+		<LOD minSize="7.8" ModelFile="LETO_PTN_Cerca_Naranja_S_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Cerca_Naranja_S_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

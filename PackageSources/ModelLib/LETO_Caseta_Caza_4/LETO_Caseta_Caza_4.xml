@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{51AB0C11-FED7-5239-80A3-F4296257F306}">
+	<LODS>
+		<LOD minSize="50" ModelFile="LETO_Caseta_Caza_4_LOD00.gltf"/>
+		<LOD minSize="20" ModelFile="LETO_Caseta_Caza_4_LOD01.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_Caseta_Caza_4_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Caseta_Caza_4_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

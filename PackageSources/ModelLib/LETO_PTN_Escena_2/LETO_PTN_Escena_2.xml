@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{3BA1E9C5-2FCA-5346-9942-CE276FB5A849}">
+	<LODS>
+		<LOD minSize="27.0" ModelFile="LETO_PTN_Escena_2_LOD00.gltf"/>
+		<LOD minSize="12.3" ModelFile="LETO_PTN_Escena_2_LOD01.gltf"/>
+		<LOD minSize="3.0" ModelFile="LETO_PTN_Escena_2_LOD02.gltf"/>
+		<LOD minSize="1.3" ModelFile="LETO_PTN_Escena_2_LOD03.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Escena_2_LOD04.gltf"/>
+	</LODS>
+</ModelInfo>

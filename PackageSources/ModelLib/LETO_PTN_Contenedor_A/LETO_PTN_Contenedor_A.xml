@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{CB9294C0-9DEB-5EE2-9011-A4C86FC8B89E}">
+	<LODS>
+		<LOD minSize="4.1" ModelFile="LETO_PTN_Contenedor_A_LOD00.gltf"/>
+		<LOD minSize="1.4" ModelFile="LETO_PTN_Contenedor_A_LOD01.gltf"/>
+		<LOD minSize="0.5" ModelFile="LETO_PTN_Contenedor_A_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Contenedor_A_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

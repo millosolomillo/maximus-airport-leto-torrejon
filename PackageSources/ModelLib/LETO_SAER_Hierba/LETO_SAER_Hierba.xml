@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{18965C77-D639-5596-BA69-8440E7A9A8EC}">
+	<LODS>
+		<LOD minSize="14" ModelFile="LETO_SAER_Hierba_LOD00.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_SAER_Hierba_LOD01.gltf"/>
+		<LOD minSize="1.6" ModelFile="LETO_SAER_Hierba_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

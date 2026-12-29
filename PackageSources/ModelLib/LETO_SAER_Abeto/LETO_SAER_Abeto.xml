@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{AEBAC038-2307-5CD8-8F4E-56F241B3DF16}">
+	<LODS>
+		<LOD minSize="22" ModelFile="LETO_SAER_Abeto_LOD00.gltf"/>
+		<LOD minSize="7" ModelFile="LETO_SAER_Abeto_LOD01.gltf"/>
+		<LOD minSize="1" ModelFile="LETO_SAER_Abeto_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

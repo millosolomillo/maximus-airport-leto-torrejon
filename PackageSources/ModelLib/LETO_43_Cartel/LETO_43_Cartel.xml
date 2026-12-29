@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{F97EF23D-F5BD-59D4-9D84-D73C41D19A08}">
+	<LODS>
+		<LOD minSize="45" ModelFile="LETO_43_Cartel_LOD00.gltf"/>
+		<LOD minSize="18" ModelFile="LETO_43_Cartel_LOD01.gltf"/>
+		<LOD minSize="6" ModelFile="LETO_43_Cartel_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_43_Cartel_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
