@@ -20,13 +20,13 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import substring, unary_union
 
 from c6 import outline
-from holding_bay import SHADE
 from letoxml import XML_PATH
 from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 from taxiways_c2_c4 import TURN, along_c3, bent, c3_outline, curve, edge_line
 
+SHADE = 60, 54, 47                                                  # of the dark marks
 TAG, FIRST_GROUP, FLOOR = "TWY C3 exit", 11601, 6                   # above the aprons of taxiways_c2_c4.py there
 PALE, GREY = (161, 156, 144), (131, 123, 115)                       # clean slabs, and the shoulders beside them
 ASPHALT = -34                                                       # x where the asphalt of the runway ends
@@ -94,8 +94,9 @@ MEND = [(284.4, -36.3), (285.3, -33.8), (287.2, -30.4)]              # dark curv
 
 
 def tint(light):
-    """The colour of the concrete with so much of its light: dirt takes more of the blue than of the red. Squared, as the simulator shows the root of a tone."""
-    return tuple(round(c * light ** p) for c, p in zip(PALE, (1.6, 2.05, 2.65)))
+    """The colour of the concrete with so much of its light: dirt takes a little more of the blue than of the red. Squared, as the simulator shows the root of a tone:
+    measured on a capture, where a stronger bias looked reddish."""
+    return tuple(round(c * light ** p) for c, p in zip(PALE, (1.7, 1.9, 2.05)))
 
 
 def tones():
@@ -189,7 +190,7 @@ def aprons(s, ground):
         hairs.append(([(u, 6 - off), (u + rnd.uniform(9, 28), 5.8 - off)], rnd.uniform(.1, .24)))
     out += fading(hairs, SHADE, 26, "hair streaks", shape, 11)
     out += fading(SWEEPS, SHADE, 34, "streaks", shape, 14)
-    out += fading(STAIN, SHADE, 34, "stains", shape, 17)
+    out += fading(STAIN, SHADE, 22, "stains", shape, 17)
     # both edges gather dirt, not evenly
     rims = []
     for edge, side, end in ((north, 1, 262), (south, -1, 396)):
@@ -199,7 +200,7 @@ def aprons(s, ground):
             rims.append(([(q, at(edge, q) + side * .35) for q in np.linspace(u, stop, 6)], rnd.uniform(.4, .8)))
             u = stop + rnd.uniform(-.5, 1.5)
     out.append(("edges", look(DARK, SHADE, 20, 120), one(unary_union([LineString([bent(*p) for p in q]).buffer(w / 2, cap_style="flat") for q, w in rims]).intersection(ground))))
-    out.append(("middle line", look(DARK, SHADE, 20, 105), one(LineString([bent(*p) for p in curve(MIDDLE)]).buffer(.15, cap_style="flat").intersection(shape))))
+    out.append(("middle line", look(DARK, SHADE, 20, 105), one(LineString([bent(*p) for p in curve(MIDDLE)]).buffer(.25, cap_style="flat").intersection(shape))))
     out.append(("mended crack", look(DARK, SHADE, 20, 95), one(LineString([bent(*p) for p in curve(MEND)]).buffer(.28, cap_style="flat").intersection(ground))))
     for name, _, p in out:
         assert Polygon(p).is_valid, name
