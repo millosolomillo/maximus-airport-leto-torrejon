@@ -34,6 +34,7 @@ TURN, ORIGIN = 30.3, (-1000, -183.5)                                # direction 
 # streaks along the taxiway: place across it, width
 C2_DARK = [(-1381.1, .8), (-1376.6, .5), (-1366.5, .45), (-1359.7, .5), (-1357.4, .9), (-1350.9, .5), (-1339.6, .8), (-1337.8, .5)]
 C2_LIGHT = [(-1367.5, .7), (-1363.1, .8), (-1356.1, 1), (-1352.6, .7), (-1344.7, .9)]
+C2_ENDS = [-296, -268, -281, -247, -290, -259, -274, -236, -252, -285, -264, -241, -278, -256, -293, -249, -270, -287, -261, -298]          # where the paler middle fades out, every metre across
 C3_DARK = [(-6.1, .6), (-8.8, 1.1), (-10.7, .5), (-16.2, .7), (2.3, .5), (.2, .4), (15.9, .5), (-26.7, .8)]
 C3_LIGHT = [(-7.4, 1), (8.4, .9), (-2.6, .8), (12, .8), (-20.4, .7)]
 C4_DARK = [(496.7, .4), (519.4, .5), (526.8, .5), (503.4, .4), (531.5, .4)]
@@ -140,10 +141,11 @@ def aprons(s):
     # C2: concrete, and asphalt by the runway
     concrete = unary_union([Polygon(outline(s, g)).buffer(0) for g in (9, 11, 3111)]).buffer(.05, join_style="mitre")
     c2 = [("C2 concrete", look(STONE, TAXIWAY, BASE), one(concrete)),
-          ("C2 asphalt", look(DARK, (116, 117, 119), OVER), outline(s, 3)),
-          ("C2 asphalt streaks", look(DARK, (70, 66, 68), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
-          ("C2 dark streaks", look(DARK, SHADE, STREAK, 38), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
-          ("C2 light streaks", look(STONE, LIGHT, PALE, 36), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
+          ("C2 asphalt", look(DARK, (60, 59, 63), OVER), outline(s, 3)),
+          ("C2 lane", look(STONE, (123, 118, 108), OVER), one(unary_union([box(-1370.8 + 1.03 * k, end, -1369.77 + 1.03 * k, -80) for k, end in enumerate(C2_ENDS)]).intersection(concrete).difference(Polygon(outline(s, 3)).buffer(.02)))),
+          ("C2 asphalt streaks", look(DARK, (38, 36, 40), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
+          ("C2 dark streaks", look(DARK, SHADE, STREAK, 22), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
+          ("C2 light streaks", look(STONE, LIGHT, PALE, 20), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
     # C3: only its concrete, the rest is drawn by c3_exit.py on top
     shape = Polygon(c3_outline(s)).buffer(0)
     # its streaks are drawn by c3_exit.py now: they are still thrown here so that those of C4, which come after, stay as they were
