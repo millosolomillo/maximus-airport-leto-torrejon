@@ -14,7 +14,7 @@ Integrado en `msfs2024`: el objeto está en `LETO.xml` (lo pone `python referenc
 
 Texturas `Caseta` y `Equipo` a 2048 y `Baliza_LED` a 64, todas dibujadas por código. Paredes a unos 140-155 píxeles por metro, por debajo de los 300 orientativos del estándar; radomo a 330 y placa a 900. Las dos balizas rojas de la caseta brillan de noche.
 
-**Balizas.** La bombilla brilla de noche con su material, pero mide 10 cm y de lejos ocupa menos de un píxel: desaparecía a poca distancia. Por eso el destello va en un objeto aparte, `LETO_TACAN_Luces`, con un solo nivel (`minSize` 0) y cuatro triángulos de 2 cm enterrados a 100 m para que el simulador lo cuente como grande. Es el sistema de las torres de luz de la plataforma. Luz de tipo farola a 360°, solo de noche y solo destello: no alumbra nada. Intensidad inventada, 500 candelas, en `blender/leto_luces/luces.py`; si se mueve una bombilla, se vuelve a pasar. **El destello está sin ver en el simulador.**
+**Balizas.** La bombilla brilla de noche con su material, pero mide 10 cm y de lejos ocupa menos de un píxel: desaparecía a poca distancia. Por eso el destello va en un objeto aparte, `LETO_TACAN_Luces`, con un solo nivel (`minSize` 0) y cuatro triángulos de 2 cm enterrados a 100 m para que el simulador lo cuente como grande. Es el sistema de las torres de luz de la plataforma. Luz de tipo farola a 360°, solo de noche y solo destello: no alumbra nada. Intensidad inventada, 500 candelas, en `blender/leto_luces/luces.py`; si se mueve una bombilla, se vuelve a pasar. Visto de noche en el simulador y dado por bueno por el autor.
 
 Se rehace con Blender 5.2 y `blender/leto_tacan/hornea.py`; después, `exportar.py` y `texturas.py` comunes.
 

@@ -4,7 +4,7 @@
 
 ## Integración
 
-`python reference/tools/par.py --write` pone los 18 objetos en `LETO.xml`; se puede repetir. El grupo `modelLib` ya está en `PackageDefinitions`.
+Integrado en `msfs2024`: los 18 objetos están en `LETO.xml`, puestos por `python reference/tools/par.py --write`, que se puede repetir. El grupo `modelLib` ya está en `PackageDefinitions`.
 
 ## Qué es
 
@@ -35,10 +35,12 @@ De dos fotos hechas desde fuera de la base (±5 %) y de la imagen aérea recient
 
 Los cuatro comparten dos juegos de texturas de 2048 (`LETO_PAR_Equipo` y `LETO_PAR_Casetas`), dibujados por código. Sin transparencias. La bombilla usa la textura `LETO_TACAN_Baliza_LED`. El relieve de la chapa es casi nulo, porque en el simulador se exagera. Las bases van enterradas unos 60 cm; el terreno cambia menos de 30 cm bajo cada una.
 
-**Baliza.** La bombilla brilla de noche con su material, pero mide 10 cm y de lejos ocupa menos de un píxel: desaparecía a poca distancia. Por eso el destello va en un objeto aparte, `LETO_PAR_Luces`, con un solo nivel (`minSize` 0) y cuatro triángulos de 2 cm enterrados a 100 m para que el simulador lo cuente como grande. Es el sistema de las torres de luz de la plataforma. Luz de tipo farola a 360°, solo de noche y solo destello: no alumbra nada. Intensidad inventada, 500 candelas, en `blender/leto_luces/luces.py`; si se mueve una bombilla, se vuelve a pasar. **La baliza encendida está sin ver en el simulador.**
+**Baliza.** La bombilla brilla de noche con su material, pero mide 10 cm y de lejos ocupa menos de un píxel: desaparecía a poca distancia. Por eso el destello va en un objeto aparte, `LETO_PAR_Luces`, con un solo nivel (`minSize` 0) y cuatro triángulos de 2 cm enterrados a 100 m para que el simulador lo cuente como grande. Es el sistema de las torres de luz de la plataforma. Luz de tipo farola a 360°, solo de noche y solo destello: no alumbra nada. Intensidad inventada, 500 candelas, en `blender/leto_luces/luces.py`; si se mueve una bombilla, se vuelve a pasar. Vista de noche en el simulador y dada por buena por el autor.
 
 Se rehace con Blender 5.2 y `blender/leto_par/hornea.py`; después, `exporta.py` y `texturas.py`.
 
 ## Estado
 
-La primera versión se vio en el simulador el 29-12-2026: apoya bien y la orientación es buena. Después se rehicieron la cabeza, el codo, los colores y la caseta, y se añadió la placa: **esta versión está sin compilar ni ver en el simulador.**
+Compila. Visto en el simulador, de día y de noche, y dado por bueno por el autor el 29-12-2026.
+
+Sin comprobar: el salto entre niveles de detalle, la colisión con un avión y los FPS.
