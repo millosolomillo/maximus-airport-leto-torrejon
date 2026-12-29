@@ -1,6 +1,6 @@
-"""Holding position lines of C8 (entry to INTA and CLAEX) and C3 on a black ground, and the painted stop bar of C5, in LETO.xml.
+"""Holding position lines of C8 (entry to INTA and CLAEX) and C3 on a black ground, those of C2 and C4 without it, and the painted stop bar of C5, in LETO.xml.
 
-Same recipe as the author's lines at both runway ends (C1 and C63): HOLD_SHORT_BACKWARD over a black apron 2.35 m wide, and the node of the taxi network as HOLD_SHORT_NO_DRAW, so that the simulator does not draw its own line. Place, length
+Same recipe as the author's lines at both runway ends (C1 and C63): HOLD_SHORT_BACKWARD over a black apron 2.35 m wide, and the node of the taxi network as HOLD_SHORT_NO_DRAW, so that the simulator does not draw its own line (in C2 that one went past the edge line; in C4 it stopped short of one). Place, length
 and bearing were measured on recent aerial imagery. The bar of C5 is white, from side to side: ENAIRE gives it as a stop bar. Its red lights are not included. It can be run again.
 
     python reference/tools/hold_lines.py [--xml PATH] [--write]
@@ -13,14 +13,18 @@ from letoxml import XML_PATH
 from twy_lights import KX, KY
 
 RUNWAY, BEARING = (40.4967460149193, -3.44587428999611), 43.38000106811523   # centre of the runway
-# name, node, middle in metres from the centre of the runway (to the north-east, to the north-west), direction that leaves the runway on the
+# name, node, middle in metres from RUNWAY (to the north-east, to the north-west; the frame of runway.py is 1 m off this one: a, x here are
+# a - 0.96, x + 0.95 there), direction that leaves the runway on the
 # left, length, group
 LINES = [("C8", "5", (-1357.31, 89.45), 180.0, 24.15, 9401),
-         ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402)]
-# name, middle, direction (square to our taxiway), ends (at our edge lines), width, group. The side of the apron has points in the real one,
-# more or less where the lights are: place from 0 to 1 along the bar and length in metres, measured on imagery
-BAR = ("C5", (609.1, -146.1), 45.1, (-11.28, 10.35), 1.0, 9404)
-POINTS = [(.167, .9), (.333, .9), (.446, .8), (.608, .9), (.771, .9), (.908, .5)]
+         ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402),
+         ("C2", "3", (-1358.83, -92.88), 0.0, 21.35, 9405),
+         ("C4", "54", (506.37, -134.70), 0.0, 23.1, 9406)]
+BARE = "C2", "C4"                                                       # no black ground there
+# name, middle, direction (square to our taxiway), ends (at the edges of the concrete, past our edge lines), width, group. The side of the apron has points in the real one,
+# more or less where the lights are: place in metres along the bar and length in metres, measured on imagery
+BAR = ("C5", (609.1, -146.1), 45.1, (-11.9, 12.7), 1.0, 9404)
+POINTS = [(-7.67, .9), (-4.08, .9), (-1.63, .8), (1.87, .9), (5.4, .9), (8.36, .5)]
 WIDTH = 2.35
 TRIM = 0.86          # the simulator draws the line this much shorter at each end (measured in it); the author's own lines are longer too
 
@@ -54,7 +58,8 @@ def main():
 
     for name, node, middle, direction, length, group in LINES:
         at, h, w = frame(*middle, direction), length / 2, WIDTH / 2
-        aprons += apron(f"{name} ground", group, (4, 4, 4), 1000000003, "{D624D61F-0A37-4CDC-9602-6711E326D4D4}", [at(-h, -w), at(h, -w), at(h, w), at(-h, w)])
+        if name not in BARE:
+            aprons += apron(f"{name} ground", group, (4, 4, 4), 1000000003, "{D624D61F-0A37-4CDC-9602-6711E326D4D4}", [at(-h, -w), at(h, -w), at(h, w), at(-h, w)])
         lines += nl.join([f'\t\t\t<PaintedLine displayName="Hold line {name}" parentGroupID="1" groupIndex="{group + 10}" type="HOLD_SHORT_BACKWARD" '
                           'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - TRIM, 0), at(h + TRIM, 0), "\t\t\t</PaintedLine>", ""])
         s, k = re.subn(rf'(<TaxiwayPoint [^>]*\bindex="{node}" type=")HOLD_SHORT(?:_NO_DRAW)?"', r'\g<1>HOLD_SHORT_NO_DRAW"', s)
@@ -62,8 +67,7 @@ def main():
     name, middle, direction, (left, right), width, group = BAR
     at, w = frame(*middle, direction), width / 2
     side = [(left, 0)]
-    for place, long in POINTS:
-        t = left + place * (right - left)
+    for t, long in POINTS:
         side += [(t + d, long * (1 - max(0, abs(d) - .15) / .85) ** 2) for d in (-1, -.8, -.6, -.4, -.15, .15, .4, .6, .8, 1)]
     side = [q for k, q in enumerate(side) if not k or q[0] > side[k - 1][0]] + [(right, 0)]
     aprons += apron(f"{name} stop bar", group, (218, 217, 210), 10, "{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}", [at(left, w), at(right, w), *(at(t, -w - y) for t, y in reversed(side))])

@@ -20,8 +20,16 @@
 			<AssetDir>PackageDefinitions\maximus-airport-leto-torrejon\ContentInfo\</AssetDir>
 			<OutputDir>ContentInfo\maximus-airport-leto-torrejon\</OutputDir>
 		</AssetGroup>
+		<AssetGroup Name="scenery">
+			<Type Version="0">BGL</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\Scenery\airport-leto-torrejon\scenery\</AssetDir>
+			<OutputDir>Scenery\airport-leto-torrejon\scenery\</OutputDir>
+		</AssetGroup>
 		<AssetGroup Name="modelLib">
-			<Type Version="0">ModelLib</Type>
+			<Type Version="1">ModelLib</Type>
 			<Flags>
 				<FSXCompatibility>false</FSXCompatibility>
 			</Flags>
@@ -35,14 +43,6 @@
 			</Flags>
 			<AssetDir>PackageSources\Modules\</AssetDir>
 			<OutputDir>modules\</OutputDir>
-		</AssetGroup>
-		<AssetGroup Name="scenery">
-			<Type Version="0">BGL</Type>
-			<Flags>
-				<FSXCompatibility>false</FSXCompatibility>
-			</Flags>
-			<AssetDir>PackageSources\Scenery\airport-leto-torrejon\scenery\</AssetDir>
-			<OutputDir>Scenery\airport-leto-torrejon\scenery\</OutputDir>
 		</AssetGroup>
 		<AssetGroup Name="simobjectCartelPista">
 			<Type Version="0">SimObject</Type>

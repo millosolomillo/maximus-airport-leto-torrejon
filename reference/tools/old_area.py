@@ -28,6 +28,7 @@ from saer import clean, insert, text
 TAG, FIRST_GROUP = "OLD", 9801
 JOIN = .003                                                         # half the width of the lines that join shapes
 STONE, DARK = ("5F176ECE", 17.010002), ("27C94335", 18.01)
+TAXIWAY = 119, 114, 104                                            # worn concrete of C2, C3, C4, C6 and C61 to C63, all alike in the imagery: fitted on captures, between the runway and the clean concrete
 # the simulator shows both surfaces brighter than their tint; tints fitted to the first part of the old runway, already seen in the simulator
 BASE, TONE, JOINT, MARK, WORN, PLATE, FRAME, SCUFF = range(-45, -37)
 

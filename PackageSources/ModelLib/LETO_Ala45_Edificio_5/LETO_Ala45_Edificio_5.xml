@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{D0DF4E53-2A9B-53D9-AC1F-B02C8063F3D4}">
+	<LODS>
+		<LOD minSize="70" ModelFile="LETO_Ala45_Edificio_5_LOD00.gltf"/>
+		<LOD minSize="30" ModelFile="LETO_Ala45_Edificio_5_LOD01.gltf"/>
+		<LOD minSize="10" ModelFile="LETO_Ala45_Edificio_5_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Ala45_Edificio_5_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

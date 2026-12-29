@@ -1,0 +1,388 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "LETO_Poste_QRA_Luces_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_Poste_QRA_Luces_LOD00"
+    }
+   }
+  },
+  {
+   "name": "LETO_Poste_QRA_Luces_Foco_01",
+   "translation": [
+    32.006439208984375,
+    6.809999942779541,
+    91.0598373413086
+   ],
+   "rotation": [
+    0.9097554087638855,
+    -0.25219836831092834,
+    0.0,
+    0.3297589123249054
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 30000.0,
+     "day_night_cycle": true,
+     "cone_angle": 150.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Poste_QRA_Luces_Foco_01"
+    }
+   }
+  },
+  {
+   "name": "LETO_Poste_QRA_Luces_Foco_02",
+   "translation": [
+    -13.16153621673584,
+    7.050000190734863,
+    92.31837463378906
+   ],
+   "rotation": [
+    0.748176634311676,
+    0.5286312103271484,
+    -0.0,
+    0.40097469091415405
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 30000.0,
+     "day_night_cycle": true,
+     "cone_angle": 150.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Poste_QRA_Luces_Foco_02"
+    }
+   }
+  },
+  {
+   "name": "LETO_Poste_QRA_Luces_Foco_03",
+   "translation": [
+    47.63142776489258,
+    5.900000095367432,
+    -1.3827672004699707
+   ],
+   "rotation": [
+    0.3214723765850067,
+    -0.16056755185127258,
+    0.0,
+    0.9332060813903809
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 30000.0,
+     "day_night_cycle": true,
+     "cone_angle": 150.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Poste_QRA_Luces_Foco_03"
+    }
+   }
+  },
+  {
+   "name": "LETO_Poste_QRA_Luces_Foco_04",
+   "translation": [
+    0.3237029016017914,
+    8.0,
+    0.31259629130363464
+   ],
+   "rotation": [
+    0.3401492238044739,
+    0.32624393701553345,
+    -0.0,
+    0.8819656372070312
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 30000.0,
+     "day_night_cycle": true,
+     "cone_angle": 150.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Poste_QRA_Luces_Foco_04"
+    }
+   }
+  },
+  {
+   "name": "LETO_Poste_QRA_Luces_Foco_05",
+   "translation": [
+    -0.6833727955818176,
+    7.440000057220459,
+    -0.6599254608154297
+   ],
+   "rotation": [
+    0.6365187168121338,
+    -0.6104975938796997,
+    0.0,
+    0.4713137149810791
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1.0,
+      0.97,
+      0.92
+     ],
+     "intensity": 30000.0,
+     "day_night_cycle": true,
+     "cone_angle": 150.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": true,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_Poste_QRA_Luces_Foco_05"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_Poste_QRA_Acero",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "LETO_Poste_QRA_Luces_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 96,
+   "max": [
+    47.81999969482422,
+    7.019999980926514,
+    92.72000122070312
+   ],
+   "min": [
+    -13.420000076293945,
+    4.880000114440918,
+    -1.8200000524520874
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 144,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 1152,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 768,
+   "byteOffset": 2304,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 3072,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 3360,
+   "uri": "LETO_Poste_QRA_Luces_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Poste_QRA_Acero_COMP.png",
+   "uri": "../texture/LETO_Poste_QRA_Acero_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Poste_QRA_Acero_NORM.png",
+   "uri": "../texture/LETO_Poste_QRA_Acero_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_Poste_QRA_Acero_ALBD.png",
+   "uri": "../texture/LETO_Poste_QRA_Acero_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_street_light",
+  "ASOBO_unique_id"
+ ]
+}

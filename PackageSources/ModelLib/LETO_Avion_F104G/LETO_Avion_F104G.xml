@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{A3AEE9D2-F1A5-5EB4-B55C-E842C8A1D25F}">
+	<LODS>
+		<LOD minSize="110" ModelFile="LETO_Avion_F104G_LOD00.gltf"/>
+		<LOD minSize="45" ModelFile="LETO_Avion_F104G_LOD01.gltf"/>
+		<LOD minSize="16" ModelFile="LETO_Avion_F104G_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Avion_F104G_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{BE015510-D67E-5BDD-A195-2EBAE736E4F3}">
+	<LODS>
+		<LOD minSize="12" ModelFile="LETO_Ala45_Cable_4_LOD00.gltf"/>
+		<LOD minSize="6" ModelFile="LETO_Ala45_Cable_4_LOD01.gltf"/>
+		<LOD minSize="3" ModelFile="LETO_Ala45_Cable_4_LOD02.gltf"/>
+	</LODS>
+</ModelInfo>

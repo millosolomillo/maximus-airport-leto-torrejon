@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{06369869-0426-5243-AFD6-BD87F324E6BD}">
+	<LODS>
+		<LOD minSize="45" ModelFile="LETO_TACAN_LOD00.gltf"/>
+		<LOD minSize="18" ModelFile="LETO_TACAN_LOD01.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_TACAN_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_TACAN_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{97BF311F-B977-5B8A-93DC-A0499E5E57CD}">
+	<LODS>
+		<LOD minSize="35" ModelFile="LETO_Naves_Mastil_Bandera_LOD00.gltf"/>
+		<LOD minSize="12" ModelFile="LETO_Naves_Mastil_Bandera_LOD01.gltf"/>
+		<LOD minSize="4" ModelFile="LETO_Naves_Mastil_Bandera_LOD02.gltf"/>
+		<LOD minSize=".8" ModelFile="LETO_Naves_Mastil_Bandera_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

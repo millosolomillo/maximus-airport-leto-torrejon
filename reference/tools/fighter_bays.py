@@ -44,20 +44,19 @@ def ways(at):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--xml", default=XML_PATH)
-    ap.add_argument("--write", action="store_true")
-    a = ap.parse_args()
-    with open(a.xml, encoding="utf-8", newline="") as fh:
-        s = fh.read()
-    nl = "\r\n" if "\r\n" in s else "\n"
-    at = {m[1]: frame(float(m[2]), float(m[3])) for m in re.finditer(r'<TaxiwayPoint [^>]*\bindex="(\d+)"[^>]*\blat="([^"]*)" lon="([^"]*)"', s)}
+def places(s):
+    """Where each point of the taxiways is."""
+    return {m[1]: frame(float(m[2]), float(m[3])) for m in re.finditer(r'<TaxiwayPoint [^>]*\bindex="(\d+)"[^>]*\blat="([^"]*)" lon="([^"]*)"', s)}
+
+
+def lay(s, nl, chains, moved=None):
+    """The lines through those places: points that have a name are moved there, and the new ones split the paths between them."""
+    at, moved = places(s), dict(moved or {})
     index = max(int(i) for i in re.findall(r'<Taxiway(?:Point|Parking) [^>]*\bindex="(\d+)"', s))            # points and stands share the numbers
     used = {int(g) for g in re.findall(r'groupIndex="(\d+)"', s)}
     numbers = (g for g in range(1 + max(int(g) for g in re.findall(r'<Taxiway(?:Point|Path|Parking) [^>]*groupIndex="(\d+)"', s)), 10 ** 6) if g not in used)
-    fresh, moved = [], {}
-    for way in ways(at):
+    fresh = []
+    for way in chains:
         names = []
         for name, place in way:
             if name is None:
@@ -79,13 +78,25 @@ def main():
             pieces = [m[0].replace(f'start="{m[1]}"', f'start="{b}"').replace(f'end="{m[2]}"', f'end="{c}"') for b, c in zip(chain, chain[1:])]
             pieces = pieces[:1] + [re.sub(r'groupIndex="\d+"', f'groupIndex="{next(numbers)}"', t) for t in pieces[1:]]
             s = s[:m.start()] + "".join(pieces) + s[m.end():]
-    moved[MAIN[0]] = at[MAIN[1]][0] + .05, at[MAIN[0]][1]
     for name, place in moved.items():
         lat, lon = latlon((HALF + place[0], place[1]))
         s, n = re.subn(r'(<TaxiwayPoint [^>]*\bindex="%s"[^>]*\blat=")[^"]*(" lon=")[^"]*"' % name, lambda m: f'{m[1]}{lat:.14f}{m[2]}{lon:.14f}"', s)
         assert n == 1, name
     last = list(re.finditer(r"\t*<TaxiwayPoint [^>]*/>\r?\n", s))[-1].end()
     s = s[:last] + "".join(fresh) + s[last:]
+    return s, moved, fresh, at
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--xml", default=XML_PATH)
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args()
+    with open(a.xml, encoding="utf-8", newline="") as fh:
+        s = fh.read()
+    nl = "\r\n" if "\r\n" in s else "\n"
+    at = places(s)
+    s, moved, fresh, at = lay(s, nl, ways(at), {MAIN[0]: (at[MAIN[1]][0] + .05, at[MAIN[0]][1])})
     print(f"{len(moved)} points moved, at most {max(math.dist(p, at[n]) for n, p in moved.items()):.1f} m; {len(fresh)} added")
     if a.write:
         with open(a.xml, "w", encoding="utf-8", newline="") as fh:

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{8A6AF2C1-0A25-5894-A4C8-7097439CE534}">
+	<LODS>
+		<LOD minSize="0" ModelFile="LETO_ILS_GP_Luces_LOD00.gltf"/>
+	</LODS>
+</ModelInfo>

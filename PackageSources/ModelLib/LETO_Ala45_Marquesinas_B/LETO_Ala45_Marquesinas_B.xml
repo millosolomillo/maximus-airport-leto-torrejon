@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{864E8CB6-716A-5520-8B9F-FC19AA57CE65}">
+	<LODS>
+		<LOD minSize="60" ModelFile="LETO_Ala45_Marquesinas_B_LOD00.gltf"/>
+		<LOD minSize="25" ModelFile="LETO_Ala45_Marquesinas_B_LOD01.gltf"/>
+		<LOD minSize="8" ModelFile="LETO_Ala45_Marquesinas_B_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_Ala45_Marquesinas_B_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
