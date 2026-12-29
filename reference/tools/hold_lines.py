@@ -19,7 +19,7 @@ LINES = [("C8", "5", (-1357.31, 89.45), 180.0, 24.15, 9401),
          ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402)]
 # name, middle, direction (square to our taxiway), ends (at the edges of the concrete, past our edge lines), width, group. The side of the apron has points in the real one,
 # more or less where the lights are: place in metres along the bar and length in metres, measured on imagery
-BAR = ("C5", (609.1, -146.1), 45.1, (-11.9, 13), 1.0, 9404)
+BAR = ("C5", (609.1, -146.1), 45.1, (-11.9, 12.7), 1.0, 9404)
 POINTS = [(-7.67, .9), (-4.08, .9), (-1.63, .8), (1.87, .9), (5.4, .9), (8.36, .5)]
 WIDTH = 2.35
 TRIM = 0.86          # the simulator draws the line this much shorter at each end (measured in it); the author's own lines are longer too
