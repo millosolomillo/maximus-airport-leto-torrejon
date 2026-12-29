@@ -76,3 +76,5 @@ def objeto(nombre, modelo):
 if __name__ == "__main__":
     objeto("LETO_PAR_Luces", "LETO_PAR")
     objeto("LETO_TACAN_Luces", "LETO_TACAN")
+    objeto("LETO_ILS_LOC_Luces", "LETO_ILS_LOC")
+    objeto("LETO_ILS_GP_Luces", "LETO_ILS_GP")
