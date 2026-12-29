@@ -1,6 +1,7 @@
 """Give taxiways C2, C3 and C4 their present look in LETO.xml: colour, streaks along the way, cracks and tar. What C3 has on its concrete is in c3_exit.py.
 
-The outlines are those of the aprons already in the file, that stay below. The rest was read by eye on recent aerial imagery at its highest zoom.
+The outlines are those of the aprons already in the file, that stay below; that of the asphalt of C2, the author's own too, is redrawn with its two
+round corners, measured on imagery of 2025: it cut them with straight lines, up to 4 m over the grass. The rest was read by eye on recent aerial imagery at its highest zoom.
 The three are of the same concrete as C6, so they take its colour. Few aprons: marks that look the same are one shape, joined by lines 6 mm wide.
 The grain of the material goes along each taxiway. It can be run again: what it wrote before is replaced.
 
@@ -35,6 +36,7 @@ TURN, ORIGIN = 30.3, (-1000, -183.5)                                # direction 
 C2_DARK = [(-1381.1, .8), (-1376.6, .5), (-1366.5, .45), (-1359.7, .5), (-1357.4, .9), (-1350.9, .5), (-1339.6, .8), (-1337.8, .5)]
 C2_LIGHT = [(-1367.5, .7), (-1363.1, .8), (-1356.1, 1), (-1352.6, .7), (-1344.7, .9)]
 C2_ENDS = [-296, -268, -281, -247, -290, -259, -274, -236, -252, -285, -264, -241, -278, -256, -293, -249, -270, -287, -261, -298]          # where the paler middle fades out, every metre across
+C2_CORNERS = [((-1424.1, -70.8), 37.5, 1), ((-1291.9, -73), 42, -1)]                       # centre and radius of each arc, and the side of the taxiway
 C3_DARK = [(-6.1, .6), (-8.8, 1.1), (-10.7, .5), (-16.2, .7), (2.3, .5), (.2, .4), (15.9, .5), (-26.7, .8)]
 C3_LIGHT = [(-7.4, 1), (8.4, .9), (-2.6, .8), (12, .8), (-20.4, .7)]
 C4_DARK = [(496.7, .4), (519.4, .5), (526.8, .5), (503.4, .4), (531.5, .4)]
@@ -135,6 +137,23 @@ def worn(places, limit, seed=7, cell=.3):
     return unary_union([Polygon(g.exterior, [r for r in g.interiors if Polygon(r).area > 2.5]) for g in getattr(solid, "geoms", [solid])])
 
 
+def c2_mouth(s):
+    """The asphalt of C2 with its corners round, down to the outer edge of the runway shoulder, for the author's apron (3)."""
+    sides = []
+    for (a, x), r, side in C2_CORNERS:
+        end = math.asin((-34 - x) / r)
+        n = math.ceil(end * r / 1.5)
+        sides.append([(a + side * r * math.cos(end * k / n), x + r * math.sin(end * k / n)) for k in range(n + 1)])
+    west, east = sides
+    corners = [(-1386.1, -92.79), *west, (west[-1][0], -32.5), (east[-1][0], -32.5), *east[::-1], (-1333.68, -93.39)]
+    old = re.search(r'<Apron [^>]*groupIndex="3" .*?</Apron\s*>', s, re.S)[0]
+    vertex = re.search(r'[ \t]*<Vertex [^>]*/>\r?\n', old)[0]
+    new = "".join(re.sub(r'lat="[^"]*" lon="[^"]*"', 'lat="%.14f" lon="%.14f"' % latlon((a + HALF, x)), vertex) for a, x in corners)
+    first, last = old.index(vertex), old.rindex("<Vertex")
+    last = old.index("\n", last) + 1
+    return s.replace(old, old[:first] + new + old[last:])
+
+
 def aprons(s):
     """By taxiway: direction of its grain and its aprons."""
     rnd = random.Random(24)
@@ -179,7 +198,7 @@ def main():
     with open(a.xml, encoding="utf-8", newline="") as fh:
         s = fh.read()
     nl = "\r\n" if "\r\n" in s else "\n"
-    s = clean(s, TAG)
+    s = c2_mouth(clean(s, TAG))
     marks = s[s.index("<PaintedElements>"):s.index("</PaintedElements>")]
     group, flat = FIRST_GROUP, []
     for direction, part in aprons(s):
