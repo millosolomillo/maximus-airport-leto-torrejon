@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{09BCD376-D908-5182-80E2-6DAED0B4853B}">
+	<LODS>
+		<LOD minSize="45" ModelFile="LETO_INTA_Caseta_LOD00.gltf"/>
+		<LOD minSize="18" ModelFile="LETO_INTA_Caseta_LOD01.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_INTA_Caseta_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_INTA_Caseta_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
