@@ -1,0 +1,581 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_TACAN_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_TACAN_LOD00"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_TACAN_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_TACAN_LOD00"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_TACAN_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    1800,
+    1800,
+    1800
+   ],
+   "extras": {},
+   "name": "LETO_TACAN_Baliza_LED",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "emissiveTexture": {
+    "index": 3
+   },
+   "extensions": {
+    "ASOBO_material_day_night_switch": {
+     "enabled": true
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_TACAN_Caseta",
+   "normalTexture": {
+    "index": 5,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 4
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 6
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 4
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_TACAN_Equipo",
+   "normalTexture": {
+    "index": 8,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 7
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 9
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 7
+    },
+    "roughnessFactor": 1
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_TACAN",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_TACAN_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 3
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 120,
+   "max": [
+    1.600000023841858,
+    9.199999809265137,
+    3.200000047683716
+   ],
+   "min": [
+    -10.399999618530273,
+    -0.699999988079071,
+    -2.5
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 120,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 120,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 180,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 202,
+   "max": [
+    -4.682000160217285,
+    3.7950000762939453,
+    -0.492000013589859
+   ],
+   "min": [
+    -10.817999839782715,
+    3.5999999046325684,
+    -2.2179999351501465
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 202,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 202,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 672,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 128,
+   "max": [
+    0.8500000238418579,
+    3.221153736114502,
+    3.299999952316284
+   ],
+   "min": [
+    -12,
+    -0.800000011920929,
+    -11.699999809265137
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 128,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 128,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 216,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 10158,
+   "max": [
+    1.803138256072998,
+    9.65999984741211,
+    3.299999952316284
+   ],
+   "min": [
+    -12,
+    -0.6000000238418579,
+    -11.699999809265137
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 10158,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 10158,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 20856,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 1440,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1440,
+   "byteOffset": 1440,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 960,
+   "byteOffset": 2880,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 360,
+   "byteOffset": 3840,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2424,
+   "byteOffset": 4200,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2424,
+   "byteOffset": 6624,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1616,
+   "byteOffset": 9048,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1344,
+   "byteOffset": 10664,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1536,
+   "byteOffset": 12008,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1536,
+   "byteOffset": 13544,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1024,
+   "byteOffset": 15080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 432,
+   "byteOffset": 16104,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 121896,
+   "byteOffset": 16536,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 121896,
+   "byteOffset": 138432,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 81264,
+   "byteOffset": 260328,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 41712,
+   "byteOffset": 341592,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 383304,
+   "uri": "LETO_TACAN_LOD00.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_COMP.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_NORM.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_ALBD.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Baliza_LED_EMIS.png",
+   "uri": "../texture/LETO_TACAN_Baliza_LED_EMIS.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Caseta_COMP.png",
+   "uri": "../texture/LETO_TACAN_Caseta_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Caseta_NORM.png",
+   "uri": "../texture/LETO_TACAN_Caseta_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Caseta_ALBD.png",
+   "uri": "../texture/LETO_TACAN_Caseta_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Equipo_COMP.png",
+   "uri": "../texture/LETO_TACAN_Equipo_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Equipo_NORM.png",
+   "uri": "../texture/LETO_TACAN_Equipo_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_TACAN_Equipo_ALBD.png",
+   "uri": "../texture/LETO_TACAN_Equipo_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  },
+  {
+   "sampler": 0,
+   "source": 6
+  },
+  {
+   "sampler": 0,
+   "source": 7
+  },
+  {
+   "sampler": 0,
+   "source": 8
+  },
+  {
+   "sampler": 0,
+   "source": 9
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_material_day_night_switch",
+  "ASOBO_material_invisible",
+  "ASOBO_normal_map_convention",
+  "ASOBO_tags",
+  "ASOBO_unique_id"
+ ]
+}

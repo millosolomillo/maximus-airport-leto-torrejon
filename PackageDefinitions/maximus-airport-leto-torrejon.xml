@@ -28,6 +28,14 @@
 			<AssetDir>PackageSources\Scenery\airport-leto-torrejon\scenery\</AssetDir>
 			<OutputDir>Scenery\airport-leto-torrejon\scenery\</OutputDir>
 		</AssetGroup>
+		<AssetGroup Name="modelLib">
+			<Type Version="1">ModelLib</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\ModelLib\</AssetDir>
+			<OutputDir>Scenery\airport-leto-torrejon\modelLib\</OutputDir>
+		</AssetGroup>
 	</AssetGroups>
 </AssetPackage>
 

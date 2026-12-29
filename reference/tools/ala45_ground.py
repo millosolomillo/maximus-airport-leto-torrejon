@@ -15,7 +15,7 @@ from letoxml import XML_PATH
 from runway import HALF, latlon
 from saer_ground import SURFACE
 
-NAME, INDEX = "Ground - Ala 45 building", 9163
+NAME, INDEX = "Ground - Ala 45 building", 9165
 A0, A1, X0, X1 = -1029.5, -955.0, -738.0, -683.0         # the lump, in metres from the centre of the runway (to the north-east, to the north-west)
 FALLOFF = 8.0
 MIDDLE, SLOPE = 599.95, 0.011                            # ground wanted in the middle, and metres it goes up per metre to the north-east

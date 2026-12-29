@@ -1,6 +1,6 @@
-"""Holding position lines of C8 (entry to INTA and CLAEX) and C3 on a black ground, that of C2 without it, and the painted stop bar of C5, in LETO.xml.
+"""Holding position lines of C8 (entry to INTA and CLAEX) and C3 on a black ground, those of C2 and C4 without it, and the painted stop bar of C5, in LETO.xml.
 
-Same recipe as the author's lines at both runway ends (C1 and C63): HOLD_SHORT_BACKWARD over a black apron 2.35 m wide, and the node of the taxi network as HOLD_SHORT_NO_DRAW, so that the simulator does not draw its own line (in C2 that one went past the edge line). Place, length
+Same recipe as the author's lines at both runway ends (C1 and C63): HOLD_SHORT_BACKWARD over a black apron 2.35 m wide, and the node of the taxi network as HOLD_SHORT_NO_DRAW, so that the simulator does not draw its own line (in C2 that one went past the edge line; in C4 it stopped short of one). Place, length
 and bearing were measured on recent aerial imagery. The bar of C5 is white, from side to side: ENAIRE gives it as a stop bar. Its red lights are not included. It can be run again.
 
     python reference/tools/hold_lines.py [--xml PATH] [--write]
@@ -18,8 +18,9 @@ RUNWAY, BEARING = (40.4967460149193, -3.44587428999611), 43.38000106811523   # c
 # left, length, group
 LINES = [("C8", "5", (-1357.31, 89.45), 180.0, 24.15, 9401),
          ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402),
-         ("C2", "3", (-1358.83, -92.88), 0.0, 21.35, 9405)]
-BARE = "C2",                                                         # no black ground there
+         ("C2", "3", (-1358.83, -92.88), 0.0, 21.35, 9405),
+         ("C4", "54", (506.37, -134.70), 0.0, 23.1, 9406)]
+BARE = "C2", "C4"                                                       # no black ground there
 # name, middle, direction (square to our taxiway), ends (at the edges of the concrete, past our edge lines), width, group. The side of the apron has points in the real one,
 # more or less where the lights are: place in metres along the bar and length in metres, measured on imagery
 BAR = ("C5", (609.1, -146.1), 45.1, (-11.9, 12.7), 1.0, 9404)
