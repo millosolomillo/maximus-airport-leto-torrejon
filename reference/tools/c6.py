@@ -22,7 +22,7 @@ from shapely.ops import unary_union
 
 from letoxml import XML_PATH
 from main_apron import SLAB, whole
-from old_area import DARK, STONE, look, one
+from old_area import DARK, STONE, TAXIWAY, look, one
 from runway import HALF, HEADING, latlon
 from saer import clean, insert
 
@@ -32,7 +32,7 @@ SHOULDERS = {1547: 2, 1088: 2, 1: 2, 3104: -5, 3105: -5, 3106: -5, 3107: -5, 310
 CORNER = 3127                                                       # asphalt of the corner with C4
 # asphalt of the corner with C3, that follows the edge line up to there: 1 ended in a straight cut
 BEND = [(-1125, -283), (-1129.6, -288.5), (-1130.1, -293), (-1129.9, -296.4), (-1129.7, -297.6), (-1113, -298.5), (-1114.2, -297), (-1114.2, -291)]
-LANE, GREY, REPAIR, TAR, LAMP = (133, 124, 116), (122, 117, 118), (80, 74, 80), (40, 34, 34), (166, 163, 155)
+LANE, GREY, REPAIR, TAR, LAMP = TAXIWAY, (122, 117, 118), (80, 74, 80), (40, 34, 34), (166, 163, 155)
 PAD = [(-2397.5, -328.3), (-2359.5, -328.3), (-2359.5, -341.5), (-2397.5, -341.5)]                      # old concrete, warmer
 TRENCH = [(-1281.7, -313.3), (-1277.7, -313.3), (-1277.7, -339.5), (-1281.7, -339.5)]
 # joints of the asphalt, sealed with tar: x, from a, to a
@@ -61,8 +61,13 @@ PATCHES = [(-1725, -1704, -324.5, -317.5), (-1704, -1697.5, -323.5, -320.8), (-1
            (-1668, -1666.4, -325, -321), (-1660, -1658.4, -325, -321)]
 # concrete bases of the edge lights
 LAMPS = ([(-366 + 58.45 * k, -301.7) for k in range(-12, 15) if k != 14] + [(270, -301.7), (453, -301)] + [(a, -301.7) for a in (-1781, -1770, -1759, -1747, -1689, -1652, -1631, -1573, -1515, -1457, -1437)]
-         + [(a, -301.3) for a in (-2454, -2411, -2401, -2391, -2381, -2369, -2359, -2348, -2337, -2320, -2304.5, -2272, -2211.5, -2151, -2090, -2030, -1969)]
-         + [(a, -331.6) for a in (-2337, -2320, -2304.5, -2272, -2211.5, -2151, -2090, -2029.5, -1969, -1908.5, -1848)] + [(-1303, -301.7), (-1273, -301.7), (-1248, -302)])
+         + [(a, -301.3) for a in (-2452.2, -2418.6, -2410.7, -2400.2, -2389.5, -2379, -2368.2, -2357.6, -2346.9, -2319.2, -2303.6, -2271, -2210.5, -2150, -2089.7, -2029.3, -1969.2)]
+         + [(a, -331.6) for a in (-2452.2, -2418.5, -2304, -2271, -2210.5, -2150, -2089.7, -2029.3, -1969.2, -1908.8, -1848.3, -1821)] + [(-1303, -301.7), (-1273, -301.7), (-1248, -302)])
+# slabs across, 1.4 x 2.8 m, just before and after the junctions (bases of signs, it seems), and which of the square ones are pits, with a dark hole
+SLABS = [(-2421.2, -301.3), (-2335.9, -301.5), (-2422, -332.2), (-2337, -331.8), (-1826.5, -332)]
+PITS = [(-2418.6, -301.3), (-2319.2, -301.3), (-2418.5, -331.6), (-1821, -331.6)]
+# concrete beside the asphalt of the north-west edge that is not there: asphalt up to the lane
+GAP = box(-2496.5, -307.5, -1951, -302.5)
 
 
 def outline(s, group):
@@ -102,11 +107,11 @@ def groups(name, style, parts, inside, count):
     return out
 
 
-def stained(seed):
+def stained(seed, dark=DARK_REPAIRS, old=OLD_REPAIRS):
     """The repairs, as the ground where the tar passes each of three thicknesses. It was spread by hand and has worn off unevenly."""
     rng, cell = np.random.default_rng(seed), .16
     out = [[], [], []]
-    boxes = [(b, .95) for b in DARK_REPAIRS] + [(b, .6) for b in OLD_REPAIRS]
+    boxes = [(b, .95) for b in dark] + [(b, .6) for b in old]
     near = unary_union([box(b[0] - 2, b[2] - 1.5, b[1] + 2, b[3] + 1.5) for b, _ in boxes])
     for part in near.geoms:                                         # each group of repairs on its own
         a0, x0, a1, x1 = part.bounds
@@ -166,6 +171,9 @@ def aprons(s):
     lamps = [q if abs(q[0] - a) < 5 and abs(q[1] - x) < 2.5 else (a, x) for q, (a, x) in zip(lamps, LAMPS)]           # with its light in the middle
     seals = [wavy(*q) for q in SEALS]
     seals.append(lane.buffer(.27).intersection(box(-1734, -315, 466, -311)).difference(lane))                  # where the asphalt meets the concrete
+    gap = one(GAP.difference(unary_union(black[-5] + [lane])).buffer(-.02).buffer(.03))
+    out.append(("asphalt", look(DARK, GREY, -5), gap))
+    black[-5].append(Polygon(gap))
     stains = stained(6)
     for level, parts in black.items():
         zone = unary_union(parts).difference(lane).intersection(box(-2496, -400, 600, -200))              # further west they go under PE8
@@ -173,7 +181,8 @@ def aprons(s):
         for k, (part, opacity) in enumerate(zip(stains, (70, 105, 120))):              # one over another: they are not equally dark, nor is their edge sharp
             out += groups("repairs %d" % (k + 1), look(DARK, REPAIR, level + 1 + k, opacity), part, zone, (6, 9, 8)[k] if level > 0 else 2)
         out += groups("tar", look(DARK, TAR, level + 4 if level > 0 else -1, 245), seals, zone, 3)
-        out += groups("lamp bases", look(STONE, LAMP, level + 5 if level > 0 else 0), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps], zone, 2)
+        out += groups("lamp bases", look(STONE, LAMP, level + 5 if level > 0 else 0), [box(a - .97, x - .97, a + .97, x + .97) for a, x in lamps] + [box(a - .7, x - 1.4, a + .7, x + 1.4) for a, x in SLABS], zone, 2)
+        out += groups("pits", look(DARK, (52, 47, 44), level + 6 if level > 0 else 1), [box(a - .36, x - .36, a + .36, x + .36) for a, x in PITS], zone, 1)
     out += groups("patches", look(DARK, (100, 96, 102), 4), [box(a, x, b, y) for a, b, x, y in PATCHES], lane, 1)
     # joints of the concrete, as dark as they are in the imagery, and a slab every 7.62 m at the north-east end
     for name, opacity, lines in (("joints along", 175, [(x, -412, 505) for x in (-319.3, -320.3, -324.1, -328, -328.9)]),
