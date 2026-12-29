@@ -427,6 +427,9 @@
 		<Vertex lat="40.46918440000000" lon="-3.48500460000000"/>
 	</Polygon>
 	<Rectangle displayName="Ground - Ala 45 building" groupIndex="9165" width="55.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.48561305156602" longitude="-3.44812378401804" altitude="601.040250" latitude2="40.48610067433157" longitude2="-3.44752017424584" altitude2="601.859750"/>
+	<SceneryObject displayName="TACAN_TJZ 1" lat="40.49889422030000" lon="-3.44548808000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{06369869-0426-5243-AFD6-BD87F324E6BD}" scale="1.000000"/>
+	</SceneryObject>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>
