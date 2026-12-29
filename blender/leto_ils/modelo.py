@@ -79,45 +79,70 @@ def suelo(s,a,b,c,d,h,k=-.6):                              # losa grande: repite
     for p,q in(((a,c),(b,c)),((b,c),(b,d)),((b,d),(a,d)),((a,d),(a,c))):
         L=(V((*q,0))-V((*p,0))).length; g=max(1,math.ceil(L/6))
         for i in range(g): u=[V((*p,0)).lerp(V((*q,0)),t/g) for t in(i,i+1)]; muro(s,(u[0].x,u[0].y),(u[1].x,u[1].y),k,h,'c_horm',u1=L/g,v1=h-k)
-def luces(s,x,y,z):                                        # luz de obstaculo doble en su poste
+def luces(s,x,y,z):                                        # luz de obstaculo doble: poste sujeto a la pata de atras, horquilla y dos fanales
+    n='t_galva'
     if s.l<2:
-        s.tubo((x,y,0),(x,y,z),.05,'t_galva',8); s.caja(x-.03,x+.03,y-.14,y+.14,z-.03,z+.02,'t_galva')
-        for k in(-.1,.1): s.torno((x,y+k),[(.04,z+.02),(.04,z+.06)],10,'t_negro'); s.torno((x,y+k),[(.04,z+.06),(.045,z+.12),(.03,z+.18),(0,z+.2)],10,'t_rojo',LED)
-    elif s.l==2: s.tubo((x,y,0),(x,y,z),.06,'t_galva',6); s.torno((x,y),[(.07,z),(.06,z+.16),(0,z+.2)],8,'t_rojo',LED)
+        s.tubo((x,y,.08),(x,y,z-.13),.042,n,10); s.tubo((x,y,z-.2),(x,y,z-.1),.06,n,10,True); W=[(-.115,z),(-.1,z-.07),(-.05,z-.11),(.05,z-.11),(.1,z-.07),(.115,z)]
+        for a,b in zip(W,W[1:]): s.tubo((x,y+a[0],a[1]),(x,y+b[0],b[1]),.045,n,8)
+        for k in(-.115,.115): s.torno((x,y+k),[(.03,z-.01),(.062,z+.03),(.066,z+.07)],14,n); s.torno((x,y+k),[(.066,z+.07),(.066,z+.085),(.052,z+.086)],14,'t_rojo'); s.torno((x,y+k),[(.052,z+.086),(.056,z+.13),(.054,z+.19),(.038,z+.225),(0,z+.24)],14,'t_rojo',LED)
+        for h in(.75,1.45): s.caja(x-.03,x+.13,y-.03,y+.03,h,h+.035,n)                                        # abrazaderas
+    elif s.l==2: s.tubo((x,y,0),(x,y,z),.06,n,6); s.torno((x,y),[(.09,z),(.08,z+.18),(0,z+.24)],8,'t_rojo',LED)
 
 GRADOS=(108,378,648,918,1187,1457,1727)                    # de cada par al centro, en grados electricos; a 109,50 MHz la onda mide 2,738 m
 SITIOS=sorted(k*g*2.738/360 for g in GRADOS for k in(-1,1))
-def loc(l):
-    s=Malla(l); suelo(s,-1.35,4.6,-13.9,13.9,.08); n='t_naranja'
-    for y in SITIOS:
-        for x in(.8,2.35):
-            if l<3: s.tubo((x,y-.0,.08),(x,y,1.62),.09 if l<2 else .11,n,8)
-            else: s.caja(x-.05,x+.05,y-.05,y+.05,.08,1.62,n,T=None,B=None,E=None if x>1 else n)
-            if l==0: s.caja(x-.13,x+.13,y-.13,y+.13,.08,.1,n,B=None)
-        s.caja(.12,3.15,y-.05,y+.05,1.62,1.73,n) if l<3 else s.caja(.12,3.15,y-.06,y+.06,1.62,1.73,n,B=None)
-        D=[(0.25,1.4),(.62,1.34),(1.0,1.27),(1.4,1.2),(1.82,1.12),(2.27,1.04),(2.75,.95)]; D=D if l<2 else [D[0],D[3],D[6]] if l==2 else [D[1],D[5]]
-        for i,(x,w) in enumerate(D):
-            z=1.70 if i%2 else 1.65
+XA,ZA,LA,HA,GA=.45,1.80,2.74,.22,.065                      # antena: parte de atras, cara de abajo, largo, canto y medio grueso (FAA 6750.54: a 6 pies del suelo, 9 pies de largo y dos patas)
+PATAS=(XA+.09,XA+1.8)
+def antena(s,y):                                           # caja cerrada de morro redondo, con siete varillas por lado a dos alturas (foto del ILS Selex 2100)
+    l=s.l; n='t_naranja'; r=HA/2; g=[7,4,3,1][l]; x1=XA+LA-r
+    N=[(x1+r*math.sin(math.pi*i/g),r-r*math.cos(math.pi*i/g)) for i in range(g+1)] if l<3 else [(XA+LA,0),(XA+LA,HA)]; C=[(XA,0)]+N+[(XA,HA)]
+    for k in(-1,1):
+        q=[(x,y+k*GA,ZA+z) for x,z in C]; t=[(x-XA,z) for x,z in C]; s.poli(q if k<0 else q[::-1],t if k<0 else t[::-1],'lpd')
+    for (a,b),(c,d) in zip(C,C[1:]): s.tira([(a,y-GA,ZA+b),(a,y+GA,ZA+b),(c,y+GA,ZA+d),(c,y-GA,ZA+d)],n)
+    s.quad([(XA,y+GA,ZA),(XA,y-GA,ZA),(XA,y-GA,ZA+HA),(XA,y+GA,ZA+HA)],'t_naranja',0,0,.13,.22)
+    if l==0:
+        s.caja(XA-.012,XA,y-GA-.012,y+GA+.012,ZA-.01,ZA+HA+.012,n); s.caja(XA,x1,y-GA-.008,y+GA+.008,ZA+HA-.001,ZA+HA+.007,n,B=None,O=None)      # tapa de atras y pestana de arriba
+    largo=[1.36,1.31,1.25,1.18,1.11,1.04,.97]; I=range(7) if l<2 else(0,2,4,6) if l==2 else(1,5)
+    for i in I:
+        x=XA+atlas.DIP[i]; w=largo[i]/2
+        for k in(-1,1):
+            z=ZA+(HA*.74 if (i%2==0)==(k>0) else HA*.3)
+            if l==0: s.tubo((x,y+k*GA,z),(x,y+k*w,z),.028,n,6); q=[V((x,y+k*w,z))+V((math.cos(t),0,k*-math.sin(t)))*.014 for t in[math.pi/3*u for u in range(6)]]; s.cara(q[::-1] if 0 else q,[atlas.uv(n,.1+.01*u,.1) for u in range(6)],'LETO_ILS_Equipo')
+            elif l==1: s.tubo((x,y+k*GA,z),(x,y+k*w,z),.03,n,6)
+            else: s.caja(x-.02,x+.02,min(y+k*GA,y+k*w),max(y+k*GA,y+k*w),z-.02,z+.02,n,B=n if l==2 else None,O=n if l==2 else None)
+    for x in PATAS:
+        if l==3: s.caja(x-.05,x+.05,y-.05,y+.05,.08,ZA,n,T=None,B=None); continue
+        s.tubo((x,y,.08),(x,y,ZA),.095,n,12)
+        if l<2:
+            s.torno((x,y),[(.12,.08),(.12,.1),(.055,.105)],12,n); s.caja(x-.09,x+.09,y-.062,y+.062,ZA-.022,ZA,n)
             if l==0:
-                for a,b in((-w/2,-.05),(.05,w/2)): s.tubo((x,y+a,z),(x,y+b,z),.032,n,6,True)
-            elif l==1: s.tubo((x,y-w/2,z),(x,y+w/2,z),.036,n,6,True)
-            else: s.caja(x-.03,x+.03,y-w/2,y+w/2,1.66,1.70,n,B=n if l==2 else None,S=None,N=None)
-    if l<3:                                                # canal blanco de cables y caja de distribucion
-        e=[-13.3]+[(a+b)/2 for a,b in zip(SITIOS,SITIOS[1:])]+[13.3] if l==0 else [-13.3,13.3]
-        for a,b in zip(e,e[1:]):
-            if l==0 and a>-13.2: s.caja(.33,.62,a-.012,a+.012,.215,.465,'t_gris',B=None)
-        L=26.6; k=14 if l<2 else 7
-        for i in range(k): s.caja(.34,.61,-13.3+L*i/k,-13.3+L*(i+1)/k,.22,.46,'t_blanco',S=None if i else 't_blanco',N=None if i<k-1 else 't_blanco')
-        if l<2: [s.caja(.42,.53,y-.05,y+.05,.08,.22,'t_galva',T=None,B=None) for y in SITIOS]
-    else: s.caja(.34,.61,-13.3,13.3,.08,.46,'t_blanco',B=None)
-    s.caja(-.3,.33,-.65,.65,.18,.98,'t_blanco',O='caja_f')
+                s.torno((x,y),[(.055,.105),(.055,.16),(.048,.18)],12,n); s.torno((x,y),[(.0475,ZA-.12),(.056,ZA-.1),(.056,ZA-.022)],12,n)
+                for t in range(4): u,v=x+.092*math.cos(rad(45+90*t)),y+.092*math.sin(rad(45+90*t)); s.caja(u-.01,u+.01,v-.01,v+.01,.1,.13,'t_galva',B=None)
+    if l==0:                                               # cable de la antena: del canal, por la pata de atras, a la tapa
+        x=PATAS[0]-.075; s.tubo((x,y+.02,.45),(x,y+.02,ZA+.03),.026,'t_negro',5); s.tubo((x,y+.02,ZA+.03),(XA+.01,y+.02,ZA+.07),.026,'t_negro',5)
+        for z in(.85,1.45): s.torno((PATAS[0],y),[(.053,z),(.053,z+.02)],12,'t_galva')
+def loc(l):
+    s=Malla(l); suelo(s,-1.35,4.6,-13.9,13.9,.08)
+    for y in SITIOS: antena(s,y)
+    a0,a1,z0,z1=.1,.42,.24,.5                              # canal blanco de cables, detras de las patas, y armario de reparto
     if l<2:
-        s.caja(-.36,.36,-.7,.7,.98,1.02,'t_blanco')
-        for x in(-.22,.25):
-            for y in(-.55,.55): s.caja(x-.04,x+.04,y-.04,y+.04,.08,.18,'t_galva',T=None,B=None)
-        s.quad([(-.312,.36,.36),(-.312,-.36,.36),(-.312,-.36,.84),(-.312,.36,.84)],'placa_loc'); s.caja(-.31,-.3,-.36,.36,.36,.84,'t_galva',O=None,E=None)
-    for y in(-13.35,13.35): luces(s,.2,y,2.1)
-    s.caja(-6.4,-3.3,-.45,.1,-.3,.12,'c_horm',B=None,S='t_gris',N='t_gris',O='t_gris',E='t_gris')
+        e=[-13.4]+[(a+b)/2 for a,b in zip(SITIOS,SITIOS[1:])]+[13.4]
+        for i,(a,b) in enumerate(zip(e,e[1:])):
+            s.caja(a0,a1,a,b,z0,z1,'t_blanco',S=None if i else 't_blanco',N=None if i<13 else 't_blanco')
+            if l==0:
+                s.caja(a0-.012,a1+.012,a+.004,b-.004,z1-.03,z1+.012,'t_blanco')
+                for y in(a+.35,b-.35): s.caja(a0-.006,a0,y-.02,y+.02,z0+.06,z1-.06,'t_galva',E=None)
+        for y in SITIOS:
+            for x in(a0+.05,a1-.05): s.caja(x-.02,x+.02,y-.02,y+.02,.08,z0,'t_galva',T=None,B=None)
+            if l==0: s.caja(a0+.01,a1-.01,y-.05,y+.05,.08,.092,'t_galva',B=None)
+    else:
+        for i in range(7 if l==2 else 1): L=26.8/(7 if l==2 else 1); s.caja(a0,a1,-13.4+L*i,-13.4+L*(i+1),z0 if l==2 else .08,z1,'t_blanco')
+    s.caja(-.52,a0-.02,-.65,.65,.2,1.0,'t_blanco',O='caja_f')
+    if l<2:
+        s.caja(-.57,a0,-.69,.69,1.0,1.035,'t_blanco')
+        for x in(-.45,.0):
+            for y in(-.55,.55): s.caja(x-.03,x+.03,y-.03,y+.03,.08,.2,'t_galva',T=None,B=None); s.caja(x-.06,x+.06,y-.06,y+.06,.08,.095,'t_galva',B=None)
+        s.quad([(-.531,.26,.4),(-.531,-.26,.4),(-.531,-.26,.747),(-.531,.26,.747)],'placa_loc'); s.caja(-.53,-.52,-.26,.26,.4,.747,'t_galva',O=None,E=None)
+    for y in(SITIOS[0]-.14,SITIOS[-1]+.14): luces(s,PATAS[0]-.1,y,2.3)
     return s
 
 X2,Y2,H2=3.1,2.85,2.95                                     # media planta de las casetas y su alto
@@ -141,28 +166,51 @@ def caseta(s,cx,cy,placa):
 
 def bandas(z0,z1,n): return [(z0+(z1-z0)*i/n,z0+(z1-z0)*(i+1)/n,'t_naranja' if i%2==0 else 't_blanco') for i in range(n)]
 ALT,ANT=17.0,(6.7,11.0,15.3)
+def senda(s,z):                                            # antena de la senda: reflector en V de varillas y dipolos en un tubo cerrado, abierta a la aproximacion de la 22
+    l=s.l; n='t_naranja'; x0=.46; ang=rad(48); B=.78; w=.72
+    if l<2:
+        s.caja(x0-.05,x0,-.05,.05,z-.85,z+.85,n)                                             # montante, con dos garras al mastil
+        for h in(-.7,.7): s.caja(.18,x0-.05,-.32,.32,z+h-.03,z+h+.03,'t_galva'); s.caja(x0-.055,x0-.05,-.12,.12,z+h-.05,z+h+.05,'t_galva',E=None) if l==0 else None
+        s.tubo((x0,0,z),(x0+.42,0,z),.05,n,8)
+    for k in(-1,1):
+        P=lambda d:(x0+d*math.cos(ang),z+k*d*math.sin(ang))
+        for y in((-.42,.42) if l<3 else (0,)):
+            a,b=P(0),P(B); s.tubo((a[0],y,a[1]),(b[0],y,b[1]),.045 if l<3 else .1,n,6,True)
+        for d in([.12,.28,.44,.6,.76] if l<2 else [.2,.48,.76] if l==2 else [.4,.76]): p=P(d); s.tubo((p[0],-w,p[1]),(p[0],w,p[1]),.024 if l<2 else .05,n,6,l==0)
+    if l<2: s.tubo((x0,-.42,z),(x0,.42,z),.05,n,8,True)
+    s.tubo((x0+.4,-.66,z),(x0+.4,.66,z),.13,n,12,True)
+    if l==0:
+        for y in(-.66,.66): s.tubo((x0+.4,y-.012,z),(x0+.4,y+.012,z),.15,n,12,True)
 def gp(l):
-    s=Malla(l); r=.27; P=[(r*math.cos(rad(g)),r*math.sin(rad(g))) for g in(0,120,240)]; B=bandas(.25,ALT,7); color=lambda z:next((n for a,b,n in B if z<b),B[-1][2])
+    s=Malla(l); r=.36; P=[(r*math.cos(rad(g)),r*math.sin(rad(g))) for g in(60,180,300)]; B=bandas(.25,ALT,7); color=lambda z:next((n for a,b,n in B if z<b),B[-1][2])
     s.caja(-.8,.8,-.8,.8,-.6,.25,'c_horm',B=None)
     if l<3:
         for a,b,n in B:
-            for x,y in P: s.tubo((x,y,a),(x,y,b),.06 if l<2 else .09,n,6)
-        paso=[.62,1.24,2.4][l]; k=round((ALT-.3)/paso); paso=(ALT-.3)/k
+            for x,y in P: s.tubo((x,y,a),(x,y,b),.07 if l<2 else .1,n,8)
+        paso=[.6,1.2,2.4][l]; k=round((ALT-.3)/paso); paso=(ALT-.3)/k
         for i in range(k):
             z=.3+paso*i; n=color(z+paso/2)
             for j in range(3):
-                a,b=P[j],P[(j+1)%3]; a,b=(a,b) if i%2 else (b,a); s.tubo((*a,z),(*b,z+paso),.026 if l==0 else .035 if l==1 else .05,n,4)
-                if l==0: s.tubo((*a,z+paso),(*b,z+paso),.026,n,4)
-    else:
-        for a,b,n in B: s.tubo((0,0,a),(0,0,b),.34,n,3)
-    for z in ANT:                                          # antenas de la senda: mira a la aproximacion de la 22
-        s.caja(.42,.7,-.75,.75,z-.18,z+.18,'t_blanco')
+                a,b=P[j],P[(j+1)%3]; a,b=(a,b) if i%2 else (b,a); s.tubo((*a,z),(*b,z+paso),.028 if l==0 else .036 if l==1 else .05,n,4)
+                if l==0: s.tubo((*a,z+paso),(*b,z+paso),.028,n,4)
+        if l==0:                                           # tramos embridados, escalera por dentro y cables
+            for a,b,n in B[:-1]:
+                for x,y in P: s.tubo((x,y,b-.02),(x,y,b+.02),.13,'t_galva',8,True)
+            for x,y in P: s.caja(x-.09,x+.09,y-.09,y+.09,.25,.275,'t_galva',B=None)
+            for a,b,n in B: [s.tubo((-.1,y,a),(-.1,y,b),.032,n,4) for y in(-.17,.17)]
+            for i in range(int((ALT-.8)/.33)): z=.7+.33*i; s.tubo((-.1,-.17,z),(-.1,.17,z),.022,color(z),3)
         if l<2:
-            s.caja(.36,.42,-.8,.8,z-.23,z+.23,'t_galva'); [s.caja(.1,.37,y-.03,y+.03,z-.03,z+.03,'t_galva') for y in(-.18,.18)]
+            for i,z in enumerate(ANT): y=-.05+.05*i; s.tubo((.12,y,.25),(.12,y,z),.034,'t_negro',5); s.tubo((.12,y,z),(.46,0,z),.034,'t_negro',5)
+    else:
+        for a,b,n in B: s.tubo((0,0,a),(0,0,b),.42,n,3)
+    for z in ANT: senda(s,z)
     if l<2:
-        s.caja(-.33,-.27,-.05,.05,.25,ALT-1.6,'t_negro',B=None); s.caja(-.35,.35,-.35,.35,ALT,ALT+.04,'t_galva'); s.tubo((.2,0,ALT),(.2,0,ALT+1.3),.025,'t_galva',6,True)
+        s.caja(-.5,-.42,-.22,.22,1.3,1.75,'t_gris'); s.tubo((-.36,.0,ALT),(-.36,.0,ALT+1.2),.022,'t_galva',6,True)      # caja de conexiones y pararrayos
     if l<3:
-        z=ALT+.04; s.torno((-.12,0),[(.045,z),(.045,z+.05)],10,'t_negro') if l<2 else None; s.torno((-.12,0),[(.05,z+.05),(.055,z+.13),(.035,z+.2),(0,z+.23)],10,'t_rojo',LED)
+        z=ALT+.12
+        if l<2: s.tubo((P[0][0],P[0][1],ALT),(P[0][0],P[0][1],z),.045,'t_galva',8); s.caja(P[0][0]-.02,P[0][0]+.02,P[0][1]-.14,P[0][1]+.14,z-.02,z+.02,'t_galva')
+        for k in((-.12,.12) if l<2 else (0,)):
+            c=(P[0][0],P[0][1]+k); s.torno(c,[(.03,z),(.062,z+.03),(.066,z+.08),(.052,z+.082)],14,'t_galva'); s.torno(c,[(.052,z+.082),(.056,z+.13),(.054,z+.19),(.038,z+.225),(0,z+.24)],14,'t_rojo',LED)
     # mastil corto de la esquina: el DME, por el sitio y la forma (deducido)
     x,y=-3.05,3.6; s.caja(x-.3,x+.3,y-.3,y+.3,-.5,.12,'c_horm',B=None)
     for a,b,n in(bandas(.12,4.75,5) if l<3 else [(.12,4.75,'t_blanco')]): s.tubo((x,y,a),(x,y,b),.1 if l<2 else .12,n,10)
@@ -181,7 +229,7 @@ def equipos(l):                                            # tres equipos bajos 
     return s
 
 NOMBRES={'LETO_ILS_LOC':loc,'LETO_ILS_GP':gp,'LETO_ILS_Caseta':caseta_loc,'LETO_ILS_Equipos':equipos}
-COL={'LETO_ILS_LOC':[(-.3,3.2,-13.4,13.4,-.3,1.7)],'LETO_ILS_GP':[(-.45,.45,-.45,.45,-.5,17),(-9.65,-3.45,-2.65,3.05,-.5,3.1),(-3.2,-2.9,3.45,3.75,-.3,6.3)],'LETO_ILS_Caseta':[(-X2,X2,-Y2,Y2,-.5,3.1)],
+COL={'LETO_ILS_LOC':[(-.5,3.2,-13.6,13.6,-.3,2.0)],'LETO_ILS_GP':[(-.45,.5,-.45,.45,-.5,17),(-9.65,-3.45,-2.65,3.05,-.5,3.1),(-3.2,-2.9,3.45,3.75,-.3,6.3)],'LETO_ILS_Caseta':[(-X2,X2,-Y2,Y2,-.5,3.1)],
  'LETO_ILS_Equipos':[(-4.9,.4,1.7,4.3,-.3,1.8),(2.8,5.3,1.9,4.0,-.3,1.95),(-5,-2.1,-7.7,-6,-.3,1.55)]}
 def todo():
     r=[]

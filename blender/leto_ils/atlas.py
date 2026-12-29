@@ -2,11 +2,12 @@
 import numpy as np, os
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter as gf, zoom
+DIP=(.25,.62,1.0,1.4,1.82,2.27,2.62)                       # varillas de cada antena, desde atras
 N=2048; P={}                                               # nombre: (hoja, ancho m, alto m, px por metro)
 def add(h,n,w,a,d): P[n]=[h,w,a,d]
 E='Equipo'
 add(E,'muro_l',6.2,3.6,135); add(E,'muro_c',5.7,3.6,135); add(E,'techo',6.7,6.2,70); add(E,'puerta',1.0,2.1,200); add(E,'rejilla',.9,.6,200); add(E,'ac',.85,.65,220)
-add(E,'caja_f',1.3,.8,260); add(E,'eq_f',5.3,1.7,120); add(E,'eq_l',2.6,1.7,120); add(E,'eq_t',5.3,2.6,60); add(E,'l_horm',6.0,5.6,90)
+add(E,'caja_f',1.3,.8,260); add(E,'lpd',2.74,.22,480); add(E,'eq_f',5.3,1.7,120); add(E,'eq_l',2.6,1.7,120); add(E,'eq_t',5.3,2.6,60); add(E,'l_horm',6.0,5.6,90)
 add(E,'placa_loc',.72,.48,700); add(E,'placa_gp',.72,.48,700); add(E,'rayo',.17,.15,700); add(E,'radio',.17,.15,700); add(E,'c_horm',6.0,1.5,80)
 for k in('rojo','naranja','blanco','galva','negro','gris'): add(E,'t_'+k,2.0,.36,220)
 def pack(h):
@@ -65,8 +66,13 @@ def pinta(n):
     elif n=='rejilla': col=pared(liso(GRIS*.95),.2); linea(np.abs(borde-.04),.5,.003); lamas(borde>.05,.05,.012)
     elif n=='ac':
         col=pared(liso(S(206,204,196)),.2); q=np.hypot(U-w*.4,V-a/2); r=q<.26; col=np.where(r[...,None],S(38,40,42)*(1+.5*(np.sin(q*2*np.pi/.03)>.3))[...,None],col); H=np.where(r,-.01,0); linea(np.abs(q-.265),.5,.004); linea(np.abs(borde-.02),.7,.002)
-    elif n=='caja_f':
-        col=pared(liso(BLANCO),.25,.2); linea(np.abs(borde-.03),.55,.003); linea(np.abs(U-w/2),.3,.004); e=(np.abs(np.abs(U-w/2)-.07)<.012)&(np.abs(V-.4)<.05); col[e]*=.3
+    elif n=='caja_f':                                      # armario de reparto: una puerta con dos cierres
+        col=pared(liso(BLANCO),.25,.2); linea(np.abs(borde-.045),.4,.005); linea(np.abs(borde-.012),.75,.002)
+        for x0,y0 in((w/2,.1),(w/2,.7),(.12,.68)): q=np.hypot(U-x0,V-y0); r=q<.022; col[r]=S(46,46,48); H[r]=.006
+    elif n=='lpd':                                         # costado de la antena: chapa con la pestana de la tapa y sus tornillos
+        col=mezcla(liso(NARANJA)*(1+.03*g+.02*f)[...,None],np.clip(chor-.8,0,2)*.3,NARANJA*.62); ro-=.12; H=.0003*m; linea(np.abs(V-(a-.022)),.45,.003,.003); linea(np.abs(V-.012),.6,.002,.003)
+        for t in np.arange(.08,w,.129): q=np.hypot(U-t,V-(a-.011)); r=q<.0065; col[r]=S(196,176,150); H[r]=.004; linea(np.abs(q-.0085),.6,0,.002)
+        for k in range(7): col=mezcla(col,np.exp(-((U-DIP[k])/.012)**2)*(V<a*.5)*.35*(1+.3*f),NARANJA*.45)      # churretes bajo cada varilla
     elif n[:3]=='eq_':
         col=pared(liso(S(178,174,160)),.35,.3); ro-=.05; H=.0005*m; linea(np.abs(borde-.04),.6,.003)
         if n!='eq_t':
@@ -94,7 +100,7 @@ def pinta(n):
         if n=='c_horm': ro[:]=.88; H=.0009*m+.0006*f
     return np.clip(col,0,1),np.clip(ro,.15,.95),me,H
 SIN={'rayo','radio','placa_loc','placa_gp','c_horm','l_horm','muro_l','muro_c'}   # zonas repetidas o con la sombra dada por el simulador
-def RELIEVE(n): return 0 if n[:2]=='t_' else .3 if n[:2] in('l_','c_','mu','eq') else 1      # visto en el simulador: con mas, la chapa parece martillada
+def RELIEVE(n): return 0 if n[:2]=='t_' else .3 if n[:2] in('l_','c_','mu','eq','lp') else 1      # visto en el simulador: con mas, la chapa parece martillada
 def hojas(ao=None):
     out={}
     for h in(E,):

@@ -142,13 +142,13 @@
    "count": 24,
    "max": [
     3.200000047683716,
-    1.7000000476837158,
-    13.399999618530273
+    2,
+    13.600000381469727
    ],
    "min": [
+    -0.5,
     -0.30000001192092896,
-    -0.30000001192092896,
-    -13.399999618530273
+    -13.600000381469727
    ],
    "type": "VEC3"
   },
@@ -173,14 +173,14 @@
   {
    "bufferView": 4,
    "componentType": 5126,
-   "count": 1140,
+   "count": 1796,
    "max": [
     4.599999904632568,
-    1.7300000190734863,
+    2.0199999809265137,
     13.899999618530273
    ],
    "min": [
-    -6.400000095367432,
+    -1.350000023841858,
     -0.6000000238418579,
     -13.899999618530273
    ],
@@ -189,19 +189,19 @@
   {
    "bufferView": 5,
    "componentType": 5126,
-   "count": 1140,
+   "count": 1796,
    "type": "VEC3"
   },
   {
    "bufferView": 6,
    "componentType": 5126,
-   "count": 1140,
+   "count": 1796,
    "type": "VEC2"
   },
   {
    "bufferView": 7,
    "componentType": 5123,
-   "count": 1710,
+   "count": 2694,
    "type": "SCALAR"
   }
  ],
@@ -232,32 +232,32 @@
   },
   {
    "buffer": 0,
-   "byteLength": 13680,
+   "byteLength": 21552,
    "byteOffset": 840,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 13680,
-   "byteOffset": 14520,
+   "byteLength": 21552,
+   "byteOffset": 22392,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 9120,
-   "byteOffset": 28200,
+   "byteLength": 14368,
+   "byteOffset": 43944,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3420,
-   "byteOffset": 37320,
+   "byteLength": 5388,
+   "byteOffset": 58312,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 40740,
+   "byteLength": 63700,
    "uri": "LETO_ILS_LOC_LOD03.bin"
   }
  ],

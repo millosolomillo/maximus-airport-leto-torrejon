@@ -192,7 +192,7 @@
    "componentType": 5126,
    "count": 72,
    "max": [
-    0.44999998807907104,
+    0.5,
     17,
     2.6500000953674316
    ],
@@ -224,10 +224,10 @@
   {
    "bufferView": 4,
    "componentType": 5126,
-   "count": 4116,
+   "count": 8680,
    "max": [
-    0.800000011920929,
-    18.299999237060547,
+    0.9972694516181946,
+    18.200000762939453,
     3.6500000953674316
    ],
    "min": [
@@ -240,53 +240,53 @@
   {
    "bufferView": 5,
    "componentType": 5126,
-   "count": 4116,
+   "count": 8680,
    "type": "VEC3"
   },
   {
    "bufferView": 6,
    "componentType": 5126,
-   "count": 4116,
+   "count": 8680,
    "type": "VEC2"
   },
   {
    "bufferView": 7,
    "componentType": 5123,
-   "count": 6480,
+   "count": 14550,
    "type": "SCALAR"
   },
   {
    "bufferView": 8,
    "componentType": 5126,
-   "count": 43,
+   "count": 178,
    "max": [
-    -0.06499999761581421,
-    17.270000457763672,
-    0.052308108657598495
+    0.23600000143051147,
+    17.360000610351562,
+    -0.13717317581176758
    ],
    "min": [
-    -0.17499999701976776,
-    17.09000015258789,
-    -0.052308108657598495
+    0.12399999797344208,
+    17.20199966430664,
+    -0.48636510968208313
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 9,
    "componentType": 5126,
-   "count": 43,
+   "count": 178,
    "type": "VEC3"
   },
   {
    "bufferView": 10,
    "componentType": 5126,
-   "count": 43,
+   "count": 178,
    "type": "VEC2"
   },
   {
    "bufferView": 11,
    "componentType": 5123,
-   "count": 150,
+   "count": 588,
    "type": "SCALAR"
   }
  ],
@@ -317,56 +317,56 @@
   },
   {
    "buffer": 0,
-   "byteLength": 49392,
+   "byteLength": 104160,
    "byteOffset": 2520,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 49392,
-   "byteOffset": 51912,
+   "byteLength": 104160,
+   "byteOffset": 106680,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 32928,
-   "byteOffset": 101304,
+   "byteLength": 69440,
+   "byteOffset": 210840,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 12960,
-   "byteOffset": 134232,
+   "byteLength": 29100,
+   "byteOffset": 280280,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteLength": 516,
-   "byteOffset": 147192,
+   "byteLength": 2136,
+   "byteOffset": 309380,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 516,
-   "byteOffset": 147708,
+   "byteLength": 2136,
+   "byteOffset": 311516,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 344,
-   "byteOffset": 148224,
+   "byteLength": 1424,
+   "byteOffset": 313652,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 300,
-   "byteOffset": 148568,
+   "byteLength": 1176,
+   "byteOffset": 315076,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 148868,
+   "byteLength": 316252,
    "uri": "LETO_ILS_GP_LOD00.bin"
   }
  ],
