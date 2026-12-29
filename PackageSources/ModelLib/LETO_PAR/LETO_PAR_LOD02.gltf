@@ -250,9 +250,9 @@
   {
    "bufferView": 8,
    "componentType": 5126,
-   "count": 1061,
+   "count": 1057,
    "max": [
-    2.8360631465911865,
+    2.822857141494751,
     6.550000190734863,
     18.049999237060547
    ],
@@ -266,19 +266,19 @@
   {
    "bufferView": 9,
    "componentType": 5126,
-   "count": 1061,
+   "count": 1057,
    "type": "VEC3"
   },
   {
    "bufferView": 10,
    "componentType": 5126,
-   "count": 1061,
+   "count": 1057,
    "type": "VEC2"
   },
   {
    "bufferView": 11,
    "componentType": 5123,
-   "count": 1689,
+   "count": 1683,
    "type": "SCALAR"
   }
  ],
@@ -333,32 +333,32 @@
   },
   {
    "buffer": 0,
-   "byteLength": 12732,
+   "byteLength": 12684,
    "byteOffset": 7140,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 12732,
-   "byteOffset": 19872,
+   "byteLength": 12684,
+   "byteOffset": 19824,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 8488,
-   "byteOffset": 32604,
+   "byteLength": 8456,
+   "byteOffset": 32508,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3378,
-   "byteOffset": 41092,
+   "byteLength": 3366,
+   "byteOffset": 40964,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 44472,
+   "byteLength": 44332,
    "uri": "LETO_PAR_LOD02.bin"
   }
  ],

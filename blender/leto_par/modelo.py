@@ -123,70 +123,75 @@ def antena(s):
         viga(s,(-.7,0,1.5),(-.1,0,2.6),.3,.2,'t_rojo')
     # brazo y cabeza: cotas sacadas de dos fotos de la misma antena (camara resuelta con los cruces del reflector) y de la foto de Torrejon.
     B=A@Matrix.Translation((OX,0,-.05)); G=lambda *p:B@V(p)  # origen: centro del borde de arriba del reflector, z desde el suelo
-    N0,N1,N2=V((-.95,0,4.86)),V((-.14,0,5.40)),V((1.94,0,6.03)); Nm=N1.lerp(N2,.51); ha,hz=.5,.28      # medio ancho y medio canto
-    def tramo(p,q,n,nerv=(),tapa=()):                       # viga cajon con las alas voladas y nervios en los costados
-        e=(q-p).normalized(); m=(q-p).length; M=B@Matrix.Translation(p)@Matrix.Rotation(-math.atan2(e.z,e.x),4,'Y')
-        if L>1: s.caja(0,m,-ha,ha,-hz,hz,n,M); return M,m
-        s.caja(0,m,-ha,ha,hz-.03,hz,n,M); s.caja(0,m,-ha,ha,-hz,-hz+.03,n,M); s.caja(0,m,-ha+.09,ha-.09,-hz+.03,hz-.03,n,M,T=None,B=None)
-        for t in list(nerv)+list(tapa):
-            g=.02 if t in tapa else .009
-            for k in(-1,1): a,b=sorted((k*(ha-.09),k*(ha-.004))); s.caja(max(0,m*t-g),min(m,m*t+g),a,b,-hz+.03,hz-.03,n,M,T=None,B=None)
-        return M,m
-    tramo(N0,N1,'t_blanco',(.5,),(0,1)); M1,m1=tramo(N1,Nm,'t_rojo',(.62,),(0,)); M2,m2=tramo(Nm,N2,'t_blanco',(.62,),(1,))
+    N0,N1,N2=V((-.95,0,4.86)),V((-.14,0,5.38)),V((1.93,0,6.04)); Nm=N1.lerp(N2,.51); ha,hz=.49,.26     # medio ancho y medio canto
+    def cuna(P,ya,yb,n):                                    # cuatro puntos del perfil (abajo ini, abajo fin, arriba fin, arriba ini) entre dos y
+        a,b=[V((p.x,ya,p.z)) for p in P],[V((p.x,yb,p.z)) for p in P]; convexo(s,[(a[i],a[(i+1)%4],b[(i+1)%4],b[i]) for i in range(4)]+[a,b],sum(a+b,V())/8,n,B)
+    nor=lambda p,q:V((-(q-p).z,0,(q-p).x)).normalized(); u0,u1=nor(N0,N1),nor(N1,N2); w=(u0+u1).normalized(); w=w*(hz/w.dot(u0))    # codo a inglete: las dos vigas comparten el corte
+    K=[(N0-u0*hz,N0+u0*hz),(N1-w,N1+w),(Nm-u1*hz,Nm+u1*hz),(N2-u1*hz,N2+u1*hz)]; e1=(N2-N1).normalized(); K[3]=tuple(p+e1*((1.91-p.x)/e1.x) for p in K[3])      # el extremo, a plomo con la brida
+    for k,n,nerv in((0,'t_blanco',(.03,.5,.96)),(1,'t_rojo',(.62,)),(2,'t_blanco',(.62,.97))):
+        (p,pt),(q,qt)=K[k],K[k+1]; P=[p,q,qt,pt]
+        if L>1: cuna(P,-ha,ha,n); continue
+        e=.03/(2*hz); f0,f1=(lambda a,b,t:a.lerp(b,t)),1-e
+        cuna([p,q,q.lerp(qt,e),p.lerp(pt,e)],-ha,ha,n); cuna([p.lerp(pt,f1),q.lerp(qt,f1),qt,pt],-ha,ha,n); cuna([p.lerp(pt,e),q.lerp(qt,e),q.lerp(qt,f1),p.lerp(pt,f1)],-ha+.09,ha-.09,n)
+        for t in nerv:
+            g=.011 if .1<t<.9 else .025; m=(q-p).length; a,b=max(0,t-g/m),min(1,t+g/m); R_=[p.lerp(pt,e).lerp(q.lerp(qt,e),a),p.lerp(pt,e).lerp(q.lerp(qt,e),b),p.lerp(pt,f1).lerp(q.lerp(qt,f1),b),p.lerp(pt,f1).lerp(q.lerp(qt,f1),a)]
+            for k_ in(-1,1): ya,yb_=sorted((k_*(ha-.09),k_*(ha-.004))); cuna(R_,ya,yb_,n)
+    def eje(p,q): e=(q-p).normalized(); return B@Matrix.Translation(p)@Matrix.Rotation(-math.atan2(e.z,e.x),4,'Y'),(q-p).length
+    M1,m1=eje(N1,Nm); M2,m2=eje(Nm,N2)
     if L<2:
         def hueco(M,x,l,barra):                             # aberturas de la chapa de abajo, con las esquinas redondeadas
             z=-hz-.004; h=.09; c_=.028; P=[(-l/2+c_,-h),(-l/2,-h+c_),(-l/2,h-c_),(-l/2+c_,h),(l/2-c_,h),(l/2,h-c_),(l/2,-h+c_),(l/2-c_,-h)]
             s.cara([M@V((x+a,b,z)) for a,b in P],[atlas.uv('t_negro',.24+a,.12+b) for a,b in P],'LETO_PAR_Equipo')
             if barra and L==0: s.caja(x-.028,x+.028,-h,h,-hz-.007,-hz,'t_galva',M,T=None)
         hueco(M1,m1*.46,.38,1); hueco(M2,m2*.40,.38,1); hueco(M2,m2*.80,.19,0)
-        for k in(-.085,0,.085): s.tubo(M1@V((.18,k,-hz)),A@pan(k*.4,.965,.16),.036,'t_rojo',8)   # tubos que bajan al reflector
+        for k in(-.085,0,.085): s.tubo(M1@V((.22,k,-hz)),A@pan(k*.4,.965,.16),.036,'t_rojo',8)   # tubos que bajan al reflector
         s.caja(-.30,.10,-ha,ha,5.05,5.09,'t_blanco',B)                                         # mensula blanca bajo el codo
         for k in(-1,1): s.tubo(G(-.12,k*(ha-.05),5.06),A@pan(k*.24,.93,.15),.055,'t_galva',8)
-        if L==0: s.tubo(M2@V((0,-.25,hz+.025)),M2@V((m2,-.25,hz+.025)),.045,'t_negro',8); s.tubo(M1@V((0,-.25,hz+.025)),M1@V((m1,-.25,hz+.025)),.045,'t_negro',8)
-    for k in(-1,1):
-        s.tubo(A@ca(k,z1),G(-.86,k*.42,4.80),.1 if L<3 else .14,'t_rojo',10)
-        if L<2: s.tubo(A@pan(k*.36,.97,.1),G(-.40,k*.42,5.02),.08,'t_rojo',10)
+        if L==0: s.tubo(M2@V((0,-.25,hz+.02)),M2@V((m2,-.25,hz+.02)),.04,'t_negro',8); s.tubo(M1@V((.12,-.25,hz+.02)),M1@V((m1,-.25,hz+.02)),.04,'t_negro',8)
+    for k in(-1,1): s.tubo(A@ca(k,z1),G(-.86,k*.42,4.80),.1 if L<3 else .14,'t_rojo',10)
     if L<2: s.tubo(G(-.88,-.5,4.72),G(-.88,.5,4.72),.1,'t_rojo',10,True)
-    # cabeza emisora: caja alta con nervios (desplazada hacia +Y), cuerpo bajo que sobresale por -Y y capotas de ventilacion inclinadas
-    c0=V((2.65,-.1,5.85)); c1=V((2.7,-.8,5.45)); y0,y1,yb=-.52,.34,-1.17
-    def cs(P,c,n='foco_l',sep=0):                          # cara plana orientada hacia fuera de c
-        P=[V(p) for p in P]; nor=sum(((P[i]-P[0]).cross(P[i+1]-P[0]) for i in range(1,len(P)-1)),V()).normalized(); q=sum(P,V())/len(P)
-        if nor.dot(q-c)<0: P=P[::-1]; nor=-nor
-        P=[p+nor*sep for p in P]; k=max(range(3),key=lambda i:abs(nor[i])); h={0:(1,2),1:(0,2),2:(1,0)}[k]; w_,a_=atlas.P[n][1:3]; o=[min(p[i] for p in P) for i in h]; l=[max(max(p[i] for p in P)-m_,1e-6) for i,m_ in zip(h,o)]
-        g=[min(1,(w_-.02)/l[0]),min(1,(a_-.02)/l[1])]; s.k+=1; f=[(s.k*.377%1)*max(0,w_-.02-l[0]),(s.k*.619%1)*max(0,a_-.02-l[1])] if n[1]=='_' else (0,0)
-        s.cara([B@p for p in P],[atlas.uv(n,*[.01+f[j]+(p[h[j]]-o[j])*g[j] for j in(0,1)]) for p in P],'LETO_PAR_Equipo')
-    b0,b1=5.76,6.32; af=.53                                # union con el brazo
-    F=[(2.91,5.10),(3.11,5.26),(3.30,5.50),(3.30,6.05),(3.02,6.45),(2.80,6.60),(2.20,6.60)]
-    f=lambda i,y:(F[i][0],y,F[i][1])
-    cs([(1.94,-af,b0),(1.94,af,b0),f(0,y1),f(0,yb)],c0,'foco_f')                                 # rampa de abajo, del brazo al borde
-    cs([f(0,yb),f(0,y1),f(1,y1),f(1,yb)],c0)
-    cs([f(1,y0),f(1,y1),f(2,y1),f(2,y0)],c0); cs([f(2,y0),f(2,y1),f(3,y1),f(3,y0)],c0); cs([f(3,y0),f(3,y1),f(4,y1),f(4,y0)],c0)
-    cs([f(4,y0),f(4,y1),f(5,y1),f(5,y0)],c0); cs([f(5,y0),f(5,y1),f(6,y1),f(6,y0)],c0); cs([f(6,y0),f(6,y1),(1.94,af,b1),(1.94,-af,b1)],c0)
-    cs([f(i,y1) for i in range(7)],c0,'foco_l'); cs([(1.94,af,b0),f(0,y1),f(6,y1)],c0); cs([(1.94,af,b0),f(6,y1),(1.94,af,b1)],c0)
-    cs([(1.94,y0,b1),f(6,y0),f(5,y0),f(4,y0),f(3,y0),f(2,y0),f(1,y0),f(0,y0),(1.94,y0,b0)],c0,'foco_l')
-    zt=5.68; e0,e1=(2.42,yb,5.44),(2.42,yb,zt)                                                 # cuerpo bajo
-    cs([f(0,yb),f(1,yb),(3.11,yb,zt),e1,e0],c1); cs([f(1,yb),f(1,y0),(3.11,y0,zt),(3.11,yb,zt)],c1); cs([e1,(3.11,yb,zt),(3.11,y0,zt),(2.42,y0,zt)],c1)
-    cs([(1.94,-af,b0),f(0,yb),e0],c1); cs([(1.94,-af,b0),e0,e1,(1.94,-af,b1)],c1); cs([(1.94,-af,b1),e1,(2.42,y0,zt)],c1)
-    def boca(P,c,k=.8): cs(P,c); q=sum((V(p) for p in P),V())/len(P); cs([q+(V(p)-q)*k for p in P],c,'t_negro',.004)
-    if L<3:                                                # capota de -Y: techo inclinado y boca hacia abajo y al frente; capota de +Y: igual, mas alta
-        a,b,c,d=(2.46,-1.45,5.36),(2.74,-1.45,5.56),(2.80,yb,5.50),(2.52,yb,5.30); t0,t1=(2.46,yb,5.60),(2.80,yb,5.72); m=V((2.63,-1.3,5.52))
-        (boca if L<2 else cs)([a,b,c,d],m); cs([a,b,t1,t0],m); cs([b,c,t1],m); cs([a,d,t0],m)
-        p=[(y1,5.54),(.65,5.64),(.65,5.74),(y1,6.10)]; m=V((2.8,.45,5.75)); xa,xb=2.50,3.08; q=lambda x,i:(x,*p[i])
-        (boca if L<2 else cs)([q(xa,0),q(xb,0),q(xb,1),q(xa,1)],m); cs([q(xa,1),q(xb,1),q(xb,2),q(xa,2)],m); cs([q(xa,2),q(xb,2),q(xb,3),q(xa,3)],m)
-        for x in(xa,xb): cs([q(x,i) for i in range(4)],m)
+    # cabeza emisora: caja alta con el frente inclinado y nervios; cuerpo bajo que sale hacia -Y y se cierra en diagonal hasta el brazo; tomas de aire a los dos lados
+    c0=V((2.6,-.1,5.9)); c1=V((2.65,-.8,5.5)); y0,y1,yb=-.54,.29,-1.16; af=.51; T0,T1=5.78,6.31
+    def cs(P,c,n='t_rojo',sep=0):                          # cara plana orientada hacia fuera de c
+        P=[V(p) for p in P]; nr=sum(((P[i]-P[0]).cross(P[i+1]-P[0]) for i in range(1,len(P)-1)),V()).normalized(); q=sum(P,V())/len(P)
+        if nr.dot(q-c)<0: P=P[::-1]; nr=-nr
+        P=[p+nr*sep for p in P]; k=max(range(3),key=lambda i:abs(nr[i])); h={0:(1,2),1:(0,2),2:(1,0)}[k]; w_,a_=atlas.P[n][1:3]; o=[min(p[i] for p in P) for i in h]; l=[max(max(p[i] for p in P)-m_,1e-6) for i,m_ in zip(h,o)]
+        g=[min(1,(w_-.02)/l[0]),min(1,(a_-.02)/l[1])]
+        s.cara([B@p for p in P],[atlas.uv(n,*[.01+(p[h[j]]-o[j])*g[j] for j in(0,1)]) for p in P],'LETO_PAR_Equipo')
+    F=[(2.93,5.15),(3.15,5.35),(3.29,5.56),(3.17,6.07),(2.90,6.60),(2.12,6.60)]; f=lambda i,y:(F[i][0],y,F[i][1]); Am,Ap_,Tm,Tp=(1.93,-af,T0),(1.93,af,T0),(1.93,-af,T1),(1.93,af,T1)
+    cs([Am,Ap_,f(0,y1),f(0,yb)],c0,'foco_f'); cs([f(0,yb),f(0,y1),f(1,y1),f(1,yb)],c0)                    # rampa de abajo y labio
+    for i in(1,2,3,4): cs([f(i,y0),f(i,y1),f(i+1,y1),f(i+1,y0)],c0)
+    cs([f(5,y0),f(5,y1),Tp,Tm],c0)
+    cs([f(i,y1) for i in range(6)],c0,'foco_l'); cs([Ap_,f(0,y1),f(5,y1)],c0); cs([Ap_,f(5,y1),Tp],c0)
+    cs([(1.93,y0,T1)]+[f(i,y0) for i in(5,4,3,2,1,0)]+[(1.93,y0,T0)],c0,'foco_l')
+    a,b,c,d=(2.47,-1.41,5.44),(2.68,-1.41,5.635),(2.77,yb,5.60),(2.56,yb,5.405); a_,b_=(2.45,-1.41,5.54),(2.67,-1.41,5.735); t1,q5,mm=(2.77,yb,5.80),(3.15,yb,5.78),(2.42,y0,5.82)
+    cs([f(0,yb),f(1,yb),q5,t1,c,d],c1); cs([f(1,yb),f(1,y0),(3.15,y0,5.78),q5],c1); cs([t1,q5,(3.15,y0,5.78),mm],c1)
+    if L<3:
+        def boca(P,c,k=.82): cs(P,c); q=sum((V(p) for p in P),V())/len(P); cs([q+(V(p)-q)*k for p in P],c,'t_negro',.004)
+        (boca if L<2 else cs)([a,b,c,d],c1); cs([a,d,f(0,yb)],c1); cs([a,b,b_,a_],c1); cs([b,c,t1,b_],c1); cs([a_,b_,t1],c1); cs([a_,t1,mm],c1)
+        cs([Am,f(0,yb),a],c1); cs([Am,a,a_],c1); cs([Am,a_,Tm],c1); cs([Tm,a_,mm],c1)
+        lo=[(2.55,y1,5.68),(3.05,y1,5.76),(3.05,.62,5.86),(2.55,.62,5.78)]; m=V((2.8,.42,5.85)); up=[(2.55,.62,5.93),(3.05,.62,5.95),(3.05,y1,6.24),(2.55,y1,6.24)]      # toma de +Y
+        (boca if L<2 else cs)(lo,m); cs([lo[3],lo[2],up[1],up[0]],m); cs(up,m); cs([lo[1],lo[2],up[1],up[2]],m); cs([lo[0],lo[3],up[0],up[3]],m)
+    else: cs([Am,f(0,yb),d],c1); cs([Am,d,t1,Tm],c1); cs([Tm,t1,mm],c1)
     if L<2:
-        s.caja(1.90,1.95,-ha-.04,ha+.04,b0-.03,b1+.02,'t_rojo',B)                                  # brida de union
-        p=[(2.62,zt),(3.0,zt),(3.0,6.10),(2.92,6.20),(2.70,6.20),(2.62,6.10)]; m=V((2.8,-.6,5.95)); ye=-.72                   # registro lateral, con el frente oscuro
-        cs([(x,ye,z) for x,z in p],m); [cs([(p[i][0],ye,p[i][1]),(p[i][0],y0,p[i][1]),(p[(i+1)%6][0],y0,p[(i+1)%6][1]),(p[(i+1)%6][0],ye,p[(i+1)%6][1])],m,'t_negro' if i==1 else 'foco_l') for i in(1,2,3,4,5)]
-        s.caja(2.17,2.84,y0-.035,y1+.035,6.595,6.63,'t_rojo',B)                                    # ala de la tapa
-        for y in(-.31,-.09,.13):                                                                   # nervios del frente
-            s.caja(3.29,3.32,y-.012,y+.012,5.54,6.05,'t_rojo',B,O=None)
-            q=B@Matrix.Translation(V(f(3,y)))@Matrix.Rotation(-math.atan2(.40,-.28),4,'Y'); s.caja(0,.40,-.012,.012,-.01,.02,'t_rojo',q)
-        x,y=1.72,-.40; s.tubo(G(x,y,6.22),G(x,y,6.52),.09,'t_blanco',8,True); s.torno(tuple(G(x,y,0))[:2],[(.045,6.45),(.06,6.49),(.06,6.57),(.035,6.62),(0,6.63)],12,'t_rojo')
-        s.tubo(G(1.36,-.40,6.10),G(1.36,-.40,7.30),.03,'t_marron',6)                               # varilla que se ve en la foto de Torrejon
-    if L==0:                                               # tornillos de la cara inclinada
-        a,b=V(f(1,0)),V(f(2,0)); d=(b-a).normalized(); nn=V((d.z,0,-d.x))
-        for y in(-.31,-.09,.13): p=a.lerp(b,.35)+V((0,y,0)); s.tubo(B@p,B@(p+nn*.03),.04,'t_galva',6,True)
+        s.caja(1.89,1.94,-ha-.04,ha+.04,T0-.05,T1+.02,'t_rojo',B)                                  # brida de union
+        ye=-.75; m=V((2.85,-.65,6.05)); xa,xb=2.62,3.05                                            # registro lateral: tapa redondeada y frente oscuro
+        p=[(ye,5.80),(ye,6.24),(ye+.05,6.32),(y0,6.32),(y0,5.80)]
+        for x,n in((xa,'t_rojo'),(xb,'t_rojo')): cs([(x,*q) for q in p],m,n)
+        for i in(0,1,2): cs([(xa,*p[i]),(xb,*p[i]),(xb,*p[i+1]),(xa,*p[i+1])],m)
+        cs([(xb,ye+.02,5.81),(xb,y0,5.81),(xb,y0,6.13),(xb,ye+.02,6.13)],m,'t_negro',.004)
+        s.caja(2.08,2.94,y0-.03,y1+.05,6.595,6.65,'t_rojo',B)                                      # tapa con su ala
+        for y in(y0+.012,-.375,-.135,.105,y1-.012):                                                # nervios y pestanas del frente
+            for i in(2,3):
+                p_,q_=V(f(i,y)),V(f(i+1,y)); q_=p_.lerp(q_,1 if i==2 else .86); M,l=eje(p_,q_); s.caja(0,l,-.01,.01,-.022,.0,'t_rojo',M,T=None)
+        s.caja(2.10,2.22,y1-.16,y1-.04,6.65,6.74,'t_blanco',B); s.tubo(G(2.14,y1-.1,6.74),G(1.74,y1-.02,7.26),.03,'t_blanco',8)      # luz roja en su mastil, con la base en la esquina del techo: fotos de Torrejon
+        t=G(1.74,y1-.02,0); s.torno((t.x,t.y),[(0,7.18),(.045,7.19),(.05,7.24),(.04,7.30),(0,7.33)],12,'t_rojo')
+    if L==0:
+        for y in(-.66,-.41,-.14,.13): s.caja(3.13,3.19,y-.018,y+.018,5.33,5.40,'t_galva',B)         # cierres del labio
+        n_=V((F[1][1]-F[0][1],0,-(F[1][0]-F[0][0]))).normalized(); p=V(f(0,-1.0)).lerp(V(f(1,-1.0)),.5); s.tubo(B@p,B@(p+n_*.05),.06,'t_galva',6,True)
+        s.tubo(G(3.155,yb,5.36),G(3.155,y0,5.36),.025,'t_rojo',6); s.tubo(G(3.155,yb+.05,5.36),G(3.155,yb+.05,5.78),.025,'t_rojo',6)      # pestanas del cuerpo bajo
+        for p,q in((a,f(0,yb)),(f(0,yb),f(0,y1))): s.tubo(G(*p),G(*q),.025,'t_rojo',6)
+        s.tubo(G(2.95,yb-.01,5.47),G(3.10,yb-.01,5.67),.022,'t_rojo',6)
     # giro: bancada de hormigon, tambor y mesa
     c=A@V((-.3,0,0)); c=(c.x,c.y); s.caja(-1.75,1.15,-1.45,1.45,-.6,.32,'c_horm',A,B=None); s.torno(c,[(.95,.32),(.95,1.17)],[32,20,12,8][L] if 0 else 36,'tambor')
     if L<2:
@@ -233,11 +238,8 @@ def caseta_par(s):
     if L<2:
         for z,n in((1.62,'rayo'),(1.43,'radio')): s.quad([(x0-.06,y+.085,z),(x0-.06,y-.085,z),(x0-.06,y-.085,z+.15),(x0-.06,y+.085,z+.15)],n)
         s.caja(x0-.55,x0,y-.75,y+.75,2.42,2.47,'t_marron')
-        for x in(-3.65,-2.3,-1.0): s.caja(x-.03,x+.03,y1,y1+.05,.35,2.9,'t_gris',N='t_gris')
-        s.caja(x0,x1,y1,y1+.06,2.88,2.94,'t_gris'); s.caja(-4.2,-3.3,-14.6,-13.8,h+.13,h+.5,'t_gris'); s.torno((-1.2,-16.4),[(.12,h+.1),(.12,h+.42),(.2,h+.45),(0,h+.56)],16,'t_galva')
-    if L==0:
-        for x in(x1+.02,): s.tubo((x,y1-.25,.05),(x,y1-.25,h),.07,'t_galva',10)
-        for z in(.6,1.7,2.8): s.caja(x1,x1+.06,y1-.31,y1-.19,z,z+.03,'t_galva')
+        a,b,c=-16.53,-17.25,1.42; s.caja(x0-.012,x0,b,a,c,c+.48,'t_galva',O=None,E=None); s.quad([(x0-.012,a,c),(x0-.012,b,c),(x0-.012,b,c+.48),(x0-.012,a,c+.48)],'placa')      # placa, en la franja blanca
+        s.caja(-2.78,-2.72,y1,y1+.03,.35,2.87,'t_gris'); s.caja(x0,x1,y1,y1+.05,2.84,2.90,'t_marron')
 
 def armarios(s):                                           # equipos claros de la losa: se ven en la imagen aerea; su forma es inventada
     L=s.l
@@ -258,7 +260,7 @@ def blanca(l):                                             # caseta junto al cam
         for a,c in((-.95,-.1),(.1,.85)): convexo(s,[((a,y1+.012,1.5),(c,y1+.012,1.5),(c,y1+.012,2.2),(a,y1+.012,2.2))],(0,0,1),'c_oscuro')
         if l<2: s.caja(-1.0,.9,y1,y1+.06,1.44,1.5,'c_claro'); s.caja(-1.0,.9,y1,y1+.03,2.2,2.25,'c_claro'); s.caja(-.1,.1,y1,y1+.03,1.5,2.2,'c_claro')
     k=.03; y=.8; s.quad([(x0-k,y+.5,.06),(x0-k,y-.5,.06),(x0-k,y-.5,2.12),(x0-k,y+.5,2.12)],'p_osc')
-    if l<2: s.caja(x0-.028,x0,y-.55,y+.55,.05,2.17,'c_oscuro',E=None); s.tubo((.9,-1.9,h),(.9,-1.9,h+.7),.11,'c_metal',10,True)
+    if l<2: s.caja(x0-.028,x0,y-.55,y+.55,.05,2.17,'c_oscuro',E=None)
     c=(.3,6.3,1.32); r=.625; g=[24,14,8,6][l]               # deposito amarillo tumbado sobre dos cunas
     P=[(c[1]+r*math.cos(2*math.pi*i/g),c[2]+r*math.sin(2*math.pi*i/g)) for i in range(g+1)]
     for i in range(g):

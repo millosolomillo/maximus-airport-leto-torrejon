@@ -173,10 +173,10 @@
   {
    "bufferView": 4,
    "componentType": 5126,
-   "count": 439,
+   "count": 409,
    "max": [
     2.200000047683716,
-    3.25,
+    2.6700000762939453,
     3
    ],
    "min": [
@@ -189,19 +189,19 @@
   {
    "bufferView": 5,
    "componentType": 5126,
-   "count": 439,
+   "count": 409,
    "type": "VEC3"
   },
   {
    "bufferView": 6,
    "componentType": 5126,
-   "count": 439,
+   "count": 409,
    "type": "VEC2"
   },
   {
    "bufferView": 7,
    "componentType": 5123,
-   "count": 858,
+   "count": 810,
    "type": "SCALAR"
   }
  ],
@@ -232,32 +232,32 @@
   },
   {
    "buffer": 0,
-   "byteLength": 5268,
+   "byteLength": 4908,
    "byteOffset": 1680,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 5268,
-   "byteOffset": 6948,
+   "byteLength": 4908,
+   "byteOffset": 6588,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3512,
-   "byteOffset": 12216,
+   "byteLength": 3272,
+   "byteOffset": 11496,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1716,
-   "byteOffset": 15728,
+   "byteLength": 1620,
+   "byteOffset": 14768,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 17444,
+   "byteLength": 16388,
    "uri": "LETO_PAR_Caseta_Blanca_LOD01.bin"
   }
  ],
