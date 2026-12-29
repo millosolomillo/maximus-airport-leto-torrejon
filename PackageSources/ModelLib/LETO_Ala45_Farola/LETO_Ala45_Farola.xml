@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{D192AF44-8F65-5322-A45A-0FF45FEF3F33}">
+	<LODS>
+		<LOD minSize="35" ModelFile="LETO_Ala45_Farola_LOD00.gltf"/>
+		<LOD minSize="14" ModelFile="LETO_Ala45_Farola_LOD01.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_Ala45_Farola_LOD02.gltf"/>
+		<LOD minSize="1" ModelFile="LETO_Ala45_Farola_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
