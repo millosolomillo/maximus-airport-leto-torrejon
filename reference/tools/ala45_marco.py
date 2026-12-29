@@ -1,4 +1,4 @@
-"""Cambia en LETO.xml piezas del autor del escenario que no casaban con la zona del Ala 45. PENDIENTES DE SU VISTO BUENO: solo se aplican si se ejecuta este script.
+"""Cambia en LETO.xml piezas del autor del escenario que no casaban con la zona del Ala 45. Aplicadas al integrar la zona en msfs2024.
 
 Son nueve: ocho del suelo pintado (salidas a la plataforma, paso entre los hangares 17 y 18, calle 202 y su STOP) y la nivelacion del terreno
 bajo la terminal. Las pidio el modelador de la zona al verla en el simulador el 29-12-2026. No anade ni quita piezas, y se puede repetir.

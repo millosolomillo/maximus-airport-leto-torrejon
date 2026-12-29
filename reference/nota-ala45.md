@@ -8,7 +8,7 @@ La zona es la que hay entre la plataforma y la carretera sur, unos 910 x 290 m. 
 
 ## Cómo integrarlo
 
-`LETO.xml` no va incluido. Hacen falta el grupo `modelLib` de `PackageDefinitions` (uno solo) y el grupo `modules`, que trae `3d-modeling`, para los coches. Después:
+**Ya integrado en `msfs2024`**: `python reference/tools/objetos_3d.py --write` lo vuelve a colocar todo. Lo que sigue queda como referencia.  Hacen falta el grupo `modelLib` de `PackageDefinitions` (uno solo) y el grupo `modules`, que trae `3d-modeling`, para los coches. Después:
 
 ```
 python reference/tools/ala45.py --write
@@ -27,11 +27,11 @@ Para `reference/README.md`:
 | `tools/ala45_suelo.py` | Pinta su suelo a partir de `ala45_suelo.txt` (`--write`; se puede repetir). |
 | `tools/ala45_verde.py` | Pone césped, árboles y matas a partir de `ala45_verde.txt` (`--write`; se puede repetir). |
 | `tools/ala45_coches.py` | Compila `PackageSources/Modules/leto-ala45-coches.wasm`: coches de día, ninguno de noche. No toca `LETO.xml`. |
-| `tools/ala45_marco.py` | Cambia nueve piezas del autor. **Pendiente de su visto bueno.** |
+| `tools/ala45_marco.py` | Cambia nueve piezas del autor. Aplicado. |
 
 ## Para Marco: nueve piezas suyas que cambian
 
-Las pidió el modelador de esta zona al verla en el simulador. **No están aplicadas en `LETO.xml`**: solo cambian si se ejecuta `python reference/tools/ala45_marco.py --write`, después de los otros. En la versión de prueba sí estaban puestas.
+Las pidió el modelador de esta zona al verla en el simulador. **Están aplicadas en `LETO.xml`** desde la integración en `msfs2024`; falta que el autor las mire. Las pone `python reference/tools/ala45_marco.py --write`, después de los otros. En la versión de prueba sí estaban puestas.
 
 1. Salida oeste a la plataforma: había hormigón claro en medio del asfalto. Pasa a asfalto, del ancho de la calle.
 2. Salida entre los edificios 15 y 16: mismo asfalto que la calle que llega.
