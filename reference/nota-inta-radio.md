@@ -4,7 +4,7 @@
 
 ## Integración
 
-`LETO.xml` no va en esta rama. Al integrar, en este orden:
+Integrado en `msfs2024`: los cinco objetos y la zona sin edificios están en `LETO.xml`. Para repetirlo, en este orden:
 
 ```
 python reference/tools/no_trees.py --write
@@ -37,6 +37,6 @@ Se rehace con Blender 5.2 y `blender/leto_edificios/hornea.py`; después, `expor
 
 ## Estado
 
-Sin caras del revés en los niveles cercanos y `validate.py` con 0 errores.
+Compila. Dado por bueno por ahora por el autor el 29-12-2026. Sin caras del revés en los niveles cercanos y `validate.py` con 0 errores.
 
-Sin comprobar: todo lo que hay que ver en el simulador (aspecto, apoyo en el suelo, salto entre niveles, colisión y FPS).
+Sin comprobar expresamente: el salto entre niveles de detalle, la colisión con un avión y los FPS.

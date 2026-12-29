@@ -65,6 +65,85 @@
 	</Polygon>
 	<Rectangle displayName="Ground - SAER W" groupIndex="9161" width="110.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50050046356446" longitude="-3.45156790486537" altitude="609.736959" latitude2="40.50059938939015" longitude2="-3.45168858648091" altitude2="610.058307"/>
 	<Rectangle displayName="Ground - SAER E" groupIndex="9162" width="67.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.50119651593904" longitude="-3.45058588994871" altitude="609.992351" latitude2="40.50129544176473" longitude2="-3.45070657156425" altitude2="610.194514"/>
+	<Rectangle displayName="Ground - Ala 45 building" groupIndex="9165" width="55.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.48561305156602" longitude="-3.44812378401804" altitude="601.040250" latitude2="40.48610067433157" longitude2="-3.44752017424584" altitude2="601.859750"/>
+	<SceneryObject displayName="PAR LETO_PAR 1" lat="40.49437490120000" lon="-3.44593665080000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{D1D4671B-BB77-5CBD-8198-430040712A17}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Luces 1" lat="40.49437490120000" lon="-3.44593665080000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{35DE7D22-231A-5FF7-A3CD-E959BE1E019B}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Blanca 1" lat="40.49375509390000" lon="-3.44552232590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{61FA4202-2A41-5BEC-AA70-A2A7BBE68C25}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 1" lat="40.48732518770000" lon="-3.45353895630000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 2" lat="40.48907119300000" lon="-3.45137520780000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 3" lat="40.49085700500000" lon="-3.44916461870000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 4" lat="40.49235058870000" lon="-3.44731495650000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 5" lat="40.49356802070000" lon="-3.44581037800000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 6" lat="40.49469845460000" lon="-3.44441105660000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 7" lat="40.49586617500000" lon="-3.44296655350000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 1" lat="40.48571708800000" lon="-3.45551738930000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 2" lat="40.48723409720000" lon="-3.45364197560000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 3" lat="40.48898010250000" lon="-3.45147822720000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 4" lat="40.49076591450000" lon="-3.44926763800000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 5" lat="40.49225949810000" lon="-3.44741797590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 6" lat="40.49347693020000" lon="-3.44591339730000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 7" lat="40.49460736410000" lon="-3.44451407590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 8" lat="40.49577508450000" lon="-3.44306957290000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TACAN_TJZ 1" lat="40.49889422030000" lon="-3.44548808000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{06369869-0426-5243-AFD6-BD87F324E6BD}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="TACAN_TJZ 2" lat="40.49889422030000" lon="-3.44548808000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{5DA2F5A7-8934-5DC1-80CB-0B651BD219C1}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_LOC 1" lat="40.47864229194822" lon="-3.46827349175149" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{17078676-B396-5344-8A3C-39614ACA9375}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_LOC_Luces 1" lat="40.47864229194822" lon="-3.46827349175149" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{5322FBA2-418B-5400-9E55-E399C16E2148}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_Caseta 1" lat="40.47808554367464" lon="-3.46761166483258" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{BEF218FD-44CD-52AF-B2D3-530F785837EB}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_GP 1" lat="40.50672950936396" lon="-3.43528681830121" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{67AF8D34-C66B-5EC4-BD7A-C67E92DF8A32}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_GP_Luces 1" lat="40.50672950936396" lon="-3.43528681830121" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{8A6AF2C1-0A25-5894-A4C8-7097439CE534}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="ILS LETO_ILS_Equipos 1" lat="40.50658457081856" lon="-3.43547921642868" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6A388758-B88A-5DED-870E-0B0864722ECB}" scale="1.000000"/>
+	</SceneryObject>
 	<Polygon version="0.5.0" displayName="No trees - airfield" groupIndex="9001" altitude="608.800000">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{06D36E6F-0676-56ED-A8E2-F5130458CA93}"/>
 		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
@@ -298,6 +377,22 @@
 		<Vertex lat="40.48840600000000" lon="-3.44441700000000"/>
 		<Vertex lat="40.48223500000000" lon="-3.45199900000000"/>
 	</Polygon>
+	<Polygon version="0.5.0" displayName="Cleared - INTA radio site" groupIndex="9107" altitude="608.800000">
+		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{2C25EDD8-EFC6-5F04-A4A0-71B3FBC578D4}"/>
+		<Attribute name="ExcludeDetectedBuildings" guid="{5C1A2387-1F07-47DF-A569-962CF6258E55}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeOSMBuildings" guid="{F3C2635D-9F2F-458F-8663-90B3837BED09}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeMSBuildings" guid="{F78A3074-8AD5-4B8B-92C4-C1C948BB7AA5}" type="UINT8" value="1"/>
+		<Attribute name="ExcludeTIN" guid="{18B58CBF-AE02-4A19-8AA9-3809E8E73400}" type="UINT8" value="1"/>
+		<Attribute name="VegetationScale" guid="{6A043F59-E6F2-4117-A2E4-D510E7317C29}" type="UINT32" value="0"/>
+		<Attribute name="VegetationDensity" guid="{41EFF715-C392-4B31-A457-50A504353A90}" type="UINT32" value="0"/>
+		<Attribute name="Layer" guid="{9E2B4C3E-7D84-453F-9DCC-B6498FF46703}" type="UINT32" value="10"/>
+		<Vertex lat="40.49585470000000" lon="-3.45499530000000"/>
+		<Vertex lat="40.49607730000000" lon="-3.45471990000000"/>
+		<Vertex lat="40.49625660000000" lon="-3.45496850000000"/>
+		<Vertex lat="40.49598830000000" lon="-3.45530070000000"/>
+		<Vertex lat="40.49592020000000" lon="-3.45520640000000"/>
+		<Vertex lat="40.49596610000000" lon="-3.45514970000000"/>
+	</Polygon>
 	<Polygon version="0.5.0" displayName="No rocks - base" groupIndex="9151" altitude="608.800000">
 		<Attribute name="UniqueGUID" guid="{359C73E8-06BE-4FB2-ABCB-EC942F7761D0}" type="GUID" value="{5D9680D4-4FB4-5020-8C7B-5B5920EE5201}"/>
 		<Attribute name="AffectRocks" guid="{F60DBBC7-DE6F-4FEA-BE7E-AFB1D73D57E7}" type="UINT8" value="1"/>
@@ -426,84 +521,20 @@
 		<Vertex lat="40.46738920000000" lon="-3.48499930000000"/>
 		<Vertex lat="40.46918440000000" lon="-3.48500460000000"/>
 	</Polygon>
-	<Rectangle displayName="Ground - Ala 45 building" groupIndex="9165" width="55.000000" falloff="8.000000" surface="{47D48287-3ADE-4FC5-8BEC-B6B36901E612}" priority="0" precision="TRUE" forceElevation="FALSE" latitude="40.48561305156602" longitude="-3.44812378401804" altitude="601.040250" latitude2="40.48610067433157" longitude2="-3.44752017424584" altitude2="601.859750"/>
-	<SceneryObject displayName="PAR LETO_PAR 1" lat="40.49437490120000" lon="-3.44593665080000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{D1D4671B-BB77-5CBD-8198-430040712A17}" scale="1.000000"/>
+	<SceneryObject displayName="INTA radio LETO_INTA_Torre 1" lat="40.49600302740000" lon="-3.45523697300000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{DEC21FFD-9554-5A97-92A3-DE675CA99394}" scale="1.000000"/>
 	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Luces 1" lat="40.49437490120000" lon="-3.44593665080000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{35DE7D22-231A-5FF7-A3CD-E959BE1E019B}" scale="1.000000"/>
+	<SceneryObject displayName="INTA radio LETO_INTA_Torre 2" lat="40.49607029970000" lon="-3.45516019130000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{DEC21FFD-9554-5A97-92A3-DE675CA99394}" scale="1.000000"/>
 	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Blanca 1" lat="40.49375509390000" lon="-3.44552232590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{61FA4202-2A41-5BEC-AA70-A2A7BBE68C25}" scale="1.000000"/>
+	<SceneryObject displayName="INTA radio LETO_INTA_Torre 3" lat="40.49612266180000" lon="-3.45509537410000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{DEC21FFD-9554-5A97-92A3-DE675CA99394}" scale="1.000000"/>
 	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 1" lat="40.48732518770000" lon="-3.45353895630000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
+	<SceneryObject displayName="INTA radio LETO_INTA_Nave 1" lat="40.49611369190000" lon="-3.45499448910000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{A4AE19EB-CE11-545E-804D-45961015D8A9}" scale="1.000000"/>
 	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 2" lat="40.48907119300000" lon="-3.45137520780000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 3" lat="40.49085700500000" lon="-3.44916461870000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 4" lat="40.49235058870000" lon="-3.44731495650000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 5" lat="40.49356802070000" lon="-3.44581037800000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 6" lat="40.49469845460000" lon="-3.44441105660000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Beis 7" lat="40.49586617500000" lon="-3.44296655350000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{1F05AD9D-ACBE-50BE-9928-CAB8CA785CB0}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 1" lat="40.48571708800000" lon="-3.45551738930000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 2" lat="40.48723409720000" lon="-3.45364197560000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 3" lat="40.48898010250000" lon="-3.45147822720000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 4" lat="40.49076591450000" lon="-3.44926763800000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 5" lat="40.49225949810000" lon="-3.44741797590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 6" lat="40.49347693020000" lon="-3.44591339730000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 7" lat="40.49460736410000" lon="-3.44451407590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="PAR LETO_PAR_Caseta_Ladrillo 8" lat="40.49577508450000" lon="-3.44306957290000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="TACAN_TJZ 1" lat="40.49889422030000" lon="-3.44548808000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{06369869-0426-5243-AFD6-BD87F324E6BD}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="TACAN_TJZ 2" lat="40.49889422030000" lon="-3.44548808000000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{5DA2F5A7-8934-5DC1-80CB-0B651BD219C1}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="ILS LETO_ILS_LOC 1" lat="40.47864229194822" lon="-3.46827349175149" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{17078676-B396-5344-8A3C-39614ACA9375}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="ILS LETO_ILS_LOC_Luces 1" lat="40.47864229194822" lon="-3.46827349175149" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{5322FBA2-418B-5400-9E55-E399C16E2148}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="ILS LETO_ILS_Caseta 1" lat="40.47808554367464" lon="-3.46761166483258" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{BEF218FD-44CD-52AF-B2D3-530F785837EB}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="ILS LETO_ILS_GP 1" lat="40.50672950936396" lon="-3.43528681830121" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{67AF8D34-C66B-5EC4-BD7A-C67E92DF8A32}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="ILS LETO_ILS_GP_Luces 1" lat="40.50672950936396" lon="-3.43528681830121" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{8A6AF2C1-0A25-5894-A4C8-7097439CE534}" scale="1.000000"/>
-	</SceneryObject>
-	<SceneryObject displayName="ILS LETO_ILS_Equipos 1" lat="40.50658457081856" lon="-3.43547921642868" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
-		<LibraryObject name="{6A388758-B88A-5DED-870E-0B0864722ECB}" scale="1.000000"/>
+	<SceneryObject displayName="INTA radio LETO_INTA_Caseta 1" lat="40.49596209740000" lon="-3.45502308590000" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="133.380000" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{09BCD376-D908-5182-80E2-6DAED0B4853B}" scale="1.000000"/>
 	</SceneryObject>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
