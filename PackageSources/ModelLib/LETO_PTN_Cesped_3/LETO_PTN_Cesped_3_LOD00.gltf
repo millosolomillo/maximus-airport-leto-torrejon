@@ -1,0 +1,193 @@
+{
+ "asset": {
+  "generator": "cesped.py",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_detail_map"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "LETO_PTN_Cesped_3_LOD00",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_PTN_Cesped_3_LOD00"
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "LETO_PTN_Cesped_3_LOD00",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "LETO_Naves_Hierba",
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "normalTexture": {
+    "index": 0,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 3
+     },
+     "UVScale": 0.020833,
+     "blendThreshold": 0.001
+    }
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  }
+ ],
+ "images": [
+  {
+   "uri": "../texture/LETO_Naves_Hierba_NORM.png"
+  },
+  {
+   "uri": "../texture/LETO_Naves_Hierba_COMP.png"
+  },
+  {
+   "uri": "../texture/LETO_Naves_Hierba_ALBD.png"
+  },
+  {
+   "uri": "../texture/LETO_Naves_Hierba_Detalle_ALBD.png"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 28,
+   "type": "VEC3",
+   "max": [
+    93.8499984741211,
+    0.0,
+    70.25
+   ],
+   "min": [
+    -93.8499984741211,
+    0.0,
+    -70.05000305175781
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 28,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 28,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 78,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 336,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 336,
+   "byteOffset": 336,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 224,
+   "byteOffset": 672,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 312,
+   "byteOffset": 896,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 1208,
+   "uri": "LETO_PTN_Cesped_3_LOD00.bin"
+  }
+ ]
+}

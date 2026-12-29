@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{E1C4B2BD-831B-5416-93DE-3E6960191B48}">
+	<LODS>
+		<LOD minSize="13.7" ModelFile="LETO_PTN_Cerca_Meteo_LOD00.gltf"/>
+		<LOD minSize="4.6" ModelFile="LETO_PTN_Cerca_Meteo_LOD01.gltf"/>
+		<LOD minSize="1.6" ModelFile="LETO_PTN_Cerca_Meteo_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Cerca_Meteo_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

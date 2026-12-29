@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{BC5B483F-00C7-5F9C-9414-6B0D6AF56248}">
+	<LODS>
+		<LOD minSize="13.6" ModelFile="LETO_PTN_Nave_LOD00.gltf"/>
+		<LOD minSize="6.1" ModelFile="LETO_PTN_Nave_LOD01.gltf"/>
+		<LOD minSize="2.7" ModelFile="LETO_PTN_Nave_LOD02.gltf"/>
+		<LOD minSize="1.2" ModelFile="LETO_PTN_Nave_LOD03.gltf"/>
+		<LOD minSize="0.6" ModelFile="LETO_PTN_Nave_LOD04.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Nave_LOD05.gltf"/>
+	</LODS>
+</ModelInfo>

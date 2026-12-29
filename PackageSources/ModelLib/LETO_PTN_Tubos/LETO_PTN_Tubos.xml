@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{E4895652-59F4-5FE5-9700-75DA23EC04B5}">
+	<LODS>
+		<LOD minSize="7.3" ModelFile="LETO_PTN_Tubos_LOD00.gltf"/>
+		<LOD minSize="2.4" ModelFile="LETO_PTN_Tubos_LOD01.gltf"/>
+		<LOD minSize="0.9" ModelFile="LETO_PTN_Tubos_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Tubos_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

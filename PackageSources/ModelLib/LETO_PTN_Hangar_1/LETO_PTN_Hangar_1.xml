@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{41AC9FF1-1B06-5EBC-A1C3-EB9DD8475542}">
+	<LODS>
+		<LOD minSize="19.0" ModelFile="LETO_PTN_Hangar_1_LOD00.gltf"/>
+		<LOD minSize="8.5" ModelFile="LETO_PTN_Hangar_1_LOD01.gltf"/>
+		<LOD minSize="3.8" ModelFile="LETO_PTN_Hangar_1_LOD02.gltf"/>
+		<LOD minSize="1.7" ModelFile="LETO_PTN_Hangar_1_LOD03.gltf"/>
+		<LOD minSize="0.9" ModelFile="LETO_PTN_Hangar_1_LOD04.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Hangar_1_LOD05.gltf"/>
+	</LODS>
+</ModelInfo>

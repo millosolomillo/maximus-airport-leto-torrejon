@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{62A94A4B-2811-5EFD-8E87-993676712551}">
+	<LODS>
+		<LOD minSize="8.4" ModelFile="LETO_PTN_Gemelas_LOD00.gltf"/>
+		<LOD minSize="2.8" ModelFile="LETO_PTN_Gemelas_LOD01.gltf"/>
+		<LOD minSize="1.0" ModelFile="LETO_PTN_Gemelas_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Gemelas_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

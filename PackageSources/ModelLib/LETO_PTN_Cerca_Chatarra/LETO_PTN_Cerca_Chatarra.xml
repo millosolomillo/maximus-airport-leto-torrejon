@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{DC0134F2-7C25-5EA9-A766-DB76DC9A7C77}">
+	<LODS>
+		<LOD minSize="12.6" ModelFile="LETO_PTN_Cerca_Chatarra_LOD00.gltf"/>
+		<LOD minSize="4.2" ModelFile="LETO_PTN_Cerca_Chatarra_LOD01.gltf"/>
+		<LOD minSize="1.5" ModelFile="LETO_PTN_Cerca_Chatarra_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PTN_Cerca_Chatarra_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>
