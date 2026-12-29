@@ -13,11 +13,12 @@ from letoxml import XML_PATH
 from twy_lights import KX, KY
 
 RUNWAY, BEARING = (40.4967460149193, -3.44587428999611), 43.38000106811523   # centre of the runway
-# name, node, middle in metres from the centre of the runway (to the north-east, to the north-west), direction that leaves the runway on the
+# name, node, middle in metres from RUNWAY (to the north-east, to the north-west; the frame of runway.py is 1 m off this one: a, x here are
+# a - 0.96, x + 0.95 there), direction that leaves the runway on the
 # left, length, group
 LINES = [("C8", "5", (-1357.31, 89.45), 180.0, 24.15, 9401),
          ("C3", "100", (-847.04, -100.8), -60.0, 22.3, 9402),
-         ("C2", "3", (-1359.8, -91.92), 0.0, 21.4, 9405)]
+         ("C2", "3", (-1358.83, -92.88), 0.0, 21.35, 9405)]
 BARE = "C2",                                                         # no black ground there
 # name, middle, direction (square to our taxiway), ends (at the edges of the concrete, past our edge lines), width, group. The side of the apron has points in the real one,
 # more or less where the lights are: place in metres along the bar and length in metres, measured on imagery
@@ -25,6 +26,7 @@ BAR = ("C5", (609.1, -146.1), 45.1, (-11.9, 12.7), 1.0, 9404)
 POINTS = [(-7.67, .9), (-4.08, .9), (-1.63, .8), (1.87, .9), (5.4, .9), (8.36, .5)]
 WIDTH = 2.35
 TRIM = 0.86          # the simulator draws the line this much shorter at each end (measured in it); the author's own lines are longer too
+SHORTER = {"C2": 0.52}      # measured in it on its own line, between the edge lines
 
 
 def latlon(along, across):
@@ -56,10 +58,11 @@ def main():
 
     for name, node, middle, direction, length, group in LINES:
         at, h, w = frame(*middle, direction), length / 2, WIDTH / 2
+        trim = SHORTER.get(name, TRIM)
         if name not in BARE:
             aprons += apron(f"{name} ground", group, (4, 4, 4), 1000000003, "{D624D61F-0A37-4CDC-9602-6711E326D4D4}", [at(-h, -w), at(h, -w), at(h, w), at(-h, w)])
         lines += nl.join([f'\t\t\t<PaintedLine displayName="Hold line {name}" parentGroupID="1" groupIndex="{group + 10}" type="HOLD_SHORT_BACKWARD" '
-                          'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - TRIM, 0), at(h + TRIM, 0), "\t\t\t</PaintedLine>", ""])
+                          'outlineType="NO_OUTLINE" trueAngle="NONE">', at(-h - trim, 0), at(h + trim, 0), "\t\t\t</PaintedLine>", ""])
         s, k = re.subn(rf'(<TaxiwayPoint [^>]*\bindex="{node}" type=")HOLD_SHORT(?:_NO_DRAW)?"', r'\g<1>HOLD_SHORT_NO_DRAW"', s)
         assert k == 1, node
     name, middle, direction, (left, right), width, group = BAR

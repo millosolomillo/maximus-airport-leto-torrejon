@@ -310474,8 +310474,8 @@
 				<Vertex lat="40.49055317466969" lon="-3.45174419603271"/>
 			</PaintedLine>
 			<PaintedLine displayName="Hold line C2" parentGroupID="1" groupIndex="9415" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
-				<Vertex lat="40.48720118390119" lon="-3.45621322782559"/>
-				<Vertex lat="40.48735251630524" lon="-3.45602561441769"/>
+				<Vertex lat="40.48720398412443" lon="-3.45619415096976"/>
+				<Vertex lat="40.48735053829947" lon="-3.45601246134160"/>
 			</PaintedLine>
 		</PaintedElements>
 		<ApronEdgeLights>
