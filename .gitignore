@@ -2,7 +2,5 @@
 /Packages
 /PackagesMetadata
 *.xml.user
-# data and tools of the authors, kept only on their computers
-/reference
-# ground photo tiles
+# ground photo tiles: python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles
 /PackageSources/CGL/aerial_*

@@ -1,0 +1,65 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 117,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4593352435930322,
+     40.48747381899855
+    ]
+   },
+   "properties": {
+    "OBJECTID": 117,
+    "GFID": "4F91B565-5F94-4371-BC08-951CC5BEE267",
+    "PARENT_RWY": "0AD1A6BB-A47E-4BA3-A2AF-95FE1671E051",
+    "LASTMOD_DATE": 1528906075000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "402914,9057N",
+    "LONG_TXT": "0032733,6069W"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 118,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4469064362912607,
+     40.49746477634087
+    ]
+   },
+   "properties": {
+    "OBJECTID": 118,
+    "GFID": "78C47930-C662-4EBF-84DF-4D228E11BAE6",
+    "PARENT_RWY": "0AD1A6BB-A47E-4BA3-A2AF-95FE1671E051",
+    "LASTMOD_DATE": 1528906128000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "402950,8732N",
+    "LONG_TXT": "0032648,8632W"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 119,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.43364332136432,
+     40.50823540574365
+    ]
+   },
+   "properties": {
+    "OBJECTID": 119,
+    "GFID": "1B1E33A4-A0AB-4548-A64A-BF28636CAA9D",
+    "PARENT_RWY": "0AD1A6BB-A47E-4BA3-A2AF-95FE1671E051",
+    "LASTMOD_DATE": 1528906334000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "403029,6475N",
+    "LONG_TXT": "0032601,116W"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 204,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.431800031401909,
+     40.50640311183208
+    ]
+   },
+   "properties": {
+    "OBJECTID": 204,
+    "GFID": "08728CCC-B1CA-4323-9209-81825D052DCD",
+    "PARENT_RWY": "0AD1A6BB-A47E-4BA3-A2AF-95FE1671E051",
+    "LASTMOD_DATE": 1528909276000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "403023,0512N",
+    "LONG_TXT": "0032554,4801W",
+    "DATUM_CODE_resolved": "WGE",
+    "PROJECT_ID": "250376",
+    "CREATION_DATE": 1528905522000,
+    "CREATION_AMDT": "AIRAC - 07/18",
+    "LASTMOD_AMDT": "AIRAC - 07/18",
+    "INTEGRITY": null,
+    "INTEGRITY_resolved": null,
+    "LIGHTED": 0,
+    "LIGHTED_resolved": "No"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 205,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4572585991675795,
+     40.486237774931844
+    ]
+   },
+   "properties": {
+    "OBJECTID": 205,
+    "GFID": "6E60B48D-B502-4255-B4D3-03EFCB77AB1B",
+    "PARENT_RWY": "0AD1A6BB-A47E-4BA3-A2AF-95FE1671E051",
+    "LASTMOD_DATE": 1528909281000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "402910,456N",
+    "LONG_TXT": "0032726,131W",
+    "DATUM_CODE_resolved": "WGE",
+    "PROJECT_ID": "250376",
+    "CREATION_DATE": 1528905585000,
+    "CREATION_AMDT": "AIRAC - 07/18",
+    "LASTMOD_AMDT": "AIRAC - 07/18",
+    "INTEGRITY": null,
+    "INTEGRITY_resolved": null,
+    "LIGHTED": 0,
+    "LIGHTED_resolved": "No"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 206,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4577487666989657,
+     40.48881520730603
+    ]
+   },
+   "properties": {
+    "OBJECTID": 206,
+    "GFID": "D14DA1F9-DD03-45CA-BFFF-D957AE5FB9E9",
+    "PARENT_RWY": "0AD1A6BB-A47E-4BA3-A2AF-95FE1671E051",
+    "LASTMOD_DATE": 1528909285000,
+    "DATUM_CODE": "WGE",
+    "LAT_TXT": "402919,7347N",
+    "LONG_TXT": "0032727,8956W",
+    "DATUM_CODE_resolved": "WGE",
+    "PROJECT_ID": "250376",
+    "CREATION_DATE": 1528905616000,
+    "CREATION_AMDT": "AIRAC - 07/18",
+    "LASTMOD_AMDT": "AIRAC - 07/18",
+    "INTEGRITY": null,
+    "INTEGRITY_resolved": null,
+    "LIGHTED": 0,
+    "LIGHTED_resolved": "No"
+   }
+  }
+ ]
+}

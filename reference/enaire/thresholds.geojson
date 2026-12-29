@@ -1,0 +1,95 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 130,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4531972196483394,
+     40.49083055974113
+    ]
+   },
+   "properties": {
+    "OBJECTID": 130,
+    "ROLE": "THR",
+    "GFID": "E14DF08C-F579-48B5-B613-6AFD068A71F9",
+    "PARENT_RWYDIRECTION": "CFBCA9D8-ABBA-414E-8A71-7A4423C3EDC5",
+    "LASTMOD_DATE": 1575381045000,
+    "ELEV_VAL": 602.34,
+    "ELEV_UOM": "m",
+    "ELEV_DATUM": "Alicante",
+    "LAT_TXT": "402926,99N",
+    "LONG_TXT": "0032711,51W",
+    "DATUM_CODE": "WGE",
+    "REMARKS_TXT": "RWY 04D solo utilizable por aeronaves militares y que realicen el viraje dentro de 2.5 DME TJZ o antes de R-143 VTZ para el aterrizaje. / RWY 04D only usable by military aircraft making the turn for landing within 2.5 DME TJZ or before R-143 VTZ.",
+    "ADHP_IDENT_TXT": "LETO",
+    "ADHP_NAME_TXT": "MADRID/Torrejón",
+    "RWY_DIR_DESIGNATOR": "04D",
+    "RWY_DESIGNATOR": "04/22",
+    "RWY_DIR_LENGTH": "2752"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 70,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4607002498369264,
+     40.48477239014381
+    ]
+   },
+   "properties": {
+    "OBJECTID": 70,
+    "ROLE": "THR",
+    "GFID": "D959C71E-057E-4786-B833-A5526730DA9F",
+    "PARENT_RWYDIRECTION": "EB9E10E4-B1E7-41FF-BA70-C5C152E530DE",
+    "LASTMOD_DATE": 1693921593000,
+    "ELEV_VAL": 1967,
+    "ELEV_UOM": "FT",
+    "ELEV_DATUM": "Alicante",
+    "LAT_TXT": "402905,1806N",
+    "LONG_TXT": "0032738,5209W",
+    "DATUM_CODE": "WGE",
+    "REMARKS_TXT": null,
+    "ADHP_IDENT_TXT": "LETO",
+    "ADHP_NAME_TXT": "MADRID/Torrejón",
+    "RWY_DIR_DESIGNATOR": "04",
+    "RWY_DESIGNATOR": "04/22",
+    "RWY_DIR_LENGTH": "3658"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 71,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.431048330155298,
+     40.50871963969478
+    ]
+   },
+   "properties": {
+    "OBJECTID": 71,
+    "ROLE": "THR",
+    "GFID": "EDEAF12A-0F1D-4F57-9380-C13A26B717C5",
+    "PARENT_RWYDIRECTION": "5FDBF2D1-125C-4D61-84FF-51399074BE7C",
+    "LASTMOD_DATE": 1693918921000,
+    "ELEV_VAL": 2026,
+    "ELEV_UOM": "FT",
+    "ELEV_DATUM": "Alicante",
+    "LAT_TXT": "403031,3907N",
+    "LONG_TXT": "0032551,774W",
+    "DATUM_CODE": "WGE",
+    "REMARKS_TXT": null,
+    "ADHP_IDENT_TXT": "LETO",
+    "ADHP_NAME_TXT": "MADRID/Torrejón",
+    "RWY_DIR_DESIGNATOR": "22",
+    "RWY_DESIGNATOR": "04/22",
+    "RWY_DIR_LENGTH": "3658"
+   }
+  }
+ ]
+}

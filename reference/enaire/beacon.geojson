@@ -1,0 +1,39 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4356253597156217,
+     40.48922953019461
+    ]
+   },
+   "properties": {
+    "OBJECTID": 6,
+    "GFID": "C7F1E5A0-3AC2-453D-A3B9-58FC49AD71B7",
+    "REMARKS_TXT": "Sólo disponible en IMC/Only available in IMC",
+    "LASTMOD_DATE": 1448357098000,
+    "LAT_TXT": "402921,2263N",
+    "LONG_TXT": "0032608,2513W",
+    "DATUM_CODE": "WGE",
+    "TYPE_CODE": "ABN",
+    "CHARACTERISTICDESCRIPTION_TXT": "ALTN FLG W/G EV 1.5 s",
+    "ADHP_ID": "75AA39D1-FAFC-4F79-AC8F-20108E7A2347",
+    "NAME_TXT": "Madrid/Torrejón",
+    "DATUM_CODE_resolved": "WGE",
+    "PROJECT_ID": "143168",
+    "CREATION_DATE": null,
+    "CREATION_AMDT": "Anterior julio 2013",
+    "LASTMOD_AMDT": "REGULAR - 270/15",
+    "INTEGRITY": 0,
+    "INTEGRITY_resolved": "No",
+    "INTEGRITY_TXT": "Coordenadas transformadas. Exactitud desconocida./Transformed coordinates. Accuracy unknown.",
+    "HOURS": "HN",
+    "CANDELAS": 2200
+   }
+  }
+ ]
+}

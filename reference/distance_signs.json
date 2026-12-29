@@ -1,0 +1,23 @@
+{
+ "description": "Runway distance remaining signs (AIP AD 2.9 names them): thousands of feet left, read from the given runway, each set on the left of its direction. Positions from the 2009 photo, where all 18 are visible every 1000 ft within 1 m or so (the two next to the cable are 2.4 m before; number 4 of runway 22 is further out because of the taxiway). The number and the side it is read from are deduced from which positions are missing: only 9 to 1 fit. 'faces' is the true heading the face looks at. FAA AC 150/5340-18H: white numeral on black, face 120 cm high, top at 152 cm at most; the real size here is not known. A photo of number 8 of runway 22, sent by the author, confirms that number, its side and where it faces, and shows the look: white closed box standing on the ground without visible legs, thin white frame, black face, and a pale yellowish number (yellow faded by the sun, according to the author) about 85 % of the face height.",
+ "signs": [
+  {"runway": "04", "number": 9, "lat": 40.491022, "lon": -3.453648, "faces": 223.4},
+  {"runway": "04", "number": 8, "lat": 40.493017, "lon": -3.4511785, "faces": 223.4},
+  {"runway": "04", "number": 7, "lat": 40.495012, "lon": -3.448709, "faces": 223.4},
+  {"runway": "04", "number": 6, "lat": 40.4969913, "lon": -3.4462589, "faces": 223.4},
+  {"runway": "04", "number": 5, "lat": 40.499002, "lon": -3.4437699, "faces": 223.4},
+  {"runway": "04", "number": 4, "lat": 40.500997, "lon": -3.4413004, "faces": 223.4},
+  {"runway": "04", "number": 3, "lat": 40.502992, "lon": -3.4388308, "faces": 223.4},
+  {"runway": "04", "number": 2, "lat": 40.504987, "lon": -3.4363613, "faces": 223.4},
+  {"runway": "04", "number": 1, "lat": 40.506982, "lon": -3.4338918, "faces": 223.4},
+  {"runway": "22", "number": 9, "lat": 40.5024656, "lon": -3.4381012, "faces": 43.4},
+  {"runway": "22", "number": 8, "lat": 40.5004706, "lon": -3.4405707, "faces": 43.4},
+  {"runway": "22", "number": 7, "lat": 40.4984756, "lon": -3.4430403, "faces": 43.4},
+  {"runway": "22", "number": 6, "lat": 40.4964649, "lon": -3.4455293, "faces": 43.4},
+  {"runway": "22", "number": 5, "lat": 40.4944856, "lon": -3.4479793, "faces": 43.4},
+  {"runway": "22", "number": 4, "lat": 40.4924145, "lon": -3.4503434, "faces": 43.4},
+  {"runway": "22", "number": 3, "lat": 40.4904956, "lon": -3.4529184, "faces": 43.4},
+  {"runway": "22", "number": 2, "lat": 40.4885006, "lon": -3.4553879, "faces": 43.4},
+  {"runway": "22", "number": 1, "lat": 40.4865056, "lon": -3.4578575, "faces": 43.4}
+ ]
+}

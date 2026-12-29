@@ -1,0 +1,107 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 68,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.472033329884337,
+     40.475602780214324
+    ]
+   },
+   "properties": {
+    "OBJECTID": 68,
+    "GFID": "90C23F54-9DF0-443C-978F-F19FE3F955E7",
+    "REMARKS_TXT": "HR MAINT: MON 1530-1830 LT.",
+    "LASTMOD_DATE": 1639469913000,
+    "SUBTYPE_CODE": 6,
+    "IDENT_TXT": "VTZ",
+    "CAT_CODE": null,
+    "CHANNEL_TXT": "CH 98X",
+    "LAT_TXT": "402832,17N",
+    "LONG_TXT": "0032819,32W",
+    "DATUM_CODE": "WGE",
+    "RWYDIRECTION_GFID": null,
+    "GLOBALID": "{7994C6CC-0FCC-4E7A-A689-41A942807549}",
+    "NAME_TXT": "TORREJÓN",
+    "TIPO": "DVORDME",
+    "FREQUENCY_VAL": 115.1,
+    "FREQUENCY_UOM": "MHz",
+    "PURPOSE": "AE",
+    "FR": null,
+    "FR_TXT": null,
+    "FR_resolved": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 138,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.468266109993104,
+     40.478648779890456
+    ]
+   },
+   "properties": {
+    "OBJECTID": 138,
+    "GFID": "34007B2E-E2E0-4947-8587-8BF6F8E1DBA8",
+    "REMARKS_TXT": null,
+    "LASTMOD_DATE": 1664364387000,
+    "SUBTYPE_CODE": 15,
+    "IDENT_TXT": "ITJA",
+    "CAT_CODE": "I",
+    "CHANNEL_TXT": "CH 32X",
+    "LAT_TXT": "402843,1356N",
+    "LONG_TXT": "0032805,758W",
+    "DATUM_CODE": "WGE",
+    "RWYDIRECTION_GFID": null,
+    "GLOBALID": "{5047C00C-7930-4EC5-9D89-49848F51C4B6}",
+    "NAME_TXT": "TORREJÓN",
+    "TIPO": "ILS_DME",
+    "FREQUENCY_VAL": null,
+    "FREQUENCY_UOM": null,
+    "PURPOSE": "A",
+    "FR": null,
+    "FR_TXT": null,
+    "FR_resolved": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 196,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.4454880800009455,
+     40.498894220261555
+    ]
+   },
+   "properties": {
+    "OBJECTID": 196,
+    "GFID": "1772E892-8C73-4B93-B21A-F9498D92D50C",
+    "REMARKS_TXT": null,
+    "LASTMOD_DATE": 1598341836000,
+    "SUBTYPE_CODE": 9,
+    "IDENT_TXT": "TJZ",
+    "CAT_CODE": null,
+    "CHANNEL_TXT": "CH 72X",
+    "LAT_TXT": "402956,0192N",
+    "LONG_TXT": "0032643,7571W",
+    "DATUM_CODE": "WGE",
+    "RWYDIRECTION_GFID": null,
+    "GLOBALID": "{FB81E7BB-A8A7-4E94-85BD-53C5E392678F}",
+    "NAME_TXT": "TORREJÓN",
+    "TIPO": "Tacan",
+    "FREQUENCY_VAL": null,
+    "FREQUENCY_UOM": null,
+    "PURPOSE": "AE",
+    "FR": null,
+    "FR_TXT": null,
+    "FR_resolved": null
+   }
+  }
+ ]
+}

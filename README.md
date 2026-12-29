@@ -22,19 +22,27 @@ Madrid-Torrejón air base (LETO) for Microsoft Flight Simulator 2024. WIP. Let's
 - 3D buildings, aircraft and objects: being modelled, not in this branch yet.
 - LOC A and LOC B approaches. The other eleven load well in the simulator, but only the ILS has been flown.
 - The runway follows the heights of the AIP in the project, but the simulator does not follow them exactly.
-- Some details are not checked in the simulator yet.
+- Some details are not checked in the simulator yet. They are listed in the [technical notes](reference/README.md).
 
 ---
 
 ## Building it from this repository
 
-You need MSFS 2024 with its SDK.
+You need MSFS 2024 with its SDK, and Python 3 with `pillow` for the ground photo.
 
-1. Open `LETO.xml` in the Project Editor of the simulator (Developer Mode).
-2. Build only `maximus-airport-leto-torrejon`.
-3. Copy the package from `Packages` to your `Community` folder.
+1. Make the tiles of the ground photo, only once: they are not in the repository.
 
-The ground photo, `maximus-leto-foto2009`, cannot be built from here: its images are not in the repository.
+   ```bash
+   python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles
+   ```
+
+2. Open `LETO.xml` in the Project Editor of the simulator (Developer Mode).
+3. Build `maximus-airport-leto-torrejon` and `maximus-leto-foto2009`, one by one.
+4. Copy both packages from `Packages` to your `Community` folder.
+
+Be careful with **Clean All**: it also deletes the photo package already built.
+
+Data sources, tools and pending work are in [`reference/README.md`](reference/README.md) (mostly in Spanish).
 
 ## Credits and licence
 
@@ -68,19 +76,27 @@ Base aérea de Madrid-Torrejón (LETO) para Microsoft Flight Simulator 2024. Tra
 - Edificios, aviones y objetos 3D: se están modelando y aún no están en esta rama.
 - Aproximaciones LOC A y LOC B. Las otras once cargan bien en el simulador, pero solo se ha volado la ILS.
 - La pista lleva en el proyecto las alturas del AIP, pero el simulador no las sigue con exactitud.
-- Algunos detalles están sin comprobar en el simulador.
+- Algunos detalles están sin comprobar en el simulador. La lista está en las [notas técnicas](reference/README.md).
 
 ---
 
 ## Compilarlo desde este repositorio
 
-Hace falta MSFS 2024 con su SDK.
+Hace falta MSFS 2024 con su SDK, y Python 3 con `pillow` para la foto del terreno.
 
-1. Abre `LETO.xml` en el Project Editor del simulador (modo desarrollador).
-2. Compila solo `maximus-airport-leto-torrejon`.
-3. Copia el paquete de `Packages` a tu carpeta `Community`.
+1. Genera las teselas de la foto, solo una vez: no están en el repositorio.
 
-La foto del terreno, `maximus-leto-foto2009`, no se puede compilar desde aquí: sus imágenes no están en el repositorio.
+   ```bash
+   python reference/tools/aerial.py build PackageSources/CGL/aerial_tiles
+   ```
+
+2. Abre `LETO.xml` en el Project Editor del simulador (modo desarrollador).
+3. Compila `maximus-airport-leto-torrejon` y `maximus-leto-foto2009`, uno a uno.
+4. Copia los dos paquetes de `Packages` a tu carpeta `Community`.
+
+Cuidado con **Clean All**: borra también el paquete de la foto ya compilado.
+
+Las fuentes de datos, las herramientas y lo pendiente están en [`reference/README.md`](reference/README.md).
 
 ## Créditos y licencia
 
