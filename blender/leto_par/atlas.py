@@ -5,7 +5,7 @@ from scipy.ndimage import gaussian_filter as gf, zoom
 N=2048; P={}                                               # nombre: (hoja, ancho m, alto m, px por metro)
 def add(h,n,w,a,d): P[n]=[h,w,a,d]
 E,C='Equipo','Casetas'
-add(E,'panel',3.85,4.55,225); add(E,'panel_t',3.85,4.55,95); add(E,'tambor',5.97,.85,140); add(E,'foco_l',1.5,1.5,200); add(E,'foco_f',.95,1.03,260); add(E,'piso',2.9,2.0,190)
+add(E,'panel',3.85,4.55,225); add(E,'panel_t',3.85,4.55,95); add(E,'tambor',5.97,.85,140); add(E,'foco_l',1.5,1.5,200); add(E,'foco_f',1.55,1.2,180); add(E,'piso',2.9,2.0,190)
 add(E,'h_ne',5.3,3.9,115); add(E,'h_so',5.3,3.9,115); add(E,'h_no',5.0,3.9,115); add(E,'h_se',5.0,3.9,115); add(E,'h_techo',5.3,5.6,80); add(E,'h_puerta',.95,2.1,200)
 add(E,'arm_f',2.2,1.5,180); add(E,'arm_l',2.2,1.5,110); add(E,'arm_t',2.2,2.2,70); add(E,'rayo',.17,.15,700); add(E,'radio',.17,.15,700)
 for k in('rojo','blanco','galva','negro','gris','marron'): add(E,'t_'+k,2.0,.36,220)
@@ -77,8 +77,10 @@ def pinta(n):
     elif n=='foco_l':
         col=pared(liso(ROJO),0); ro-=.12; H=.0004*f; linea(np.abs(U-.75),.6,.003)
         for t in(.35,1.1): linea(np.abs(V-t),.6,.003)
-    elif n=='foco_f':                                       # cara radiante: ventana oscura en su marco
-        col=liso(S(52,52,55))*(1+.05*g+.04*f)[...,None]; ro-=.25; e=borde<.09; col[e]=ROJO; H[e]=.02; linea(np.abs(borde-.09),.5,0)
+    elif n=='foco_f':                                       # cara plana que mira al reflector: chapa roja con su marco atornillado
+        col=pared(liso(ROJO*.96),0); ro-=.12; H=.0004*f; linea(np.abs(borde-.07),.55,.004); linea(np.abs(V-a/2),.75,.002)
+        for t in np.arange(.1,w,.183):
+            for v in(.035,a-.035): q=np.hypot(U-t,V-v); H+=.006*np.clip(1-(q/.012)**2,0,1)**.5; col=mezcla(col,np.exp(-((q-.013)/.004)**2)*.5,S(40,14,14))
     elif n=='piso':
         gx,gy=(U/.034)%1,(V/.1)%1; b=(gx<.24)|(gy<.08); col=np.where(b[...,None],MARRON*.95,S(22,18,17)); H=np.where(b,.004,0); e=borde<.05; col[e]=MARRON; H[e]=.004; col=col*(1+.05*g)[...,None]
     elif n in('h_ne','h_so'):                               # franjas de la foto (nordeste); la otra cara, igual por suponerlo
