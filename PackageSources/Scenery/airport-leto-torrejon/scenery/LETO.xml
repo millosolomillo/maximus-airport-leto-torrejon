@@ -17093,87 +17093,6 @@
 				<Vertex lat="40.50525705948964" lon="-3.43587438760724"/>
 				<Vertex lat="40.50525509590804" lon="-3.43587681825062"/>
 			</Apron>
-			<Apron displayName="Hold line C8 ground" parentGroupID="1" groupIndex="9401" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
-				<Vertex lat="40.48850131101365" lon="-3.45756876669221"/>
-				<Vertex lat="40.48834323672482" lon="-3.45776473830990"/>
-				<Vertex lat="40.48832870088574" lon="-3.45774455856080"/>
-				<Vertex lat="40.48848677517457" lon="-3.45754858694311"/>
-			</Apron>
-			<Apron displayName="Hold line C3 ground" parentGroupID="1" groupIndex="9402" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
-				<Vertex lat="40.49059114576684" lon="-3.45201361080358"/>
-				<Vertex lat="40.49054467236910" lon="-3.45175729340482"/>
-				<Vertex lat="40.49056526146553" lon="-3.45175086843305"/>
-				<Vertex lat="40.49061173486328" lon="-3.45200718583181"/>
-			</Apron>
-			<Apron displayName="Hold line C5 stop bar" parentGroupID="1" groupIndex="9404" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
-				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
-				<Vertex lat="40.49972752006042" lon="-3.43967891084051"/>
-				<Vertex lat="40.49992222696316" lon="-3.43968658129642"/>
-				<Vertex lat="40.49992249727238" lon="-3.43967477187482"/>
-				<Vertex lat="40.49991358594342" lon="-3.43967442081404"/>
-				<Vertex lat="40.49991179308481" lon="-3.43967402298541"/>
-				<Vertex lat="40.49991001519142" lon="-3.43967297134796"/>
-				<Vertex lat="40.49990825226324" lon="-3.43967126590170"/>
-				<Vertex lat="40.49990606964786" lon="-3.43966821467525"/>
-				<Vertex lat="40.49990336913603" lon="-3.43966810828890"/>
-				<Vertex lat="40.49990105089837" lon="-3.43967098220477"/>
-				<Vertex lat="40.49989921314411" lon="-3.43967254580255"/>
-				<Vertex lat="40.49989739035507" lon="-3.43967345559153"/>
-				<Vertex lat="40.49989558253124" lon="-3.43967371157170"/>
-				<Vertex lat="40.49988691109775" lon="-3.43967336996158"/>
-				<Vertex lat="40.49988512422522" lon="-3.43967271060942"/>
-				<Vertex lat="40.49988336429008" lon="-3.43967087440141"/>
-				<Vertex lat="40.49988163129235" lon="-3.43966786133753"/>
-				<Vertex lat="40.49987950292586" lon="-3.43966244005415"/>
-				<Vertex lat="40.49987680241404" lon="-3.43966233366780"/>
-				<Vertex lat="40.49987442992747" lon="-3.43966757764060"/>
-				<Vertex lat="40.49987256224278" lon="-3.43967044885600"/>
-				<Vertex lat="40.49987072149548" lon="-3.43967214321555"/>
-				<Vertex lat="40.49986890768557" lon="-3.43967266071924"/>
-				<Vertex lat="40.49985517387260" lon="-3.43967211967727"/>
-				<Vertex lat="40.49985338700007" lon="-3.43967146032511"/>
-				<Vertex lat="40.49985162706494" lon="-3.43966962411709"/>
-				<Vertex lat="40.49984989406720" lon="-3.43966661105322"/>
-				<Vertex lat="40.49984776570072" lon="-3.43966118976983"/>
-				<Vertex lat="40.49984506518889" lon="-3.43966108338348"/>
-				<Vertex lat="40.49984269270232" lon="-3.43966632735628"/>
-				<Vertex lat="40.49984082501764" lon="-3.43966919857169"/>
-				<Vertex lat="40.49983898427033" lon="-3.43967089293124"/>
-				<Vertex lat="40.49983717046042" lon="-3.43967141043493"/>
-				<Vertex lat="40.49982363135435" lon="-3.43967087706341"/>
-				<Vertex lat="40.49982184298531" lon="-3.43967028309213"/>
-				<Vertex lat="40.49982007856061" lon="-3.43966864302676"/>
-				<Vertex lat="40.49981833808026" lon="-3.43966595686729"/>
-				<Vertex lat="40.49981619615156" lon="-3.43966112809814"/>
-				<Vertex lat="40.49981349563973" lon="-3.43966102171179"/>
-				<Vertex lat="40.49981113671539" lon="-3.43966567317035"/>
-				<Vertex lat="40.49980927651330" lon="-3.43966821748135"/>
-				<Vertex lat="40.49980744025557" lon="-3.43966971569826"/>
-				<Vertex lat="40.49980562794217" lon="-3.43967016782107"/>
-				<Vertex lat="40.49980162947435" lon="-3.43967001030189"/>
-				<Vertex lat="40.49979984260182" lon="-3.43966935094973"/>
-				<Vertex lat="40.49979808266669" lon="-3.43966751474172"/>
-				<Vertex lat="40.49979634966894" lon="-3.43966450167784"/>
-				<Vertex lat="40.49979422130247" lon="-3.43965908039446"/>
-				<Vertex lat="40.49979152079064" lon="-3.43965897400811"/>
-				<Vertex lat="40.49978914830407" lon="-3.43966421798091"/>
-				<Vertex lat="40.49978728061938" lon="-3.43966708919631"/>
-				<Vertex lat="40.49978543987208" lon="-3.43966878355586"/>
-				<Vertex lat="40.49978362606216" lon="-3.43966930105955"/>
-				<Vertex lat="40.49976930812849" lon="-3.43966873700621"/>
-				<Vertex lat="40.49976752125597" lon="-3.43966807765405"/>
-				<Vertex lat="40.49976576132083" lon="-3.43966624144603"/>
-				<Vertex lat="40.49976402832309" lon="-3.43966322838216"/>
-				<Vertex lat="40.49976189995661" lon="-3.43965780709878"/>
-				<Vertex lat="40.49975919944478" lon="-3.43965770071243"/>
-				<Vertex lat="40.49975682695821" lon="-3.43966294468523"/>
-				<Vertex lat="40.49975495927352" lon="-3.43966581590063"/>
-				<Vertex lat="40.49975311852622" lon="-3.43966751026018"/>
-				<Vertex lat="40.49975130471631" lon="-3.43966802776387"/>
-				<Vertex lat="40.49972779036964" lon="-3.43966710141891"/>
-			</Apron>
 			<Apron displayName="Helipad C9 old marking" parentGroupID="1" groupIndex="9511" surface="{27C94335-87AB-4FBE-98FE-B16997A362BE}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="205" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
 				<Coloration red="30" green="27" blue="24" alpha="255" override="TRUE"/>
 				<Vertex lat="40.50087371263999" lon="-3.44611980774531"/>
@@ -306578,6 +306497,87 @@
 				<Vertex lat="40.50854587370670" lon="-3.43080756416512"/>
 				<Vertex lat="40.50857556280997" lon="-3.43084871826282"/>
 			</Apron>
+			<Apron displayName="Hold line C8 ground" parentGroupID="1" groupIndex="9401" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
+				<Vertex lat="40.48850131101365" lon="-3.45756876669221"/>
+				<Vertex lat="40.48834323672482" lon="-3.45776473830990"/>
+				<Vertex lat="40.48832870088574" lon="-3.45774455856080"/>
+				<Vertex lat="40.48848677517457" lon="-3.45754858694311"/>
+			</Apron>
+			<Apron displayName="Hold line C3 ground" parentGroupID="1" groupIndex="9402" surface="{D624D61F-0A37-4CDC-9602-6711E326D4D4}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="1000000003" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="4" green="4" blue="4" alpha="255" override="TRUE"/>
+				<Vertex lat="40.49059114576684" lon="-3.45201361080358"/>
+				<Vertex lat="40.49054467236910" lon="-3.45175729340482"/>
+				<Vertex lat="40.49056526146553" lon="-3.45175086843305"/>
+				<Vertex lat="40.49061173486328" lon="-3.45200718583181"/>
+			</Apron>
+			<Apron displayName="Hold line C5 stop bar" parentGroupID="1" groupIndex="9404" surface="{5F176ECE-1D3C-4F09-90E6-767E651D5FDA}" drawSurface="TRUE" drawDetail="TRUE" localUV="FALSE" stretchUV="FALSE" flipUV="FALSE" priority="10" tiling="25.000000" heading="3.979351" falloff="0.000000" opacity="255" groundMerging="FALSE" excludeVegetationAround="TRUE" excludeVegetationInside="TRUE" isRectangle="FALSE">
+				<Coloration red="218" green="217" blue="210" alpha="255" override="TRUE"/>
+				<Vertex lat="40.49972193900265" lon="-3.43967869097538"/>
+				<Vertex lat="40.49994608148430" lon="-3.43968752104252"/>
+				<Vertex lat="40.49994635179353" lon="-3.43967571162092"/>
+				<Vertex lat="40.49991358558335" lon="-3.43967442079986"/>
+				<Vertex lat="40.49991179272475" lon="-3.43967402297122"/>
+				<Vertex lat="40.49991001483135" lon="-3.43967297133377"/>
+				<Vertex lat="40.49990825190317" lon="-3.43967126588752"/>
+				<Vertex lat="40.49990606928779" lon="-3.43966821466106"/>
+				<Vertex lat="40.49990336877596" lon="-3.43966810827471"/>
+				<Vertex lat="40.49990105053830" lon="-3.43967098219058"/>
+				<Vertex lat="40.49989921278404" lon="-3.43967254578837"/>
+				<Vertex lat="40.49989738999500" lon="-3.43967345557735"/>
+				<Vertex lat="40.49989558217117" lon="-3.43967371155752"/>
+				<Vertex lat="40.49988694053332" lon="-3.43967337112120"/>
+				<Vertex lat="40.49988515366080" lon="-3.43967271176903"/>
+				<Vertex lat="40.49988339372567" lon="-3.43967087556102"/>
+				<Vertex lat="40.49988166072792" lon="-3.43966786249715"/>
+				<Vertex lat="40.49987953236145" lon="-3.43966244121376"/>
+				<Vertex lat="40.49987683184962" lon="-3.43966233482741"/>
+				<Vertex lat="40.49987445936305" lon="-3.43966757880021"/>
+				<Vertex lat="40.49987259167836" lon="-3.43967045001561"/>
+				<Vertex lat="40.49987075093106" lon="-3.43967214437516"/>
+				<Vertex lat="40.49986893712114" lon="-3.43967266187885"/>
+				<Vertex lat="40.49985516451083" lon="-3.43967211930846"/>
+				<Vertex lat="40.49985337763830" lon="-3.43967145995630"/>
+				<Vertex lat="40.49985161770316" lon="-3.43966962374829"/>
+				<Vertex lat="40.49984988470542" lon="-3.43966661068441"/>
+				<Vertex lat="40.49984775633894" lon="-3.43966118940103"/>
+				<Vertex lat="40.49984505582712" lon="-3.43966108301468"/>
+				<Vertex lat="40.49984268334055" lon="-3.43966632698748"/>
+				<Vertex lat="40.49984081565586" lon="-3.43966919820288"/>
+				<Vertex lat="40.49983897490856" lon="-3.43967089256243"/>
+				<Vertex lat="40.49983716109864" lon="-3.43967141006612"/>
+				<Vertex lat="40.49982365853950" lon="-3.43967087813437"/>
+				<Vertex lat="40.49982187017046" lon="-3.43967028416309"/>
+				<Vertex lat="40.49982010574576" lon="-3.43966864409771"/>
+				<Vertex lat="40.49981836526541" lon="-3.43966595793825"/>
+				<Vertex lat="40.49981622333671" lon="-3.43966112916909"/>
+				<Vertex lat="40.49981352282488" lon="-3.43966102278274"/>
+				<Vertex lat="40.49981116390054" lon="-3.43966567424131"/>
+				<Vertex lat="40.49980930369846" lon="-3.43966821855231"/>
+				<Vertex lat="40.49980746744072" lon="-3.43966971676922"/>
+				<Vertex lat="40.49980565512733" lon="-3.43967016889203"/>
+				<Vertex lat="40.49980160435958" lon="-3.43967000931250"/>
+				<Vertex lat="40.49979981748706" lon="-3.43966934996034"/>
+				<Vertex lat="40.49979805755193" lon="-3.43966751375232"/>
+				<Vertex lat="40.49979632455418" lon="-3.43966450068845"/>
+				<Vertex lat="40.49979419618771" lon="-3.43965907940507"/>
+				<Vertex lat="40.49979149567588" lon="-3.43965897301871"/>
+				<Vertex lat="40.49978912318931" lon="-3.43966421699152"/>
+				<Vertex lat="40.49978725550462" lon="-3.43966708820692"/>
+				<Vertex lat="40.49978541475732" lon="-3.43966878256647"/>
+				<Vertex lat="40.49978360094740" lon="-3.43966930007016"/>
+				<Vertex lat="40.49976928823472" lon="-3.43966873622250"/>
+				<Vertex lat="40.49976750136219" lon="-3.43966807687034"/>
+				<Vertex lat="40.49976574142706" lon="-3.43966624066232"/>
+				<Vertex lat="40.49976400842932" lon="-3.43966322759845"/>
+				<Vertex lat="40.49976188006284" lon="-3.43965780631506"/>
+				<Vertex lat="40.49975917955101" lon="-3.43965769992871"/>
+				<Vertex lat="40.49975680706444" lon="-3.43966294390151"/>
+				<Vertex lat="40.49975493937976" lon="-3.43966581511692"/>
+				<Vertex lat="40.49975309863245" lon="-3.43966750947647"/>
+				<Vertex lat="40.49975128482254" lon="-3.43966802698016"/>
+				<Vertex lat="40.49972220931186" lon="-3.43966688155378"/>
+			</Apron>
 		</Aprons>
 		<PaintedElements>
 			<PaintedLine parentGroupID="1" groupIndex="707" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
@@ -310240,14 +310240,6 @@
 				<Vertex lat="40.49019500000000" lon="-3.46034690000000"/>
 				<Vertex lat="40.49019150000000" lon="-3.46033930000000"/>
 			</PaintedLine>
-			<PaintedLine displayName="Hold line C8" parentGroupID="1" groupIndex="9411" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
-				<Vertex lat="40.48849967224063" lon="-3.45755169811823"/>
-				<Vertex lat="40.48833033965876" lon="-3.45776162713478"/>
-			</PaintedLine>
-			<PaintedLine displayName="Hold line C3" parentGroupID="1" groupIndex="9412" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
-				<Vertex lat="40.49060323256269" lon="-3.45202028320392"/>
-				<Vertex lat="40.49055317466969" lon="-3.45174419603271"/>
-			</PaintedLine>
 			<PaintedLine displayName="TWY bay 04 stop mark" parentGroupID="1" groupIndex="11586" type="DEFAULT" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.48418359095208" lon="-3.45983038625723"/>
 				<Vertex lat="40.48418344969675" lon="-3.45984807984093"/>
@@ -310271,6 +310263,14 @@
 			<PaintedLine displayName="TWY bay 04 stop mark" parentGroupID="1" groupIndex="11591" type="DEFAULT" outlineType="NO_OUTLINE" trueAngle="NONE">
 				<Vertex lat="40.48340525241612" lon="-3.45876518347703"/>
 				<Vertex lat="40.48340495164270" lon="-3.45878287364137"/>
+			</PaintedLine>
+			<PaintedLine displayName="Hold line C8" parentGroupID="1" groupIndex="9411" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.48849967224063" lon="-3.45755169811823"/>
+				<Vertex lat="40.48833033965876" lon="-3.45776162713478"/>
+			</PaintedLine>
+			<PaintedLine displayName="Hold line C3" parentGroupID="1" groupIndex="9412" type="HOLD_SHORT_BACKWARD" outlineType="NO_OUTLINE" trueAngle="NONE">
+				<Vertex lat="40.49060323256269" lon="-3.45202028320392"/>
+				<Vertex lat="40.49055317466969" lon="-3.45174419603271"/>
 			</PaintedLine>
 		</PaintedElements>
 		<ApronEdgeLights>
