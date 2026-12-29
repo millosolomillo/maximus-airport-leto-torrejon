@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{A2C082C2-C26A-5521-A2B8-DE5B187830BF}">
+	<LODS>
+		<LOD minSize="45" ModelFile="LETO_PAR_Caseta_Ladrillo_LOD00.gltf"/>
+		<LOD minSize="18" ModelFile="LETO_PAR_Caseta_Ladrillo_LOD01.gltf"/>
+		<LOD minSize="5" ModelFile="LETO_PAR_Caseta_Ladrillo_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_PAR_Caseta_Ladrillo_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

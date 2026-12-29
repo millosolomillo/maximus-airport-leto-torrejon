@@ -58,6 +58,7 @@ Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
 | `no_trees.json`, `tools/no_trees.py` | Areas where the simulator must not grow its own trees, and the script that adds them as polygons (`--write`). |
 | `tools/windsocks.py` | Places the three windsocks of `enaire/wdi.geojson` (`--write`). |
 | `tools/tacan.py` | Places the 3D model of the TACAN TJZ, `LETO_TACAN` (`--write`). See `nota-tacan.md`. |
+| `tools/par.py` | Places the 3D models of the PAR radar and the huts along the runway, `LETO_PAR*` (`--write`). See `nota-par.md`. |
 | `distance_signs.json`, `tools/distance_signs.py` | Runway distance remaining signs: positions, numbers and where they face, and the script that adds them (`--write`). |
 | `taxi_signs.json`, `tools/taxi_signs.py` | Signs beside the holding positions: places, facing and text, and the script that adds them (`--write`). |
 | `tools/no_entry.py` | NO ENTRY signs painted on the ground of C5 and C7, with their wear, and the gap of the centre line under them (`--write`). |
