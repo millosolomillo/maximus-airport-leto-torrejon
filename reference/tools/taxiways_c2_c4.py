@@ -1,4 +1,4 @@
-"""Give taxiways C2, C3 and C4 their present look in LETO.xml: colour, streaks along the way, cracks and tar. The pale end of C3 is in c3_exit.py.
+"""Give taxiways C2, C3 and C4 their present look in LETO.xml: colour, streaks along the way, cracks and tar. What C3 has on its concrete is in c3_exit.py.
 
 The outlines are those of the aprons already in the file, that stay below. The rest was read by eye on recent aerial imagery at its highest zoom.
 The three are of the same concrete as C6, so they take its colour. Few aprons: marks that look the same are one shape, joined by lines 6 mm wide.
@@ -144,16 +144,12 @@ def aprons(s):
           ("C2 asphalt streaks", look(DARK, (70, 66, 68), STREAK, 60), whole(streaks([], -92, -36, rnd, fine=(34, -1386, -1334)).intersection(Polygon(outline(s, 3)).buffer(-.1)), .05)),
           ("C2 dark streaks", look(DARK, SHADE, STREAK, 38), whole(streaks(C2_DARK, -311, -94, rnd, fine=(16, -1384, -1336)).intersection(concrete), .05)),
           ("C2 light streaks", look(STONE, LIGHT, PALE, 36), whole(streaks(C2_LIGHT, -311, -94, rnd, fine=(8, -1384, -1336)).intersection(concrete), .05))]
-    # C3: its end by the runway, newer and paler, is drawn by c3_exit.py on top
+    # C3: only its concrete, the rest is drawn by c3_exit.py on top
     shape = Polygon(c3_outline(s)).buffer(0)
-    long = Polygon([bent(-262, -60), bent(164, -60), bent(164, 40), bent(-262, 40)]).intersection(shape).intersection(box(-1300, -312.5, 0, 0)).difference(Polygon(BEND).buffer(.1))
-    lane = lambda t, across: bent(t, across)
-    scuffs = [LineString([bent(-186 + q * math.cos(math.radians(d)), -28 + q * math.sin(math.radians(d))) for d in range(92, 170, 8)]).buffer(.17) for q in (30, 27.4, 24)]
-    c3 = [("C3 concrete", look(STONE, (136, 128, 120), BASE), one(shape)),
-          ("C3 dark streaks", look(DARK, SHADE, STREAK, 66), whole(streaks(C3_DARK, -255, 163, rnd, lane, (18, -16, 5)).intersection(long), .05)),
-          ("C3 light streaks", look(STONE, LIGHT, PALE, 54), whole(streaks(C3_LIGHT, -255, 163, rnd, lane, (8, -27, 15)).intersection(long), .05)),
-          ("C3 marks", look(DARK, SHADE, MARK, 70), whole(unary_union(scuffs + [LineString([bent(*q) for q in curve([(162, -19.6), (158.6, -20.4), (155.8, -22), (154, -24.6), (152.8, -28)])]).buffer(.7)]).intersection(shape), .05)),
-          ("C3 sealed joint", look(DARK, TAR, MARK, 235), one(LineString([bent(-191.5, -19), bent(-168, -32.6)]).buffer(.24, cap_style="flat").difference(Polygon(BEND))))]
+    # its streaks are drawn by c3_exit.py now: they are still thrown here so that those of C4, which come after, stay as they were
+    for places, fine in ((C3_DARK, (18, -16, 5)), (C3_LIGHT, (8, -27, 15))):
+        streaks(places, -255, 163, rnd, bent, fine)
+    c3 = [("C3 concrete", look(STONE, (136, 128, 120), BASE), one(shape))]
     # C4
     shape = Polygon(outline(s, 2)).buffer(0)
     way = Polygon([(496.5, -92), (496.5, -275), (518.6, -288), (518.6, -92)])

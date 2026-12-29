@@ -217,11 +217,9 @@ def aprons(s):
     c7_new, c63_new, platform = area(1559), area(1558), area(3128)
 
     # C62 and C61
-    lane = unary_union([box(700, -176.8, 1486, -172.9), box(716, -193.9, 1486, -191.6)])
-    straight = [("C62 concrete", look(STONE, CONCRETE, BASE), solid(c62)),
-                ("C62 darker sides", look(DARK, SHADE, BAND, 17), whole(lane.intersection(c62), .05)),
-                ("C62 light streaks", look(STONE, LIGHT, PALE, 34), whole(C62.streaks(C62_LIGHT, 690, 1496, rnd, (8, -204, -163)).intersection(c62), .05)),
-                ("C62 dark streaks", look(DARK, SHADE, STREAK, 38), whole(C62.streaks(C62_DARK, 672, 1500, rnd, (14, -194, -173)).intersection(c62), .05))]
+    straight = [("C62 concrete", look(STONE, CONCRETE, BASE), solid(c62))]
+    # its dirt is drawn by c62.py now: these are still thrown here so that the rest, which comes after, stays as it was
+    C62.streaks(C62_LIGHT, 690, 1496, rnd, (8, -204, -163)), C62.streaks(C62_DARK, 672, 1500, rnd, (14, -194, -173))
     diagonal = [("C61 concrete", look(STONE, CONCRETE, BASE), solid(c61)),
                 ("C61 side of the apron", look(STONE, (126, 117, 107), BASE), one([p for p in getattr(side, "geoms", [side]) if p.area > .5])),
                 ("C61 light streaks", look(STONE, LIGHT, PALE, 34), whole(C61.streaks(C61_LIGHT, -62, 88, rnd, (6, -26, 18)).intersection(c61), .05)),

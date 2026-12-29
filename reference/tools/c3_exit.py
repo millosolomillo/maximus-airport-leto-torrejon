@@ -1,9 +1,10 @@
-"""Give the end of C3 by the runway the look it has now in LETO.xml: pale concrete with a stepped edge against the greyer shoulder, the tone of its
-slabs, the dirt along both edges, joints and dark streaks. It goes over what `taxiways_c2_c4.py` draws, after it.
+"""Give C3 the look it has now in LETO.xml. By the runway, pale concrete with a stepped edge against the greyer shoulder, the tone of its slabs, the
+dirt along both edges, joints and dark streaks. From there to C6, the tone of the concrete, the two dark wheel tracks beside the centre line with
+the pale band between them, and the dirt beside the edge lines. It goes over what `taxiways_c2_c4.py` draws, after it.
 
 Read on recent aerial imagery, used only as a reference: the steps, the tones, the joints and the marks are where they are seen there; the hair streaks
-of the dirt are filling. The outline of the taxiway there was up to 3 m too wide over the grass and the grass tip had a corner: that part of the
-author's apron of C3 is redrawn. The painted lines are not touched.
+of the dirt are filling. The outline of the taxiway was up to 3 m too wide over the grass to the south, 1 m short to the north, and the grass tip had a
+corner: the author's apron of C3 is redrawn there. The painted lines are not touched.
 
 Metres: u along C3 and v across it, as in `taxiways_c2_c4.py`. It can be run again: what it wrote before is replaced.
 
@@ -19,7 +20,7 @@ from scipy.ndimage import gaussian_filter
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import substring, unary_union
 
-from c6 import outline
+from c6 import BEND, outline
 from letoxml import XML_PATH
 from old_area import DARK, STONE, look, one
 from runway import HALF, HEADING, latlon
@@ -28,14 +29,17 @@ from taxiways_c2_c4 import TURN, along_c3, bent, c3_outline, curve, edge_line
 
 SHADE = 60, 54, 47                                                  # of the dark marks
 TAG, FIRST_GROUP, FLOOR = "TWY C3 exit", 11601, 6                   # above the aprons of taxiways_c2_c4.py there
-PALE, GREY = (161, 156, 144), (131, 123, 115)                       # clean slabs, and the shoulders beside them
+PALE = 161, 156, 144                                                # clean slabs by the runway
+REST, GREY, LESS = (136, 128, 120), (106, 98.5, 91), .122             # the concrete by C6, and the rest of C3 and its shoulders: measured on a capture against the runway, and a little less so that the lines stand out as there; how much darker that shows
+DARKER = -190, -40                                                  # from where to where it goes from one to the other
 ASPHALT = -34                                                       # x where the asphalt of the runway ends
 WEST, EAST = 163.2, 402
 # corners of the steps of the pale concrete, towards the south shoulder: where each starts and how far it goes
 STEPS = [(213, -21.2), (262.9, -25.9), (287.9, -29.9), (308, -34), (322.9, -38), (337.5, -41.9), (352.9, -46), (362.7, -50), (372.4, -54.1), (382.9, -58.3), (392.3, -62.2)]
 # edge of the taxiway beside the grass, and round the grass tip
-SOUTH = [(162.2, -28.7), (195, -29.3), (212, -30), (230, -31.4), (250, -33.5), (265, -35.5), (280, -37.5), (295, -39.9), (310, -43), (330, -47.7), (350, -53.2), (370, -60), (383, -65.5), (397.2, -70.1)]
-TIP = [(237.4, 15.9), (241, 16.6), (244.3, 18), (246.8, 20), (248.2, 22.6), (248.3, 25.2), (247, 27.8), (244.4, 30.6)]
+SOUTH = [(-153.4, -34.2), (-140, -30.6), (-128, -28), (-118, -26.6), (-100, -26.3), (-60, -26.5), (-12, -26.8), (40, -27.2), (82, -27.5), (120, -28), (150, -28.4), (162.2, -28.7), (195, -29.3), (212, -30), (230, -31.4), (250, -33.5), (265, -35.5), (280, -37.5), (295, -39.9), (310, -43), (330, -47.7), (350, -53.2), (370, -60), (383, -65.5), (397.2, -70.1)]
+NORTH = [(-215, 18.9), (-195, 19.2), (-106, 18.9), (-12, 18.7), (82, 18.4), (140, 17.8), (200, 17.4), (230, 17.1)]
+TIP = [(237.4, 17.2), (241, 17.5), (244.3, 18.5), (246.8, 20), (248.2, 22.6), (248.3, 25.2), (247, 27.8), (244.4, 30.6)]
 # light of the slabs by cells of 4 m by 1 m, from u 164 and v 17 down: 9 clean, two hundredths and a half less each
 LIGHT_FROM, TONES = (164, 17), [
     "885555555545777555555555555555666666677777777777778887777999", "885555555545377755555555555556666666777777777777788877779998",
@@ -78,6 +82,31 @@ LIGHT_FROM, TONES = (164, 17), [
     "444444442222222233333335555555533333335555557777777444445555", "444444422222222333333355555555333333355555577777774444445555",
     "444444222222223333333555555553333333555555777777744444455555", "444442222222233333335555555533333335555557777777444444555555",
     "444422222222333333355555555333333355555577777774444445555555", "444222222223333333555555553333333555555777777744444455555555"]
+# from C6 to the pale concrete: middle of the way, light by cells of 8 m by 1 m from u -200 and 23 m to the north of that middle (5 is the usual, two hundredths each)
+CENTRE = [(-200, -4.3), (-150, -4.3), (-106, -4.35), (-60, -4.5), (-12, -4.95), (40, -5.35), (82, -5.6), (120, -6), (163, -6.25)]
+WAY_FROM, WAY = (-200, 23), [
+    "3344244434532344434333422342333232333443433446", "2344244434464344433223323344333343344344444544", "2344344444543454434344433454444344454454444554",
+    "2344344444452555444344543464544444444554444554", "2346454445454343344344544454544445444554543441", "3344444445554344344456644454455445544565553453",
+    "3444344445543344454556654565566565554566675654", "2345445455654454665556654565656666555777776766", "2335545445554454554444444344555544444446656665",
+    "1234345334444343433332343333334433333334534654", "4444444444444444444444444444444444444444444444", "1133221123432213344333321144344456545455567567",
+    "5555676655765665334455444334343355433454345466", "3444566556776776433455556434433555534333445566", "3445565655778677545566566543334444334444554455",
+    "4455667777887656666666666554457654555435544358", "5555678777887656677777676765677766666555665557", "5555687766776556666665676755576666655346654457",
+    "5567888766887676677767777766788766766677775448", "4556887766776566676666776655677666665566554345", "5566777656665556666666676555576666656677554456",
+    "4555554433353444445455443434444443444331111324", "6688888888888876567778878888888878888656888888", "5567888887788887677778767888776578886678888888",
+    "5344667654555443233344333443333344444112111224", "6678787778877665566666556565554455565666666667", "6688765456655544444555554544444565555445445457",
+    "5565655557665555555555566766555666665455446457", "4444444456555655554555556655444555555556556446", "5444454455555544443444344443433445555455555446",
+    "7554444455555544433333333333433444554455444457", "5443334445444544433333333223222323443344334435", "5443334444444433323322222222222333443223334345",
+    "7544555564444444444444444447765776654444444444", "5543455667675556545556565444443444543345774773", "4443344466555555654444565434443433553344546534",
+    "5543444566666565555545555444554444543354655541", "4433344556555555555444555444433444543445555444", "6633556665555555444444445434333434543345555445",
+    "5533465655444554444444435444333433544344554344", "3433476545544555444444445543334433544443554446", "3433555445554444443333334334333333433343654347",
+    "3443415445444443332333334233322233322233533347", "4444344454334332322233434333223333323244533257", "4344445665445574447745234331343221322676474444",
+    "4445445554444444444444444444444444444444444235", "5344446644444444444444444444444444444444444444"]
+# dark tracks: metres to the north of the middle, from, to, width, strength
+TRACKS = [(1.3, -200, 163, .3, 1), (-1.4, -200, 163, .34, 1), (-3.2, -135, 160, .2, .6), (3.4, 20, 160, .16, .4), (6, -110, 158, .2, .45), (8.2, 60, 160, .2, .4), (-5.5, 100, 160, .16, .35), (1.3, 163, 170, .2, .6)]
+# dirt without a clear edge: line, width, strength
+GRIME = [([(163, -17.3), (159, -18.4), (155.8, -20.2), (153.6, -22.8), (152.2, -26.4)], .95, .85), ([(163.4, -17.5), (163.8, -22), (163.6, -27)], .5, .5), ([(159, 2), (159.6, -4), (159.2, -11)], 1.7, .42),
+         ([(153, -6), (162, -6.4)], 1.1, .45)]
+SEALED = [(-192.3, -15.9), (-180, -23.4), (-169.2, -30)]            # the thick sealed joint by C6
 # joints seen: along, and across at the ends of the slabs
 JOINTS = [[(164, 2.4), (253, 2)], [(253, 2), (290, 2)], [(243, -2), (292, -2)], [(243, -6), (303, -6.2)], [(255, -9.8), (286, -9.8)], [(285, -13.9), (322, -13.9)], [(279, -14.2), (322, -14.4)],
           [(278, -18.2), (322, -18.2)], [(295, -22.2), (332, -22.2)], [(313, -26.3), (337, -26.3)], [(337.5, -30.3), (344, -30.3)], [(243, -6), (243, -2)], [(287.4, -2.2), (287.4, 3)], [(303, -9.8), (303, -6.2)],
@@ -99,34 +128,47 @@ def tint(light):
     return tuple(round(c * light ** p) for c, p in zip(PALE, (1.7, 1.9, 2.05)))
 
 
-def tones():
-    """Where the concrete is at least as pale as each step: the cells measured, sharp across the slabs and softer along them."""
-    rng = np.random.default_rng(3)
-    t = np.array([[int(c) for c in row] for row in TONES], float)
+def field(table, start, long, amount, seed, reach=3):
+    """The table as a smooth surface, sharp across the way and softer along it; gives where it is over a value, as a shape."""
+    rng = np.random.default_rng(seed)
+    t = np.array([[int(c) for c in row] for row in table], float)
     down, along = t.shape
-    u, v = np.arange(-8, 4 * along + 8, .8), np.arange(-3, down + 3, .25)
-    at, row = np.clip((u - 2) / 4, 0, along - 1.001), np.clip(np.floor(v), 0, down - 1).astype(int)
+    step = long / 5
+    u, v = np.arange(-8, long * along + 8, step), np.arange(-reach, down + reach, .25)
+    at, row = np.clip((u - long / 2) / long, 0, along - 1.001), np.clip(np.floor(v), 0, down - 1).astype(int)
     k = at.astype(int)
     z = t[row][:, k] * (1 - at + k) + t[row][:, k + 1] * (at - k)
     waves = gaussian_filter(rng.standard_normal(z.shape), (1, 6))
-    z = gaussian_filter(z, (1.2, 2.5)) + waves / waves.std() * .22
-    z[[0, -1], :] = z[:, [0, -1]] = -9
-    for least in range(1, 10):
-        solid = Polygon()
-        for g in sorted((Polygon([bent(LIGHT_FROM[0] + a, LIGHT_FROM[1] - b) for a, b in q]).simplify(.1).buffer(0) for q in contour_generator(u, v, z).lines(least - .5) if len(q) > 5), key=lambda g: -g.area):
-            if g.area > 1.5:
-                solid = solid.symmetric_difference(g)
-        yield least, solid
+    return u + start[0], start[1] - v, gaussian_filter(z, (1.2, 2.5)) + waves / waves.std() * amount
+
+
+def over(u, v, z, value, least, put=bent, near=.1):
+    z = z.copy()
+    z[[0, -1], :] = z[:, [0, -1]] = -99
+    solid = Polygon()
+    for g in sorted((Polygon([put(a, b) for a, b in q]).simplify(near).buffer(0) for q in contour_generator(u, v, z).lines(value) if len(q) > 5), key=lambda g: -g.area):
+        if g.area > least:
+            solid = solid.symmetric_difference(g)
+    return solid
+
+
+def tidy(shape, least):
+    """Its pieces without the small ones, nor the small holes."""
+    return [Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > least]) for p in getattr(shape, "geoms", [shape]) if p.geom_type == "Polygon" and p.area > least]
+
+
+def along_way(u, w):
+    """Beside the middle of the way: metres along it and to its north."""
+    return bent(u, w + float(np.interp(u, *zip(*CENTRE))))
 
 
 def new_outline(s):
-    """The apron of C3 with its end redrawn between the grass and the runway."""
+    """The apron of C3 with its edges redrawn between the grass and the runway."""
     old = Polygon(c3_outline(s)).buffer(0)
-    away = Polygon([bent(*q) for q in [(162.2, -90), *curve(SOUTH), (430, -90)]]).buffer(0)                              # grass to the south
-    tip = Polygon([bent(*q) for q in [*curve(TIP), (236, 50), (200, 50), (200, 15.99)]]).buffer(0)
-    more = Polygon([bent(*q) for q in [*curve(TIP), (262, 20), (262, 10), (230, 10)]]).buffer(0)
-    end = box(-855, -110, -500, ASPHALT)
-    g = old.difference(away).union(more.intersection(end)).difference(tip.difference(box(-2000, -400, bent(237.4, 0)[0] - 40, 0))).intersection(box(-3000, -400, 3000, ASPHALT))
+    top = [*NORTH, *curve(TIP)]
+    more = Polygon([bent(*q) for q in [*top, (262, 20), (262, 10), (-215, 10)]]).buffer(0)
+    grass = [Polygon([bent(*q) for q in [*top, (236, 60), (-215, 60)]]).buffer(0), Polygon([bent(*q) for q in [(-153.4, -90), *curve(SOUTH), (430, -90)]]).buffer(0)]
+    g = old.union(more).difference(unary_union(grass)).intersection(box(-3000, -400, 3000, ASPHALT))
     g = max(getattr(g, "geoms", [g]), key=lambda p: p.area)
     new = Polygon(g.exterior).simplify(.02)
     return old if old.symmetric_difference(new).area < 1 else new
@@ -160,11 +202,79 @@ def fading(ways, rgb, opacity, name, area, level):
     return out
 
 
+def worn(part, put, middle, light, colour, lines, bands, first, seed=12):
+    """What a taxiway has on its concrete: its tone, a pale band under the centre line and dark dirt beside the lines, none of it even.
+
+    `put` gives the place of a point from metres along the way and to the north of its middle; `light` is how pale it is, as u, w and a surface;
+    `lines` are where the dirt is (metres to the north of the middle for each u, or nan), its width and its strength."""
+    u, w, z = light
+    lights = np.arange(.7, 1.09, .02)
+    lights = lights[(lights > np.percentile(z, 1) - .02) & (lights < np.percentile(z, 99) + .02)]
+    out = [("way", look(STONE, colour(lights[0]), first), one(part))]
+    for k, least in enumerate(lights[1:], 1):
+        pieces = tidy(over(u, w, z, least - .01, 4, put, .15).intersection(part), 3)
+        if pieces:
+            out.append((f"way {k}", look(STONE, colour(least), first + k), one(pieces)))
+    level = first + len(lights)
+    long, across = middle, np.arange(-24.5, 25, .1)
+    rng = np.random.default_rng(seed)
+    for q, wide in bands:
+        z = np.exp(-((across[:, None] - q) / wide) ** 2 / 2) * (1 + .2 * noise_of(rng, (len(across), len(long)), 3, 5))
+        for n, value in enumerate((.4, .68)):
+            out.append(("pale band", look(STONE, (150, 145, 134), level + n, 74), one(tidy(over(long, across, z, value, .5, put, .05).intersection(part), .4))))
+    z = np.zeros((len(across), len(long)))
+    for where, wide, strong in lines:
+        z = np.maximum(z, np.nan_to_num((strong(long)[None] if callable(strong) else strong) * np.exp(-((across[:, None] - where(long)[None]) / wide) ** 2 / 2)))
+    z = z * (1 + .2 * noise_of(rng, z.shape, 2, 3) + .2 * noise_of(rng, z.shape, 4, 14))
+    for n, value in enumerate((.34, .54, .76)):
+        out.append(("tracks", look(DARK, SHADE, level + 2 + n, 62), one(tidy(over(long, across, z, value, .4, put, .04).intersection(part), .3))))
+    return out, level + 5
+
+
+def way(ground, north, south, at):
+    """From C6 to the pale concrete."""
+    part = Polygon([bent(-262, -60), bent(WEST, -60), bent(WEST, 40), bent(-262, 40)]).intersection(ground).intersection(box(-1300, -312.5, 0, 0)).difference(Polygon(BEND).buffer(.5))
+    part = part.difference(Polygon([bent(-262, -60), bent(-154, -60), bent(-154, -29.5), bent(-262, -29.5)]))            # c6.py draws there
+    part = max(getattr(part, "geoms", [part]), key=lambda g: g.area)
+    u, w, z = field(WAY, WAY_FROM, 8, .3, 7, 16)
+    z = (1 - LESS * np.clip((u - DARKER[0]) / (DARKER[1] - DARKER[0]), 0, 1)) * (1 + .026 * (z - 5))
+    colour = lambda light: tuple(round(p + (q - p) * (1 - light) / LESS) for p, q in zip(REST, GREY))
+    long = np.arange(-201, 172, 1.)
+    middle = lambda x: np.interp(x, *zip(*CENTRE))
+    inside = lambda q, a, b: (lambda x: np.where((x >= a) & (x <= b), q, np.nan))
+    edge = lambda line, more: (lambda x: np.where(x >= line[0][0], np.array([at(line, p) for p in x]) - middle(x) + more, np.nan))
+    lines = [(inside(q, a, b), wide, strong) for q, a, b, wide, strong in TRACKS]
+    lines += [(edge(north, -.6), .5, .85), (edge(north, .55), .36, .7), (edge(south, .6), .52, .85), (edge(south, -.55), .36, .7)]
+    out, level = worn(part, along_way, long, (u, w, z), colour, lines, [(-.05, .62)], 2 - FLOOR)
+    area = part.union(Polygon([bent(WEST - .1, -40), bent(WEST + 9, -40), bent(WEST + 9, 40), bent(WEST - .1, 40)]).intersection(ground))
+    # dirt without a shape
+    rng = np.random.default_rng(13)
+    fine, rows = np.arange(-200, 172, .25), np.arange(-30, 22, .25)
+    z = np.zeros((len(rows), len(fine)))
+    for q, wide, strong in GRIME:
+        for a, b in curve(q, 40):
+            i, j = np.searchsorted(fine, [a - 3 * wide, a + 3 * wide]), np.searchsorted(rows, [b - 3 * wide, b + 3 * wide])
+            spot = strong * np.exp(-((fine[None, i[0]:i[1]] - a) ** 2 + (rows[j[0]:j[1], None] - b) ** 2) / wide ** 2 / 2)
+            z[j[0]:j[1], i[0]:i[1]] = np.maximum(z[j[0]:j[1], i[0]:i[1]], spot)
+    z = z * np.clip(1 + .38 * noise_of(rng, z.shape, 1.2, 1.6) + .34 * noise_of(rng, z.shape, 3.5, 5), .1, 2)
+    for n, value in enumerate((.16, .3, .46, .64)):
+        out.append(("grime", look(DARK, SHADE, level + n, 34), one(tidy(over(fine, rows, z, value, .12, bent, .06).intersection(area), .1))))
+    out.append(("sealed joint", look(DARK, (44, 38, 36), level + 4, 215), one(LineString([bent(*q) for q in SEALED]).buffer(.36, cap_style="flat").difference(Polygon(BEND)))))
+    return out
+
+
+def noise_of(rng, shape, a, b):
+    q = gaussian_filter(rng.standard_normal(shape), (a, b))
+    return q / q.std()
+
+
 def aprons(s, ground):
     rnd = random.Random(3)
     line = lambda name, keep: sorted((p for p in (along_c3(*q) for q in edge_line(s, name)) if keep(*p)), key=lambda p: p[0])
     north = [p for p in line("TWY edge line C2 NE - C3 W", lambda u, v: u > WEST and v < 25) if ground.buffer(3).contains(Point(bent(*p)))]
     south = [p for p in line("TWY edge line C3 E - C6 - C4 SW", lambda u, v: u > WEST and -75 < v < 0) if p[0] < 420]
+    whole_north = [p for p in line("TWY edge line C2 NE - C3 W", lambda u, v: u < WEST + 20 and 0 < v < 25)]
+    whole_south = [p for p in line("TWY edge line C3 E - C6 - C4 SW", lambda u, v: -157 < u < WEST + 20 and -26 < v < 0)]
     at = lambda edge, u: float(np.interp(u, *zip(*edge)))
     steps = [(WEST, at(south, WEST))] + [p for p in south if p[0] < STEPS[0][0]] + [(STEPS[0][0], at(south, STEPS[0][0]))]
     for (u, v), end in zip(STEPS, [q[0] for q in STEPS[1:]] + [EAST]):
@@ -172,10 +282,11 @@ def aprons(s, ground):
     shape = Polygon([bent(*q) for q in [(WEST, at(north, WEST)), *north, (north[-1][0], 40), (EAST, 40), *steps[::-1]]]).buffer(0).intersection(ground)
     shape = max(getattr(shape, "geoms", [shape]), key=lambda g: g.area)
     beside = Polygon([bent(*q) for q in [(WEST, 40), (EAST + 8, 40), (EAST + 8, -85), (WEST, -85)]]).intersection(ground)
-    out = [("shoulders", look(STONE, GREY, -1), one(beside)), ("concrete", look(STONE, tint(.7), 0), one(shape))]
-    for k, solid in tones():
-        g = solid.intersection(shape)
-        pieces = [Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 1]) for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > 1.5]
+    out = way(ground, whole_north, whole_south, at)
+    out += [("shoulders", look(STONE, tuple(round(c) for c in GREY), -1), one(beside)), ("concrete", look(STONE, tint(.7), 0), one(shape))]
+    surface = field(TONES, LIGHT_FROM, 4, .22, 3)
+    for k in range(1, 10):
+        pieces = tidy(over(*surface, k - .5, 1.5).intersection(shape), 1.2)
         if pieces:
             out.append((f"slabs {k}", look(STONE, tint(.7 + .3 * k / 9), k), one(pieces)))
     thin = [LineString([bent(*p) for p in q]).buffer(rnd.uniform(.05, .09), cap_style="flat") for q in JOINTS]
