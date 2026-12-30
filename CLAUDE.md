@@ -3,6 +3,14 @@
 Claude lee este archivo al empezar cada sesión. Vale para todas las personas que trabajan en el escenario y para sus Claude.
 Si algo de aquí choca con lo que pide la persona con la que trabajas, manda la persona, pero avísale.
 
+Con este archivo se cargan solos otros tres, que son igual de importantes:
+
+- Calidad que se espera (detalle, texturas, materiales, luces y suelo): @reference/estandar-modelado-3d.md
+- Niveles de detalle comunes: @reference/estandar-lods.md
+- Cómo se hace una zona, qué hemos aprendido y qué hace cada script: @reference/metodo-de-trabajo.md
+
+Para que se carguen, el chat se abre en la carpeta raíz del repositorio y la rama tiene que llevar lo último de `msfs2024`.
+
 ## Lo primero
 
 1. **No inventar.** Cada dato se marca como medido, deducido o inventado. Si no se sabe, se dice.
@@ -15,7 +23,7 @@ Si algo de aquí choca con lo que pide la persona con la que trabajas, manda la 
 
 - Respuestas en español, claras y cortas. Una sola duda importante cada vez, con una recomendación; lo que tenga una respuesta razonable se decide y se cuenta.
 - Solo se toca el objeto asignado. Los modelos y texturas de otra persona se usan por su nombre, sin cambiarlos ni renombrarlos.
-- **Orden de cada objeto:** entenderlo y ver desde dónde se mira → referencias y medidas → plan corto → volumen simple → detalle → exportar y revisar → colocar → compilar y mirar → nota. El plan y el volumen simple se enseñan antes de seguir.
+- **Orden de cada objeto:** rama nueva → entenderlo y ver desde dónde se mira → referencias y medidas → plan corto → volumen simple → detalle → exportar y revisar → colocar → compilar y mirar → nota. El plan y el volumen simple se enseñan antes de seguir.
 - **El modelo sale de scripts**, con Blender en segundo plano (`-b --factory-startup`). Una corrección se hace en el script, nunca a mano en Blender.
 - El entorno se hace a la vez que el edificio: vallas, farolas, bordillos, puertas con su acceso, pintura. Un edificio bueno en un patio vacío queda pobre.
 - **Ceñirse a la foto aérea.** No adornar de más: jardines, banderas, marquesinas y trastos inventados se han tenido que quitar. Ante la duda, menos cosas y mejor acabadas.
@@ -48,7 +56,7 @@ Si algo de aquí choca con lo que pide la persona con la que trabajas, manda la 
 - Biseles en lo que se ve de cerca y espesor en chapas y marcos.
 - Se revisa por detrás, por debajo y por dentro: sin caras del revés, huecos ni caras que parpadeen.
 - Metros, con el origen en el centro de la base y a ras de suelo. En Blender, el frente es -Y y la derecha, +X.
-- La referencia de calidad son el búnker QRA y las carpas de los cazas (rama `3d-modeling`): si al lado de ellos se nota cuál es el flojo, no está terminado.
+- La referencia de calidad son el búnker QRA y las carpas de los cazas; para edificios con su entorno, también el SAER y el 43 Grupo. Si al lado de ellos se nota cuál es el flojo, no está terminado.
 - **El detalle va donde se mira desde el avión al rodar**, en cabina y en externa. Lo que nadie ve va sencillo.
 - Láminas finas (hojas, vallas, carteles): dos caras simples con las mismas normales. Con `doubleSided` salen negras por detrás.
 - Puertas a las que se pueda llegar, focos centrados y fachadas ordenadas: son los fallos que más se ven.
@@ -66,8 +74,19 @@ Si algo de aquí choca con lo que pide la persona con la que trabajas, manda la 
 - Un mapa de detalle por tipo de superficie: el del hormigón sobre chapa da a todo el mismo dibujo rugoso.
 
 **Niveles de detalle y FPS**
-- Cuatro niveles en objetos con detalle; en piezas sencillas bastan dos. Cada nivel baja mucho respecto al anterior sin que cambie la silueta.
-- El último lleva `minSize="0"` si no debe desaparecer. Los triángulos por nivel se apuntan en la nota.
+- **Los niveles son comunes a todo el proyecto**: el tipo de objeto decide cuántos lleva, su `minSize` y sus vértices. La tabla está en `reference/estandar-lods.md`; en resumen:
+
+| Tipo de objeto | `minSize` |
+|---|---|
+| Edificio principal, abierto o visto de cerca | 150 / 45 / 14 / 3 / 0 |
+| Edificio cerrado | 60 / 25 / 8 / 0 |
+| Estructura repetida (carpa, torre de luz) | 50 / 20 / 5 / 0 |
+| Equipo o vehículo | 40 / 14 / 3 / 0 |
+| Mobiliario y plantas propias | 20 / 6 / 0 |
+
+- En piezas muy sencillas bastan dos. Cada nivel lleva la mitad de vértices que el anterior o menos, sin que cambie la silueta y sin que desaparezca nada grande.
+- El simulador también cuenta los vértices: pide un 1 % de pantalla por cada 2.500. Se comprueba con `niveles.py`.
+- El último lleva `minSize="0"`. Los triángulos por nivel se apuntan en la nota.
 - Cuanto más se repite un objeto, más ligeros sus niveles lejanos.
 - **Los FPS mandan desde el diseño.** El presupuesto de triángulos y texturas se fija antes de modelar, según desde dónde se ve y cuántas veces se repite.
 - Pocos materiales, compartidos en toda la zona. Antes de hacer una pieza o una textura, mirar si ya hay una parecida en el paquete.
@@ -120,7 +139,14 @@ Si algo de aquí choca con lo que pide la persona con la que trabajas, manda la 
 ## Ramas
 
 - `msfs2024` es la rama común: solo entra lo terminado y aprobado. `master` guarda la versión de MSFS 2020 y no se toca.
-- Una rama por objeto o por persona, con nombre claro. Nadie sube a la rama de otra persona ni une ramas sin permiso.
+- **Cada trabajo empieza en su propia rama**, sacada de `msfs2024` con lo último. El prefijo dice qué es:
+  - `feat/<nombre>`: algo nuevo, que no existía. `feat/hangar-claex`
+  - `modif/<nombre>`: un cambio en algo que ya estaba. `modif/niveles-torre`
+  - `fix/<nombre>`: arreglar un fallo. `fix/luces-43-grupo`
+- Una sola cosa por rama, con nombre corto, en minúsculas, sin tildes y con guiones. Si por el camino sale otro trabajo, va en otra.
+- Claude crea la rama en el ordenador antes del primer cambio y dice cómo se llama. Subirla sigue necesitando permiso.
+- Las ramas anteriores a esta norma se terminan como están; lo siguiente ya lleva prefijo.
+- Nadie sube a la rama de otra persona ni une ramas sin permiso.
 - En una rama de objeto, `LETO.xml` no se sube hasta el momento de integrar, para no pisarse.
 - Antes de subir, bajar lo último. Nunca `push --force` en una rama compartida.
 - Cada commit, una sola cosa, con un mensaje que diga qué cambia.
@@ -158,6 +184,7 @@ Las de modelado están en `reference/tools/3d/`; cada una explica su uso en la c
 | `exportar.py` | del `.blend` a `ModelLib`, con los materiales, luces y niveles de MSFS. El material se decide por su **nombre** (`_LED`, `_Cristal`, `_Malla`, `_Hojas`, `_Colision`). No hace falta el plugin de Asobo |
 | `texturas.py` | de `blender/textures` a `ModelLib/texture`, con su `.png.xml` |
 | `revisar.py` | triángulos por nivel, texturas, píxeles por metro y GUID repetidos |
+| `niveles.py` | si los niveles cumplen la norma común: vértices, distancia y salto de cada cambio. Sin nombre de objeto, repasa todos |
 | `rayos.py` | caras del revés y huecos, vistos desde fuera |
 | `triangulos.py` | dibujos del suelo que rellenan de más |
 | `colocar.py` | plantilla del script de colocación: se copia a `reference/tools/<objeto>.py` |
@@ -171,7 +198,10 @@ Las de modelado están en `reference/tools/3d/`; cada una explica su uso en la c
 blender -b --factory-startup blender/leto_<objeto>.blend --python reference/tools/3d/exportar.py -- . LETO_<Objeto> 50,20,5,0
 python reference/tools/3d/texturas.py . LETO_<Objeto>
 python reference/tools/3d/revisar.py . LETO_<Objeto>
+python reference/tools/3d/niveles.py . LETO_<Objeto>
 ```
+
+Los scripts que colocan cada zona (`saer_buildings.py`, `grupo43_buildings.py`, `motores.py`...) y su orden están en `reference/metodo-de-trabajo.md`.
 
 ## Vídeos de avance
 
@@ -183,11 +213,11 @@ Un rótulo por zona, cierre de EOG PRODUCTIONS con su escudo, la misma canción 
 - [ ] Visto en el simulador por todos los lados, de cerca y alejándose, y de noche si lleva luz.
 - [ ] Apoya bien y no estorba a aviones, líneas ni objetos vecinos.
 - [ ] `validate.py` da 0 errores y el paquete compila.
-- [ ] `revisar.py` dice "todo bien" y `rayos.py` no encuentra caras del revés.
+- [ ] `revisar.py` y `niveles.py` dicen "todo bien" y `rayos.py` no encuentra caras del revés.
 - [ ] Al lado del QRA y de las carpas, no se nota cuál es el flojo.
 - [ ] Triángulos por nivel apuntados y FPS medidos antes y después.
 - [ ] `.blend` sin rutas personales.
 - [ ] Nota escrita, con lo que queda sin comprobar.
 - [ ] Visto bueno del autor del aeropuerto. Solo entonces pasa a `msfs2024`.
 
-Más detalle de fuentes, herramientas y trabajo pendiente: `reference/README.md`. Estándar de modelado completo: `reference/estandar-modelado-3d.md`, de momento en la rama `3d-modeling`.
+Más detalle de fuentes, herramientas y trabajo pendiente: `reference/README.md`. Vegetación: `reference/guia-vegetacion.md`. Estudio de niveles de detalle: `reference/estudio-lods.md`.

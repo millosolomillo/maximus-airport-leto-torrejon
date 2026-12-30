@@ -21,8 +21,14 @@ Official data used to validate the scenery. / Datos oficiales usados para valida
 [`estandar-modelado-3d.md`](estandar-modelado-3d.md): what every 3D object must meet; `LETO_QRA` and `LETO_Caseta_Caza_*` are the reference. /
 Lo que debe cumplir todo objeto 3D; la referencia son el QRA y las carpas.
 
+- [`estandar-lods.md`](estandar-lods.md): common levels of detail / niveles de detalle comunes, por tipo de objeto.
+- [`metodo-de-trabajo.md`](metodo-de-trabajo.md): how a zone is made and what each placing script does / cómo se hace una zona y qué hace cada script.
+- [`estudio-lods.md`](estudio-lods.md): study of the levels of detail of the 312 models / estudio de los 312 modelos.
+
+`CLAUDE.md` loads the first two and the standard in every session. / `CLAUDE.md` carga los dos primeros y el estándar en cada sesión.
+
 ## Tools / Herramientas
-Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`).
+Requires Python 3 + `matplotlib` + `pillow` (`pip install matplotlib pillow`). `tools/3d/niveles.py` also needs `numpy` + `scipy`.
 
 | Script | Purpose |
 |---|---|
