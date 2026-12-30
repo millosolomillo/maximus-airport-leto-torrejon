@@ -93,7 +93,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 12,
+   "count": 24,
    "max": [
     110.4000015258789,
     0,
@@ -109,51 +109,51 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 12,
+   "count": 24,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 12,
+   "count": 24,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 24,
+   "count": 51,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 144,
+   "byteLength": 288,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 144,
-   "byteOffset": 144,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 96,
+   "byteLength": 288,
    "byteOffset": 288,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 384,
+   "byteLength": 192,
+   "byteOffset": 576,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 102,
+   "byteOffset": 768,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 432,
+   "byteLength": 872,
    "uri": "LETO_SO_CTierra_16_LOD00.bin"
   }
  ],

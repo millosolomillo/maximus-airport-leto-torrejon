@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 8,
+   "count": 136,
    "max": [
     100.80000305175781,
     0,
-    35.05305099487305
+    35.68239974975586
    ],
    "min": [
     -100.80000305175781,
     0,
-    -35.05305099487305
+    -35.68239974975586
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 8,
+   "count": 136,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 8,
+   "count": 136,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 18,
+   "count": 381,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 96,
+   "byteLength": 1632,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 96,
-   "byteOffset": 96,
+   "byteLength": 1632,
+   "byteOffset": 1632,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 64,
-   "byteOffset": 192,
+   "byteLength": 1088,
+   "byteOffset": 3264,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 36,
-   "byteOffset": 256,
+   "byteLength": 762,
+   "byteOffset": 4352,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 292,
+   "byteLength": 5116,
    "uri": "LETO_SO_Senda_7_LOD00.bin"
   }
  ],

@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.154",
+   "name": "m.153",
    "primitives": [
     {
      "attributes": {
@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 15,
+   "count": 27,
    "max": [
-    58.7552490234375,
+    58.61320114135742,
     0,
-    59.812801361083984
+    59.669898986816406
    ],
    "min": [
-    -58.7552490234375,
+    -58.61320114135742,
     0,
-    -59.812801361083984
+    -59.669898986816406
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 15,
+   "count": 27,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 15,
+   "count": 27,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 33,
+   "count": 54,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 180,
+   "byteLength": 324,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 180,
-   "byteOffset": 180,
+   "byteLength": 324,
+   "byteOffset": 324,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 120,
-   "byteOffset": 360,
+   "byteLength": 216,
+   "byteOffset": 648,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 66,
-   "byteOffset": 480,
+   "byteLength": 108,
+   "byteOffset": 864,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 548,
+   "byteLength": 972,
    "uri": "LETO_SO_CSenda_4_LOD00.bin"
   }
  ],

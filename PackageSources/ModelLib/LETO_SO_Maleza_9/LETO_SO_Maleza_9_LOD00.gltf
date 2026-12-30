@@ -93,7 +93,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 102,
+   "count": 124,
    "max": [
     100.80000305175781,
     0,
@@ -109,51 +109,51 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 102,
+   "count": 124,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 102,
+   "count": 124,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 288,
+   "count": 354,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 1224,
+   "byteLength": 1488,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1224,
-   "byteOffset": 1224,
+   "byteLength": 1488,
+   "byteOffset": 1488,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 816,
-   "byteOffset": 2448,
+   "byteLength": 992,
+   "byteOffset": 2976,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 576,
-   "byteOffset": 3264,
+   "byteLength": 708,
+   "byteOffset": 3968,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 3840,
+   "byteLength": 4676,
    "uri": "LETO_SO_Maleza_9_LOD00.bin"
   }
  ],

@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.130",
+   "name": "m.129",
    "primitives": [
     {
      "attributes": {
@@ -121,7 +121,7 @@
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 228,
+   "count": 234,
    "type": "SCALAR"
   }
  ],
@@ -146,14 +146,14 @@
   },
   {
    "buffer": 0,
-   "byteLength": 456,
+   "byteLength": 468,
    "byteOffset": 2688,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 3144,
+   "byteLength": 3156,
    "uri": "LETO_SO_CHierba_51_LOD00.bin"
   }
  ],

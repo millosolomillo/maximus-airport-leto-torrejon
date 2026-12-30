@@ -97,12 +97,12 @@
    "max": [
     10.637100219726562,
     0,
-    11.024999618530273
+    11.00314998626709
    ],
    "min": [
     -10.637100219726562,
     0,
-    -11.024999618530273
+    -11.00314998626709
    ],
    "type": "VEC3"
   },
@@ -121,7 +121,7 @@
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 12,
+   "count": 15,
    "type": "SCALAR"
   }
  ],
@@ -146,14 +146,14 @@
   },
   {
    "buffer": 0,
-   "byteLength": 24,
+   "byteLength": 30,
    "byteOffset": 224,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 248,
+   "byteLength": 256,
    "uri": "LETO_SO_CTierra_61_LOD00.bin"
   }
  ],

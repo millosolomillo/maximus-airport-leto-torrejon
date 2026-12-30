@@ -11,7 +11,7 @@ Los campos entre la pista vieja y la calle de rodaje, la isla junto a la platafo
 | `LETO_SO_Senda_*` | sendas y las dos motas de tierra, 5 ha | `DIRT` |
 | `LETO_SO_Losa_*`, `LETO_SO_Negro_*` | tres losas pequeñas y una tira de asfalto | `CONCRETE`, `ASPHALT` |
 
-101 mallas proyectadas, 3205 triángulos, un solo nivel. Van por debajo del pavimento del autor, que no se toca.
+101 mallas proyectadas, 5051 triángulos, un solo nivel. Van por debajo del pavimento del autor, que no se toca.
 
 - **Texturas**: `LETO_SO_Suelo_Detalle`, el mapa de color (4096, 4 píxeles por metro); `LETO_SO_Labrado` (2048, baldosa de 8 m) y `LETO_SO_Tierra` (1024, baldosa de 4 m). La maleza usa `LETO_Naves_Hierba`; las losas y la tira, `LETO_JP_Firme` y `LETO_JP_Asfalto`: **esta rama sale de `feat/depositos-combustible` y necesita sus texturas**. Unos 32 millones de píxeles nuevos.
 - Las baldosas no llevan manchas grandes: con ellas se veía la cuadrícula desde el aire. La variación va en el mapa.
@@ -30,7 +30,12 @@ python reference/tools/suroeste_monticulos.py --write     el relieve de los dos 
 
 ## Campos exteriores
 
-Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vieja: 1,84 km², 208 mallas y 3.133 triángulos, un nivel. Un solo mapa de 4096 a 2,4 píxeles por metro, pensado para verse desde el aire; de cerca pone el grano la baldosa. Son la primera pasada: los paneles solares irán en 3D y ahora solo está su explanada.
+Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vieja: 1,84 km², 209 mallas y 3.424 triángulos, un nivel. Un solo mapa de 4096 a 2,4 píxeles por metro, pensado para verse desde el aire; de cerca pone el grano la baldosa. Los paneles solares irán en 3D; ahora solo está su explanada.
+
+Segunda versión, sin ver en el simulador:
+- El tono de cada celda de 5 m se ha vuelto a leer con más detalle. Los árboles y sus sombras se quitan de la lectura, para que no queden manchas negras en el suelo.
+- El arado lleva sus vetas, rodadas de tractor y cabeceras. Las manchas se funden a lo largo del surco y las parcelas acaban redondeadas.
+- Lo que verdea, los caminos (cada uno con lo que se marca) y la franja de rastrojo están calcados.
 
 ## Montículos
 
@@ -40,7 +45,8 @@ Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vie
 - **Medido**, con 93 puntos del terreno sin tocar y 35 del foso: el aeropuerto aplasta el relieve, y no igual en todas partes: un 2 % en el extremo oeste y un 28 % en el este. Las alturas de `suroeste_monticulos.txt` van aumentadas punto a punto para compensarlo.
 - **Medido**: en `Heightmap`, los datos van por filas del lado 1 al 2 y de izquierda a derecha.
 - Los seis `Rectangle` no llegan a la plataforma ni a la calle de rodaje.
-- Pintura: pie y arista salen del relieve; el color, de la imagen. Las costuras y los regueros del talud son inventados.
+- Pintura: pie y arista salen del relieve; el color, de la imagen. Las costuras, los paños removidos, la banda clara al pie, las líneas de matas y el hilo de tierra junto a la plataforma están calcados de la imagen, con medio metro de error; los del montículo sur son menos porque la imagen se ve peor.
+- **Medido** en el simulador, con 56 puntos en cuatro perfiles, ya con el relieve corregido: de 6,3 a 7,5 m de alto y cima plana, y el del norte cae en su sitio con 0,2 m de error. El talud acaba 2 o 3 m más afuera que el pie dibujado en la primera versión: la tierra llega ahora hasta la línea de matas y se deshace en 3 o 4 m, sin corte recto.
 
 ## De dónde sale cada cosa
 
@@ -52,12 +58,12 @@ Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vie
 ## Sin comprobar
 
 - El color corregido y los FPS en el simulador.
-- El relieve de los montículos ya corregido: compilar, medir con el avión y ajustar si queda algún decímetro.
-- Los campos exteriores: color, borde con el terreno del simulador y si el pinar del extremo suroeste lo pone el propio simulador.
+- Los campos exteriores: color de la segunda versión y borde con el terreno del simulador.
 - Si `DIRT` y `GRASS` se portan bien al rodar.
 
 ## Pendiente
 
 - Casetas, árboles del borde de la pista vieja y postes de luz de la calle.
 - Paneles de la planta solar en 3D.
-- Árboles del extremo suroeste, si el simulador no los pone.
+- Árboles: el simulador no pone los del extremo suroeste. Hay que identificarlos uno a uno. La altura del suelo en 65 de esos sitios ya está medida, en `blender/leto_suroeste/arboles_alturas.txt`.
+- El suelo bajo el bosquete: en la imagen solo se ven las copas, así que será deducido. Ahora lleva una mancha provisional.

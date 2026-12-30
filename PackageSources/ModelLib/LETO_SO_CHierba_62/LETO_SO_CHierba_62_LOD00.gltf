@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.141",
+   "name": "m.140",
    "primitives": [
     {
      "attributes": {
@@ -93,7 +93,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 73,
+   "count": 76,
    "max": [
     110.4000015258789,
     0,
@@ -109,51 +109,51 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 73,
+   "count": 76,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 73,
+   "count": 76,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 201,
+   "count": 210,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 876,
+   "byteLength": 912,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 876,
-   "byteOffset": 876,
+   "byteLength": 912,
+   "byteOffset": 912,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 584,
-   "byteOffset": 1752,
+   "byteLength": 608,
+   "byteOffset": 1824,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 402,
-   "byteOffset": 2336,
+   "byteLength": 420,
+   "byteOffset": 2432,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 2740,
+   "byteLength": 2852,
    "uri": "LETO_SO_CHierba_62_LOD00.bin"
   }
  ],

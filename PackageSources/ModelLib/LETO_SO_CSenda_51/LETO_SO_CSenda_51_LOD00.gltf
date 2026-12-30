@@ -20,10 +20,10 @@
  "nodes": [
   {
    "mesh": 0,
-   "name": "LETO_SO_CTierra_80_LOD00",
+   "name": "LETO_SO_CSenda_51_LOD00",
    "extensions": {
     "ASOBO_unique_id": {
-     "id": "LETO_SO_CTierra_80_LOD00"
+     "id": "LETO_SO_CSenda_51_LOD00"
     }
    }
   }
@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.079",
+   "name": "m.200",
    "primitives": [
     {
      "attributes": {
@@ -93,68 +93,68 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 19,
+   "count": 20,
    "max": [
-    108.42500305175781,
+    45.80830001831055,
     0,
-    47.525001525878906
+    51.42499923706055
    ],
    "min": [
-    -108.42500305175781,
+    -45.80830001831055,
     0,
-    -47.525001525878906
+    -51.42499923706055
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 19,
+   "count": 20,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 19,
+   "count": 20,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 51,
+   "count": 39,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 228,
+   "byteLength": 240,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 228,
-   "byteOffset": 228,
+   "byteLength": 240,
+   "byteOffset": 240,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 152,
-   "byteOffset": 456,
+   "byteLength": 160,
+   "byteOffset": 480,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 102,
-   "byteOffset": 608,
+   "byteLength": 78,
+   "byteOffset": 640,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 712,
-   "uri": "LETO_SO_CTierra_80_LOD00.bin"
+   "byteLength": 720,
+   "uri": "LETO_SO_CSenda_51_LOD00.bin"
   }
  ],
  "images": [
