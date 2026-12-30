@@ -2,6 +2,7 @@
 <ModelInfo version="1.1" guid="{C5104C75-C44C-57DC-855A-80C0B0FD5F16}">
 	<LODS>
 		<LOD minSize="20" ModelFile="LETO_JP_Losa_LOD00.gltf"/>
-		<LOD minSize="0" ModelFile="LETO_JP_Losa_LOD01.gltf"/>
+		<LOD minSize="6" ModelFile="LETO_JP_Losa_LOD01.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_JP_Losa_LOD02.gltf"/>
 	</LODS>
 </ModelInfo>

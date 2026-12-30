@@ -37,7 +37,7 @@ def uv(n, u, v):                            # metros dentro de la zona, desde ab
 
 
 S = lambda *c: np.array(c, float) / 255
-BLANCO, GRIS, HORM, OXIDO, POLVO = S(204, 199, 180), S(140, 142, 138), S(148, 142, 127), S(112, 66, 38), S(150, 134, 104)
+BLANCO, GRIS, HORM, OXIDO, POLVO = S(168, 164, 148), S(116, 118, 114), S(116, 113, 101), S(88, 56, 36), S(118, 106, 84)          # oscuros a proposito: el simulador los aclara 1,5 veces (medido en una captura)
 
 
 def ruido(g, h, w, s, giro=False):          # ruido suave de tamano s; giro: sigue de un borde al opuesto
