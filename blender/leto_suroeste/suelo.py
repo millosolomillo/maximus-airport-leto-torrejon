@@ -12,8 +12,10 @@ T, N = 1008.0, 4096; K = N / T; BALDOSA = {'Labrado': 8.0, 'Maleza': 6.0, 'Senda
 # franjas del mapa: a y x de arriba a la izquierda, largo, alto y fila del mapa, en metros. Entre franjas que se tocan, las filas van a multiplos de 24, la vuelta comun de las baldosas
 FRANJA = [(-3720, -27, 1008, 273, 0), (-2712, -27, 1008, 273, 288), (-3720, -328, 1008, 95, 576), (-2712, -328, 960, 132, 672), (-3720, 106, 1008, 80, 816), (-2712, 106, 1008, 80, 912)]
 TONOS = [np.array([(112, 79, 63), (125, 88, 66), (122, 92, 76), (131, 96, 73), (135, 101, 78), (139, 106, 82), (142, 111, 86), (147, 116, 90), (151, 122, 96), (156, 129, 103), (164, 138, 112), (172, 146, 121), (182, 156, 131), (193, 174, 148)], 'f4'), np.array([(72, 52, 46), (84, 64, 54), (95, 74, 62), (104, 83, 70), (118, 85, 65), (113, 91, 77), (120, 98, 83), (131, 100, 79), (128, 107, 89), (136, 113, 93), (140, 120, 100), (147, 126, 106), (155, 133, 110), (154, 136, 121), (166, 141, 116), (147, 138, 138), (172, 149, 125), (182, 158, 133), (190, 168, 141), (201, 181, 157)], 'f4')]                       # tierra arada; y maleza, sendas y motas
+q = TONOS[0]; m = q.mean(0); u = q.mean(1, keepdims=True); TONOS[0] = (m.mean() + (u - m.mean()) * .88) * (q / u + (m / m.mean() - q / u) * .45)      # las vetas de lo arado, menos rojas y con menos contraste: en el simulador salian mas marcadas que en la imagen
 # de la imagen al simulador: la calle de rodaje es (171, 155, 139) en la imagen y (218, 203, 196) alli; el azul se sube menos, a proposito, para no enfriar la tierra
-LUZ = np.array((1.28, 1.26, 1.25)); NEUTRO = {'Maleza': (166., 143, 92), 'Losa': (165., 150, 131), 'Labrado': (178., 136, 100), 'Senda': (178., 136, 100)}; POT = {'Maleza': 1.1, 'Losa': .88, 'Labrado': .95, 'Senda': .95}
+# TOQUE sale de comparar dos capturas desde el aire con la imagen, celda a celda: el azul salia un 13 % alto y dejaba la tierra rosada y la maleza morada
+LUZ = np.array((1.28, 1.26, 1.25)); TOQUE = {'Labrado': (.96, .99, .905), 'Maleza': (.985, 1., .89), 'Senda': (.985, 1., .93), 'Losa': (1., 1., .95)}; NEUTRO = {'Maleza': (166., 143, 92), 'Losa': (165., 150, 131), 'Labrado': (178., 136, 100), 'Senda': (178., 136, 100)}; POT = {'Maleza': 1.1, 'Losa': .88, 'Labrado': .95, 'Senda': .95}
 
 
 def suave(P):                                                    # redondea las esquinas de una senda
@@ -74,7 +76,7 @@ def franja(q):
         if dos: B = LineString(P); mezcla((112, 90, 64), np.clip(gf(raster([(an * .2, P)], a0, x0, h, w), 1) * (.7 + .4 * fi) * 1.1, 0, .6)); [mezcla((202, 180, 146), gf(raster([(.7, list(B.offset_curve(s * .95).coords))], a0, x0, h, w), .8) * .55) for s in (-1, 1)]
     lo = raster(d.LOSAS, a0, x0, h, w); mezcla((196, 182, 158), lo)
     # donde manda cada superficie, el mapa multiplica a su textura
-    se = np.clip(raster([(an, suave(P)) for an, _, P in d.SENDAS], a0, x0, h, w) + mota, 0, 1); val = lambda s: (np.maximum(im, 1) * LUZ / NEUTRO[s]) ** (1 / POT[s])
+    se = np.clip(raster([(an, suave(P)) for an, _, P in d.SENDAS], a0, x0, h, w) + mota, 0, 1); val = lambda s: (np.maximum(im, 1) * LUZ * TOQUE[s] / NEUTRO[s]) ** (1 / POT[s])
     o = val('Maleza') * (1 - lab)[..., None] + val('Labrado') * lab[..., None]; o = o * (1 - se)[..., None] + val('Senda') * se[..., None]; return o * (1 - lo)[..., None] + val('Losa') * lo[..., None]
 
 

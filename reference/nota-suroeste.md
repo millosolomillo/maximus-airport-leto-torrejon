@@ -1,6 +1,6 @@
 # Suelo del suroeste
 
-Los campos entre la pista vieja y la calle de rodaje, la isla junto a la plataforma, y las franjas norte y sur. Primera fase; 70 hectáreas. **Sin compilar ni ver en el simulador.**
+Los campos entre la pista vieja y la calle de rodaje, la isla junto a la plataforma, y las franjas norte y sur. Primera fase; 70 hectáreas. La primera versión se vio en el simulador el 30-12-2026: forma bien, color demasiado rojizo. **La segunda, con el color corregido, está sin ver.**
 
 ## Qué es
 
@@ -30,13 +30,13 @@ python reference/tools/suroeste.py --write         lo coloca; --remove lo quita
 
 - **Medido** sobre la imagen aérea reciente, 1 a 2 m: parcelas, lindes, sendas, motas, losas y los corros sin arar. El tono de cada celda, leído en la misma imagen. El encaje se comprobó con el borde del pavimento.
 - **Medido** en el modelo del terreno del IGN (malla de 5 m): las motas miden unos 6 o 7 m de alto.
-- **Deducido**: el paso de los colores de la imagen al simulador, con la calle de rodaje como referencia.
+- **Deducido**: el paso de los colores de la imagen al simulador, con la calle de rodaje como referencia. En dos capturas desde el aire de la primera versión el azul salía un 13 % alto, y eso dejaba la tierra rosada y la maleza morada: se baja en el mapa (`TOQUE`, en `suelo.py`), y las vetas llevan menos contraste.
 - **Deducido**: franja norte, de 2170 a 2630 m al suroeste del centro de la pista; la imagen buena no cargó y se repite lo de los lados.
 - **Inventado**: el dibujo fino, es decir, surcos, terrones, matas sueltas y piedras.
 
 ## Sin comprobar
 
-- Colores, relieve de los surcos y FPS en el simulador.
+- El color corregido y los FPS en el simulador.
 - **Si el terreno del simulador trae las motas.** Si no, hay que modelarlas.
 - Si `DIRT` y `GRASS` se portan bien al rodar.
 
