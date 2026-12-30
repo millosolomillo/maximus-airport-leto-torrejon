@@ -1,18 +1,20 @@
-"""Coloca en LETO.xml el suelo del suroeste: los campos entre la pista vieja y la calle de rodaje, la isla junto a la plataforma y las franjas norte y sur.
+"""Coloca en LETO.xml el suelo del suroeste: los campos entre la pista vieja y la calle de rodaje, la isla junto a la plataforma, las franjas norte y sur
+y los campos exteriores (labrados del norte, matorral, suelo de la planta solar y extremo de la pista vieja).
 
 python reference/tools/suroeste.py [--xml RUTA] [--write] [--remove]
 
 Se puede repetir: lo que escribio antes se sustituye. Sin --write no guarda nada; --remove lo quita. No toca nada de nadie mas.
-Las mallas y su sitio: suroeste_suelo.txt, que escribe blender/leto_suroeste/suelo.py. Van por debajo de los pavimentos del autor: donde se cruzan, se ve lo suyo.
+Las mallas y su sitio: suroeste_suelo.txt y suroeste_campos.txt, que escriben blender/leto_suroeste/suelo.py y campos.py. Van por debajo de los pavimentos del autor: donde se cruzan, se ve lo suyo.
 """
 import argparse, math, os, re, uuid
 
 from letoxml import ROOT, XML_PATH
 
 TAG, SUELO, LISO = "Suroeste", 25001, 25301                                   # etiqueta y primeros numeros de grupo
+CAMPOS = 26001                                                               # y el de los campos exteriores
 LAT0, LON0, RUMBO = 40.49674601491930, -3.44587428999611, 43.38000106811523   # centro y rumbo de la pista, los de runway.py
 M_LAT, M_LON = 111035.0, 111320 * math.cos(math.radians(LAT0)) * 1.0017
-PISO = {"Maleza": 0, "Labrado": 1, "Senda": 2, "Losa": 3, "Negro": 3}         # quien se dibuja encima de quien
+PISO = {"Maleza": 0, "Labrado": 1, "Senda": 2, "Losa": 3, "Negro": 3, "CHierba": 0, "CTierra": 1, "CSenda": 2, "CSolar": 2}         # quien se dibuja encima de quien
 guid = lambda n: "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, "maximus-airport-leto-torrejon/" + n)).upper() + "}"
 
 
@@ -23,7 +25,7 @@ def ll(a, x):
 
 def contornos():
     """Contorno de cada campo, sin sus huecos, con un punto cada varios metros."""
-    t = open(os.path.join(ROOT, "blender", "leto_suroeste", "suelo_borde.wkt"), encoding="utf-8").read()
+    t = "".join(open(os.path.join(ROOT, "blender", "leto_suroeste", f), encoding="utf-8").read() for f in ("suelo_borde.wkt", "campos_borde.wkt"))
     for p in re.findall(r"\(\(([^()]*)\)", t):
         V = [tuple(map(float, q.split())) for q in p.split(",")]
         S = [V[0]]
@@ -46,15 +48,18 @@ def main():
         old += n
     F, C = [], []
     if not a.remove:
-        F = [r.rstrip("\n").split("|") for r in open(os.path.join(ROOT, "reference", "tools", "suroeste_suelo.txt"), encoding="utf-8") if r[0] != "#"]
+        for f, g in (("suroeste_suelo.txt", SUELO), ("suroeste_campos.txt", CAMPOS)):
+            R = [r.rstrip("\n").split("|") for r in open(os.path.join(ROOT, "reference", "tools", f), encoding="utf-8") if r[0] != "#"]
+            F += [(g + i, *r) for i, r in enumerate(R)]
         C = list(contornos())
     usados = {int(g) for g in re.findall(r'groupIndex="(\d+)"', s)}
-    if usados & (set(range(SUELO, SUELO + len(F))) | set(range(LISO, LISO + len(C)))) or SUELO + len(F) > LISO:
-        raise SystemExit("indices de grupo ya usados: cambiar SUELO o LISO")
+    nuevos = [f[0] for f in F] + list(range(LISO, LISO + len(C)))
+    if usados & set(nuevos) or len(set(nuevos)) < len(nuevos):
+        raise SystemExit("indices de grupo ya usados: cambiar SUELO, LISO o CAMPOS")
     new = ""
-    for i, (k, u, v, tipo) in enumerate(F):                                  # surface: el tipo de suelo; sin el, el simulador lo toma todo por asfalto
+    for g, k, u, v, tipo in F:                                               # surface: el tipo de suelo; sin el, el simulador lo toma todo por asfalto
         m = "LETO_SO_" + k
-        new += (f'\t<ProjectedMesh displayName="{TAG} {k.replace("_", " ").lower()}" groupIndex="{SUELO + i}" priority="{PISO[k.split("_")[0]]}" surface="{tipo}" groundMerging="FALSE">\n'
+        new += (f'\t<ProjectedMesh displayName="{TAG} {k.replace("_", " ").lower()}" groupIndex="{g}" priority="{PISO[k.split("_")[0]]}" surface="{tipo}" groundMerging="FALSE">\n'
                 + '\t\t<SceneryObject displayName="%s %s" lat="%.14f" lon="%.14f" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="%.6f" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">\n' % (TAG, m, *ll(float(u), float(v)), RUMBO + 90)
                 + f'\t\t\t<LibraryObject name="{guid(m)}" scale="1.000000"/>\n\t\t</SceneryObject>\n\t</ProjectedMesh>\n')
     for i, V in enumerate(C, 1):                                            # sin esto el relieve fino del terreno deforma las mallas en bandas (fallo conocido de MSFS 2024)

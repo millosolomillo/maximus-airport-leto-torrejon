@@ -21,15 +21,29 @@ Los campos entre la pista vieja y la calle de rodaje, la isla junto a la platafo
 ```
 python blender/leto_suroeste/suelo.py .            mapa, texturas y mallas
 python reference/tools/3d/texturas.py . LETO_SO
+python blender/leto_suroeste/campos.py .           lo mismo para los campos exteriores
 python reference/tools/suroeste.py --write         lo coloca; --remove lo quita
+python reference/tools/suroeste_monticulos.py --write     el relieve de los dos montículos; --remove lo quita
 ```
 
-`suelo_datos.py` tiene las medidas; `suelo_tonos.txt`, el tono de cada celda de 5 m; `suelo_borde.wkt`, lo que deja libre el pavimento del autor. Grupos: suelo desde 25001 y contornos sin relieve fino desde 25301.
+`suelo_datos.py` tiene las medidas; `suelo_tonos.txt`, el tono de cada celda de 5 m; `suelo_borde.wkt`, lo que deja libre el pavimento del autor. Los `campos_*` son sus iguales para los campos exteriores. Grupos: suelo desde 25001, contornos sin relieve fino desde 25301, montículos desde 25401 y campos exteriores desde 26001.
+
+## Campos exteriores
+
+Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vieja: 1,84 km², 208 mallas y 3.133 triángulos, un nivel. Un solo mapa de 4096 a 2,4 píxeles por metro, pensado para verse desde el aire; de cerca pone el grano la baldosa. Son la primera pasada: los paneles solares irán en 3D y ahora solo está su explanada.
+
+## Montículos
+
+- **Medido** en el simulador, con el avión posado en 129 puntos: ya venían en el terreno, con 6 a 6,6 m de alto y los cantos redondeados. En el IGN (malla de 2 m) miden unos 7 m.
+- **Medido**: en el llano, el simulador sigue al IGN con 6 a 9 cm de error más una pendiente suave.
+- **Deducido**: el aeropuerto aplasta el relieve un 14 %, como en el SAER (`saer_buildings.py`); en las cimas sale entre un 12 y un 16 %, con tres puntos. Por eso las alturas de `suroeste_monticulos.txt` van aumentadas.
+- **Deducido**: en `Heightmap`, los datos van por filas del lado 1 al 2 y de izquierda a derecha. Se comprobó con un escenario público suizo y el terreno oficial de allí, con 10 cm de error; en este simulador, sin comprobar.
+- Los seis `Rectangle` no llegan a la plataforma ni a la calle de rodaje.
+- Pintura: pie y arista salen del relieve; el color, de la imagen. Las costuras y los regueros del talud son inventados.
 
 ## De dónde sale cada cosa
 
 - **Medido** sobre la imagen aérea reciente, 1 a 2 m: parcelas, lindes, sendas, motas, losas y los corros sin arar. El tono de cada celda, leído en la misma imagen. El encaje se comprobó con el borde del pavimento.
-- **Medido** en el modelo del terreno del IGN (malla de 5 m): las motas miden unos 6 o 7 m de alto.
 - **Deducido**: el paso de los colores de la imagen al simulador, con la calle de rodaje como referencia. En dos capturas desde el aire de la primera versión el azul salía un 13 % alto, y eso dejaba la tierra rosada y la maleza morada: se baja en el mapa (`TOQUE`, en `suelo.py`), y las vetas llevan menos contraste.
 - **Deducido**: franja norte, de 2170 a 2630 m al suroeste del centro de la pista; la imagen buena no cargó y se repite lo de los lados.
 - **Inventado**: el dibujo fino, es decir, surcos, terrones, matas sueltas y piedras.
@@ -37,10 +51,12 @@ python reference/tools/suroeste.py --write         lo coloca; --remove lo quita
 ## Sin comprobar
 
 - El color corregido y los FPS en el simulador.
-- **Si el terreno del simulador trae las motas.** Si no, hay que modelarlas.
+- El relieve nuevo de los montículos: compilar, medir con el avión y corregir.
+- Los campos exteriores: color, borde con el terreno del simulador y si el pinar del extremo suroeste lo pone el propio simulador.
 - Si `DIRT` y `GRASS` se portan bien al rodar.
 
 ## Pendiente
 
 - Casetas, árboles del borde de la pista vieja y postes de luz de la calle.
-- Segunda fase: campos grandes del norte, matorral, extremo suroeste y planta solar.
+- Paneles de la planta solar en 3D.
+- Árboles del extremo suroeste, si el simulador no los pone.
