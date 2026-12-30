@@ -1,0 +1,17 @@
+# titulo del vehiculo del juego|s|t|giro a izquierdas desde s, en los ejes de claex.py. Sitios inventados: pocos, dentro de plazas y marquesinas
+Microsoft_Car_EUR_01|-899.61|612.87|1.0
+Microsoft_Car_EUR_02_Silver|-900.05|620.15|179.2
+Microsoft_Car_EUR_04_White|-899.75|622.80|0.4
+Microsoft_Car_EUR_03_Black|-900.15|630.10|-1.2
+Microsoft_Car_EUR_01_black|-894.35|617.85|180.8
+Microsoft_Car_EUR_02_Silver|-894.55|652.75|180.0
+Microsoft_Car_EUR_03_Beige|-900.01|662.67|-0.6
+Microsoft_MiniCar_01_Dark_Red|-883.27|625.39|1.1
+Microsoft_Car_EUR_04_White|-883.65|627.70|179.6
+Microsoft_Car_EUR_01|-878.09|655.33|180.6
+Microsoft_Car_EUR_02_Blue|-867.79|632.63|-1.0
+Microsoft_Car_EUR_01_black|-1018.3|660.3|1
+Microsoft_Car_EUR_02_Silver|-1018.1|665.2|181
+Microsoft_Car_EUR_01|-1158.3|651.2|-1
+Microsoft_Van_EUR|-961.0|711.0|91
+Microsoft_MiniCar_01|-994.1|602.4|91
