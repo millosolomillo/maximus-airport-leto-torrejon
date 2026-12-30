@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 277,
+   "count": 226,
    "max": [
     100,
     0,
-    58.56435012817383
+    56.953800201416016
    ],
    "min": [
     -100,
     0,
-    -58.56435012817383
+    -56.953800201416016
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 277,
+   "count": 226,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 277,
+   "count": 226,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 774,
+   "count": 624,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 3324,
+   "byteLength": 2712,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3324,
-   "byteOffset": 3324,
+   "byteLength": 2712,
+   "byteOffset": 2712,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 2216,
-   "byteOffset": 6648,
+   "byteLength": 1808,
+   "byteOffset": 5424,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1548,
-   "byteOffset": 8864,
+   "byteLength": 1248,
+   "byteOffset": 7232,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 10412,
+   "byteLength": 8480,
    "uri": "LETO_JP_Tierra_15_LOD00.bin"
   }
  ],

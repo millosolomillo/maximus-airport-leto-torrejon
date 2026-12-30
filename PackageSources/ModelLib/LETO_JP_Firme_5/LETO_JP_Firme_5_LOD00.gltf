@@ -121,7 +121,7 @@
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 171,
+   "count": 168,
    "type": "SCALAR"
   }
  ],
@@ -146,14 +146,14 @@
   },
   {
    "buffer": 0,
-   "byteLength": 342,
+   "byteLength": 336,
    "byteOffset": 2016,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 2360,
+   "byteLength": 2352,
    "uri": "LETO_JP_Firme_5_LOD00.bin"
   }
  ],

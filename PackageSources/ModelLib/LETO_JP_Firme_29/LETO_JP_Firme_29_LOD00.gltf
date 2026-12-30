@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 40,
+   "count": 29,
    "max": [
-    42.575538635253906,
+    42.57581329345703,
     0,
-    61.61907196044922
+    61.23198699951172
    ],
    "min": [
-    -42.575538635253906,
+    -42.57581329345703,
     0,
-    -61.61907196044922
+    -61.23198699951172
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 40,
+   "count": 29,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 40,
+   "count": 29,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 108,
+   "count": 75,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 480,
+   "byteLength": 348,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 480,
-   "byteOffset": 480,
+   "byteLength": 348,
+   "byteOffset": 348,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 320,
-   "byteOffset": 960,
+   "byteLength": 232,
+   "byteOffset": 696,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 216,
-   "byteOffset": 1280,
+   "byteLength": 150,
+   "byteOffset": 928,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 1496,
+   "byteLength": 1080,
    "uri": "LETO_JP_Firme_29_LOD00.bin"
   }
  ],

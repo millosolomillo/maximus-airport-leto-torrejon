@@ -7,7 +7,7 @@
 ## Integración
 
 Sin integrar: `LETO.xml` no va en la rama. Se escribe con `python reference/tools/depositos.py --write`, que se puede repetir; `--remove` lo quita y deja el archivo como estaba. `--solo puestos` o `--solo suelo` hace solo una parte. No toca nada más.
-Añade 86 objetos, 44 mallas de hierba y tierra y 54 de firmes, bordes y losas, y ningún `Apron`. Las casetas de ladrillo y beis ya estaban (`par.py`).
+Añade 86 objetos, 46 mallas de hierba y tierra, 54 de firmes, bordes y losas, 3 polígonos (uno por campo) y ningún `Apron`. Las casetas de ladrillo y beis ya estaban (`par.py`).
 
 ## Qué es
 
@@ -18,8 +18,10 @@ Repostaje por tuberías enterradas, de los años 50: depósitos enterrados con s
 - **Medido** en la imagen aérea reciente y en una foto del puesto 2 hecha desde la plataforma (cámara resuelta con las casetas, 2 píxeles de error): sitio y planta de recintos, losas, tapas, postes y tubos curvos (estos, ±1 m); separación de 4,1 m entre depósitos; alturas de murete, tapas, postes y tubos (±15 cm), por la foto y por la sombra; el depósito tumbado y los tubos bajos del puesto 2.
 - **Deducido**: qué es cada aparato; los postes de 3 y 8; que el recinto del 3 es como el del 2. En las losas vacías no se distingue ningún equipo: solo pavimento gris roto y huecos oscuros, así que no llevan nada.
 - **Inventado**: la forma fina de bombas, válvulas y tomas, los volantes rojos, las juntas del hormigón y dónde está cada mancha de óxido.
-- **Suelo**: caminos, firmes y zonas de color situados a ojo sobre la imagen aérea reciente con una cuadrícula de 20 m; caminos, ±2 m; las rodadas, medidas en ella, ±0,5 m. El color está pintado por código: ningún píxel sale de una foto. El reparto fino de hierba, matas, grietas, parches y manchas de la losa es inventado. Los montículos de los depósitos van solo en color, sin relieve.
-- **Lo que aclara el simulador**: 1,45 veces en la primera captura; con ese valor la segunda versión salió oscura, así que ahora se compensa solo 1,2 (`CLARO`). Es un ajuste por capturas, no una medida.
+- **Suelo**: caminos y firmes situados a ojo sobre la imagen aérea reciente; ±2 m. Qué es seco, pardo o verde está calcado de ella en un plano de letras, una cada 6 m (`campo_zonas.txt`), y los tonos se han elegido comparando con ella. El dibujo está pintado por código: ningún píxel sale de una foto. **Entre a -500 y 486 el plano sale de la imagen que usa el autor; al oeste, de otra de distinta época, y los verdes de ahí son aproximados.** El reparto fino de hierba, matas, grietas, parches y manchas de la losa es inventado. Los montículos de los depósitos van solo en color, sin relieve.
+- **Lo que cambia el simulador el color**: medido canal a canal en dos capturas de la tercera versión, una de cerca (puesto 5) y otra desde el aire (`NEUTRO` y `POT`). El mapa se pinta ya compensado, por eso visto suelto parece azulado.
+- **Tono de los caminos**: en la imagen aérea el camino viejo y la calle de rodaje son casi iguales. En la tercera versión la calle salía (218, 203, 196) y el camino (118, 112, 90). Ahora el camino se pinta para quedar a un 5 % de la calle (`LUZ`); es un cálculo, falta verlo.
+- **Remates**: abanico corto en la calle de rodaje, chaflanes en la T y losas de las tapas, medidos en el puesto 6 y repetidos en los demás (deducido). El tramo de asfalto nuevo y casi negro del camino que cruza hasta la pista, y la explanada junto al PAR, se ven en la imagen.
 - Terreno (modelo de 5 m del IGN): de 2 a 13 cm de desnivel bajo cada recinto, así que van a nivel.
 
 ## Modelo
@@ -38,12 +40,13 @@ Repostaje por tuberías enterradas, de los años 50: depósitos enterrados con s
 | Mallas | `surface` | Qué son |
 |---|---|---|
 | `LETO_JP_Campo_1` a `_26` | `GRASS` | hierba |
-| `LETO_JP_Tierra_1` a `_18` | `DIRT` | rodadas, sendas, calvas, suelo pisado entre casetas y junto a las arquetas |
+| `LETO_JP_Tierra_1` a `_20` | `DIRT` | rodadas, sendas, calvas, suelo pisado entre casetas y junto a las arquetas |
 | `LETO_JP_Firme_1` a `_54` | `ASPHALT`, `CONCRETE`, `GRAVEL` | caminos; losas y explanadas de hormigón; la "pera" y el camino ancho de grava |
 | (dentro de `Firme`) | `DIRT` | bordes rotos y rodadas, por encima de lo demás |
 
+- **Bandas estriadas en los caminos** (vistas en la tercera versión): el relieve fino del terreno de MSFS 2024 deforma las mallas proyectadas que no son asfalto ni hormigón. Se quita con un `Polygon` por campo con `ExcludeSecondaryHeightmap`, que es el arreglo que da Asobo. No aplana ni quita nada más.
 - La hierba está recortada debajo de los firmes y de la tierra, para que no pueda salir a través de un camino.
-- Triángulos en total: 6044 en hierba y tierra, 9105 en firmes. Mallas de 226 x 148 m como mucho.
+- Triángulos en total: 6387 en hierba y tierra, 8493 en firmes. Mallas de 226 x 148 m como mucho.
 - Las rodadas llevan huellas hundidas, reborde y piedras en el mapa de normales. Es relieve de luz: una malla proyectada no tiene volumen.
 - Texturas propias, dibujadas por código: `LETO_JP_Equipo`, `_Hormigon`, `_Firme` (baldosa de 12 m) de 2048; `_Borde_Malla` de 2048 x 1024; `_Losa_Malla` de 4096 x 2048, entera y con el borde transparente; y el mapa de color de los campos, `LETO_JP_Campo_Detalle_ALBD`, de 4096 (27 cm por píxel). Unos 85 millones de píxeles. La hierba es la común, `LETO_Naves_Hierba`, sin cambiarla.
 - La hierba es opaca y tapa la foto del terreno en los tres campos. Llega 2,5 m por debajo de los pavimentos que ya había.
@@ -52,15 +55,15 @@ Repostaje por tuberías enterradas, de los años 50: depósitos enterrados con s
 
 Se rehace desde la raíz, con Blender 5.2 (o su módulo de Python) y `shapely`:
 `atlas.py .` y `firmes.py .` (texturas, caminos y firmes), `monta.py .` (modelos) y `campo.py .` (hierba, tierra y mapa de color), todos en `blender/leto_depositos`; después, `python reference/tools/3d/texturas.py . LETO_JP`.
-**Para corregir los colores**: las listas `BASE` y `COL` y el número `CLARO`, arriba en `campo.py`; después, `campo.py . mapa`.
+**Para corregir los colores**: las tablas `TONOS`, `COL` y `FIRME`, arriba en `campo.py`, y las letras de `campo_zonas.txt`; después, `campo.py . mapa`.
 
 ## Estado
 
 - `revisar.py` y `niveles.py`, todo bien. `rayos.py`, sin caras del revés en el nivel cercano; en los intermedios de los recintos, menos de 20 rayos de 86.000, en puntas de tubo.
 - `validate.py` da 0 errores en una copia de `LETO.xml` con todo puesto.
 
-**Visto en el simulador el 30-12-2026:** la primera versión del suelo se rechazó por borrosa y amarillenta. La segunda gustó más, pero salió oscura, con caminos que no acababan, tapones inventados en las losas vacías y todo clasificado como asfalto. Esta es la tercera.
+**Visto en el simulador el 30-12-2026:** la primera versión del suelo se rechazó por borrosa y amarillenta. La segunda gustó más, pero salió oscura, con caminos que no acababan, tapones inventados en las losas vacías y todo clasificado como asfalto. La tercera arregló eso y ya saca hierba, pero no seguía las zonas de color, los caminos salían oscuros y no llegaban bien a los objetos, y había bandas estriadas. Esta es la cuarta.
 
-**Sin comprobar:** esta tercera versión no se ha compilado ni visto en el simulador. Falta ver si con `surface` sale la hierba del simulador y cómo queda sobre la pintada, si `DIRT` y `GRAVEL` cambian el rodaje, los tonos, la colisión y los FPS antes y después, sobre todo con la hierba nueva.
+**Sin comprobar:** esta cuarta versión no se ha compilado ni visto en el simulador. Falta ver si desaparecen las bandas, si `DIRT` y `GRAVEL` cambian el rodaje, los tonos nuevos, la colisión y los FPS antes y después, sobre todo con la hierba.
 
 **Se ven en la imagen aérea y no están:** dos casetas al norte del puesto 1 y otra junto al camino de ese campo, una junto al puesto 4, otra junto a la explanada de grava del campo grande, la caseta beis del puesto 1, la caja blanca de siete paneles del puesto 2 y las losas pequeñas repartidas cerca de la plataforma.

@@ -86,14 +86,14 @@
    "componentType": 5126,
    "count": 224,
    "max": [
-    22.874298095703125,
+    26.0526123046875,
     0,
-    40.232872009277344
+    39.612998962402344
    ],
    "min": [
-    -22.874298095703125,
+    -26.0526123046875,
     0,
-    -40.232872009277344
+    -39.612998962402344
    ],
    "type": "VEC3"
   },
@@ -112,7 +112,7 @@
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 624,
+   "count": 618,
    "type": "SCALAR"
   }
  ],
@@ -137,14 +137,14 @@
   },
   {
    "buffer": 0,
-   "byteLength": 1248,
+   "byteLength": 1236,
    "byteOffset": 7168,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 8416,
+   "byteLength": 8404,
    "uri": "LETO_JP_Firme_42_LOD00.bin"
   }
  ],

@@ -93,7 +93,7 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 267,
+   "count": 247,
    "max": [
     100,
     0,
@@ -109,51 +109,51 @@
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 267,
+   "count": 247,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 267,
+   "count": 247,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 813,
+   "count": 747,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 3204,
+   "byteLength": 2964,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 3204,
-   "byteOffset": 3204,
+   "byteLength": 2964,
+   "byteOffset": 2964,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 2136,
-   "byteOffset": 6408,
+   "byteLength": 1976,
+   "byteOffset": 5928,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1626,
-   "byteOffset": 8544,
+   "byteLength": 1494,
+   "byteOffset": 7904,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 10172,
+   "byteLength": 9400,
    "uri": "LETO_JP_Campo_21_LOD00.bin"
   }
  ],
