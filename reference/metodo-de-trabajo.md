@@ -74,12 +74,13 @@ Todos funcionan igual:
 | `grupo43_buildings.py` | hangar con el Canadair, oficinas y cartel | |
 | `grupo43_surroundings.py` | calles, bordillos, vallas, árboles y coches del 43 Grupo | `grupo43_buildings.py` |
 | `tower_parking.py` | calles, aparcamiento, bordillos y mobiliario de la torre | |
+| `depositos.py` | los ocho puestos de combustible y la hierba y los caminos de los tres campos entre pista y plataforma; `--remove` lo quita | `par.py`, que pone las casetas |
 | `motores_trazado.py` | dibuja el suelo de la parcela de motores en `motores_suelo.txt` y `motores_bordillos.txt` | `motores_datos.py`, que tiene los sitios |
 | `motores.py` | esa parcela entera, y el césped y los árboles de la torre; `--remove` la quita | `tower_parking.py` y `motores_trazado.py` |
 
 `objetos_3d.py` hace lo mismo con los objetos de la rama `3d-objetos`, todos en su orden.
 
-**Números de grupo (`groupIndex`)** ya usados: la torre desde 7000, el SAER desde 7400, el 43 Grupo desde 8000, motores desde 20001 (suelo) y 23001 (césped), los stands de los QRA desde 23200, las naves desde 30001 y 32001, y el Ala 45 desde 40001 y 42001. El suelo del autor llega hasta 12223. Una zona nueva coge un tramo libre, por ejemplo desde 24000 o desde 33000, y lo apunta aquí.
+**Números de grupo (`groupIndex`)** ya usados: la torre desde 7000, el SAER desde 7400, el 43 Grupo desde 8000, motores desde 20001 (suelo) y 23001 (césped), los stands de los QRA desde 23200, las naves desde 30001 y 32001, el Ala 45 desde 40001 y 42001, y los campos de los depósitos desde 24001 (suelo) y 24201 (hierba). El suelo del autor llega hasta 12223. Una zona nueva coge un tramo libre, por ejemplo desde 25000 o desde 33000, y lo apunta aquí.
 
 ## 6. Unir `LETO.xml`
 
