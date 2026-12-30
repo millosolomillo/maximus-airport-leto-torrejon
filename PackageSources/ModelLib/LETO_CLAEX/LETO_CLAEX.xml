@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{2A9B6DEB-B992-53BB-A3A5-5B36725E8F69}">
+	<LODS>
+		<LOD minSize="60" ModelFile="LETO_CLAEX_LOD00.gltf"/>
+		<LOD minSize="25" ModelFile="LETO_CLAEX_LOD01.gltf"/>
+		<LOD minSize="8" ModelFile="LETO_CLAEX_LOD02.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_CLAEX_LOD03.gltf"/>
+	</LODS>
+</ModelInfo>

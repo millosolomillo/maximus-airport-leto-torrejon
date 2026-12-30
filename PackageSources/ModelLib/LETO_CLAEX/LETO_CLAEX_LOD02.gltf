@@ -1,0 +1,1269 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.42",
+  "version": "2.0",
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  }
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "COL_LETO_CLAEX_LOD02",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "COL_LETO_CLAEX_LOD02"
+    }
+   }
+  },
+  {
+   "mesh": 1,
+   "name": "LETO_CLAEX_LOD02",
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "LETO_CLAEX_LOD02"
+    }
+   }
+  },
+  {
+   "name": "LETO_CLAEX_Foco_1",
+   "translation": [
+    -71.0999984741211,
+    9.152999877929688,
+    0.6949999928474426
+   ],
+   "rotation": [
+    0.573627233505249,
+    -1.4367421918848322e-08,
+    0.0,
+    0.819116473197937
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.88,
+      0.74
+     ],
+     "intensity": 12000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_CLAEX_Foco_1"
+    }
+   }
+  },
+  {
+   "name": "LETO_CLAEX_Foco_2",
+   "translation": [
+    -30.5,
+    9.152999877929688,
+    0.6949999928474426
+   ],
+   "rotation": [
+    0.573627233505249,
+    -1.4367421918848322e-08,
+    0.0,
+    0.819116473197937
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.88,
+      0.74
+     ],
+     "intensity": 12000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_CLAEX_Foco_2"
+    }
+   }
+  },
+  {
+   "name": "LETO_CLAEX_Foco_3",
+   "translation": [
+    30.5,
+    9.152999877929688,
+    0.6949999928474426
+   ],
+   "rotation": [
+    0.573627233505249,
+    -1.4367421918848322e-08,
+    0.0,
+    0.819116473197937
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.88,
+      0.74
+     ],
+     "intensity": 12000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_CLAEX_Foco_3"
+    }
+   }
+  },
+  {
+   "name": "LETO_CLAEX_Foco_4",
+   "translation": [
+    71.0999984741211,
+    9.152999877929688,
+    0.6949999928474426
+   ],
+   "rotation": [
+    0.573627233505249,
+    -1.4367421918848322e-08,
+    0.0,
+    0.819116473197937
+   ],
+   "extensions": {
+    "ASOBO_street_light": {
+     "color": [
+      1,
+      0.88,
+      0.74
+     ],
+     "intensity": 12000.0,
+     "day_night_cycle": true,
+     "cone_angle": 160.0,
+     "has_symmetry": false,
+     "flash_frequency": 0,
+     "flash_duration": 0.2,
+     "flash_phase": 0,
+     "rotation_phase": 0,
+     "rotation_speed": 0,
+     "random_phase": false,
+     "flare_enabled": false,
+     "flare_only": false
+    },
+    "ASOBO_unique_id": {
+     "id": "LETO_CLAEX_Foco_4"
+    }
+   }
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Colision",
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    },
+    "ASOBO_tags": {
+     "tags": [
+      "Collision"
+     ]
+    }
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Cubierta",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 3
+     },
+     "UVScale": 0.069639,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Cubierta__Nueva",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.86,
+     0.84,
+     0.86,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 3
+     },
+     "UVScale": 0.069639,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Cubierta__Oscura",
+   "normalTexture": {
+    "index": 1,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.74,
+     0.72,
+     0.74,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 0
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 3
+     },
+     "UVScale": 0.069639,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Hormigon",
+   "normalTexture": {
+    "index": 5,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 4
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 6
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 4
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 7
+     },
+     "UVScale": 7.876923,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Muro",
+   "normalTexture": {
+    "index": 9,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 8
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 10
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 8
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 11
+     },
+     "UVScale": 6.023529,
+     "blendThreshold": 0.001
+    }
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Piezas",
+   "normalTexture": {
+    "index": 13,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 12
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 14
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 12
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "LETO_CLAEX_Puertas",
+   "normalTexture": {
+    "index": 16,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 15
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 17
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 15
+    },
+    "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 18
+     },
+     "UVScale": 10.694737,
+     "blendThreshold": 0.001
+    }
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "COL_LETO_CLAEX",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "LETO_CLAEX_LOD02",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 3
+    },
+    {
+     "attributes": {
+      "POSITION": 16,
+      "NORMAL": 17,
+      "TEXCOORD_0": 18
+     },
+     "indices": 19,
+     "material": 4
+    },
+    {
+     "attributes": {
+      "POSITION": 20,
+      "NORMAL": 21,
+      "TEXCOORD_0": 22
+     },
+     "indices": 23,
+     "material": 5
+    },
+    {
+     "attributes": {
+      "POSITION": 24,
+      "NORMAL": 25,
+      "TEXCOORD_0": 26
+     },
+     "indices": 27,
+     "material": 6
+    },
+    {
+     "attributes": {
+      "POSITION": 28,
+      "NORMAL": 29,
+      "TEXCOORD_0": 30
+     },
+     "indices": 31,
+     "material": 7
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 96,
+   "max": [
+    100.44000244140625,
+    9,
+    0.699999988079071
+   ],
+   "min": [
+    -100.44000244140625,
+    -0.6000000238418579,
+    -53
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 144,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 751,
+   "max": [
+    97.98999786376953,
+    18.299999237060547,
+    0.4000000059604645
+   ],
+   "min": [
+    -97.98999786376953,
+    3.93999981880188,
+    -55.70000076293945
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 751,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 751,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 1134,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 16,
+   "max": [
+    91.83999633789062,
+    18.299999237060547,
+    0.4000000059604645
+   ],
+   "min": [
+    0,
+    9.600000381469727,
+    -47.2400016784668
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 24,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 20,
+   "max": [
+    -23,
+    16.932090759277344,
+    -17.5
+   ],
+   "min": [
+    -77,
+    11.085387229919434,
+    -44
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 30,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5126,
+   "count": 512,
+   "max": [
+    100.44000244140625,
+    10.199999809265137,
+    2.75
+   ],
+   "min": [
+    -100.44000244140625,
+    -0.6000000238418579,
+    -56.29999923706055
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5126,
+   "count": 512,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 18,
+   "componentType": 5126,
+   "count": 512,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 19,
+   "componentType": 5123,
+   "count": 960,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 20,
+   "componentType": 5126,
+   "count": 488,
+   "max": [
+    97.73999786376953,
+    9.848301887512207,
+    -0.5
+   ],
+   "min": [
+    -97.73999786376953,
+    -0.6000000238418579,
+    -55.5
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 21,
+   "componentType": 5126,
+   "count": 488,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 22,
+   "componentType": 5126,
+   "count": 488,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 23,
+   "componentType": 5123,
+   "count": 732,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 24,
+   "componentType": 5126,
+   "count": 128,
+   "max": [
+    81.69000244140625,
+    8.399999618530273,
+    -47.029998779296875
+   ],
+   "min": [
+    -81.68999481201172,
+    6,
+    -47.029998779296875
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 25,
+   "componentType": 5126,
+   "count": 128,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 26,
+   "componentType": 5126,
+   "count": 128,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 27,
+   "componentType": 5123,
+   "count": 192,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 28,
+   "componentType": 5126,
+   "count": 112,
+   "max": [
+    100.44000244140625,
+    9.5600004196167,
+    0.5849999785423279
+   ],
+   "min": [
+    -100.44000244140625,
+    -0.6000000238418579,
+    -0.5199999809265137
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 29,
+   "componentType": 5126,
+   "count": 112,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 30,
+   "componentType": 5126,
+   "count": 112,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 31,
+   "componentType": 5123,
+   "count": 168,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 1152,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 768,
+   "byteOffset": 2304,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 3072,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 9012,
+   "byteOffset": 3360,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 9012,
+   "byteOffset": 12372,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 6008,
+   "byteOffset": 21384,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2268,
+   "byteOffset": 27392,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 29660,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 29852,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 128,
+   "byteOffset": 30044,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 48,
+   "byteOffset": 30172,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 240,
+   "byteOffset": 30220,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 240,
+   "byteOffset": 30460,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 160,
+   "byteOffset": 30700,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 60,
+   "byteOffset": 30860,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 6144,
+   "byteOffset": 30920,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 6144,
+   "byteOffset": 37064,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 4096,
+   "byteOffset": 43208,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1920,
+   "byteOffset": 47304,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5856,
+   "byteOffset": 49224,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5856,
+   "byteOffset": 55080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3904,
+   "byteOffset": 60936,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1464,
+   "byteOffset": 64840,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1536,
+   "byteOffset": 66304,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1536,
+   "byteOffset": 67840,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1024,
+   "byteOffset": 69376,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 384,
+   "byteOffset": 70400,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1344,
+   "byteOffset": 70784,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1344,
+   "byteOffset": 72128,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 896,
+   "byteOffset": 73472,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 336,
+   "byteOffset": 74368,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 74704,
+   "uri": "LETO_CLAEX_LOD02.bin"
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Cubierta_COMP.png",
+   "uri": "../texture/LETO_CLAEX_Cubierta_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Cubierta_NORM.png",
+   "uri": "../texture/LETO_CLAEX_Cubierta_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Cubierta_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Cubierta_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Detalle_Cubierta_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Detalle_Cubierta_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Hormigon_COMP.png",
+   "uri": "../texture/LETO_CLAEX_Hormigon_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Hormigon_NORM.png",
+   "uri": "../texture/LETO_CLAEX_Hormigon_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Hormigon_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Hormigon_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Detalle_Hormigon_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Detalle_Hormigon_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Muro_COMP.png",
+   "uri": "../texture/LETO_CLAEX_Muro_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Muro_NORM.png",
+   "uri": "../texture/LETO_CLAEX_Muro_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Muro_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Muro_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Detalle_Muro_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Detalle_Muro_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Piezas_COMP.png",
+   "uri": "../texture/LETO_CLAEX_Piezas_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Piezas_NORM.png",
+   "uri": "../texture/LETO_CLAEX_Piezas_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Piezas_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Piezas_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Puertas_COMP.png",
+   "uri": "../texture/LETO_CLAEX_Puertas_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Puertas_NORM.png",
+   "uri": "../texture/LETO_CLAEX_Puertas_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Puertas_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Puertas_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_CLAEX_Detalle_Chapa_ALBD.png",
+   "uri": "../texture/LETO_CLAEX_Detalle_Chapa_ALBD.png"
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  },
+  {
+   "sampler": 0,
+   "source": 6
+  },
+  {
+   "sampler": 0,
+   "source": 7
+  },
+  {
+   "sampler": 0,
+   "source": 8
+  },
+  {
+   "sampler": 0,
+   "source": 9
+  },
+  {
+   "sampler": 0,
+   "source": 10
+  },
+  {
+   "sampler": 0,
+   "source": 11
+  },
+  {
+   "sampler": 0,
+   "source": 12
+  },
+  {
+   "sampler": 0,
+   "source": 13
+  },
+  {
+   "sampler": 0,
+   "source": 14
+  },
+  {
+   "sampler": 0,
+   "source": 15
+  },
+  {
+   "sampler": 0,
+   "source": 16
+  },
+  {
+   "sampler": 0,
+   "source": 17
+  },
+  {
+   "sampler": 0,
+   "source": 18
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "extensionsUsed": [
+  "ASOBO_material_detail_map",
+  "ASOBO_material_invisible",
+  "ASOBO_normal_map_convention",
+  "ASOBO_street_light",
+  "ASOBO_tags",
+  "ASOBO_unique_id"
+ ]
+}
