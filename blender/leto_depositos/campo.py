@@ -4,19 +4,18 @@ La hierba es la comun del escenario (LETO_Naves_Hierba); el mapa de color la mul
 import sys, os, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy.ndimage import gaussian_filter as gf, map_coordinates
+from scipy.ndimage import gaussian_filter as gf, map_coordinates, distance_transform_edt
 import campo_datos as c, datos as d
 BALDOSA, T, N, X1, FR = 6.0, 1104.0, 4096, -27.0, 276.0       # baldosa de hierba; vuelta del mapa; pixeles; canto de arriba y alto de cada franja
 FRANJA = [(-1878, -1850, -1380), (-1368, -1340, -790), (-1146, -1120, -314), (-594, -314, 486)]      # a donde empieza la franja (multiplo de 6; la ultima, media vuelta despues) y tramo que cubren sus mallas
 CAMPO = [0, 1, 2, 2]
-# colores tal como se quieren ver, a la luz de la imagen aerea. Fila: de seco a verde vivo; columna: de oscuro a claro (las letras de campo_zonas.txt)
-TONOS = np.array([[(62, 55, 42), (86, 80, 59), (116, 108, 80), (150, 140, 104)], [(57, 61, 40), (78, 81, 55), (100, 100, 71), (125, 124, 92)], [(50, 63, 39), (64, 78, 48), (87, 99, 63), (106, 116, 76)], [(44, 64, 36), (56, 76, 43), (74, 95, 52), (92, 112, 62)]], 'f4')
-TONOS *= np.array([(1.11, 1.05, .95), (1.07, 1.04, .95), (1.02, 1.02, .96), (1.02, 1.02, .96)], 'f4')[:, None]      # de seco a verde vivo. Lo seco, mas marron: de lejos el simulador pone un velo azulado que le quita el rojo. Lo verde no se sube, que de cerca ya esta bien
-COL = {'pajizo': (174, 156, 108), 'pardo': (105, 90, 62), 'marron': (85, 70, 49), 'tierra': (122, 112, 86), 'claro': (165, 152, 118)}
+# colores tal como se quieren ver, a la luz de la imagen aerea: las letras de campo_tonos.txt (A-Z, a-r), de oscuro a claro
+PALETA = np.array([(36,59,41), (52,46,39), (46,64,45), (65,56,46), (54,71,50), (64,68,51), (77,64,52), (63,77,55), (72,74,56), (88,70,57), (73,82,61), (81,76,60), (90,78,63), (83,85,65), (93,85,68), (102,81,64), (91,92,71), (101,88,72), (99,96,76), (112,90,71), (107,94,76), (113,98,79), (108,102,82), (122,99,78), (118,103,84), (121,108,89), (126,107,85), (127,111,92), (133,113,90), (132,115,96), (137,118,95), (137,120,101), (142,123,99), (142,124,105), (146,127,103), (146,128,109), (151,131,108), (151,134,115), (156,136,112), (159,140,118), (167,145,120), (164,148,130), (175,153,129), (184,165,143)], 'f4')
+COL = {'pajizo': (180, 158, 128), 'pardo': (105, 90, 62), 'marron': (90, 74, 58), 'tierra': (136, 118, 95), 'claro': (170, 152, 126)}
 FIRME = {'A': (160, 150, 131), 'H': (162, 153, 137), 'G': (163, 153, 133), 'P': (146, 136, 119)}
 # lo que ensena el simulador segun lo que se pinta: con el mapa neutro (127.5) sale NEUTRO, y de ahi sube con la potencia POT. Medido en dos capturas del 30-12-2026, una de cerca (puesto 5) y otra desde el aire; en la hierba, el termino medio de las dos.
-# LUZ lleva los tonos de la imagen a los del simulador: con ella el camino viejo queda cerca del tono de la calle de rodaje, que alli sale (218, 203, 196). El firme, un 12 % mas oscuro que en la cuarta version, que salio pasada de blanco
-LUZ = np.array((1.29, 1.26, 1.31)); NEUTRO = {'hierba': np.array((166., 143, 92)), 'firme': np.array((165., 150, 131))}; POT = {'hierba': np.array((1.1, 1.1, 1.1)), 'firme': np.array((.85, .87, .96))}
+# LUZ lleva los tonos de la imagen a los del simulador: con ella el camino viejo queda cerca del tono de la calle de rodaje, que alli sale (218, 203, 196). El firme, un 12 % mas oscuro que en la cuarta version, que salio pasada de blanco. El de la hierba sale de otra captura desde el aire de la quinta version, que quedo verdosa y un 13 % oscura, a medias con lo que se ve de cerca
+LUZ = {'hierba': np.array((1.36, 1.35, 1.2)), 'firme': np.array((1.29, 1.26, 1.31))}; NEUTRO = {'hierba': np.array((166., 143, 92)), 'firme': np.array((165., 150, 131))}; POT = {'hierba': np.array((1.1, 1.1, 1.1)), 'firme': np.array((.85, .87, .96))}
 K = N / T; MARGEN = 2.5; SUPERFICIE = {'Campo': 'GRASS', 'Tierra': 'DIRT'}
 
 
@@ -30,16 +29,16 @@ def franja(a0, g, w=N):
     def F(m, n, p=.62, al=1.): s = sum(p ** i * R(m / 2 ** i, al) for i in range(n)); return (s - s.mean()) / s.std()   # suma de escalas
     gr, md, fi, pz = F(60, 5), F(18, 5, .7), F(4.5, 4, .85), F(.9, 2, .9); raya = F(3.2, 3, .7, 14) * .7 + R(1.1, 30) * .5
     wa, wx = F(22, 4) * 6, F(22, 4) * 4.5
-    Z = np.array([[ord(k) - 97 for k in r.strip()] for r in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'campo_zonas.txt'), encoding='utf-8') if r[0] != '#'], 'f4')
-    q = [(X1 + 3 - x) / 6 - .5 + wx * .11 + .22 * fi + .2 * pz, (a + 1884) / 6 - .5 + wa * .12 + .3 * fi + .2 * pz]; lee = lambda I: map_coordinates(I, q, order=1, mode='nearest')                    # el plano de zonas, con los bordes rotos por el azar
-    V, L = lee(Z // 4), lee(Z % 4); V = 1.05 + (V - 1.05) * 1.15 + .16 * md + .2 * fi + .12 * pz; L = 1.7 + (L - 1.7) * 1.22 + .22 * md + .28 * fi + .12 * pz + .14 * raya; ver, seca = np.clip((V - .7) / 1.6, 0, 1), np.clip(L - 1.9, 0, 1) * np.clip(1.6 - V, 0, 1)
-    im = np.dstack([map_coordinates(TONOS[..., i], [np.clip(V, 0, 3), np.clip(L, 0, 3)], order=1) for i in range(3)]).astype('f4')
+    Z = np.array([['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.'.index(k) for k in r.strip()] for r in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'campo_tonos.txt'), encoding='utf-8') if r[0] != '#'])
+    i_, j_ = distance_transform_edt(Z == 52, return_distances=False, return_indices=True); Z = PALETA[Z[i_, j_]]; q = [(X1 - x) / 3 - .5 + .22 * fi + .3 * pz, (a + 1884) / 3 - .5 + .35 * fi + .3 * pz]      # celdas de 3 m con los bordes rotos por el azar
+    im = np.dstack([map_coordinates(Z[..., i], q, order=1, mode='nearest') for i in range(3)]).astype('f4'); lum = im.mean(2); ver = np.clip((im[..., 1] - im[..., 0] + 4) / 16, 0, 1); seca = np.clip((lum - 98) / 28, 0, 1) * (1 - ver); roja = np.clip((im[..., 0] - im[..., 1] - 12) / 7, 0, 1) * np.clip((108 - lum) / 22, 0, 1)      # verde, pajizo y mata rojiza
+    im *= (1 + .025 * md + .045 * fi + .022 * raya * (1 - roja) + .05 * pz * (1 + roja))[..., None]
     def mezcla(t, k): nonlocal im; im += (np.array(COL[t], 'f4') * (1 + .06 * md + .08 * fi)[..., None] - im) * k[..., None]
     lin = lambda P, an, E=1: (lambda I: (ImageDraw.Draw(I).line([((q[0] - a0) * K * E, (X1 - q[1]) * K * E) for q in P], fill=255, width=max(1, round(an * K * E)), joint='curve'), np.asarray(I.resize((w, h), Image.BOX) if E > 1 else I, 'f4') / 255)[1])(Image.new('L', (w * E, h * E)))
     for A, X_, ra, rx in c.CALVAS:
         u = slice(*np.searchsorted(ej, (A - 2.5 * ra - 8, A + 2.5 * ra + 8)))
         if u.stop - u.start > 2: k = np.zeros((h, w), 'f4'); d_ = np.exp(-(((a[:, u] + .25 * wa[:, u] - A) / ra) ** 2 + ((x[:, u] + .25 * wx[:, u] - X_) / rx) ** 2) ** 1.4); k[:, u] = np.clip(d_ * 1.3 + (.18 * md + .2 * fi)[:, u] - .3, 0, .85) * (d_ > .03); mezcla('claro', k)
-    im *= (1 + .06 * pz + .015 * raya * (1 + seca) + .05 * g.standard_normal((h, w)).astype('f4'))[..., None]                                                           # grano y rayas de siega
+    im *= (1 + .06 * pz + .015 * raya * (1 + seca) + .03 * g.standard_normal((h, w)).astype('f4'))[..., None]                                                           # grano y rayas de siega
     def motas(n, dens, r0, r1, col, op, sombra=.0):                                                          # matas una a una; el sitio lo decide dens
         nonlocal im
         pu, pv, z = g.random(n) * w, g.random(n) * h, g.random((n, 3)); y = dens[pv.astype(int), pu.astype(int)] > z[:, 0]; pu, pv, z = pu[y], pv[y], z[y]; r = (r0 + (r1 - r0) * z[:, 1] ** 2.5) * K; Q = 3
@@ -48,13 +47,16 @@ def franja(a0, g, w=N):
             m = Image.new('L', (w * Q, h * Q)); dr = ImageDraw.Draw(m); [dr.ellipse(((A - e + des * e) * Q, (B_ - e * .85 - des * e) * Q, (A + e + des * e) * Q, (B_ + e * .85 - des * e) * Q), fill=int(255 * (.55 + .45 * b))) for A, B_, e, b in zip(pu, pv, r, z[:, 2])]
             m = np.asarray(m.resize((w, h), Image.BOX), 'f4') / 255 * o; im += (np.array(co, 'f4') * (1 + .12 * pz)[..., None] - im) * m[..., None]
     sue = np.clip(F(26, 5, .7) * .5 - .25, 0, 1); m = w * h // 100
-    motas(m * 3, np.clip(ver * .6 + sue * .2, 0, 1), .2, .9, (52, 62, 40), .5, .2); motas(m * 6, np.clip(.1 + .3 * sue + .3 * ver, 0, 1), .14, .34, (70, 74, 50), .35); motas(m * 5, np.clip(.1 + .5 * seca + .2 * np.clip(md, 0, 1), 0, 1), .14, .4, (150, 140, 104), .3)
+    motas(m * 3, np.clip(ver * .6 + sue * .2, 0, 1), .2, .9, (56, 62, 45), .34, .12); motas(m * 6, np.clip(.1 + .3 * sue + .3 * ver, 0, 1), .14, .34, (74, 73, 55), .18); motas(m * 5, np.clip(.08 + .3 * seca + .2 * np.clip(md, 0, 1), 0, 1), .14, .4, (154, 135, 108), .13)
+    motas(m * 5, np.clip(roja * (.55 + .3 * md), 0, 1), .2, .8, (82, 56, 45), .5, .3); motas(m * 6, roja * .6, .12, .3, (128, 98, 74), .4)                                  # matas secas rojizas
     G, RO, _ = firmes.planta()
     for an, P, *_ in RO:                                                                                         # caminos de tierra: dos rodadas
         P = np.array([p for p in P], float); L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; D = np.arange(0, L_[-1], 1.); P = np.c_[np.interp(D, L_, P[:, 0]), np.interp(D, L_, P[:, 1])]; V = np.gradient(P, axis=0); V /= np.linalg.norm(V, axis=1)[:, None]
         mezcla('pajizo', np.clip(gf(lin(P, 2.4), 2) * (.62 + .15 * md + .18 * fi), 0, .8)); [mezcla('pajizo', lin(P + np.c_[-V[:, 1], V[:, 0]] * s_, .5, 3) * np.clip(.4 + .2 * md + .2 * fi, .05, .7)) for s_ in (-.78, .78)]
     for t, an, P in c.CAMINOS:
         if t in 'CSZ': mezcla({'C': 'pajizo', 'S': 'claro', 'Z': 'marron'}[t], np.clip(gf(lin(c.curva(P), an * .9), 1.8) * np.clip({'S': 1.0}.get(t, .6) + .2 * md + .25 * fi, {'S': .6}.get(t, .15), 1.3), 0, {'C': .42, 'S': .75, 'Z': .7}[t]))
+    for t, an, P in c.CAMINOS:                                                                                    # rodadas sueltas de un coche por la hierba
+        if t == 'R': [mezcla('claro', lin([(u, v + s_) for u, v in c.curva(P)], an, 3) * np.clip(.42 + .22 * md + .2 * fi, .08, .7)) for s_ in (-.85, .85)]
     for A in c.ARQUETAS: k = np.exp(-(((a - A + wa * .2) / 5.5) ** 2 + ((x + 284.5 + wx * .2) / 4.5) ** 2) ** 1.5); mezcla('claro', np.clip(k * 1.1 + .15 * fi - .2, 0, .75) * (k > .02))          # tierra clara alrededor de cada arqueta
     for A in d.CASETA.values(): mezcla('tierra', np.clip(np.exp(-(((a - A - 5) / 14) ** 2 + ((x + 248) / 9) ** 2) ** 2) * (.55 + .25 * md + .3 * fi), 0, .7))                    # el suelo pisado entre las casetas
     # firmes: aqui el mapa multiplica a LETO_JP_Firme, no a la hierba
@@ -69,7 +71,7 @@ def franja(a0, g, w=N):
     for i in range(12): A, X_ = -853 + i % 4 * 7.25, -261 - i // 4 * 7.67; o = (a > A) & (a < A + 7.25) & (x < X_) & (x > X_ - 7.67); to[o] *= (.8, 1.08, .9, 1.02, 1.06, .82, 1.04, .88, .95, 1.1, .85, 1.0)[i]; to[o & ((a < A + .3) | (x > X_ - .3))] = (96, 94, 70)       # patio de losas de dos tonos
     to *= (1 + .07 * md + .05 * fi)[..., None]; k = np.exp(-(((a + 491) / 8.5) ** 2 + ((x + 256 + .5 * (a + 491)) / 6.5) ** 2) ** 1.5); k = (np.clip(k * 1.5 + .2 * fi - .35, 0, 1) * (k > .02) * .85)[..., None]                          # tierra clara junto al puesto 5
     im += (np.array((172, 158, 128)) - im) * k; to += (np.array((172, 158, 128)) - to) * k
-    val = lambda t, k: (np.maximum(t, 1) * LUZ / NEUTRO[k]) ** (1 / POT[k]); return val(im, 'hierba') * (1 - q) + val(to, 'firme') * q
+    val = lambda t, k: (np.maximum(t, 1) * LUZ[k] / NEUTRO[k]) ** (1 / POT[k]); return val(im, 'hierba') * (1 - q) + val(to, 'firme') * q
 
 
 def mapa(out):

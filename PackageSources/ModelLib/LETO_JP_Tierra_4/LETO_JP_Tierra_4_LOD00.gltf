@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.008",
+   "name": "m.007",
    "primitives": [
     {
      "attributes": {
@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 31,
+   "count": 60,
    "max": [
-    12.731949806213379,
+    78.33329772949219,
     0,
-    7.314849853515625
+    27.041549682617188
    ],
    "min": [
-    -12.731949806213379,
+    -78.33329772949219,
     0,
-    -7.314849853515625
+    -27.041549682617188
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 31,
+   "count": 60,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 31,
+   "count": 60,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 87,
+   "count": 150,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 372,
+   "byteLength": 720,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 372,
-   "byteOffset": 372,
+   "byteLength": 720,
+   "byteOffset": 720,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 248,
-   "byteOffset": 744,
+   "byteLength": 480,
+   "byteOffset": 1440,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 174,
-   "byteOffset": 992,
+   "byteLength": 300,
+   "byteOffset": 1920,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 1168,
+   "byteLength": 2220,
    "uri": "LETO_JP_Tierra_4_LOD00.bin"
   }
  ],
