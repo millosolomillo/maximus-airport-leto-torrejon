@@ -3,8 +3,10 @@
 python reference/tools/suroeste_monticulos.py [--xml RUTA] [--write] [--remove]
 
 Se puede repetir: lo que escribio antes se sustituye. Sin --write no guarda nada; --remove lo quita. Solo toca sus propios Rectangle.
-Las alturas estan en suroeste_monticulos.txt. No son las que se ven: el aeropuerto aplasta despues el relieve un 14 %, medido en el simulador,
-y aqui van aumentadas para que salga el de verdad. No llegan a la plataforma ni a la calle de rodaje.
+Las alturas estan en suroeste_monticulos.txt. No son las que se ven, por dos cosas medidas en el simulador:
+- un Heightmap pide la altura sobre el elipsoide, 51,81 m mas que sobre el mar; sin sumarla, el terreno sale 45 m hundido;
+- el aeropuerto aplasta despues el relieve, un 2 % en el extremo oeste y hasta un 28 % en el este, y aqui va aumentado para compensarlo.
+No llegan a la plataforma ni a la calle de rodaje.
 """
 import argparse, math, os, re
 
@@ -24,6 +26,7 @@ def rectangulos():
         q, H = math.radians(g), h.split()
         nb = int(v[6])
         assert len(H) % nb == 0
+        assert 630 < min(map(float, H)) and max(map(float, H)) < 670, "alturas sin pasar al elipsoide"
         medio = sum(map(float, H)) / len(H)
         (la, lo), (la2, lo2) = (ll(a + s * math.cos(q), x + s * math.sin(q)) for s in (-largo / 2, largo / 2))
         # las alturas van por filas, del lado 1 al 2, y en cada fila de izquierda a derecha mirando del 1 al 2

@@ -53,6 +53,7 @@ Después, a ojo, de cerca y pieza por pieza: puertas, armarios, rótulos, soport
 - **43 Grupo.** Suelo del hangar mate. Quitar lo que parpadeaba fue lo que más mejoró el conjunto. Los mástiles altos de focos son del compañero que hace las luces.
 - **QRA norte.** Bien colocado, pero liso y con todas las superficies iguales. De ahí salen el grano propio de cada material y los primeros planos al lado del modelo aprobado.
 - **Hangares de motores.** Los saltos de detalle estaban muy cerca, porque el simulador también cuenta vértices: se arregló con niveles intermedios. El terreno asomaba por el suelo interior. Las losas no llegaban a las puertas. Las manchas de tierra difuminadas quedaban mal y se cambiaron por franjas con textura.
+- **Montículos del suroeste.** Las alturas de un `Heightmap` van sobre el elipsoide: en Torrejón, 51,81 m más que sobre el mar. Sin sumarlos salió un foso de 45 m. Lo que aplasta el aeropuerto cambia de un sitio a otro: se mide allí, no se copia de otra zona.
 - **Encuentro entre dos zonas.** La calle que compartían la torre y el Ala 45 la habían hecho los dos. Antes de pintar el borde de una parcela se mira qué tiene la vecina, y una de las dos cede.
 
 ## 5. Los scripts que colocan cada zona

@@ -36,8 +36,9 @@ Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vie
 
 - **Medido** en el simulador, con el avión posado en 129 puntos: ya venían en el terreno, con 6 a 6,6 m de alto y los cantos redondeados. En el IGN (malla de 2 m) miden unos 7 m.
 - **Medido**: en el llano, el simulador sigue al IGN con 6 a 9 cm de error más una pendiente suave.
-- **Deducido**: el aeropuerto aplasta el relieve un 14 %, como en el SAER (`saer_buildings.py`); en las cimas sale entre un 12 y un 16 %, con tres puntos. Por eso las alturas de `suroeste_monticulos.txt` van aumentadas.
-- **Deducido**: en `Heightmap`, los datos van por filas del lado 1 al 2 y de izquierda a derecha. Se comprobó con un escenario público suizo y el terreno oficial de allí, con 10 cm de error; en este simulador, sin comprobar.
+- **Medido**: el `Heightmap` va en altura sobre el elipsoide, no sobre el mar. La primera versión no lo tenía en cuenta y dejó un foso de 45 m. La diferencia aquí es de 51,81 m (EGM96 y EGM2008).
+- **Medido**, con 93 puntos del terreno sin tocar y 35 del foso: el aeropuerto aplasta el relieve, y no igual en todas partes: un 2 % en el extremo oeste y un 28 % en el este. Las alturas de `suroeste_monticulos.txt` van aumentadas punto a punto para compensarlo.
+- **Medido**: en `Heightmap`, los datos van por filas del lado 1 al 2 y de izquierda a derecha.
 - Los seis `Rectangle` no llegan a la plataforma ni a la calle de rodaje.
 - Pintura: pie y arista salen del relieve; el color, de la imagen. Las costuras y los regueros del talud son inventados.
 
@@ -51,7 +52,7 @@ Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vie
 ## Sin comprobar
 
 - El color corregido y los FPS en el simulador.
-- El relieve nuevo de los montículos: compilar, medir con el avión y corregir.
+- El relieve de los montículos ya corregido: compilar, medir con el avión y ajustar si queda algún decímetro.
 - Los campos exteriores: color, borde con el terreno del simulador y si el pinar del extremo suroeste lo pone el propio simulador.
 - Si `DIRT` y `GRASS` se portan bien al rodar.
 
