@@ -113,6 +113,9 @@ Para que se carguen, el chat se abre en la carpeta raíz del repositorio y la ra
 - El suelo del autor queda encima y las calles nuevas toman su mismo tono, para que no se vea el empalme.
 - Las uniones entre losas que rozan esquinas salen como triángulos oscuros: comprobar con `triangulos.py`.
 - **Los `Apron` tapan las mallas proyectadas** (césped). Debajo del césped, tierra con `opacity="1"` de 255: no se ve y sigue quitando los árboles que inventa el simulador.
+- **Toda malla proyectada lleva su tipo de suelo:** `surface="GRASS"`, `"DIRT"`, `"GRAVEL"`, `"ASPHALT"` o `"CONCRETE"` en su `<ProjectedMesh>`. Sin él, el simulador la toma por asfalto y no pone hierba.
+- El tipo es uno por malla: lo que es hierba, tierra o firme va en mallas distintas, según lo que haya de verdad en cada sitio.
+- La hierba se recorta también **debajo de las losas de los objetos**: el simulador saca césped a través de ellas.
 - Las mallas proyectadas, en trozos de 226 x 148 m como mucho: una de 680 m no se dibujaba.
 - Un `groupIndex` no se puede repetir entre dos piezas del mismo tipo: mirar los que ya hay en todas las ramas.
 
