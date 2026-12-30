@@ -21620,6 +21620,12 @@
 	<SceneryObject displayName="CLAEX zona 205" lat="40.49488416855888" lon="-3.45683518136451" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="47.133069" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
 		<LibraryObject name="{EFC55CB0-8524-531F-B27C-EBA9AB5AC6E6}" scale="1.000000"/>
 	</SceneryObject>
+	<SceneryObject displayName="CLAEX zona 206" lat="40.49136821042295" lon="-3.45963282059255" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="315.136275" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
+	<SceneryObject displayName="CLAEX zona 207" lat="40.49150577523535" lon="-3.45946215618431" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="315.274418" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">
+		<LibraryObject name="{6AFD3529-B57D-552D-B712-07D3D4E1DBC3}" scale="1.000000"/>
+	</SceneryObject>
 	<Airport displayName="Torrejon" groupID="1" groupGenerated="FALSE" name="Torrejon" ident="LETO" lat="40.49672895057559" lon="-3.44583347439873" alt="617.52396386396140" magvar="359.066667" trafficScalar="1.000000" airportTestRadius="5000.00000000000000" applyFlatten="FALSE" isOnTIN="FALSE" tinColorCorrection="TRUE" groundMergingTransfertBright="7.000000" groundMergingTransfertDark="7.000000">
 		<AirportArchetype>
 			<ParamOverride name="RunwayPatchOpacity" value="0.0"/>

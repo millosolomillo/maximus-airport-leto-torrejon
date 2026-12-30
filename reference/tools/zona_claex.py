@@ -3,10 +3,10 @@
 En los ejes s, t de claex.py. Medido en la ortofoto de 2009 y en imagen reciente, que solo se miran: plantas, calles, aparcamiento y marquesinas (1 m).
 Deducido: las plazas se repiten cada 2,5 m. Inventado: manchas del asfalto y donde acaban las calles que siguen fuera de esta zona.
 Las carpas y las marquesinas son las que ya habia: LETO_Caseta_Caza y LETO_Marquesina, sin tocarlas. Cada carpa va centrada en la linea amarilla que
-ya pasa por alli (claex.py). Con --carpas se ponen; sin eso, no, hasta el visto bueno del autor del aeropuerto.
+ya pasa por alli (claex.py). Se ponen siempre, con el visto bueno dado el 30-12-2026; --sin-carpas las quita.
 Va despues de hangar_claex_entorno.py: sus calles acaban en s = -1150 y aqui siguen. Se puede repetir. Sin --write no guarda nada.
 
-python reference/tools/zona_claex.py [--xml RUTA] [--carpas] [--write]
+python reference/tools/zona_claex.py [--xml RUTA] [--sin-carpas] [--write]
 """
 import argparse, math, re, uuid
 
@@ -127,7 +127,7 @@ def objetos(con_carpas):
 C101 = (-778.3, 642.7, 86.2)                                                       # pie del pedestal; el morro mira al este
 
 
-def insertar(s, con_carpas=False):
+def insertar(s, con_carpas=True):
     for e in ("Apron", "SceneryObject"):
         s = re.sub(rf'\t*<{e} displayName="{TAG} (?:(?!</{e}>).)*</{e}>\n', "", s, flags=re.S)
     if set(map(int, re.findall(r'groupIndex="(\d+)"', s))) & set(range(GRUPO, GRUPO + GRUPOS)): raise SystemExit("groupIndex ya en uso")
@@ -150,6 +150,6 @@ def insertar(s, con_carpas=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--xml", default=XML_PATH); p.add_argument("--carpas", action="store_true"); p.add_argument("--write", action="store_true"); a = p.parse_args()
-    raw = open(a.xml, encoding="utf-8", newline="").read(); s, dice = insertar(raw.replace("\r\n", "\n"), a.carpas); print(dice)
+    p.add_argument("--xml", default=XML_PATH); p.add_argument("--carpas", action="store_true", help="ya no hace falta"); p.add_argument("--sin-carpas", action="store_true"); p.add_argument("--write", action="store_true"); a = p.parse_args()
+    raw = open(a.xml, encoding="utf-8", newline="").read(); s, dice = insertar(raw.replace("\r\n", "\n"), not a.sin_carpas); print(dice)
     if a.write: open(a.xml, "w", encoding="utf-8", newline="").write(s.replace("\n", "\r\n") if "\r\n" in raw else s)
