@@ -30,7 +30,7 @@
  ],
  "materials": [
   {
-   "alphaMode": "BLEND",
+   "alphaMode": "OPAQUE",
    "doubleSided": false,
    "emissiveFactor": [
     0,
@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_JP_Borde_Malla",
+   "name": "LETO_JP_Firme",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -61,6 +61,15 @@
      "index": 0
     },
     "roughnessFactor": 1
+   },
+   "extensions": {
+    "ASOBO_material_detail_map": {
+     "detailColorTexture": {
+      "index": 3
+     },
+     "UVScale": 0.01087,
+     "blendThreshold": 0.001
+    }
    }
   }
  ],
@@ -84,85 +93,90 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 62,
+   "count": 132,
    "max": [
-    100.43228912353516,
-    0.0020000000949949026,
-    36.9428596496582
+    98.86621856689453,
+    0,
+    66.25
    ],
    "min": [
-    -100.43228912353516,
-    0.0020000000949949026,
-    -36.9428596496582
+    -98.86621856689453,
+    0,
+    -66.25
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 62,
+   "count": 132,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 62,
+   "count": 132,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 174,
+   "count": 372,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 744,
+   "byteLength": 1584,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
+   "byteLength": 1584,
+   "byteOffset": 1584,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1056,
+   "byteOffset": 3168,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
    "byteLength": 744,
-   "byteOffset": 744,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 496,
-   "byteOffset": 1488,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 348,
-   "byteOffset": 1984,
+   "byteOffset": 4224,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 2332,
+   "byteLength": 4968,
    "uri": "LETO_JP_Firme_13_LOD00.bin"
   }
  ],
  "images": [
   {
    "mimeType": "image/png",
-   "name": "LETO_JP_Borde_Malla_COMP.png",
-   "uri": "../texture/LETO_JP_Borde_Malla_COMP.png"
+   "name": "LETO_JP_Firme_COMP.png",
+   "uri": "../texture/LETO_JP_Firme_COMP.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_JP_Borde_Malla_NORM.png",
-   "uri": "../texture/LETO_JP_Borde_Malla_NORM.png"
+   "name": "LETO_JP_Firme_NORM.png",
+   "uri": "../texture/LETO_JP_Firme_NORM.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_JP_Borde_Malla_ALBD.png",
-   "uri": "../texture/LETO_JP_Borde_Malla_ALBD.png"
+   "name": "LETO_JP_Firme_ALBD.png",
+   "uri": "../texture/LETO_JP_Firme_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "LETO_JP_Campo_Detalle_ALBD.png",
+   "uri": "../texture/LETO_JP_Campo_Detalle_ALBD.png"
   }
  ],
  "textures": [
@@ -177,6 +191,10 @@
   {
    "sampler": 0,
    "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
   }
  ],
  "samplers": [
@@ -186,6 +204,7 @@
   }
  ],
  "extensionsUsed": [
+  "ASOBO_material_detail_map",
   "ASOBO_normal_map_convention",
   "ASOBO_unique_id"
  ]

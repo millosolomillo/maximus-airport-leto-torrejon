@@ -71,40 +71,6 @@
      "blendThreshold": 0.001
     }
    }
-  },
-  {
-   "alphaMode": "BLEND",
-   "doubleSided": false,
-   "emissiveFactor": [
-    0,
-    0,
-    0
-   ],
-   "extras": {},
-   "name": "LETO_JP_Borde_Malla",
-   "normalTexture": {
-    "index": 5,
-    "scale": 1
-   },
-   "occlusionTexture": {
-    "index": 4
-   },
-   "pbrMetallicRoughness": {
-    "baseColorFactor": [
-     1,
-     1,
-     1,
-     1
-    ],
-    "baseColorTexture": {
-     "index": 6
-    },
-    "metallicFactor": 1,
-    "metallicRoughnessTexture": {
-     "index": 4
-    },
-    "roughnessFactor": 1
-   }
   }
  ],
  "meshes": [
@@ -119,15 +85,6 @@
      },
      "indices": 3,
      "material": 0
-    },
-    {
-     "attributes": {
-      "POSITION": 4,
-      "NORMAL": 5,
-      "TEXCOORD_0": 6
-     },
-     "indices": 7,
-     "material": 1
     }
    ]
   }
@@ -136,125 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 64,
+   "count": 237,
    "max": [
-    34.38355255126953,
+    35.0410041809082,
     0,
-    71.60398864746094
+    66.25
    ],
    "min": [
-    -34.1072998046875,
+    -35.0410041809082,
     0,
-    -60.8960075378418
+    -66.25
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 64,
+   "count": 237,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 64,
+   "count": 237,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 180,
-   "type": "SCALAR"
-  },
-  {
-   "bufferView": 4,
-   "componentType": 5126,
-   "count": 170,
-   "max": [
-    35.35963821411133,
-    0.0020000000949949026,
-    72.85398864746094
-   ],
-   "min": [
-    -35.35963821411133,
-    0.0020000000949949026,
-    -72.85398864746094
-   ],
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 5,
-   "componentType": 5126,
-   "count": 170,
-   "type": "VEC3"
-  },
-  {
-   "bufferView": 6,
-   "componentType": 5126,
-   "count": 170,
-   "type": "VEC2"
-  },
-  {
-   "bufferView": 7,
-   "componentType": 5123,
-   "count": 462,
+   "count": 612,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 768,
+   "byteLength": 2844,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 768,
-   "byteOffset": 768,
+   "byteLength": 2844,
+   "byteOffset": 2844,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 512,
-   "byteOffset": 1536,
+   "byteLength": 1896,
+   "byteOffset": 5688,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 360,
-   "byteOffset": 2048,
-   "target": 34963
-  },
-  {
-   "buffer": 0,
-   "byteLength": 2040,
-   "byteOffset": 2408,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 2040,
-   "byteOffset": 4448,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 1360,
-   "byteOffset": 6488,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 924,
-   "byteOffset": 7848,
+   "byteLength": 1224,
+   "byteOffset": 7584,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 8772,
+   "byteLength": 8808,
    "uri": "LETO_JP_Firme_2_LOD00.bin"
   }
  ],
@@ -278,21 +177,6 @@
    "mimeType": "image/png",
    "name": "LETO_JP_Campo_Detalle_ALBD.png",
    "uri": "../texture/LETO_JP_Campo_Detalle_ALBD.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "LETO_JP_Borde_Malla_COMP.png",
-   "uri": "../texture/LETO_JP_Borde_Malla_COMP.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "LETO_JP_Borde_Malla_NORM.png",
-   "uri": "../texture/LETO_JP_Borde_Malla_NORM.png"
-  },
-  {
-   "mimeType": "image/png",
-   "name": "LETO_JP_Borde_Malla_ALBD.png",
-   "uri": "../texture/LETO_JP_Borde_Malla_ALBD.png"
   }
  ],
  "textures": [
@@ -311,18 +195,6 @@
   {
    "sampler": 0,
    "source": 3
-  },
-  {
-   "sampler": 0,
-   "source": 4
-  },
-  {
-   "sampler": 0,
-   "source": 5
-  },
-  {
-   "sampler": 0,
-   "source": 6
   }
  ],
  "samplers": [

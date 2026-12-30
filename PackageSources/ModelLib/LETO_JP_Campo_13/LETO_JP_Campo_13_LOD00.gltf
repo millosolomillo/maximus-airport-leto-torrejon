@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.012",
+   "name": "m.019",
    "primitives": [
     {
      "attributes": {
@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 4,
+   "count": 351,
    "max": [
     100.75,
     0,
-    66.99097442626953
+    66.99095153808594
    ],
    "min": [
     -100.75,
     0,
-    -66.99097442626953
+    -66.99095153808594
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 4,
+   "count": 351,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 4,
+   "count": 351,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 6,
+   "count": 1047,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 4212,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 48,
+   "byteLength": 4212,
+   "byteOffset": 4212,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 96,
+   "byteLength": 2808,
+   "byteOffset": 8424,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 12,
-   "byteOffset": 128,
+   "byteLength": 2094,
+   "byteOffset": 11232,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 140,
+   "byteLength": 13328,
    "uri": "LETO_JP_Campo_13_LOD00.bin"
   }
  ],

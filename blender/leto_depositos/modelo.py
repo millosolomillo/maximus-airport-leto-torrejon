@@ -1,11 +1,11 @@
-"""Puestos de combustible en desuso: LETO_JP_Equipos_4 y _3 (recinto con equipos), _Losa, _Tapa_Blanca, _Tapa_Gris, _Poste y _Cuello.
+"""Puestos de combustible en desuso: LETO_JP_Equipos_4 y _3 (recinto con equipos), _Tapa_Blanca, _Tapa_Gris, _Poste y _Cuello.
 X = hacia la 22, Y = hacia la pista, Z arriba, a ras de suelo; origen en el centro de cada pieza. El frente (-Y) mira a la plataforma.
 Todo sale de este archivo, de datos.py (medidas) y de atlas.py (texturas): python monta.py REPO"""
 import bpy, bmesh, math
 from mathutils import Vector as V
 import datos as d, atlas
 HUNDE, SUELO = -.45, .1                     # lo que entra la base en el terreno; suelo del recinto sobre el terreno
-EQ, HO, LO, CO = 'LETO_JP_Equipo', 'LETO_JP_Hormigon', 'LETO_JP_Losa', 'LETO_JP_Colision'
+EQ, HO, CO = 'LETO_JP_Equipo', 'LETO_JP_Hormigon', 'LETO_JP_Colision'
 
 
 class Malla:
@@ -132,21 +132,6 @@ def equipos(n, lod):
     return s
 
 
-def losa(lod):
-    s = Malla(lod); X, Y, c = d.LOSA[0] / 2, d.LOSA[1] / 2, d.LOSA[2]; h = .12; e = .03 if lod == 0 else 0; uv = lambda q: (q[0] / (2 * X) + .5, q[1] / (2 * Y) + .5)
-    p = [(-X + c, -Y), (X, -Y), (X, Y), (-X + c, Y), (-X, Y - c), (-X, -Y + c)]; q = [(x * (1 - e / X), y * (1 - e / Y)) for x, y in p]; s.cara([(*t, h) for t in q], [uv(t) for t in q], LO)
-    for a, b, A, B in zip(p, p[1:] + p[:1], q, q[1:] + q[:1]):
-        s.horm([(*a, HUNDE), (*b, HUNDE), (*b, h - e), (*a, h - e)]); s.cara([(*a, h - e), (*b, h - e), (*B, h), (*A, h)], [uv(a), uv(b), uv(B), uv(A)], LO) if e else None
-    for i in range(4):                                           # restos: el tubo cortado de cada bomba con su brida ciega, y la toma del filtro a ras
-        for y in d.FILAS:
-            x = -X + d.BOMBA0 + .3 + d.PASO * i
-            if lod < 2: s.torno((x, y), [(.1, h - .02), (.1, h + .2), (.19, h + .2), (.19, h + .235), (.19, h + .24), (.19, h + .275), (0, h + .28)] if lod == 0 else [(.17, h - .02), (.19, h + .275), (0, h + .28)], 16, 't_oxido')
-            if lod == 0:
-                for k in range(8): t = math.pi * (k + .5) / 4; s.torno((x + .15 * math.cos(t), y + .15 * math.sin(t)), [(.016, h + .27), (.016, h + .3), (0, h + .301)], 6, 't_oxido')
-                f = x + d.FILTRO; s.torno((f, y), [(.13, h - .02), (.13, h + .03), (.05, h + .035), (.05, h + .12), (0, h + .125)], 12, 't_oxido')
-    return s
-
-
 def tapa(z, lod):
     s = Malla(lod); r, h = d.TAPA_D / 2, d.TAPA_H; t = 't_blanco' if z == 'tapa_b' else 't_horm'
     if lod == 0:
@@ -181,7 +166,7 @@ def colision(n):                             # solo el murete y las filas de apa
     s.m = [CO] * len(s.m); return s
 
 
-MODELOS = {'Equipos_4': (lambda l: equipos(4, l), '50,20,5,0'), 'Equipos_3': (lambda l: equipos(3, l), '50,20,5,0'), 'Losa': (losa, '20,6,0'), 'Tapa_Blanca': (lambda l: tapa('tapa_b', l), '20,6,0'),
+MODELOS = {'Equipos_4': (lambda l: equipos(4, l), '50,20,5,0'), 'Equipos_3': (lambda l: equipos(3, l), '50,20,5,0'), 'Tapa_Blanca': (lambda l: tapa('tapa_b', l), '20,6,0'),
            'Tapa_Gris': (lambda l: tapa('tapa_g', l), '20,6,0'), 'Poste': (poste, '14,0'), 'Cuello': (cuello, '20,6,0')}
 
 

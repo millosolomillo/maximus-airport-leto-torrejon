@@ -3,7 +3,7 @@
 python reference/tools/depositos.py [--xml RUTA] [--write] [--remove] [--solo puestos|suelo]
 
 Se puede repetir: lo que escribio antes se sustituye. Sin --write no guarda nada; --remove lo quita. No toca nada de nadie mas.
-Sitios de las piezas: blender/leto_depositos/datos.py. Hierba: depositos_campo.txt. Caminos, explanadas y roderas: depositos_firme.txt.
+Sitios de las piezas: blender/leto_depositos/datos.py. Hierba y tierra: depositos_campo.txt. Caminos, explanadas y roderas: depositos_firme.txt.
 Todo el suelo son mallas proyectadas, por debajo de los pavimentos del autor: donde se cruzan, se ve lo suyo.
 """
 import argparse, math, os, re, sys, uuid
@@ -50,17 +50,18 @@ def main():
         raise SystemExit("indices de grupo ya usados: cambiar SUELO o HIERBA")
     cab = '<SceneryObject displayName="%s %s" lat="%.14f" lon="%.14f" alt="0.00000000000000" pitch="0.000000" bank="0.000000" heading="%.6f" imageComplexity="VERY_SPARSE" altitudeIsAgl="TRUE" snapToGround="TRUE" snapToNormal="FALSE">\n'
     new = ""                                                                 # la X de todos los modelos va a lo largo de la pista y su frente (-Y) mira a la plataforma
-    for grupo, nivel, pieza, filas_ in ((HIERBA, 0, "Campo", H), (SUELO, 1, "Firme", S)):
-        for i, (k, u, v) in enumerate(filas_):
-            m = f"LETO_JP_{pieza}_{k}"
-            new += (f'\t<ProjectedMesh displayName="{TAG} {pieza.lower()} {k}" groupIndex="{grupo + i}" priority="{nivel}" groundMerging="FALSE">\n\t\t' + cab % (TAG, m, *ll(float(u), float(v)), RUMBO + 90)
+    pisos = {"Campo": 0, "Tierra": 1, "firme": 2, "arriba": 3}                 # quien se dibuja encima de quien
+    for grupo, filas_ in ((HIERBA, H), (SUELO, S)):
+        for i, (k, u, v, tipo, *piso) in enumerate(filas_):                  # surface: el tipo de suelo; sin el, el simulador lo toma todo por asfalto y no pone hierba
+            m = "LETO_JP_" + k
+            new += (f'\t<ProjectedMesh displayName="{TAG} {k.replace("_", " ").lower()}" groupIndex="{grupo + i}" priority="{pisos[(piso or [k.split("_")[0]])[0]]}" surface="{tipo}" groundMerging="FALSE">\n\t\t' + cab % (TAG, m, *ll(float(u), float(v)), RUMBO + 90)
                     + f'\t\t\t<LibraryObject name="{guid(m)}" scale="1.000000"/>\n\t\t</SceneryObject>\n\t</ProjectedMesh>\n')
     for i, (m, puesto, u, v, giro) in enumerate(P, 1):
         m = "LETO_JP_" + m
         new += "\t" + cab % (TAG, f"{m} P{puesto} {i}", *ll(u, v), (RUMBO + 90 - giro) % 360) + f'\t\t<LibraryObject name="{guid(m)}" scale="1.000000"/>\n\t</SceneryObject>\n'
     assert s.count("\t<Airport ") == 1
     s = s.replace("\t<Airport ", new + "\t<Airport ")
-    print(f"quitados {old}, puestos {len(P)} objetos, {len(H)} trozos de hierba y {len(S)} de firme")
+    print(f"quitados {old}, puestos {len(P)} objetos, {len(H)} mallas de hierba y tierra y {len(S)} de firmes, bordes y losas")
     if a.write:
         open(a.xml, "w", encoding="utf-8", newline="").write(s.replace("\n", "\r\n") if "\r\n" in raw else s)
 

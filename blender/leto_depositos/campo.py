@@ -1,4 +1,4 @@
-"""Hierba de los tres campos entre la pista y la plataforma: LETO_JP_Campo_1.. (mallas proyectadas) y su mapa de color LETO_JP_Campo_Detalle_ALBD, pintado por codigo.
+"""Hierba de los tres campos entre la pista y la plataforma: LETO_JP_Campo_1.. y su tierra, LETO_JP_Tierra_1.. (mallas proyectadas, aparte porque el tipo de suelo es uno por malla), y su mapa de color LETO_JP_Campo_Detalle_ALBD, pintado por codigo.
 python campo.py REPO [mapa|mallas]     (necesita shapely). Escribe tambien reference/tools/depositos_campo.txt, con el centro de cada trozo.
 La hierba es la comun del escenario (LETO_Naves_Hierba); el mapa de color la multiplica (128 = igual), y donde hay firme multiplica a LETO_JP_Firme. Cada campo tiene su franja en el mapa: las UV se corren un numero entero de baldosas y no se nota."""
 import sys, os, math
@@ -8,12 +8,12 @@ from scipy.ndimage import gaussian_filter as gf
 import campo_datos as c, datos as d
 BALDOSA, T, N, X1, FR = 6.0, 1104.0, 4096, -27.0, 276.0       # baldosa de hierba; vuelta del mapa; pixeles; canto de arriba y alto de cada franja
 FRANJA = [(-1878, -1850, -1380), (-1368, -1340, -790), (-1146, -1120, -314), (-594, -314, 486)]      # a donde empieza la franja (multiplo de 6; la ultima, media vuelta despues) y tramo que cubren sus mallas
-CAMPO = [0, 1, 2, 2]; HIERBA = np.array((97.4, 86.4, 57.4)); CLARO = 1.45                                # color medio de la hierba; lo que aclara el simulador, medido en una captura (30-12-2026)
+CAMPO = [0, 1, 2, 2]; HIERBA = np.array((97.4, 86.4, 57.4)); CLARO = 1.2                                # color medio de la hierba; lo que aclara el simulador, ajustado con capturas (30-12-2026)
 # tono de cada clase de suelo tal como se quiere ver en el simulador
-COL = {'ocre': (142, 122, 82), 'tostado': (162, 134, 90), 'rojizo': (122, 98, 66), 'pardo': (110, 98, 68), 'marron': (78, 69, 50), 'gris': (80, 78, 57), 'grisverde': (74, 82, 52), 'verde': (56, 69, 40), 'mata': (38, 49, 28), 'oscuro': (54, 47, 36), 'tierra': (98, 79, 55), 'claro': (172, 152, 112)}
-BASE = [(-1900, (143, 116, 76)), (-1420, (140, 114, 75)), (-1330, (120, 108, 74)), (-900, (120, 108, 74)), (-560, (126, 112, 77)), (-330, (100, 94, 63)), (-180, (80, 84, 54)), (500, (84, 85, 55))]
-FIRME = {'A': (124, 122, 111), 'H': (120, 119, 105), 'G': (136, 131, 113)}
-K = N / T; MARGEN = 2.5
+COL = {'ocre': (142, 122, 82), 'tostado': (162, 134, 90), 'rojizo': (122, 98, 66), 'pardo': (110, 98, 68), 'marron': (78, 69, 50), 'gris': (80, 78, 57), 'grisverde': (86, 91, 58), 'verde': (66, 77, 45), 'mata': (46, 56, 33), 'oscuro': (54, 47, 36), 'tierra': (98, 79, 55), 'claro': (172, 152, 112)}
+BASE = [(-1900, (143, 117, 79)), (-1420, (141, 116, 78)), (-1330, (124, 112, 78)), (-900, (124, 113, 78)), (-560, (129, 116, 81)), (-330, (113, 105, 72)), (-180, (104, 100, 67)), (500, (107, 101, 68))]
+FIRME = {'A': (114, 117, 102), 'H': (118, 119, 102), 'G': (112, 116, 103), 'P': (84, 90, 80)}
+K = N / T; MARGEN = 2.5; SUPERFICIE = {'Campo': 'GRASS', 'Tierra': 'DIRT'}
 
 
 def franja(a0, g, w=N):
@@ -30,7 +30,7 @@ def franja(a0, g, w=N):
     ver, seca = np.zeros((h, w), 'f4'), np.zeros((h, w), 'f4')                                               # cuanta mata y cuanta hierba seca pide cada sitio
     def mezcla(t, k): nonlocal im; im += (np.array(COL[t], 'f4') * (1 + .06 * md + .08 * fi)[..., None] - im) * k[..., None]
     rot = lambda n, u, an=.45: np.clip((n - u) / an, 0, 1)                                                      # mancha de contorno roto pero lleno
-    mezcla('grisverde', rot(-.55 * gr + .75 * F(26, 7, .66), .55) * .62 * (am * 1.6 - .6)); mezcla('marron', rot(F(34, 7, .64), .85) * .55 * am); mezcla('rojizo', rot(F(30, 7, .66, 2), .3) * .5 * (1 - am) * 1.8); mezcla('tostado', rot(.4 * gr + .8 * F(24, 7, .66), .8) * .6); mezcla('claro', rot(F(9, 5, .75, 1.6), 1.5) * .45); mezcla('verde', rot(F(12, 6, .72), 1.45) * .6 * (am * 1.6 - .6))
+    mezcla('grisverde', rot(-.55 * gr + .75 * F(26, 7, .66), .55) * .62 * (am * 1.6 - .6)); mezcla('marron', rot(F(34, 7, .64), .85) * .55 * am); mezcla('rojizo', rot(F(30, 7, .66, 2), .3) * .5 * (1 - am) * 1.8); mezcla('tostado', rot(.4 * gr + .8 * F(24, 7, .66), .8) * .6); mezcla('claro', rot(F(9, 5, .75, 1.6), 1.5, .9) * .35); mezcla('verde', rot(F(12, 6, .72), 1.45) * .6 * (am * 1.6 - .6))
     for t, ca, cx, ra, rx, f in c.MANCHAS:                                                                  # cada zona: una densidad ancha que el azar rompe en motas; nunca un borde
         u = slice(*np.searchsorted(ej, (ca - 2.2 * ra - 15, ca + 2.2 * ra + 15)));
         if u.stop - u.start < 3: continue
@@ -54,12 +54,13 @@ def franja(a0, g, w=N):
     sue = np.clip(F(26, 5, .7) * .5 - .25, 0, 1); m = w * h // 100
     motas(m * 5, np.clip(ver * .8 + sue * .22, 0, 1), .22, .95, (50, 62, 38), .7, .3); motas(m * 7, np.clip(.12 + .3 * sue + .35 * ver, 0, 1), .14, .4, (66, 72, 46), .55); motas(m * 5, np.clip(.1 + .5 * seca + .2 * np.clip(md, 0, 1), 0, 1), .14, .4, (156, 134, 92), .3)
     for ca, cx, ra, rx, n in c.MATAS: motas(n * 60, np.exp(-(((a - ca) / ra) ** 2 + ((x - cx) / rx) ** 2) ** 2) * (n / (ra * rx)) * .9 * np.clip(.7 + .4 * md, .1, 1.4), .3, 1.1, (47, 58, 36), .75, .35) if a0 - 60 < ca < a0 + LA + 60 else None
-    G, RO = firmes.planta()
-    for an, P in RO:                                                                                         # caminos de tierra: dos rodadas
+    G, RO, _ = firmes.planta()
+    for an, P, *_ in RO:                                                                                         # caminos de tierra: dos rodadas
         P = np.array([p for p in P], float); L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; D = np.arange(0, L_[-1], 1.); P = np.c_[np.interp(D, L_, P[:, 0]), np.interp(D, L_, P[:, 1])]; V = np.gradient(P, axis=0); V /= np.linalg.norm(V, axis=1)[:, None]
-        mezcla('pardo', gf(lin(P, 3.2), 3) * .3); [mezcla('claro', lin(P + np.c_[-V[:, 1], V[:, 0]] * s_, .5, 3) * np.clip(.62 + .2 * md + .2 * fi, .1, .9)) for s_ in (-.78, .78)]
+        mezcla('pardo', gf(lin(P, 3.2), 3) * .3); [mezcla('claro', lin(P + np.c_[-V[:, 1], V[:, 0]] * s_, .5, 3) * np.clip(.4 + .2 * md + .2 * fi, .05, .7)) for s_ in (-.78, .78)]
     for t, an, P in c.CAMINOS:
-        if t in 'CZ': mezcla('claro' if t == 'C' else 'marron', np.clip(gf(lin(c.curva(P), an * .9), 1.8) * np.clip(.75 + .2 * md + .25 * fi, 0, 1.2), 0, .75))
+        if t in 'CSZ': mezcla({'C': 'tostado', 'S': 'claro', 'Z': 'marron'}[t], np.clip(gf(lin(c.curva(P), an * .9), 1.8) * np.clip({'S': 1.0}.get(t, .6) + .2 * md + .25 * fi, {'S': .6}.get(t, .15), 1.3), 0, {'C': .6, 'S': .55, 'Z': .7}[t]))
+    for A in c.ARQUETAS: k = np.exp(-(((a - A + wa * .3) / 5.5) ** 2 + ((x + 284.5 + wx * .3) / 4.5) ** 2) ** 1.5); mezcla('claro', np.clip(k * 1.1 + .15 * fi - .2, 0, .75) * (k > .02))          # tierra clara alrededor de cada arqueta
     for A in d.CASETA.values(): mezcla('tierra', np.clip(np.exp(-(((a - A - 5) / 14) ** 2 + ((x + 248) / 9) ** 2) ** 2) * (.55 + .25 * md + .3 * fi), 0, .7))                    # el suelo pisado entre las casetas
     # firmes: aqui el mapa multiplica a LETO_JP_Firme, no a la hierba
     q = Image.new('L', (w * 2, h * 2)); dq = ImageDraw.Draw(q); p2 = lambda r: [((u - a0) * K * 2, (X1 - v) * K * 2) for u, v in r.coords]
@@ -69,8 +70,8 @@ def franja(a0, g, w=N):
     for t, an, P in c.CAMINOS:
         if t == 'G': to[lin(c.curva(P), an + 1) > 0] = FIRME['G']
     for i in range(12): A, X_ = -853 + i % 4 * 7.25, -261 - i // 4 * 7.67; o = (a > A) & (a < A + 7.25) & (x < X_) & (x > X_ - 7.67); to[o] *= (.8, 1.08, .9, 1.02, 1.06, .82, 1.04, .88, .95, 1.1, .85, 1.0)[i]; to[o & ((a < A + .3) | (x > X_ - .3))] = (74, 76, 54)       # patio de losas de dos tonos
-    to *= (1 + .07 * md + .05 * fi)[..., None]; k = (np.clip(np.exp(-(((a + 491) / 8.5) ** 2 + ((x + 256 + .5 * (a + 491)) / 6.5) ** 2) ** 1.5) * 1.5 + .2 * fi - .35, 0, 1) * .85)[..., None]                          # tierra clara junto al puesto 5
-    im += (np.array((186, 172, 144)) - im) * k; to += (np.array((186, 172, 144)) - to) * k; f = np.asarray(Image.open(firmes.TEX), float).reshape(-1, 3).mean(0) if os.path.exists(firmes.TEX) else np.array((113.5, 111, 103.4))
+    to *= (1 + .07 * md + .05 * fi)[..., None]; k = np.exp(-(((a + 491) / 8.5) ** 2 + ((x + 256 + .5 * (a + 491)) / 6.5) ** 2) ** 1.5); k = (np.clip(k * 1.5 + .2 * fi - .35, 0, 1) * (k > .02) * .85)[..., None]                          # tierra clara junto al puesto 5
+    im += (np.array((172, 158, 128)) - im) * k; to += (np.array((172, 158, 128)) - to) * k; f = np.asarray(Image.open(firmes.TEX), float).reshape(-1, 3).mean(0) if os.path.exists(firmes.TEX) else np.array((113.5, 111, 103.4))
     return im / HIERBA * (1 - q) + to / f * q
 
 
@@ -86,29 +87,47 @@ def mapa(out):
 def _una(q): import firmes; firmes.TEX = q[3]; return franja(q[0], np.random.default_rng(q[1]), q[2])
 
 
+def tierras():
+    """Suelo que en la imagen aerea es tierra y no hierba: roderas, sendas, calvas, suelo pisado entre las casetas y alrededor de las arquetas. Tambien lo de debajo de las losas vacias. Devuelve el poligono de tierra y el de los firmes."""
+    import firmes
+    from shapely.geometry import LineString, Point, box, Polygon
+    from shapely.affinity import scale, translate
+    from shapely.ops import unary_union as une
+    g = np.random.default_rng(21); G, RO, _ = firmes.planta()
+    def mancha(a, x, ra, rx): t = np.linspace(0, 2 * np.pi, 19)[:-1]; r = .8 + .11 * g.normal(size=18); return Polygon(np.c_[a + ra * r * np.cos(t), x + rx * r * np.sin(t)]).buffer(0)
+    Q = [LineString(P).buffer(1.05, cap_style=2) for _, P, *_ in RO] + [LineString(c.curva(P)).buffer(an * .4, cap_style=2) for t, an, P in c.CAMINOS if t in 'CS']
+    Q += [mancha(a, x, ra, rx) for t, a, x, ra, rx, f in c.MANCHAS if t == 'tierra' or (t == 'claro' and f >= .8)] + [mancha(A, -284.5, 5.5, 4.5) for A in c.ARQUETAS] + [mancha(A + 5, -248, 14, 9) for A in d.CASETA.values()] + [mancha(-491, -256, 8.5, 6.5)]
+    Q += [box(a - d.LOSA[0] / 2, d.XC - d.LOSA[1] / 2, a + d.LOSA[0] / 2, d.XC + d.LOSA[1] / 2) for a in d.VACIA.values()]; return une(Q).simplify(.12), G
+
+
 def mallas(out):
     import bpy, bmesh
+    from shapely import constrained_delaunay_triangles
     from shapely.geometry import Polygon, box
     from shapely.geometry.polygon import orient
-    from mathutils import Vector as V
-    from mathutils.geometry import tessellate_polygon
-    bpy.ops.wm.read_factory_settings(use_empty=True); n = 0; L = []; mat = bpy.data.materials.new('LETO_Naves_Hierba'); mat['detalle'] = 'LETO_JP_Campo_Detalle'; mat['detalle_uv'] = BALDOSA / T
+    TI, FI = tierras(); FI = FI.buffer(-.6)                                                                     # la hierba no pasa por debajo de los firmes ni de la tierra: ahi no puede brotar nada
+    bpy.ops.wm.read_factory_settings(use_empty=True); L = []; mat = bpy.data.materials.new('LETO_Naves_Hierba'); mat['detalle'] = 'LETO_JP_Campo_Detalle'; mat['detalle_uv'] = BALDOSA / T; cu = {'Campo': 0, 'Tierra': 0}; m2 = {'Campo': 0, 'Tierra': 0}
     for i, (a0, a1, a2) in enumerate(FRANJA):
         G = Polygon(c.CAMPOS[CAMPO[i]]).buffer(MARGEN, join_style=2).simplify(.4); m = max(1, math.ceil((a2 - a1) / 222)); pa = (a2 - a1) / m
         for j in range(m):
             for x0, x1 in ((-301.5, -166), (-166, -30.5)):
-                q = G.intersection(box(a1 + j * pa, x0, a1 + (j + 1) * pa, x1)); q = max(q.geoms, key=lambda g: g.area) if hasattr(q, 'geoms') else q
+                q = G.intersection(box(a1 + j * pa, x0, a1 + (j + 1) * pa, x1))
                 if q.area < 30: continue
-                P = list(orient(q).exterior.coords)[:-1]; b = q.bounds; ca, cx = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; assert b[2] - b[0] <= 226 and b[3] - b[1] <= 148; n += 1
-                me = bpy.data.meshes.new('m'); me.from_pydata([(u - ca, v - cx, 0) for u, v in P], [], [t if (V((*P[t[1]], 0)) - V((*P[t[0]], 0))).cross(V((*P[t[2]], 0)) - V((*P[t[0]], 0))).z > 0 else t[::-1] for t in tessellate_polygon([[V((*r, 0)) for r in P]])]); me.materials.append(mat); l = me.uv_layers.new(name='UVMap')
-                for k in me.loops: u, v = P[k.vertex_index]; l.data[k.index].uv = ((u - a0) / BALDOSA, 1 - (i * FR + X1 - v) / BALDOSA)
-                z = [p.index for p in me.polygons if p.area < 1e-3]
-                if z: bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.faces[k] for k in z], context='FACES'); bm.to_mesh(me); bm.free()
-                o = bpy.data.objects.new(f'LETO_JP_Campo_{n}_LOD00', me); bpy.context.scene.collection.objects.link(o); L.append((n, ca, cx))
+                for nom, w in (('Campo', q.difference(TI).difference(FI)), ('Tierra', q.intersection(TI.buffer(.04)).difference(FI))):
+                    w = [p for p in getattr(w, 'geoms', [w]) if p.geom_type == 'Polygon' and p.area > .02]
+                    if sum(p.area for p in w) < 2: continue
+                    ve, fa = {}, []; ix = lambda k: ve.setdefault((round(k[0], 4), round(k[1], 4)), len(ve))
+                    for p in w:
+                        for t in constrained_delaunay_triangles(p).geoms:
+                            if t.area > 1e-3: f = [ix(k) for k in list(orient(t).exterior.coords)[:3]]; fa.append(f) if len(set(f)) == 3 else None
+                    P = list(ve); A = np.array(P); ca, cx = (A.min(0) + A.max(0)) / 2; assert np.ptp(A[:, 0]) <= 226 and np.ptp(A[:, 1]) <= 148; cu[nom] += 1; m2[nom] += sum(p.area for p in w)
+                    me = bpy.data.meshes.new('m'); me.from_pydata([(u - ca, v - cx, 0) for u, v in P], [], fa); me.materials.append(mat); l = me.uv_layers.new(name='UVMap'); assert all(f.normal.z > .9 for f in me.polygons)
+                    for k in me.loops: u, v = P[k.vertex_index]; l.data[k.index].uv = ((u - a0) / BALDOSA, 1 - (i * FR + X1 - v) / BALDOSA)
+                    k = f'{nom}_{cu[nom]}'; o = bpy.data.objects.new(f'LETO_JP_{k}_LOD00', me); bpy.context.scene.collection.objects.link(o); L.append((k, ca, cx, SUPERFICIE[nom]))
     blend = out + '/blender/leto_depositos_campo.blend'; bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True); exp = compile(open(out + '/reference/tools/3d/exportar.py', encoding='utf-8').read(), 'exportar', 'exec')
-    for k, _, _ in L: sys.argv = ['x', '--', out, f'LETO_JP_Campo_{k}', '0']; exec(exp, {'__name__': '__main__'})
-    with open(out + '/reference/tools/depositos_campo.txt', 'w', encoding='utf-8', newline='\n') as f: f.write('# trozo de hierba|a|x del centro, en metros de runway.py. Lo escribe blender/leto_depositos/campo.py\n' + ''.join(f'{k}|{u:.3f}|{v:.3f}\n' for k, u, v in L))
-    print('trozos', len(L), 'triangulos', sum(len(o.data.polygons) for o in bpy.data.objects))
+    for k, *_ in L: sys.argv = ['x', '--', out, f'LETO_JP_{k}', '0']; exec(exp, {'__name__': '__main__'})
+    with open(out + '/reference/tools/depositos_campo.txt', 'w', encoding='utf-8', newline='\n') as f: f.write('# malla|a|x del centro, en metros de runway.py|tipo de suelo que se le dice al simulador. Lo escribe blender/leto_depositos/campo.py\n' + ''.join(f'{k}|{u:.3f}|{v:.3f}|{t}\n' for k, u, v, t in L))
+    print('trozos', len(L), 'triangulos', sum(len(o.data.polygons) for o in bpy.data.objects), 'm2', {k: round(v) for k, v in m2.items()})
 
 
 if __name__ == '__main__':

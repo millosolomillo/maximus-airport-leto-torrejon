@@ -36,7 +36,6 @@ CASETA = {1: -1451.7, 2: -1220.0, 3: -953.1, 4: -680.2, 5: -452.0, 6: -266.1, 7:
 def sitios():
     """(modelo, puesto, a, x, giro en grados) de todo lo que se coloca."""
     for p, (n, a) in RECINTO.items(): yield f"Equipos_{n}", p, a, XC, 0
-    for p, a in VACIA.items(): yield "Losa", p, a, XC, 0
     for p, lados in TAPAS.items():
         for lado, xt, xp in zip(lados, TAPA_X, POSTE_X):
             for a, color in lado:
