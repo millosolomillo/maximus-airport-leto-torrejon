@@ -11,11 +11,12 @@ FRANJA = [(-1878, -1850, -1380), (-1368, -1340, -790), (-1146, -1120, -314), (-5
 CAMPO = [0, 1, 2, 2]
 # colores tal como se quieren ver, a la luz de la imagen aerea. Fila: de seco a verde vivo; columna: de oscuro a claro (las letras de campo_zonas.txt)
 TONOS = np.array([[(62, 55, 42), (86, 80, 59), (116, 108, 80), (150, 140, 104)], [(57, 61, 40), (78, 81, 55), (100, 100, 71), (125, 124, 92)], [(50, 63, 39), (64, 78, 48), (87, 99, 63), (106, 116, 76)], [(44, 64, 36), (56, 76, 43), (74, 95, 52), (92, 112, 62)]], 'f4')
+TONOS *= np.array([(1.05, 1.05, 1.03), (1.03, 1.04, 1.0), (1.02, 1.02, .96), (1.02, 1.02, .96)], 'f4')[:, None]      # de seco a verde vivo: un pelin mas claro y con menos azul, porque desde muy arriba la bruma del simulador lo apaga. A media altura ya esta bien: no subirlo mas
 COL = {'pajizo': (168, 156, 112), 'pardo': (98, 90, 66), 'marron': (78, 70, 52), 'tierra': (122, 112, 86), 'claro': (165, 152, 118)}
-FIRME = {'A': (160, 150, 131), 'H': (162, 153, 137), 'G': (163, 153, 133), 'P': (146, 136, 119), 'N': (58, 51, 53)}
+FIRME = {'A': (160, 150, 131), 'H': (162, 153, 137), 'G': (163, 153, 133), 'P': (146, 136, 119)}
 # lo que ensena el simulador segun lo que se pinta: con el mapa neutro (127.5) sale NEUTRO, y de ahi sube con la potencia POT. Medido en dos capturas del 30-12-2026, una de cerca (puesto 5) y otra desde el aire; en la hierba, el termino medio de las dos.
-# LUZ lleva los tonos de la imagen a los del simulador: con ella el camino viejo queda a un 5 % del tono de la calle de rodaje, que alli sale (218, 203, 196)
-LUZ = np.array((1.29, 1.26, 1.31)); NEUTRO = {'hierba': np.array((166., 143, 92)), 'firme': np.array((148., 135, 118))}; POT = {'hierba': np.array((1.1, 1.1, 1.1)), 'firme': np.array((.85, .87, .96))}
+# LUZ lleva los tonos de la imagen a los del simulador: con ella el camino viejo queda cerca del tono de la calle de rodaje, que alli sale (218, 203, 196). El firme, un 12 % mas oscuro que en la cuarta version, que salio pasada de blanco
+LUZ = np.array((1.29, 1.26, 1.31)); NEUTRO = {'hierba': np.array((166., 143, 92)), 'firme': np.array((165., 150, 131))}; POT = {'hierba': np.array((1.1, 1.1, 1.1)), 'firme': np.array((.85, .87, .96))}
 K = N / T; MARGEN = 2.5; SUPERFICIE = {'Campo': 'GRASS', 'Tierra': 'DIRT'}
 
 
@@ -65,7 +66,6 @@ def franja(a0, g, w=N):
         if t == 'P': k = lin(list(P) + [P[0]], 1.6, 2)[..., None]; to += (np.array((176, 166, 146)) - to) * k * .7                                                                 # la pera tiene el borde mas claro
     for t, an, P in c.CAMINOS:
         if t == 'G': to[lin(c.curva(P), an + 1) > 0] = FIRME['G']
-        if t == 'N': k = lin(c.curva(P)[2:], an - 2.3, 2)[..., None]; to[lin(c.curva(P), an + 1) > 0] = (178, 166, 150); to += (np.array(FIRME['N']) - to) * k                                    # calzada nueva y sus arcenes claros
     for i in range(12): A, X_ = -853 + i % 4 * 7.25, -261 - i // 4 * 7.67; o = (a > A) & (a < A + 7.25) & (x < X_) & (x > X_ - 7.67); to[o] *= (.8, 1.08, .9, 1.02, 1.06, .82, 1.04, .88, .95, 1.1, .85, 1.0)[i]; to[o & ((a < A + .3) | (x > X_ - .3))] = (96, 94, 70)       # patio de losas de dos tonos
     to *= (1 + .07 * md + .05 * fi)[..., None]; k = np.exp(-(((a + 491) / 8.5) ** 2 + ((x + 256 + .5 * (a + 491)) / 6.5) ** 2) ** 1.5); k = (np.clip(k * 1.5 + .2 * fi - .35, 0, 1) * (k > .02) * .85)[..., None]                          # tierra clara junto al puesto 5
     im += (np.array((172, 158, 128)) - im) * k; to += (np.array((172, 158, 128)) - to) * k
@@ -102,7 +102,8 @@ def mallas(out):
     from shapely import constrained_delaunay_triangles
     from shapely.geometry import Polygon, box
     from shapely.geometry.polygon import orient
-    TI, FI = tierras(); FI = FI.buffer(-.6)                                                                     # la hierba no pasa por debajo de los firmes ni de la tierra: ahi no puede brotar nada
+    from shapely.ops import unary_union as une
+    TI, FI = tierras(); FI = une([FI.buffer(-.6)] + [box(*q) for q in c.soleras()])                                                                     # la hierba no pasa por debajo de los firmes ni de la tierra: ahi no puede brotar nada
     bpy.ops.wm.read_factory_settings(use_empty=True); L = []; mat = bpy.data.materials.new('LETO_Naves_Hierba'); mat['detalle'] = 'LETO_JP_Campo_Detalle'; mat['detalle_uv'] = BALDOSA / T; cu = {'Campo': 0, 'Tierra': 0}; m2 = {'Campo': 0, 'Tierra': 0}
     for i, (a0, a1, a2) in enumerate(FRANJA):
         G = Polygon(c.CAMPOS[CAMPO[i]]).buffer(MARGEN, join_style=2).simplify(.4); m = max(1, math.ceil((a2 - a1) / 222)); pa = (a2 - a1) / m

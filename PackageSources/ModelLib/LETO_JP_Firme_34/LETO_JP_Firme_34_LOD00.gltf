@@ -30,7 +30,7 @@
  ],
  "materials": [
   {
-   "alphaMode": "BLEND",
+   "alphaMode": "OPAQUE",
    "doubleSided": false,
    "emissiveFactor": [
     0,
@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_JP_Losa_Malla",
+   "name": "LETO_JP_Asfalto",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -84,85 +84,85 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 4,
+   "count": 96,
    "max": [
-    10.050000190734863,
+    9.46423053741455,
     0,
-    5.300000190734863
+    65.47875213623047
    ],
    "min": [
-    -10.050000190734863,
+    -9.46423053741455,
     0,
-    -5.300000190734863
+    -65.47875213623047
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 4,
+   "count": 96,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 4,
+   "count": 96,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 6,
+   "count": 276,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 48,
+   "byteLength": 1152,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 48,
-   "byteOffset": 48,
+   "byteLength": 1152,
+   "byteOffset": 1152,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 32,
-   "byteOffset": 96,
+   "byteLength": 768,
+   "byteOffset": 2304,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 12,
-   "byteOffset": 128,
+   "byteLength": 552,
+   "byteOffset": 3072,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 140,
+   "byteLength": 3624,
    "uri": "LETO_JP_Firme_34_LOD00.bin"
   }
  ],
  "images": [
   {
    "mimeType": "image/png",
-   "name": "LETO_JP_Losa_Malla_COMP.png",
-   "uri": "../texture/LETO_JP_Losa_Malla_COMP.png"
+   "name": "LETO_JP_Asfalto_COMP.png",
+   "uri": "../texture/LETO_JP_Asfalto_COMP.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_JP_Losa_Malla_NORM.png",
-   "uri": "../texture/LETO_JP_Losa_Malla_NORM.png"
+   "name": "LETO_JP_Asfalto_NORM.png",
+   "uri": "../texture/LETO_JP_Asfalto_NORM.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_JP_Losa_Malla_ALBD.png",
-   "uri": "../texture/LETO_JP_Losa_Malla_ALBD.png"
+   "name": "LETO_JP_Asfalto_ALBD.png",
+   "uri": "../texture/LETO_JP_Asfalto_ALBD.png"
   }
  ],
  "textures": [

@@ -8,6 +8,7 @@ from scipy.ndimage import gaussian_filter as gf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import atlas, campo_datos as c, datos as d
 S, ruido, mez, norm = atlas.S, atlas.ruido, atlas.mez, atlas.norm
 N, TF = 2048, 12.0                                  # firme: 170 px/m
+TA, NEGRO = 4.0, 4.7                                 # asfalto nuevo: baldosa y ancho de la calzada
 BL, BA = 8.0, 2.0                                   # borde: largo y ancho de la tira; 256 px/m
 DENTRO = .75                                        # lo que el borde se mete en el firme
 
@@ -57,14 +58,19 @@ def borde():
     tierra = S(92, 84, 64) * np.ones((h, N, 3)) * (1 + .07 * f2 + .06 * f3 + .05 * f4)[..., None]; pie = gf(g.random((h, N)), 1.6, mode=('nearest', 'wrap')); pie = (pie - pie.mean()) / pie.std(); tierra = mez(tierra, np.clip(pie - 1.5, 0, 1) * .8, S(128, 122, 108)); H = .002 * f3 + .003 * np.clip(pie - 1.5, 0, 1)
     # 1. borde: V = 0 dentro del firme, V = BA en la hierba. La lengua de tierra y hierba entra a trompicones; por fuera se deshace
     lin = DENTRO + .22 * f1 + .2 * f2 + .07 * f3; hue = np.clip(.62 + .5 * f1 - .3 * f2, .12, 1); q = np.clip((V - lin) / .05, 0, 1) * np.clip((1.3 + .22 * f2 + .14 * f3 - V) / .5, 0, 1) * hue; som = np.exp(-((V - lin + .03) / .05) ** 2) * .22                                       # y el canto oscuro del firme roto
-    c1 = mez(tierra, np.exp(-((V - lin) / .07) ** 2) * .3, S(70, 63, 48)); br, al = briznas(g, 34000, h, N, m, PAJA, np.clip(np.exp(-((V - lin - .12 - .05 * f2) / .2) ** 2) * hue * .8, 0, 1) * (V > .3) * (V < 1.75), .17); c1 = mez(c1, al, br); a1 = np.clip(np.maximum(np.maximum(q * .92, som), al), 0, 1)
+    c1 = mez(tierra, np.exp(-((V - lin) / .07) ** 2) * .3, S(70, 63, 48)); br, al = briznas(g, 60000, h, N, m, PAJA, np.clip(np.exp(-((V - lin - .12 - .05 * f2) / .2) ** 2) * hue * .8, 0, 1) * (V > .3) * (V < 1.75), .1); c1 = mez(c1, al, br) * np.array((.76, .76, .84)); a1 = np.clip(np.maximum(np.maximum(q * .92, som), al), 0, 1)
     # 2. rodera: dos huellas hundidas a +-0,75 m del eje, con reborde, piedras y terrones; hierba baja en medio
-    U = V / BA * 2.6 - 1.3; f = [ruido(g, N, N, s * m, True)[:h] for s in (1.3, .35, .09, .025)]; e = [np.abs(U - s + .05 * f[0] + .02 * f[1]) / (.21 + .025 * f[1]) for s in (-.75, .75)]; hu = np.maximum.reduce([np.exp(-q ** 4) for q in e]); re_ = np.maximum.reduce([np.exp(-((q - 1.35) / .3) ** 2) for q in e])
+    U = V / BA * 2.6 - 1.3; f = [ruido(g, N, N, s * m, True)[:h] for s in (1.3, .35, .09, .025)]; e = [np.abs(U - s + .009 * f[0] + .008 * f[1]) / (.2 + .008 * f[1]) for s in (-.75, .75)]; hu = np.maximum.reduce([np.exp(-q ** 4) for q in e]); re_ = np.maximum.reduce([np.exp(-((q - 1.35) / .3) ** 2) for q in e])
     pi = gf(g.random((h, N)), 2.2, mode=('nearest', 'wrap')); pi = np.clip((pi - pi.mean()) / pi.std() - 1.5, 0, 1.5); te = np.clip(.6 * f[2] + .5 * f[3], -1.5, 1.5); cen = np.exp(-(U / .85) ** 6)
-    c2 = S(107, 98, 73) * np.ones((h, N, 3)) * (1 + .05 * f[0] + .08 * f[1] + .08 * f[2] + .07 * f[3])[..., None]; c2 = mez(c2, hu * .4, S(122, 112, 86)); c2 = mez(c2, re_ * .3, S(82, 74, 54)); c2 = mez(c2, np.clip(pi, 0, 1) * .75, S(140, 132, 114))
-    H2 = -.05 * hu + .022 * re_ + (.007 * te + .012 * np.clip(pi, 0, 1)) * np.clip(hu + re_ + .3, 0, 1); br, a2 = briznas(g, 42000, h, N, m, [(112, 104, 70), (122, 113, 80), (98, 95, 63), (88, 88, 57)], np.clip(np.exp(-(U / .36) ** 4) * (.55 + .25 * f[1]) + re_ * .28 + np.exp(-((np.abs(U) - 1.12) / .1) ** 2) * .2, 0, 1) * (1 - hu * .93) * (np.abs(U) < 1.22), .12)
-    c2 = mez(c2, a2, br); A2 = np.clip(np.maximum.reduce([hu * np.clip(.8 + .1 * f[1] + .12 * f[2], .3, 1), re_ * np.clip(.5 + .25 * f[1], 0, .8), a2 * .9, cen * (.18 + .08 * f[1])]), 0, 1) * np.clip((1.28 - np.abs(U)) / .08, 0, 1)
-    col = np.concatenate([c1, c2, np.zeros((0, N, 3))]); al = np.concatenate([a1, A2]); H = np.concatenate([H + .008 * (a1 > .5) * gf(a1, 3), H2 + .008 * a2]); return col, al, np.full(al.shape, .94), H
+    pared = np.clip(np.maximum.reduce([np.exp(-((q - 1.0) / .2) ** 2) for q in e]), 0, 1); den = np.clip(hu - .4 * pared, 0, 1)                      # talud de la huella, que queda en sombra, y su fondo
+    gr = gf(g.random((h, N)), 5, mode=('nearest', 'wrap')); gr = (gr - gr.mean()) / gr.std(); gr = np.clip((gr - 1.9) * 2.5, 0, 1); pp = np.clip(pi, 0, 1); an = np.clip(gf(np.maximum(gr, pp), 3.5) * 2.2 - np.maximum(gr, pp), 0, 1)   # piedras de 1 a 4 cm y su sombra de apoyo
+    gi, _ = grietas(g, 40, 1.6, N, N, m, .5); gi = np.clip(gi[:h] * 1.3, 0, 1) * den; X_ = (np.arange(N) + .5)[None] / m; taco = np.clip(np.sin(2 * np.pi * (X_ / (BL / 88) + .9 * np.abs((U + .75) % 1.5 - .75) / .21 * .25)) * 3, -1, 1) * den * np.clip(f[0] * .8 + .6 * f[1] - .1, 0, 1)      # barro seco agrietado y dibujo del neumatico, a tramos
+    fg = ruido(g, N, N, .011 * m, True)[:h]; te2 = np.clip(ruido(g, N, N, .05 * m, True)[:h] * .8 + .6 * f[3], -1.6, 1.6)
+    c2 = S(104, 93, 68) * np.ones((h, N, 3)) * (1 + .06 * f[0] + .09 * f[1] + .1 * f[2] + .09 * f[3] + .08 * te2 + .1 * fg)[..., None]; c2 = mez(c2, den * .45, S(124, 113, 87)); c2 = mez(c2, pared * .38, S(66, 57, 40)); c2 = mez(c2, re_ * .3, S(88, 78, 56)); c2 *= (1 + .03 * taco)[..., None]
+    c2 = mez(c2, gi * .75, S(54, 46, 32)); c2 = mez(c2, an * .7, S(52, 45, 32)); c2 = mez(c2, np.maximum(gr, pp * .8) * .85, S(146, 138, 120) * (1 + .12 * f[2])[..., None])
+    H2 = -.06 * hu + .03 * re_ + (.009 * te + .007 * te2 + .0016 * fg) * np.clip(hu + re_ + .3, 0, 1) + .013 * pp + .022 * gr + .0022 * taco - .012 * gi; br, a2 = briznas(g, 60000, h, N, m, [(104, 98, 70), (112, 105, 80), (92, 89, 62), (82, 82, 54)], np.clip(np.exp(-(U / .34) ** 4) * (.5 + .3 * f[1]) + re_ * .3 + np.exp(-((np.abs(U) - 1.12) / .1) ** 2) * .2, 0, 1) * (1 - hu * .95) * (np.abs(U) < 1.22), .08)
+    c2 = mez(c2, a2, br); A2 = np.clip(np.maximum.reduce([hu * np.clip(.92 + .08 * f[1], .6, 1), re_ * np.clip(.6 + .25 * f[1], 0, .9), a2 * .9, cen * (.25 + .1 * f[1])]), 0, 1) * np.clip((1.28 - np.abs(U)) / .08, 0, 1)
+    col = np.concatenate([c1, c2, np.zeros((0, N, 3))]); al = np.concatenate([a1, A2]); H = np.concatenate([H + .008 * (a1 > .5) * gf(a1, 3), .6 * H2 + .004 * a2]); return col, al, np.full(al.shape, .94), H
 
 
 MAR = .8                                            # hierba que rodea a la losa dentro de su textura
@@ -88,10 +94,18 @@ def losa():
     alfa = np.clip((bo - .16 * f2 - .22 * np.clip(f1, 0, 2) - .1 * f3 + .05) / .07, 0, 1); mu = np.exp(-(np.abs(x[..., None] - jx).min(-1) / .3) ** 4) * np.clip((.75 + .2 * f3 - (Y - np.abs(y))) / .08, 0, 1); alfa = alfa * (1 - mu); alfa = np.maximum(alfa, al * np.clip((bo + .75) / .3, 0, 1)); return col, alfa, .93 + .02 * f2, H
 
 
-def guarda(out, cuales=('Firme', 'Losa_Malla', 'Borde_Malla')):
+def asfalto():
+    """Asfalto nuevo, gris oscuro y neutro: baldosa de 4 m, 256 px/m. Uniforme a proposito, para que no dibuje cuadricula."""
+    g = np.random.default_rng(33); n = 1024; m = n / TA; r = lambda s: ruido(g, n, n, s * m, True); f1, f2, f3 = r(.5), r(.12), r(.03)
+    pi = gf(g.random((n, n)), 1.1, mode='wrap'); pi = (pi - pi.mean()) / pi.std(); col = S(54, 53, 52) * np.ones((n, n, 3)) * (1 + .025 * f1 + .04 * f2 + .05 * f3)[..., None]; col = mez(col, np.clip(pi - 1.2, 0, 1) * .5, S(112, 109, 104)); col = mez(col, np.clip(-pi - 1.1, 0, 1) * .5, S(30, 30, 30))
+    return col, .88 + .03 * f2, .0016 * np.clip(pi, -2, 2)
+
+
+def guarda(out, cuales=('Firme', 'Losa_Malla', 'Borde_Malla', 'Asfalto')):
     for k in cuales:
         if k == 'Borde_Malla': col, al, ro, H = borde(); m = N / BL
         elif k == 'Losa_Malla': col, al, ro, H = losa(); m = 4096 / (d.LOSA[0] + 2 * MAR)
+        elif k == 'Asfalto': (col, ro, H), al, m = asfalto(), None, 1024 / TA
         else: (col, ro, H), al, m = firme(), None, N / TF
         a = np.clip(col, 0, 1); a = a if al is None else np.dstack([a, al])
         for s, t in (('ALBD', a), ('COMP', np.dstack([np.ones_like(ro), ro, 0 * ro])), ('NORM', norm(H, m))): Image.fromarray((np.clip(t, 0, 1) * 255 + .5).astype('uint8')).save(f'{out}/LETO_JP_{k}_{s}.png', optimize=True)
@@ -128,10 +142,11 @@ def planta():
 
 def suelos(G):
     """Los firmes por tipo de suelo del simulador: asfalto, hormigon y grava. Se pisan 5 cm, con la misma textura."""
-    from shapely.geometry import LineString, Polygon
+    from shapely.geometry import LineString, Polygon, box
     from shapely.ops import unary_union as une
     q = {t: une([Polygon(P).buffer(0) for k, P in c.FIRMES if k in t] + [LineString(c.curva(P)).buffer(an / 2 + .5, cap_style=2) for k, an, P in c.CAMINOS if k in t and k == 'G']).buffer(.3) for t in ('H', 'GP')}
-    h = G.intersection(q['H']); r = G.intersection(q['GP']).difference(h); return {'ASPHALT': G.difference(une([h, r]).buffer(-.05)), 'CONCRETE': h, 'GRAVEL': r}
+    h = G.intersection(q['H']); r = G.intersection(q['GP']).difference(h); h = h.union(une([box(*q) for q in c.soleras()]).difference(G))                    # y lo de debajo de las soleras, que no se ve
+    return {'ASPHALT': G.difference(une([h, r]).buffer(-.05)), 'CONCRETE': h, 'GRAVEL': r}
 
 
 def mallas(out):
@@ -140,7 +155,7 @@ def mallas(out):
     from shapely.geometry.polygon import orient
     from mathutils import Vector as V
     from mathutils.geometry import tessellate_polygon
-    G, T, B_ = planta(); bpy.ops.wm.read_factory_settings(use_empty=True); mf, mb, ml = (bpy.data.materials.new('LETO_JP_' + k) for k in ('Firme', 'Borde_Malla', 'Losa_Malla')); mf['detalle'] = 'LETO_JP_Campo_Detalle'; mf['detalle_uv'] = TF / campo.T; Z = {}; L = []
+    G, T, B_ = planta(); bpy.ops.wm.read_factory_settings(use_empty=True); MA = mf, mb, ml, mn = [bpy.data.materials.new('LETO_' + k) for k in ('JP_Firme', 'JP_Borde_Malla', 'JP_Losa_Malla', 'JP_Asfalto')]; mf['detalle'] = 'LETO_JP_Campo_Detalle'; mf['detalle_uv'] = TF / campo.T; Z = {}; L = []
     X0, PA, XM = -1880, 200, -166; caja = lambda a, x: (int((a - X0) // PA), int(x > XM))
     uvc = lambda a, x: next(((a - f[0]) / TF, 1 - (i * campo.FR + campo.X1 - x) / TF) for i, f in enumerate(campo.FRANJA) if (f[1] - 4 <= a <= f[2] + 4 and campo_de(a, x) == campo.CAMPO[i]))
     from shapely.geometry import Polygon, Point; CP = [Polygon(q) for q in c.CAMPOS]; campo_de = lambda a, x: min(range(3), key=lambda i: CP[i].distance(Point(a, x)))
@@ -172,8 +187,12 @@ def mallas(out):
     for an, P, a0, a1 in T: tira(parte(P, 4 if a0 or a1 else 12) + [P[-1]], -1.3, 1.3, .5, 0, False, (a0, a1))
     for p, a in d.VACIA.items():                                                                 # las cuatro losas vacias; en 6 y 7 las esquinas rotas caen del otro lado
         X, Y = d.LOSA[0] / 2 + MAR, d.LOSA[1] / 2 + MAR; u = [(0, 0), (1, 0), (1, 1), (0, 1)]; pon(caja(a, d.XC), [(a - X, d.XC - Y), (a + X, d.XC - Y), (a + X, d.XC + Y), (a - X, d.XC + Y)], [(1 - t, 1 - v) for t, v in u] if p > 5 else u, 2, 'CONCRETE')
+    for t, an, P in c.CAMINOS:                                                                    # calzada nueva: malla y textura propias, con el borde limpio
+        if t != 'N': continue
+        P = parte(c.curva(P), 3) + [P[-1]]; A = np.array(P); D = np.gradient(A, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; M = np.c_[-D[:, 1], D[:, 0]] * NEGRO / 2; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))] / TA
+        for k in range(len(P) - 1): w = NEGRO / TA; pon(caja(*P[k]), [tuple(q) for q in (A[k] - M[k], A[k + 1] - M[k + 1], A[k + 1] + M[k + 1], A[k] + M[k])], [(0, s[k]), (0, s[k + 1]), (w, s[k + 1]), (w, s[k])], 3, 'ASPHALT')
     for n, ((_, tipo, i, j), (vv, ff, uu, mm)) in enumerate(sorted(Z.items()), 1):
-        A = np.array(vv); ca, cx = (A.min(0) + A.max(0)) / 2; assert np.ptp(A[:, 0]) < 226 and np.ptp(A[:, 1]) < 148, np.ptp(A, 0); me = bpy.data.meshes.new('f'); me.from_pydata([(a - ca, x - cx, 0) for a, x in vv], [], ff); us = sorted(set(mm)); [me.materials.append((mf, mb, ml)[q]) for q in us]; mm = [us.index(q) for q in mm]; l = me.uv_layers.new(name='UVMap'); me.polygons.foreach_set('material_index', mm)
+        A = np.array(vv); ca, cx = (A.min(0) + A.max(0)) / 2; assert np.ptp(A[:, 0]) < 226 and np.ptp(A[:, 1]) < 148, np.ptp(A, 0); me = bpy.data.meshes.new('f'); me.from_pydata([(a - ca, x - cx, 0) for a, x in vv], [], ff); us = sorted(set(mm)); [me.materials.append(MA[q]) for q in us]; mm = [us.index(q) for q in mm]; l = me.uv_layers.new(name='UVMap'); me.polygons.foreach_set('material_index', mm)
         for f, u in zip(me.polygons, uu):
             for k, q in zip(f.loop_indices, u): l.data[k].uv = q
         import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bm.normal_update(); bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < .9 or f.calc_area() < 1e-5], context='FACES'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(f'LETO_JP_Firme_{n}_LOD00', me); bpy.context.scene.collection.objects.link(o); L.append((n, ca, cx, tipo, 'arriba' if _ else 'firme', len(me.polygons)))
@@ -185,6 +204,6 @@ def mallas(out):
 
 if __name__ == '__main__':
     out = os.path.abspath(sys.argv[1]); que = sys.argv[2] if len(sys.argv) > 2 else 'todo'
-    if que in ('Firme', 'Losa_Malla', 'Borde_Malla'): guarda(out + '/blender/textures', (que,)); sys.exit()                # una sola
+    if que in ('Firme', 'Losa_Malla', 'Borde_Malla', 'Asfalto'): guarda(out + '/blender/textures', (que,)); sys.exit()                # una sola
     if que != 'mallas': guarda(out + '/blender/textures')
     if que != 'texturas': mallas(out)
