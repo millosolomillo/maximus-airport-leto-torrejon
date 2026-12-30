@@ -74,10 +74,35 @@ def franja(q):
         if k.max() == 0: continue
         k = np.clip((gf(k, 1.6) + .12 * fi + .06 * pz - .4) * 4, 0, 1); mezcla((184, 160, 126), k * (.72 + .12 * md))
         if dos: B = LineString(P); mezcla((112, 90, 64), np.clip(gf(raster([(an * .2, P)], a0, x0, h, w), 1) * (.7 + .4 * fi) * 1.1, 0, .6)); [mezcla((202, 180, 146), gf(raster([(.7, list(B.offset_curve(s * .95).coords))], a0, x0, h, w), .8) * .55) for s in (-1, 1)]
+    if mota.max() > 0: im = monticulos(im, a, x, mota, a0, x0, h, w, g, md, fi, pz)
     lo = raster(d.LOSAS, a0, x0, h, w); mezcla((196, 182, 158), lo)
     # donde manda cada superficie, el mapa multiplica a su textura
     se = np.clip(raster([(an, suave(P)) for an, _, P in d.SENDAS], a0, x0, h, w) + mota, 0, 1); val = lambda s: (np.maximum(im, 1) * LUZ * TOQUE[s] / NEUTRO[s]) ** (1 / POT[s])
     o = val('Maleza') * (1 - lab)[..., None] + val('Labrado') * lab[..., None]; o = o * (1 - se)[..., None] + val('Senda') * se[..., None]; return o * (1 - lo)[..., None] + val('Losa') * lo[..., None]
+
+
+def monticulos(im, a, x, mota, a0, x0, h, w, g, md, fi, pz):
+    """Tierra de los monticulos: cima lisa con rodadas, arista, taludes con costuras y regueros hacia abajo, matas al pie. Colores leidos en la imagen, algo mas oscuros para que el simulador no los queme."""
+    from scipy.ndimage import distance_transform_edt as edt; from scipy.spatial import cKDTree; from shapely.geometry import Polygon; from shapely import wkt
+    pie, cima = raster(d.PIES, a0, x0, h, w) > .5, raster(d.CIMAS, a0, x0, h, w) > .5; talud = pie & ~cima
+    fuera, alto = edt(~pie) / K, edt(cima) / K; q = np.nonzero(talud); fr = np.array((.96, .95, .94))
+    im = im.copy(); pinta = lambda col, k: (np.array(col, 'f4') * fr * (1 + .02 * md + .025 * fi + .035 * pz)[..., None] - im) * np.clip(k, 0, 1)[..., None]
+    im += pinta((190, 165, 135), np.clip((gf(mota, 1.5) + .08 * fi - .45) * 6, 0, 1) * np.clip(1.7 - fuera / 14, 0, 1))
+    if len(q[0]):
+        B = []; U = []; V = []; c0 = 0.
+        for p in d.CIMAS:
+            l = Polygon(p).exterior; n = int(l.length * 3); t = np.arange(n) / 3; c = np.array([l.interpolate(v).coords[0] for v in t]); B.append(c); U.append(t + c0); c0 += l.length + 50
+        B, U = np.concatenate(B), np.concatenate(U); A, X = a[q], x[q]; dc, i = cKDTree(B).query(np.c_[A, X]); u = U[i]; df = (edt(pie) / K)[q]; s = df / (df + dc + 1e-3)                  # s: 0 en el pie, 1 en la arista; u: metros a lo largo de ella
+        r = np.random.default_rng(77); lin = lambda m: (lambda z: np.interp(u + .35 * fi[q], np.arange(len(z)) * m, z))(r.standard_normal(int(c0 / m) + 3))
+        co = np.cumsum(r.uniform(6, 17, int(c0 / 6))); j = np.searchsorted(co, u); pan = r.normal(0, .03, len(co) + 1)[j]; dj = np.minimum(np.abs(u + .15 * fi[q] - co[np.clip(j, 0, len(co) - 1)]), np.abs(u + .15 * fi[q] - co[np.clip(j - 1, 0, len(co) - 1)]))   # costuras cada 6 a 17 m, y cada pano de un tono
+        f = 1 + pan + (.022 * lin(.8) + .02 * lin(2.4)) * np.sin(np.pi * np.clip(s, 0, 1)) ** .5 - .13 * np.exp(-(dj / .3) ** 2) * r.uniform(.2, 1, len(co) + 1)[j] - .12 * np.exp(-(dc / .55) ** 2) + .05 * np.exp(-((dc - 1.6) / .8) ** 2)
+        f *= 1 + .014 * fi[q] + .025 * pz[q]; um = np.clip((X - B[i, 1]) / (dc + .5) * 2, 0, 1)                                                                                   # la cara que da al norte, mas parda
+        im[q] = (np.array((200, 176, 145)) * (1 - um[:, None]) + np.array((172, 146, 116)) * um[:, None]) * fr * f[:, None]
+    c = np.nonzero(cima); f = 1 + .05 * sum(np.exp(-((alto - v + .15 * fi) / .3) ** 2) for v in (2.4, 4.3, 7.5, 9.4)) + .03 * np.exp(-(alto / .7) ** 2) + .014 * md + .014 * fi + .022 * pz; im[c] = (np.array((190, 166, 138)) * fr * f[..., None])[c]
+    n = np.clip(.75 + .5 * fi + .4 * pz, 0, 1); al = np.exp(-((fuera - 1.6) / 1.0) ** 2) * (~pie); im += pinta((92, 74, 56), al * n * np.where((x > -165) | (x < -405), .8, .22))                    # matas secas al pie, sobre todo por fuera
+    L = wkt.loads(open(os.path.join(AQUI, 'suelo_borde.wkt')).read()); pl = edt(raster([list(p.exterior.coords) for p in getattr(L, 'geoms', [L]) if p.area > 50], a0, x0, h, w) > .5) / K; z = (a > -2815) & (a < -2440) & (x < -192) & (x > -300)      # y junto a la plataforma: hierba, un hilo de tierra clara y otra linea de hierba
+    for v, e, col, o in ((.5, .5, (96, 86, 58), .75), (1.7, .5, (196, 176, 142), .7), (3., .5, (118, 102, 72), .45)): im += pinta(col, np.exp(-((pl - v) / e) ** 2) * z * o * np.clip(.8 + .35 * fi + .2 * pz, 0, 1))
+    return im
 
 
 def mapa(out):
