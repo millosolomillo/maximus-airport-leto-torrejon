@@ -11,8 +11,8 @@ FRANJA = [(-1878, -1850, -1380), (-1368, -1340, -790), (-1146, -1120, -314), (-5
 CAMPO = [0, 1, 2, 2]
 # colores tal como se quieren ver, a la luz de la imagen aerea. Fila: de seco a verde vivo; columna: de oscuro a claro (las letras de campo_zonas.txt)
 TONOS = np.array([[(62, 55, 42), (86, 80, 59), (116, 108, 80), (150, 140, 104)], [(57, 61, 40), (78, 81, 55), (100, 100, 71), (125, 124, 92)], [(50, 63, 39), (64, 78, 48), (87, 99, 63), (106, 116, 76)], [(44, 64, 36), (56, 76, 43), (74, 95, 52), (92, 112, 62)]], 'f4')
-TONOS *= np.array([(1.05, 1.05, 1.03), (1.03, 1.04, 1.0), (1.02, 1.02, .96), (1.02, 1.02, .96)], 'f4')[:, None]      # de seco a verde vivo: un pelin mas claro y con menos azul, porque desde muy arriba la bruma del simulador lo apaga. A media altura ya esta bien: no subirlo mas
-COL = {'pajizo': (168, 156, 112), 'pardo': (98, 90, 66), 'marron': (78, 70, 52), 'tierra': (122, 112, 86), 'claro': (165, 152, 118)}
+TONOS *= np.array([(1.11, 1.05, .95), (1.07, 1.04, .95), (1.02, 1.02, .96), (1.02, 1.02, .96)], 'f4')[:, None]      # de seco a verde vivo. Lo seco, mas marron: de lejos el simulador pone un velo azulado que le quita el rojo. Lo verde no se sube, que de cerca ya esta bien
+COL = {'pajizo': (174, 156, 108), 'pardo': (105, 90, 62), 'marron': (85, 70, 49), 'tierra': (122, 112, 86), 'claro': (165, 152, 118)}
 FIRME = {'A': (160, 150, 131), 'H': (162, 153, 137), 'G': (163, 153, 133), 'P': (146, 136, 119)}
 # lo que ensena el simulador segun lo que se pinta: con el mapa neutro (127.5) sale NEUTRO, y de ahi sube con la potencia POT. Medido en dos capturas del 30-12-2026, una de cerca (puesto 5) y otra desde el aire; en la hierba, el termino medio de las dos.
 # LUZ lleva los tonos de la imagen a los del simulador: con ella el camino viejo queda cerca del tono de la calle de rodaje, que alli sale (218, 203, 196). El firme, un 12 % mas oscuro que en la cuarta version, que salio pasada de blanco
