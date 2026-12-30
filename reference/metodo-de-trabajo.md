@@ -79,7 +79,7 @@ Todos funcionan igual:
 
 `objetos_3d.py` hace lo mismo con los objetos de la rama `3d-objetos`, todos en su orden.
 
-**Números de grupo (`groupIndex`)** ya usados: la torre desde 7000, el SAER desde 7400, el 43 Grupo desde 8000, motores desde 20001 (suelo) y 23001 (césped), los stands de los QRA desde 23200, las naves desde 30001 y 32001, y el Ala 45 desde 40001 y 42001. El suelo del autor llega hasta 12223. Una zona nueva coge un tramo libre, por ejemplo desde 24000 o desde 33000, y lo apunta aquí.
+**Números de grupo (`groupIndex`)** ya usados: la torre desde 7000, el SAER desde 7400, el 43 Grupo desde 8000, motores desde 20001 (suelo) y 23001 (césped), los stands de los QRA desde 23200, las naves desde 30001 y 32001, el Ala 45 desde 40001 y 42001, y el CLAEX desde 33000 (alrededores del hangar) y 33100 (zona este), hasta 33399. El suelo del autor llega hasta 12223. Una zona nueva coge un tramo libre, por ejemplo desde 25000 o desde 34000, y lo apunta aquí.
 
 ## 6. Unir `LETO.xml`
 
