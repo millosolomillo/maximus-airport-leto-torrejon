@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_SO_Tierra",
+   "name": "LETO_SO_Labrado__A2",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -67,7 +67,7 @@
      "detailColorTexture": {
       "index": 3
      },
-     "UVScale": 0.002381,
+     "UVScale": 0.007812,
      "blendThreshold": 0.001
     }
    }
@@ -93,90 +93,90 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 35,
+   "count": 13,
    "max": [
-    79.65254974365234,
+    9.024800300598145,
     0,
-    56.275550842285156
+    61.025001525878906
    ],
    "min": [
-    -79.65254974365234,
+    -9.024999618530273,
     0,
-    -56.275550842285156
+    -61.025001525878906
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 35,
+   "count": 13,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 35,
+   "count": 13,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 78,
+   "count": 30,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 420,
+   "byteLength": 156,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 420,
-   "byteOffset": 420,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteLength": 280,
-   "byteOffset": 840,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
    "byteLength": 156,
-   "byteOffset": 1120,
+   "byteOffset": 156,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 104,
+   "byteOffset": 312,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 60,
+   "byteOffset": 416,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 1276,
+   "byteLength": 476,
    "uri": "LETO_SO_CTierra_56_LOD00.bin"
   }
  ],
  "images": [
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Tierra_COMP.png",
-   "uri": "../texture/LETO_SO_Tierra_COMP.png"
+   "name": "LETO_SO_Labrado_COMP.png",
+   "uri": "../texture/LETO_SO_Labrado_COMP.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Tierra_NORM.png",
-   "uri": "../texture/LETO_SO_Tierra_NORM.png"
+   "name": "LETO_SO_Labrado_NORM.png",
+   "uri": "../texture/LETO_SO_Labrado_NORM.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Tierra_ALBD.png",
-   "uri": "../texture/LETO_SO_Tierra_ALBD.png"
+   "name": "LETO_SO_Labrado_ALBD.png",
+   "uri": "../texture/LETO_SO_Labrado_ALBD.png"
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Campos_Detalle_ALBD.png",
-   "uri": "../texture/LETO_SO_Campos_Detalle_ALBD.png"
+   "name": "LETO_SO_Campos2_Detalle_ALBD.png",
+   "uri": "../texture/LETO_SO_Campos2_Detalle_ALBD.png"
   }
  ],
  "textures": [

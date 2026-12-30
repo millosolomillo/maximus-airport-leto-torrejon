@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_SO_Tierra",
+   "name": "LETO_SO_Tierra__H2",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -67,7 +67,7 @@
      "detailColorTexture": {
       "index": 3
      },
-     "UVScale": 0.002381,
+     "UVScale": 0.002604,
      "blendThreshold": 0.001
     }
    }
@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.207",
+   "name": "m.155",
    "primitives": [
     {
      "attributes": {
@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 23,
+   "count": 4,
    "max": [
-    43.524600982666016,
+    12,
     0,
-    68
+    72
    ],
    "min": [
-    -43.524600982666016,
+    -12,
     0,
-    -68
+    -72
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 23,
+   "count": 4,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 23,
+   "count": 4,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 57,
+   "count": 6,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 276,
+   "byteLength": 48,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 276,
-   "byteOffset": 276,
+   "byteLength": 48,
+   "byteOffset": 48,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 184,
-   "byteOffset": 552,
+   "byteLength": 32,
+   "byteOffset": 96,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 114,
-   "byteOffset": 736,
+   "byteLength": 12,
+   "byteOffset": 128,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 852,
+   "byteLength": 140,
    "uri": "LETO_SO_CSolar_6_LOD00.bin"
   }
  ],
@@ -175,8 +175,8 @@
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Campos_Detalle_ALBD.png",
-   "uri": "../texture/LETO_SO_Campos_Detalle_ALBD.png"
+   "name": "LETO_SO_Campos2_Detalle_ALBD.png",
+   "uri": "../texture/LETO_SO_Campos2_Detalle_ALBD.png"
   }
  ],
  "textures": [

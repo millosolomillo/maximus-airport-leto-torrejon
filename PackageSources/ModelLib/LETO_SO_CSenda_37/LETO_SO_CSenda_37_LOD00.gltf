@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_SO_Tierra",
+   "name": "LETO_SO_Tierra__H3",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -67,7 +67,7 @@
      "detailColorTexture": {
       "index": 3
      },
-     "UVScale": 0.002381,
+     "UVScale": 0.002604,
      "blendThreshold": 0.001
     }
    }
@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.186",
+   "name": "m.235",
    "primitives": [
     {
      "attributes": {
@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 14,
+   "count": 34,
    "max": [
-    4.86175012588501,
+    6.844799995422363,
     0,
-    3.6259000301361084
+    72
    ],
    "min": [
-    -4.86175012588501,
+    -6.844799995422363,
     0,
-    -3.6259000301361084
+    -72
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 14,
+   "count": 34,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 14,
+   "count": 34,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 27,
+   "count": 66,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 168,
+   "byteLength": 408,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 168,
-   "byteOffset": 168,
+   "byteLength": 408,
+   "byteOffset": 408,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 112,
-   "byteOffset": 336,
+   "byteLength": 272,
+   "byteOffset": 816,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 54,
-   "byteOffset": 448,
+   "byteLength": 132,
+   "byteOffset": 1088,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 504,
+   "byteLength": 1220,
    "uri": "LETO_SO_CSenda_37_LOD00.bin"
   }
  ],
@@ -175,8 +175,8 @@
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Campos_Detalle_ALBD.png",
-   "uri": "../texture/LETO_SO_Campos_Detalle_ALBD.png"
+   "name": "LETO_SO_Campos3_Detalle_ALBD.png",
+   "uri": "../texture/LETO_SO_Campos3_Detalle_ALBD.png"
   }
  ],
  "textures": [

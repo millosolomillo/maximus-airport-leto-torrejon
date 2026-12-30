@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_SO_Tierra",
+   "name": "LETO_SO_Tierra__H3",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -67,7 +67,7 @@
      "detailColorTexture": {
       "index": 3
      },
-     "UVScale": 0.002381,
+     "UVScale": 0.002604,
      "blendThreshold": 0.001
     }
    }
@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.192",
+   "name": "m.241",
    "primitives": [
     {
      "attributes": {
@@ -93,67 +93,67 @@
   {
    "bufferView": 0,
    "componentType": 5126,
-   "count": 97,
+   "count": 132,
    "max": [
-    109.08084869384766,
+    108,
     0,
-    64
+    72
    ],
    "min": [
-    -109.08084869384766,
+    -108,
     0,
-    -64
+    -72
    ],
    "type": "VEC3"
   },
   {
    "bufferView": 1,
    "componentType": 5126,
-   "count": 97,
+   "count": 132,
    "type": "VEC3"
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 97,
+   "count": 132,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 198,
+   "count": 264,
    "type": "SCALAR"
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
-   "byteLength": 1164,
+   "byteLength": 1584,
    "byteOffset": 0,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 1164,
-   "byteOffset": 1164,
+   "byteLength": 1584,
+   "byteOffset": 1584,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 776,
-   "byteOffset": 2328,
+   "byteLength": 1056,
+   "byteOffset": 3168,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteLength": 396,
-   "byteOffset": 3104,
+   "byteLength": 528,
+   "byteOffset": 4224,
    "target": 34963
   }
  ],
  "buffers": [
   {
-   "byteLength": 3500,
+   "byteLength": 4752,
    "uri": "LETO_SO_CSenda_43_LOD00.bin"
   }
  ],
@@ -175,8 +175,8 @@
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Campos_Detalle_ALBD.png",
-   "uri": "../texture/LETO_SO_Campos_Detalle_ALBD.png"
+   "name": "LETO_SO_Campos3_Detalle_ALBD.png",
+   "uri": "../texture/LETO_SO_Campos3_Detalle_ALBD.png"
   }
  ],
  "textures": [

@@ -20,7 +20,7 @@ Los campos entre la pista vieja y la calle de rodaje, la isla junto a la platafo
 
 ```
 python blender/leto_suroeste/suelo.py .            mapa, texturas y mallas
-python reference/tools/3d/texturas.py . LETO_SO
+python reference/tools/3d/texturas.py . LETO_SO fina
 python blender/leto_suroeste/campos.py .           lo mismo para los campos exteriores
 python reference/tools/suroeste.py --write         lo coloca; --remove lo quita
 python reference/tools/suroeste_monticulos.py --write     el relieve de los dos montículos; --remove lo quita
@@ -30,12 +30,28 @@ python reference/tools/suroeste_monticulos.py --write     el relieve de los dos 
 
 ## Campos exteriores
 
-Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vieja: 1,84 km², 209 mallas y 3.424 triángulos, un nivel. Un solo mapa de 4096 a 2,4 píxeles por metro, pensado para verse desde el aire; de cerca pone el grano la baldosa. Los paneles solares irán en 3D; ahora solo está su explanada.
+Labrados del norte, matorral, suelo de la planta solar y extremo de la pista vieja (1,84 km²) y, desde la tercera versión, los **campos del nordeste**, entre la pista y el CLAEX, de la calle C a la C8 (0,79 km²). 317 mallas y 5.264 triángulos, un nivel. Los paneles solares irán en 3D; ahora solo está su explanada.
 
-Segunda versión, sin ver en el simulador:
-- El tono de cada celda de 5 m se ha vuelto a leer con más detalle. Los árboles y sus sombras se quitan de la lectura, para que no queden manchas negras en el suelo.
-- El arado lleva sus vetas, rodadas de tractor y cabeceras. Las manchas se funden a lo largo del surco y las parcelas acaban redondeadas.
-- Lo que verdea, los caminos (cada uno con lo que se marca) y la franja de rastrojo están calcados.
+| Malla | Qué | Tipo de suelo |
+|---|---|---|
+| `LETO_SO_CTierra_*` | arados, 168 ha | `DIRT` |
+| `LETO_SO_CHierba_*` | hierba y matorral, 84 ha | `GRASS` |
+| `LETO_SO_CSenda_*` | caminos de tierra y el anillo junto a la calle de servicio | `DIRT` |
+| `LETO_SO_CSolar_*` | explanada de la planta solar | `GRAVEL` |
+| `LETO_SO_CVial_*`, `LETO_SO_CLosa_*` | calles de servicio y losas pequeñas del nordeste | `ASPHALT`, `CONCRETE` |
+
+Tercera versión, sin ver en el simulador:
+- **Los arados se veían borrosos y sin surcos.** Llevaban tierra lisa y un mapa a 2,4 píxeles por metro. Ahora todos usan `LETO_SO_Labrado`, la misma tierra arada que junto a la pista, con el mapa a 4 píxeles por metro. Cada arado se dibuja y se coloca girado, en la dirección de su surco.
+- **Medido** en la imagen, por trozos: hacia dónde van los surcos, con 1° de error. El grande, 56,5° respecto a la pista (estaba a 52°); en el extremo, -3°, -21°, -21° y -13°; los de junto a la pista y los del nordeste, 0°. Dos arados pequeños del nordeste no dieron medida y se leyeron a ojo: paralelos a la pista.
+- **Las motas naranjas y verdosas** salían de la compresión del mapa. Los mapas de detalle se compilan ahora en calidad alta (`texturas.py ... fina`), que pesa el doble.
+- Cuatro mapas de 4096, `LETO_SO_Campos1` a `4_Detalle`, en vez de uno; la hierba y los caminos van a 2,7 píxeles por metro. Son 50 millones de píxeles más que antes: se pasa de la guía por la superficie que cubre, y se mira en los FPS.
+- El tractor rodea las islas de maleza, y las últimas pasadas siguen la linde.
+
+Nordeste:
+- **Medido** sobre la imagen aérea reciente, con 1,5 m de error: parcelas, lindes, caminos, calles de servicio, losas, anillo e islas de maleza. En el centro la imagen tiene menos detalle (1,65 m por píxel).
+- **Deducido**: que la calle de servicio es de firme asfáltico viejo.
+- El verde vivo del prado junto al CLAEX se ha rebajado, para que case con la hierba del resto.
+- El suelo se recorta bajo la nave y la caseta de radio del INTA. No se toca ningún objeto ni pavimento.
 
 ## Montículos
 
@@ -58,12 +74,13 @@ Segunda versión, sin ver en el simulador:
 ## Sin comprobar
 
 - El color corregido y los FPS en el simulador.
-- Los campos exteriores: color de la segunda versión y borde con el terreno del simulador.
+- La tercera versión de los campos exteriores: surcos, color, compresión y borde con el terreno del simulador.
+- Los campos del nordeste, enteros.
 - Si `DIRT` y `GRASS` se portan bien al rodar.
 
 ## Pendiente
 
 - Casetas, árboles del borde de la pista vieja y postes de luz de la calle.
 - Paneles de la planta solar en 3D.
-- Árboles: el simulador no pone los del extremo suroeste. Hay que identificarlos uno a uno. La altura del suelo en 65 de esos sitios ya está medida, en `blender/leto_suroeste/arboles_alturas.txt`.
+- Árboles: los que se ven ahora los pone el simulador. Se dejan para más adelante. En las vistas de invierno, los del bosquete, los del extremo y los de la linde norte que se han podido comparar salen pelados (hoja caduca), y las matas del matorral siguen verdes (perennes). La altura del suelo en 65 de esos sitios ya está medida, en `blender/leto_suroeste/arboles_alturas.txt`.
 - El suelo bajo el bosquete: en la imagen solo se ven las copas, así que será deducido. Ahora lleva una mancha provisional.

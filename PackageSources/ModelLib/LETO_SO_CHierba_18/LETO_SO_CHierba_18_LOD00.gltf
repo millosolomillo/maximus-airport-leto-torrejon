@@ -38,7 +38,7 @@
     0
    ],
    "extras": {},
-   "name": "LETO_Naves_Hierba",
+   "name": "LETO_Naves_Hierba__H3",
    "normalTexture": {
     "index": 1,
     "scale": 1
@@ -67,7 +67,7 @@
      "detailColorTexture": {
       "index": 3
      },
-     "UVScale": 0.003571,
+     "UVScale": 0.003906,
      "blendThreshold": 0.001
     }
    }
@@ -75,7 +75,7 @@
  ],
  "meshes": [
   {
-   "name": "m.096",
+   "name": "m.124",
    "primitives": [
     {
      "attributes": {
@@ -95,14 +95,14 @@
    "componentType": 5126,
    "count": 10,
    "max": [
-    110.4000015258789,
+    27.609195709228516,
     0,
-    60.567848205566406
+    12.642094612121582
    ],
    "min": [
-    -110.4000015258789,
+    -27.60920524597168,
     0,
-    -60.567848205566406
+    -12.642105102539062
    ],
    "type": "VEC3"
   },
@@ -175,8 +175,8 @@
   },
   {
    "mimeType": "image/png",
-   "name": "LETO_SO_Campos_Detalle_ALBD.png",
-   "uri": "../texture/LETO_SO_Campos_Detalle_ALBD.png"
+   "name": "LETO_SO_Campos3_Detalle_ALBD.png",
+   "uri": "../texture/LETO_SO_Campos3_Detalle_ALBD.png"
   }
  ],
  "textures": [
