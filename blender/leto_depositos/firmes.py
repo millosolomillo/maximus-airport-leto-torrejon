@@ -66,10 +66,10 @@ def borde():
     gr = gf(g.random((h, N)), 5, mode=('nearest', 'wrap')); gr = (gr - gr.mean()) / gr.std(); gr = np.clip((gr - 1.9) * 2.5, 0, 1); pp = np.clip(pi, 0, 1); an = np.clip(gf(np.maximum(gr, pp), 3.5) * 2.2 - np.maximum(gr, pp), 0, 1)   # piedras de 1 a 4 cm y su sombra de apoyo
     gi, _ = grietas(g, 40, 1.6, N, N, m, .5); gi = np.clip(gi[:h] * 1.3, 0, 1) * den; X_ = (np.arange(N) + .5)[None] / m; taco = np.clip(np.sin(2 * np.pi * (X_ / (BL / 88) + .9 * np.abs((U + .75) % 1.5 - .75) / .21 * .25)) * 3, -1, 1) * den * np.clip(f[0] * .8 + .6 * f[1] - .1, 0, 1)      # barro seco agrietado y dibujo del neumatico, a tramos
     fg = ruido(g, N, N, .011 * m, True)[:h]; te2 = np.clip(ruido(g, N, N, .05 * m, True)[:h] * .8 + .6 * f[3], -1.6, 1.6)
-    c2 = S(104, 93, 68) * np.ones((h, N, 3)) * (1 + .06 * f[0] + .09 * f[1] + .1 * f[2] + .09 * f[3] + .08 * te2 + .1 * fg)[..., None]; c2 = mez(c2, den * .45, S(124, 113, 87)); c2 = mez(c2, pared * .38, S(66, 57, 40)); c2 = mez(c2, re_ * .3, S(88, 78, 56)); c2 *= (1 + .03 * taco)[..., None]
+    c2 = S(113, 97, 77) * np.ones((h, N, 3)) * (1 + .06 * f[0] + .09 * f[1] + .1 * f[2] + .09 * f[3] + .08 * te2 + .1 * fg)[..., None]; c2 = mez(c2, den * .45, S(136, 118, 95)); c2 = mez(c2, pared * .38, S(70, 57, 44)); c2 = mez(c2, re_ * .3, S(95, 80, 62)); c2 *= (1 + .03 * taco)[..., None]
     c2 = mez(c2, gi * .75, S(54, 46, 32)); c2 = mez(c2, an * .7, S(52, 45, 32)); c2 = mez(c2, np.maximum(gr, pp * .8) * .85, S(146, 138, 120) * (1 + .12 * f[2])[..., None])
-    H2 = -.06 * hu + .03 * re_ + (.009 * te + .007 * te2 + .0016 * fg) * np.clip(hu + re_ + .3, 0, 1) + .013 * pp + .022 * gr + .0022 * taco - .012 * gi; br, a2 = briznas(g, 60000, h, N, m, [(104, 98, 70), (112, 105, 80), (92, 89, 62), (82, 82, 54)], np.clip(np.exp(-(U / .34) ** 4) * (.5 + .3 * f[1]) + re_ * .3 + np.exp(-((np.abs(U) - 1.12) / .1) ** 2) * .2, 0, 1) * (1 - hu * .95) * (np.abs(U) < 1.22), .08)
-    c2 = mez(c2, a2, br); A2 = np.clip(np.maximum.reduce([hu * np.clip(.92 + .08 * f[1], .6, 1), re_ * np.clip(.6 + .25 * f[1], 0, .9), a2 * .9, cen * (.25 + .1 * f[1])]), 0, 1) * np.clip((1.28 - np.abs(U)) / .08, 0, 1)
+    H2 = -.06 * hu + .03 * re_ + (.009 * te + .007 * te2 + .0016 * fg) * np.clip(hu + re_ + .3, 0, 1) + .013 * pp + .022 * gr + .0022 * taco - .012 * gi; br, a2 = briznas(g, 60000, h, N, m, [(118, 104, 80), (127, 112, 89), (105, 92, 70), (92, 86, 63)], np.clip(np.exp(-(U / .34) ** 4) * (.26 + .24 * f[1]) + re_ * .3 + np.exp(-((np.abs(U) - 1.12) / .1) ** 2) * .2, 0, 1) * (1 - hu * .95) * (np.abs(U) < 1.22), .08)
+    c2 = mez(c2, a2, br); A2 = np.clip(np.maximum.reduce([hu * np.clip(.92 + .08 * f[1], .6, 1), re_ * np.clip(.6 + .25 * f[1], 0, .9), a2 * .9, cen * (.1 + .07 * f[1])]), 0, 1) * np.clip((1.28 - np.abs(U)) / .08, 0, 1)
     col = np.concatenate([c1, c2, np.zeros((0, N, 3))]); al = np.concatenate([a1, A2]); H = np.concatenate([H + .008 * (a1 > .5) * gf(a1, 3), .6 * H2 + .004 * a2]); return col, al, np.full(al.shape, .94), H
 
 
@@ -129,13 +129,15 @@ def planta():
     g = np.random.default_rng(4); calle = box(-3000, -310, 3000, -297.5); pista = box(-3000, -34, 3000, 0); G = une(F + [calle, pista]); G = G.buffer(2.5, join_style=1, quad_segs=3).buffer(-2.5, join_style=1, quad_segs=3).difference(une([box(-3000, -310, 3000, -298.5), box(-3000, -31.5, 3000, 0)]))
     G = G.intersection(une(F).buffer(12)); G = une([G] + [roto(P, g) for _, P in c.FIRMES]).buffer(0).simplify(.05); R = []; B = []
     for i, (an, l) in enumerate(T):
-        P = list(l.coords); fin = []
+        P = list(l.coords); fin = []; corta = []
         for k in (0, -1):
             e = Point(P[k]); o = une([q for m, (_, q) in enumerate(T) if m != i]); q = nearest_points(G, e)[0]; r = nearest_points(o, e)[0]
             if e.distance(q) < 8: P.insert(0 if k == 0 else len(P), q.coords[0]) if e.distance(q) > .3 else None; fin.append(any(t == 'P' and Polygon(w).distance(q) < 1 for t, w in c.FIRMES))      # en la pera se deshace en la senda que la rodea
-            elif e.distance(r) < 4: P.insert(0 if k == 0 else len(P), r.coords[0]) if e.distance(r) > .3 else None; fin.append(False)
+            elif e.distance(r) < 4: P.insert(0 if k == 0 else len(P), r.coords[0]) if e.distance(r) > .3 else None; corta.append(r); fin.append(False)
             else: fin.append(True)
-        l = LineString(P); z = l.difference(G.buffer(-.9)); z = [q for q in getattr(z, 'geoms', [z]) if q.length > 3]; x = l.intersection(G.boundary); B += [q.buffer(1.7) for q in getattr(x, 'geoms', [x]) if q.geom_type == 'Point']
+        l = LineString(P)
+        for r in corta: z = l.difference(r.buffer(.95)); l = max(getattr(z, 'geoms', [z]), key=lambda q: q.length)                     # acaba en la huella de la otra rodera, no en su eje: sin corte recto en medio
+        P = list(l.coords); z = l.difference(G.buffer(-.9)); z = [q for q in getattr(z, 'geoms', [z]) if q.length > 3]; x = l.intersection(G.boundary); B += [q.buffer(1.7) for q in getattr(x, 'geoms', [x]) if q.geom_type == 'Point']
         for q in z: Q = list(q.coords); R.append((an, Q, fin[0] and Q[0] == P[0], fin[1] and Q[-1] == P[-1]))
     return G, R, une(B)
 
