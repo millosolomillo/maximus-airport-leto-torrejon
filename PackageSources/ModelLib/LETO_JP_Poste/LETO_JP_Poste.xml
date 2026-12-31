@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo version="1.1" guid="{628C84A2-9E5F-5170-BECE-AF76280FCE8F}">
+	<LODS>
+		<LOD minSize="14" ModelFile="LETO_JP_Poste_LOD00.gltf"/>
+		<LOD minSize="0" ModelFile="LETO_JP_Poste_LOD01.gltf"/>
+	</LODS>
+</ModelInfo>

@@ -41,7 +41,7 @@ Son las de la rama `3d-objetos`, para que todas las parcelas casen. El autor pue
 
 ## 2. Malla de césped
 
-- `ProjectedMesh`, `priority="0"`, `groundMerging="FALSE"`, con el modelo a `heading` = rumbo de la parcela + 270 en nuestro sistema de ejes.
+- `ProjectedMesh`, `surface="GRASS"`, `priority="0"`, `groundMerging="FALSE"`, con el modelo a `heading` = rumbo de la parcela + 270 en nuestro sistema de ejes.
 - **Trozos de 226 x 148 m como mucho.** Una malla única de 680 m no se dibujaba. La causa exacta no está demostrada.
 - **Los `Apron` tapan las mallas proyectadas.** Donde haya césped, el `Apron` de tierra lleva `opacity="1"` (de 255): no se ve y sigue quitando los árboles que genera el simulador. Con `drawSurface="FALSE"` los árboles volvían.
 - `drawOrder="APRON"` dibuja el césped encima del pavimento, **pero se transparentan las juntas de las losas.** En la parcela del museo aún quedan tres trozos así. La solución prevista, recortar el pavimento bajo el jardín, **está sin hacer**.

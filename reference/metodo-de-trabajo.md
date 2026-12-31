@@ -53,6 +53,8 @@ Después, a ojo, de cerca y pieza por pieza: puertas, armarios, rótulos, soport
 - **43 Grupo.** Suelo del hangar mate. Quitar lo que parpadeaba fue lo que más mejoró el conjunto. Los mástiles altos de focos son del compañero que hace las luces.
 - **QRA norte.** Bien colocado, pero liso y con todas las superficies iguales. De ahí salen el grano propio de cada material y los primeros planos al lado del modelo aprobado.
 - **Hangares de motores.** Los saltos de detalle estaban muy cerca, porque el simulador también cuenta vértices: se arregló con niveles intermedios. El terreno asomaba por el suelo interior. Las losas no llegaban a las puertas. Las manchas de tierra difuminadas quedaban mal y se cambiaron por franjas con textura.
+- **Montículos del suroeste.** Las alturas de un `Heightmap` van sobre el elipsoide: en Torrejón, 51,81 m más que sobre el mar. Sin sumarlos salió un foso de 45 m. Lo que aplasta el aeropuerto cambia de un sitio a otro: se mide allí, no se copia de otra zona.
+- **Campos arados.** Pasaron tres versiones: el tono estaba bien, pero faltaban surcos, nitidez y dirección. Los ángulos puestos a ojo fallaban hasta 9°; se midieron por trozos en la imagen. Al leer el tono de cada celda se descartan firmes, rótulos y sombras, y se rellena con lo de al lado: si no, salen calvas grises en la hierba.
 - **Encuentro entre dos zonas.** La calle que compartían la torre y el Ala 45 la habían hecho los dos. Antes de pintar el borde de una parcela se mira qué tiene la vecina, y una de las dos cede.
 
 ## 5. Los scripts que colocan cada zona
@@ -74,12 +76,15 @@ Todos funcionan igual:
 | `grupo43_buildings.py` | hangar con el Canadair, oficinas y cartel | |
 | `grupo43_surroundings.py` | calles, bordillos, vallas, árboles y coches del 43 Grupo | `grupo43_buildings.py` |
 | `tower_parking.py` | calles, aparcamiento, bordillos y mobiliario de la torre | |
+| `depositos.py` | los ocho puestos de combustible y la hierba y los caminos de los tres campos entre pista y plataforma; `--remove` lo quita | `par.py`, que pone las casetas |
 | `motores_trazado.py` | dibuja el suelo de la parcela de motores en `motores_suelo.txt` y `motores_bordillos.txt` | `motores_datos.py`, que tiene los sitios |
 | `motores.py` | esa parcela entera, y el césped y los árboles de la torre; `--remove` la quita | `tower_parking.py` y `motores_trazado.py` |
+| `suroeste.py` | el suelo de los campos entre la pista vieja y la calle de rodaje, la isla de la plataforma, sus franjas, los campos exteriores y los del nordeste, junto al CLAEX; `--remove` lo quita | `depositos.py`, que trae parte de las texturas |
+| `suroeste_monticulos.py` | el relieve de los dos montículos de tierra del suroeste; `--remove` lo quita | `suroeste.py` |
 
 `objetos_3d.py` hace lo mismo con los objetos de la rama `3d-objetos`, todos en su orden.
 
-**Números de grupo (`groupIndex`)** ya usados: la torre desde 7000, el SAER desde 7400, el 43 Grupo desde 8000, motores desde 20001 (suelo) y 23001 (césped), los stands de los QRA desde 23200, las naves desde 30001 y 32001, el Ala 45 desde 40001 y 42001, y el CLAEX desde 33000 (alrededores del hangar) y 33100 (zona este), hasta 33399. El suelo del autor llega hasta 12223. Una zona nueva coge un tramo libre, por ejemplo desde 25000 o desde 34000, y lo apunta aquí.
+**Números de grupo (`groupIndex`)** ya usados: la torre desde 7000, el SAER desde 7400, el 43 Grupo desde 8000, motores desde 20001 (suelo) y 23001 (césped), los stands de los QRA desde 23200, las naves desde 30001 y 32001, el Ala 45 desde 40001 y 42001, el CLAEX desde 33000 (alrededores del hangar) y 33100 (zona este), hasta 33399, los campos de los depósitos desde 24001 (suelo), 24201 (hierba y tierra) y 24301 (sus polígonos), y el suroeste desde 25001 (suelo), 25301 (sus polígonos), 25401 (montículos) y 26001 (campos exteriores, hasta 26499). El suelo del autor llega hasta 12223. Una zona nueva coge un tramo libre, por ejemplo desde 26500 o desde 34000, y lo apunta aquí.
 
 ## 6. Unir `LETO.xml`
 
