@@ -32,7 +32,7 @@ Se usan sin tocarlos `LETO_Marquesina` (torre) y `LETO_Caseta_Caza_2` (carpas de
 | `LETO_Avion_C101` | 5042 / 1162 / 378 / 216 | 40/15/4/0 |
 
 ## Por decidir con el autor del aeropuerto
-- **Carpas**: cada una queda encima de una linea amarilla pintada en la PE7. La linea no se toca. El script solo las pone con `--carpas`.
+- **Carpas**: cada una queda encima de una linea amarilla pintada en la PE7. La linea no se toca. Visto bueno dado el 30-12-2026: el script las pone siempre; `--sin-carpas` las quita.
 - **Zona sin edificios del simulador** (`reference/no_trees.json`): hay que ampliarla hacia el este, o los edificios automaticos atravesaran los nuevos.
 
 ## Falta
