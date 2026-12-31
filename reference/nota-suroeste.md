@@ -48,7 +48,8 @@ Tercera versión, sin ver en el simulador:
 - El tractor rodea las islas de maleza, y las últimas pasadas siguen la linde.
 
 Nordeste:
-- **Medido** sobre la imagen aérea reciente, con 1,5 m de error: parcelas, lindes, caminos, calles de servicio, losas, anillo e islas de maleza. En el centro la imagen tiene menos detalle (1,65 m por píxel).
+- **Medido** sobre la imagen aérea reciente, con 1,5 m de error: parcelas, lindes, caminos, losas, anillo e islas de maleza. En el centro la imagen tiene menos detalle (1,65 m por píxel).
+- **Calles de servicio**, vueltas a medir: la grande, a 1 o 2 m de la real en casi todo el tramo; **la diagonal, junto al arado, está entre 5 y 7 m al sur de la real**. Por corregir.
 - **Deducido**: que la calle de servicio es de firme asfáltico viejo.
 - El verde vivo del prado junto al CLAEX se ha rebajado, para que case con la hierba del resto.
 - El suelo se recorta bajo la nave y la caseta de radio del INTA. No se toca ningún objeto ni pavimento.
@@ -80,6 +81,7 @@ Nordeste:
 
 ## Pendiente
 
+- **La calle de servicio junto al CLAEX está pintada dos veces**, aquí (`LETO_SO_CVial_*`) y en `zona_claex.py` y `hangar_claex_entorno.py`: se pisan unos 4.450 m² y no coinciden del todo. El autor del aeropuerto ha decidido dejar las dos, verlas en el simulador y resolverlo después.
 - Casetas, árboles del borde de la pista vieja y postes de luz de la calle.
 - Paneles de la planta solar en 3D.
 - Árboles: los que se ven ahora los pone el simulador. Se dejan para más adelante. En las vistas de invierno, los del bosquete, los del extremo y los de la linde norte que se han podido comparar salen pelados (hoja caduca), y las matas del matorral siguen verdes (perennes). La altura del suelo en 65 de esos sitios ya está medida, en `blender/leto_suroeste/arboles_alturas.txt`.

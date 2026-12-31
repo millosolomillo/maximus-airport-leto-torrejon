@@ -117,6 +117,10 @@ Para que se carguen, el chat se abre en la carpeta raíz del repositorio y la ra
 - El tipo es uno por malla: lo que es hierba, tierra o firme va en mallas distintas, según lo que haya de verdad en cada sitio.
 - La hierba se recorta también **debajo de las losas de los objetos**: el simulador saca césped a través de ellas.
 - Las mallas proyectadas, en trozos de 226 x 148 m como mucho: una de 680 m no se dibujaba.
+- **Tierra arada:** textura con surcos (`LETO_SO_Labrado`) y mapa de color a 4 píxeles por metro; a 2,4 se veía borrosa. Cada parcela se gira según su surco, medido en la imagen y no a ojo.
+- Los mapas de color del suelo se compilan en calidad alta (`texturas.py . LETO_<Objeto> fina`): con la compresión normal salían motas naranjas y verdosas. Pesan el doble.
+- Lo que se corrige en una parcela se revisa en todas las iguales, no solo en la señalada.
+- **Antes de pintar junto a otra zona, mirar también las ramas sin unir** (`git fetch` y su `LETO.xml`): la calle de servicio del CLAEX se pintó dos veces.
 - Un `groupIndex` no se puede repetir entre dos piezas del mismo tipo: mirar los que ya hay en todas las ramas.
 
 ## Plantas, coches y personas
@@ -168,6 +172,7 @@ Para que se carguen, el chat se abre en la carpeta raíz del repositorio y la ra
 
 **Compilar desde la consola:** `fspackagetool.exe "<ruta completa>\LETO.xml" -nopause`, con el simulador cerrado.
 - El código de salida engaña: `0x87E50043` sale aunque haya ido bien. Lo que vale es `_PackageInt\_RPTErrors.xml` vacío y **de ahora**, y los modelos y texturas dentro de `Packages`.
+- Avisos que no son un fallo: "Found absolute path in image or buffer uri" (se revisaron los 1.599 modelos y ninguno la lleva) y "Failed to find asset group for file ...\blender\textures\..." (es la copia de trabajo, que no va en el paquete).
 - Puede quedarse parado al terminar. Si acaba al instante con código 43, quedan procesos de la vez anterior: `fspackagetool`, `gamelaunchhelper`, `gamingservicesui` o un simulador colgado.
 - Si `Community` tiene un enlace a otra carpeta, no borrarlo de forma recursiva: se llevaría los archivos de verdad.
 
